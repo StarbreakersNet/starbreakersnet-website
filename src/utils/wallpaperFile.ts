@@ -1,5 +1,6 @@
 // Fond d'écran choisi sur l'ordinateur : gardé dans le navigateur (IndexedDB), jamais envoyé au
-// serveur. Sur un autre appareil, Buroh retombe sur le fond par défaut.
+// serveur. Sur un autre navigateur, Buroh affiche le fond par défaut et invite à choisir le fichier
+// à nouveau.
 
 const DB_NAME = "starbreakers-buroh";
 const STORE = "files";
@@ -30,13 +31,28 @@ async function run<T>(mode: IDBTransactionMode, action: (store: IDBObjectStore) 
   }
 }
 
-export function saveWallpaperFile(file: Blob) {
-  return run("readwrite", store => store.put(file, KEY));
+interface StoredWallpaper {
+  file: Blob;
+  addedAt: string;
 }
 
-export async function loadWallpaperFile(): Promise<Blob | null> {
+export function saveWallpaperFile(file: Blob, addedAt: string) {
+  return run("readwrite", store => store.put({ file, addedAt } satisfies StoredWallpaper, KEY));
+}
+
+// Fichier du fond décrit par addedAt et name, ou null si ce navigateur en garde un autre (ou aucun)
+export async function loadWallpaperFile(addedAt: string, name: string): Promise<Blob | null> {
   try {
-    return ((await run("readonly", store => store.get(KEY))) as Blob | undefined) ?? null;
+    const stored: unknown = await run("readonly", store => store.get(KEY));
+
+    // Fichier enregistré seul, sans sa date d'ajout, par les versions précédentes
+    if (stored instanceof Blob) {
+      return stored instanceof File && stored.name === name ? stored : null;
+    }
+
+    const { file, addedAt: storedAt } = (stored ?? {}) as Partial<StoredWallpaper>;
+
+    return file instanceof Blob && storedAt === addedAt ? file : null;
   } catch {
     return null;
   }

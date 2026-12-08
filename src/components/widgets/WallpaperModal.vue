@@ -361,15 +361,12 @@ function fileKind(file: File): MediaKind | null {
 }
 
 async function saveFile(file: File, kind: MediaKind) {
-  try {
-    await saving.run(() => saveWallpaperFile(file));
+  const addedAt = new Date().toISOString();
 
-    store.setWallpaper({
-      source: "file",
-      kind,
-      name: file.name,
-      addedAt: new Date().toISOString(),
-    });
+  try {
+    await saving.run(() => saveWallpaperFile(file, addedAt));
+
+    store.setWallpaper({ source: "file", kind, name: file.name, addedAt });
   } catch {
     message.error("Impossible d'enregistrer ce fichier dans le navigateur");
   }
@@ -628,7 +625,8 @@ watch(
         </h-form>
         <h-text depth="3">
           Un fichier de l'ordinateur reste dans ce navigateur (100 Mo au maximum) : sur un autre
-          appareil, Buroh affiche le fond par défaut. Les vidéos sont lues en boucle, sans son.
+          appareil, Buroh affiche le fond par défaut et vous invite à choisir le fichier à nouveau.
+          Les vidéos sont lues en boucle, sans son.
         </h-text>
       </h-tab-pane>
     </h-tabs>
