@@ -1,5 +1,6 @@
-// Fond d'écran choisi sur l'ordinateur : gardé dans le navigateur (IndexedDB). Pour un membre
-// connecté, stores/widgets.ts l'envoie aussi sur son compte, d'où un autre appareil le récupère.
+// Fond d'écran choisi sur l'ordinateur : gardé dans le navigateur (IndexedDB), jamais envoyé au
+// serveur. Sur un autre navigateur, Buroh affiche le fond par défaut et invite à choisir le fichier
+// à nouveau.
 
 const DB_NAME = "starbreakers-buroh";
 const STORE = "files";
@@ -7,15 +8,6 @@ const KEY = "wallpaper";
 
 // Fichiers acceptés depuis l'ordinateur
 export const WALLPAPER_FILE_MAX_SIZE = 100 * 1024 * 1024;
-
-// Au-delà, le fichier reste dans le navigateur : limite du bucket (migration wallpapers_bucket) et
-// du service de stockage (FILE_SIZE_LIMIT)
-export const WALLPAPER_REMOTE_MAX_SIZE = 50 * 1024 * 1024;
-
-interface StoredWallpaper {
-  file: Blob;
-  addedAt: string;
-}
 
 function open(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -39,6 +31,11 @@ async function run<T>(mode: IDBTransactionMode, action: (store: IDBObjectStore) 
   }
 }
 
+interface StoredWallpaper {
+  file: Blob;
+  addedAt: string;
+}
+
 export function saveWallpaperFile(file: Blob, addedAt: string) {
   return run("readwrite", store => store.put({ file, addedAt } satisfies StoredWallpaper, KEY));
 }
@@ -48,7 +45,7 @@ export async function loadWallpaperFile(addedAt: string, name: string): Promise<
   try {
     const stored: unknown = await run("readonly", store => store.get(KEY));
 
-    // Avant l'envoi sur le compte, le fichier était enregistré seul, sans sa date d'ajout
+    // Fichier enregistré seul, sans sa date d'ajout, par les versions précédentes
     if (stored instanceof Blob) {
       return stored instanceof File && stored.name === name ? stored : null;
     }

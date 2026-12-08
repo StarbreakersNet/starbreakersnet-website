@@ -3,12 +3,14 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import AnimatedWallpaper from "@/components/widgets/AnimatedWallpaper.vue";
 import { createBackdrop } from "@/utils/backdrop";
 import { fetchRandomPhoto, withReferral } from "@/utils/unsplash";
+import { loadWallpaperFile } from "@/utils/wallpaperFile";
 import { isStale, pickVideo, presetById, videoById } from "@/utils/wallpaper";
 import { WALLPAPER_PRESETS } from "@/models/WallpaperPreset";
 import { useAppMessage } from "@/composables/useAppMessage";
 import { useUserStore } from "@/stores/user";
 import { useWidgetsStore } from "@/stores/widgets";
 import type {
+  FileWallpaper,
   MediaKind,
   UnsplashWallpaper,
   VideosWallpaper,
@@ -91,12 +93,40 @@ const videoCredit = computed(() => {
   return current.source === "videos" ? (videoById(current.video?.id)?.credit ?? null) : null;
 });
 
-function readFile(file: Blob | null) {
+function showFile(file: Blob | null, name: string) {
+  if (file) {
+    fileUrl.value = URL.createObjectURL(file);
+  } else {
+    emit("appearance", GRADIENT_APPEARANCE);
+    message.info(
+      `Le fond d'écran "${name}" a été choisi sur un autre navigateur : choisissez à nouveau le fichier dans Fond d'écran pour l'afficher ici`,
+      { duration: 8000 }
+    );
+  }
+}
+
+// Fichier de l'ordinateur, relu depuis le navigateur à chaque nouveau fichier choisi
+async function readFile(current: FileWallpaper) {
+  const file = await loadWallpaperFile(current.addedAt, current.name);
+
+  // Sinon, un autre fond a été choisi pendant la lecture
+  if (wallpaper.value.source === "file" && wallpaper.value.addedAt === current.addedAt) {
+    showFile(file, current.name);
+  }
+}
+
+function handleFileChange() {
+  const current = wallpaper.value;
+
   if (fileUrl.value) {
     URL.revokeObjectURL(fileUrl.value);
   }
 
-  fileUrl.value = file ? URL.createObjectURL(file) : null;
+  fileUrl.value = null;
+
+  if (current.source === "file") {
+    readFile(current);
+  }
 }
 
 function handleMediaChange() {
@@ -192,7 +222,13 @@ const rotationKey = computed(() => {
   return key;
 });
 
-watch(() => store.wallpaperFile, readFile, { immediate: true });
+watch(
+  () => (wallpaper.value.source === "file" ? wallpaper.value.addedAt : null),
+  handleFileChange,
+  {
+    immediate: true,
+  }
+);
 
 watch(() => media.value?.src, handleMediaChange);
 
