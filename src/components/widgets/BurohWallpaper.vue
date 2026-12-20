@@ -10,6 +10,7 @@ import { useAppMessage } from "@/composables/useAppMessage";
 import { useUserStore } from "@/stores/user";
 import { useWidgetsStore } from "@/stores/widgets";
 import type {
+  FileWallpaper,
   MediaKind,
   UnsplashWallpaper,
   VideosWallpaper,
@@ -92,23 +93,39 @@ const videoCredit = computed(() => {
   return current.source === "videos" ? (videoById(current.video?.id)?.credit ?? null) : null;
 });
 
+function showFile(file: Blob | null, name: string) {
+  if (file) {
+    fileUrl.value = URL.createObjectURL(file);
+  } else {
+    emit("appearance", GRADIENT_APPEARANCE);
+    message.info(
+      `Le fond d'écran "${name}" a été choisi sur un autre navigateur : choisissez à nouveau le fichier dans Fond d'écran pour l'afficher ici`,
+      { duration: 8000 }
+    );
+  }
+}
+
 // Fichier de l'ordinateur, relu depuis le navigateur à chaque nouveau fichier choisi
-async function readFile(addedAt: string | null) {
+async function readFile(current: FileWallpaper) {
+  const file = await loadWallpaperFile(current.addedAt, current.name);
+
+  // Sinon, un autre fond a été choisi pendant la lecture
+  if (wallpaper.value.source === "file" && wallpaper.value.addedAt === current.addedAt) {
+    showFile(file, current.name);
+  }
+}
+
+function handleFileChange() {
+  const current = wallpaper.value;
+
   if (fileUrl.value) {
     URL.revokeObjectURL(fileUrl.value);
   }
 
   fileUrl.value = null;
 
-  if (addedAt !== null) {
-    const file = await loadWallpaperFile();
-
-    if (file) {
-      fileUrl.value = URL.createObjectURL(file);
-    } else {
-      // Fichier absent de ce navigateur (autre appareil) : dégradé par défaut
-      emit("appearance", GRADIENT_APPEARANCE);
-    }
+  if (current.source === "file") {
+    readFile(current);
   }
 }
 
@@ -205,9 +222,13 @@ const rotationKey = computed(() => {
   return key;
 });
 
-watch(() => (wallpaper.value.source === "file" ? wallpaper.value.addedAt : null), readFile, {
-  immediate: true,
-});
+watch(
+  () => (wallpaper.value.source === "file" ? wallpaper.value.addedAt : null),
+  handleFileChange,
+  {
+    immediate: true,
+  }
+);
 
 watch(() => media.value?.src, handleMediaChange);
 
