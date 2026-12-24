@@ -29,8 +29,9 @@ services:
       # Règles de mot de passe, à garder alignées avec src/lib/validation.ts
       GOTRUE_PASSWORD_MIN_LENGTH: 8
       GOTRUE_PASSWORD_REQUIRED_CHARACTERS: "abcdefghijklmnopqrstuvwxyz:ABCDEFGHIJKLMNOPQRSTUVWXYZ:0123456789"
-      # Même sans inscription par téléphone, GoTrue répond "compte existant" à l'inscription si ce
-      # réglage est actif (il l'est dans .env.example) : on pourrait tester quels emails sont inscrits.
+      # Pas d'inscription par téléphone, que le site ne propose pas (active par défaut dans .env.example).
+      # Son autoconfirm révèle aussi, à l'inscription par email, quelles adresses ont déjà un compte.
+      GOTRUE_EXTERNAL_PHONE_ENABLED: "false"
       GOTRUE_SMS_AUTOCONFIRM: "false"
       # Mails en français, ou en anglais si user_metadata.locale vaut "en" (voir ../templates/README.md).
       # GoTrue télécharge les modèles par URL (service mail-templates) et les garde 10 min en cache.
