@@ -18,12 +18,12 @@ const SITES = {
   production: "https://starbreakers.net",
 };
 
-// Les Watch Paths de l'application Front dans Dokploy (voir le README) : à modifier ensemble
+// Les Watch Paths du front de staging dans Dokploy (voir le README) : à modifier ensemble.
+// Sans package.json, que chaque PR de version modifie.
 const FRONT_PATHS = [
   "src",
   "public",
   "index.html",
-  "package.json",
   "yarn.lock",
   ".yarnrc.yml",
   "vite.config.ts",

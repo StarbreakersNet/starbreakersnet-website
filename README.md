@@ -278,7 +278,11 @@ Le dossier du code étant re-cloné à chaque déploiement, les conteneurs déj�
 - **Source** : même branche et même déclenchement que l'application Supabase de l'environnement
 - **Compose Path** : `./docker-compose.front.yml` (commande par défaut)
 - **Environment** : le contenu de `.env.<env>`, généré en même temps
-- **Watch Paths** : `src/**`, `public/**`, `index.html`, `package.json`, `yarn.lock`, `.yarnrc.yml`, `vite.config.ts`, `tsconfig*.json`, `env.d.ts`, `Dockerfile.prod`, `nginx.conf`, `docker-compose.front.yml`. La même liste est dans `FRONT_PATHS` (`scripts/track-deployment.mjs`) : modifier les deux ensemble.
+- **Watch Paths** :
+    - staging : `src/**`, `public/**`, `index.html`, `yarn.lock`, `.yarnrc.yml`, `vite.config.ts`, `tsconfig*.json`, `env.d.ts`, `Dockerfile.prod`, `nginx.conf`, `docker-compose.front.yml`. La même liste est dans `FRONT_PATHS` (`scripts/track-deployment.mjs`) : modifier les deux ensemble.
+    - production : la même liste, plus `package.json`, pour déployer à chaque version.
+
+La PR de version modifie `package.json` : sans lui, elle ne redéploie pas le staging, qui a déjà ce code. Une dépendance ajoutée ou mise à jour change aussi `yarn.lock`, donc le redéploie. Si seul le reste de `package.json` change (script de build, `packageManager`), lancer le déploiement à la main dans Dokploy. La beta affiche le nouveau numéro de version à son déploiement suivant.
 
 ### Suivi des déploiements sur GitHub
 
@@ -291,7 +295,7 @@ Dokploy déploie sans passer par GitHub : un workflow lit donc `/version.json` s
 | Workflow | [`staging`](.github/workflows/staging.yml), après chaque push sur `main` | [`main`](.github/workflows/main.yml), après la publication d'une version |
 | Commit attendu | Le dernier qui touche au front, ou un plus récent | Exactement celui de la version |
 
-- En staging, un push qui ne touche pas au front (documentation, Supabase) ne crée pas de déploiement.
+- En staging, un push qui ne touche pas au front (documentation, Supabase, PR de version) ne crée pas de déploiement.
 - Le statut porte sur le front : une migration en échec ne se voit que dans Dokploy.
 - Un déploiement lancé à la main dans Dokploy n'est pas suivi.
 
