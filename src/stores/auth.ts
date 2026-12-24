@@ -200,6 +200,7 @@ export const useAuthStore = defineStore("auth", () => {
   }
 
   async function logout() {
+    await widgets.savePendingChanges();
     await supabase.auth.signOut();
     clearUser();
   }

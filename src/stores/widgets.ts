@@ -23,6 +23,10 @@ import type {
 
 const STORAGE_KEY = "widgets";
 
+// Modification pas encore enregistrée sur le compte, gardée dans le navigateur : si la page est
+// fermée ou rechargée avant l'envoi, elle est envoyée au chargement suivant
+const UNSAVED_KEY = "widgets-unsaved";
+
 // Délai avant d'enregistrer sur le compte : un déplacement ou une saisie n'envoie qu'une requête
 const REMOTE_SAVE_DELAY = 800;
 
@@ -50,6 +54,38 @@ function writeLocal(widgets: Widget[], wallpaper: Wallpaper, unsplashKey: string
   } catch {
     // Pas de persistance locale possible : les widgets restent valables pour la session
   }
+}
+
+interface UnsavedEdit {
+  userId: string;
+  at: number;
+}
+
+function readUnsaved(): UnsavedEdit | null {
+  try {
+    return JSON.parse(localStorage.getItem(UNSAVED_KEY) ?? "null");
+  } catch {
+    return null;
+  }
+}
+
+function writeUnsaved(edit: UnsavedEdit | null) {
+  try {
+    if (edit) {
+      localStorage.setItem(UNSAVED_KEY, JSON.stringify(edit));
+    } else {
+      localStorage.removeItem(UNSAVED_KEY);
+    }
+  } catch {
+    // Pas de persistance locale possible : la modification est seulement envoyée au compte
+  }
+}
+
+// Le compte a pu être modifié depuis un autre appareil entre-temps : la plus récente l'emporte
+function hasUnsavedEdit(userId: string, remoteUpdatedAt: string) {
+  const edit = readUnsaved();
+
+  return edit?.userId === userId && edit.at > Date.parse(remoteUpdatedAt);
 }
 
 // Widgets de Buroh. Comme le thème (stores/settings.ts) : la copie du compte l'emporte à
@@ -82,6 +118,8 @@ export const useWidgetsStore = defineStore("widgets", () => {
 
       if (error) {
         message.error("Impossible d'enregistrer vos widgets sur votre compte");
+      } else if (!savePending) {
+        writeUnsaved(null);
       }
     }
   }
@@ -92,7 +130,16 @@ export const useWidgetsStore = defineStore("widgets", () => {
   function scheduleRemoteSave() {
     if (accountId) {
       savePending = true;
+      writeUnsaved({ userId: accountId, at: Date.now() });
       saveRemoteLater();
+    }
+  }
+
+  // À appeler avant la déconnexion, qui empêche ensuite d'enregistrer sur le compte
+  async function savePendingChanges() {
+    if (savePending) {
+      saveRemoteLater.cancel();
+      await saveRemote();
     }
   }
 
@@ -102,11 +149,14 @@ export const useWidgetsStore = defineStore("widgets", () => {
   }
 
   async function load(userId: string) {
-    accountId = null;
+    // Rechargement du même compte : une modification faite pendant la requête doit rester à envoyer
+    if (accountId !== userId) {
+      accountId = null;
+    }
 
     const { data, error } = await supabase
       .from("user_settings")
-      .select("widgets")
+      .select("widgets, updated_at")
       .eq("user_id", userId)
       .maybeSingle();
 
@@ -116,7 +166,7 @@ export const useWidgetsStore = defineStore("widgets", () => {
 
       const remote = normalizeDocument(data.widgets);
 
-      if (!remote || savePending) {
+      if (!remote || savePending || hasUnsavedEdit(userId, data.updated_at)) {
         // Premier passage du membre, ou modification en attente : le Buroh affiché devient celui du
         // compte
         scheduleRemoteSave();
@@ -125,6 +175,7 @@ export const useWidgetsStore = defineStore("widgets", () => {
         wallpaper.value = normalizeWallpaper(data.widgets?.wallpaper);
         unsplashKey.value = normalizeUnsplashKey(data.widgets?.unsplashKey);
         writeLocal(remote, wallpaper.value, unsplashKey.value);
+        writeUnsaved(null);
       }
     }
   }
@@ -134,6 +185,7 @@ export const useWidgetsStore = defineStore("widgets", () => {
     saveRemoteLater.cancel();
     savePending = false;
     accountId = null;
+    writeUnsaved(null);
   }
 
   // --- Fond d'écran
@@ -273,6 +325,7 @@ export const useWidgetsStore = defineStore("widgets", () => {
     unsplashKey,
     setUnsplashKey,
     load,
+    savePendingChanges,
     unload,
     add,
     remove,
