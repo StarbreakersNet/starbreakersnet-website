@@ -14,3 +14,8 @@ What changes on the site from one version to the next, starting with the one aft
 ### Removed
 
 - The Bonjourr page, replaced by Buroh
+
+### Security
+
+- The confirmation link sent by email no longer leaves the session in the page address, where copying it gave access to the account
+- Signing up with an address that is already registered no longer reveals that an account exists
