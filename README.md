@@ -202,7 +202,7 @@ feat/xxx ──PR──▶ main ──push──▶ beta (staging), en continu
 ```
 
 - **`main` doit toujours être livrable** : on n'y fusionne (par PR) que des fonctionnalités terminées. La beta reflète `main` en permanence.
-- **Une PR que les visiteurs remarquent ajoute sa ligne** sous `## [Unreleased]`, dans [`CHANGELOG.md`](CHANGELOG.md) : `Nouveautés`, `Changements`, `Déprécié`, `Retiré`, `Corrections` ou `Sécurité`. `Unreleased` décrit la différence avec la version en production : un défaut qui n'a existé que sur la beta n'y figure pas, ni l'outillage ou la CI.
+- **Une PR que les visiteurs remarquent ajoute sa ligne** sous `## [Unreleased]`, en anglais dans [`CHANGELOG.md`](CHANGELOG.md) (`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`) et en français à la même place dans [`CHANGELOG.fr.md`](CHANGELOG.fr.md) (`Nouveautés`, `Changements`, `Déprécié`, `Retiré`, `Corrections`, `Sécurité`). `Unreleased` décrit la différence avec la version en production : un défaut qui n'a existé que sur la beta n'y figure pas, ni l'outillage ou la CI.
 - **Aucune PR ne change le numéro de version** de `package.json` : la PR de version s'en charge. Aucun tag n'est créé à la main.
 
 #### Mettre une version en production
@@ -210,13 +210,13 @@ feat/xxx ──PR──▶ main ──push──▶ beta (staging), en continu
 Une fois `main` validée sur la beta (les migrations SQL passent donc toujours par la beta avant la prod) :
 
 1. Onglet **Actions** → **release** → **Run workflow**, sur `main`, avec le type de version (**Version bump**) : `patch`, `minor` ou `major`. Le numéro se compte depuis le dernier tag stable. **Dry run** montre le numéro et les notes sans rien publier.
-2. Les vérifications passent, puis une PR de version s'ouvre, avec le numéro et les notes. Ses notes peuvent être retouchées dans `CHANGELOG.md`.
+2. Les vérifications passent, puis une PR de version s'ouvre, avec le numéro et les notes. Ses notes peuvent être retouchées dans les deux changelogs.
 3. Dans cette PR, cliquer sur **Approve workflows to run** : la règle de `main` exige ses vérifications, et GitHub ne les lance pas seul sur une PR ouverte par un workflow.
 4. L'équipe `release-approvers` l'approuve. **La merger publie la version** (tag `X.Y.Z`, sans « v », et release GitHub), que Dokploy déploie en production ; **la fermer ne publie rien**.
 
 Entre le lancement de `release` et la fin du déploiement, **ne rien merger d'autre sur `main`** : en « On Tag », Dokploy se sert du tag comme d'un signal et déploie le dernier commit de la branche configurée, `main`. En cas de problème, le déploiement manuel reste possible dans Dokploy.
 
-**Correctif urgent**, quand `main` contient un travail pas prêt : branche `fix/…` depuis le tag en production (`git checkout -b fix/xyz X.Y.Z`), avec le correctif et sa ligne dans `CHANGELOG.md`, PR vers `main`, puis `release` lancé sur cette branche (et non sur `main`). La version s'ajoute à cette PR, dont le merge publie le correctif seul. Attention : tant que Dokploy déploie `main` au signal du tag, la production reçoit quand même le reste de `main`.
+**Correctif urgent**, quand `main` contient un travail pas prêt : branche `fix/…` depuis le tag en production (`git checkout -b fix/xyz X.Y.Z`), avec le correctif et sa ligne dans les deux changelogs, PR vers `main`, puis `release` lancé sur cette branche (et non sur `main`). La version s'ajoute à cette PR, dont le merge publie le correctif seul. Attention : tant que Dokploy déploie `main` au signal du tag, la production reçoit quand même le reste de `main`.
 
 Le numéro, les notes, la PR de version et la publication viennent de [`release-workflows`](https://github.com/StarbreakersNet/release-workflows), commun aux projets StarbreakersNet : son guide dit aussi [quoi faire en cas d'échec](https://github.com/StarbreakersNet/release-workflows#when-something-goes-wrong). Seules des versions stables sont proposées ici : le tag d'une beta ou d'une alpha partirait lui aussi en production. La beta du site n'est pas concernée, elle suit `main`.
 

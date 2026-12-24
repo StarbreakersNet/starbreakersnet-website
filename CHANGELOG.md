@@ -1,16 +1,16 @@
-# Journal des modifications
+# Changelog
 
-Ce qui change sur le site d'une version à l'autre, à partir de celle qui suit la 4.0.0.
+What changes on the site from one version to the next, starting with the one after 4.0.0. The French version is in [`CHANGELOG.fr.md`](CHANGELOG.fr.md).
 
 ## [Unreleased]
 
-### Nouveautés
+### Added
 
-- Buroh, une page d'accueil personnelle à widgets : Horloge, Note, Liens, Météo, Compte à rebours et Calendrier. Les widgets s'ajoutent, se déplacent, changent de taille et se règlent à la souris ou au doigt, avec une disposition propre au téléphone
-- Fond d'écran de Buroh : fonds maison, dont trois animés (Aurore, Nuit étoilée et Vagues), vidéos, photos Unsplash avec votre propre clé d'accès, image ou vidéo par son adresse, ou fichier de l'ordinateur, qui reste dans le navigateur
-- Buroh est enregistré sur le compte des membres connectés, et dans le navigateur pour les visiteurs
-- "Ma position" dans le widget Météo : la position n'est demandée qu'au clic, et arrondie à environ 1 km
+- Buroh, a personal home page made of widgets: Clock, Note, Links, Weather, Countdown and Calendar. Widgets can be added, moved, resized and set up with the mouse or a finger, with a separate layout on phones
+- Buroh wallpapers: built-in ones, three of them animated (Aurora, Starry Night and Waves), videos, Unsplash photos with your own access key, an image or a video from its address, or a file from your computer, which stays in the browser
+- Buroh is saved to the account of signed-in members, and in the browser for visitors
+- "My location" in the Weather widget: your location is only requested when you click, and rounded to about 1 km
 
-### Retiré
+### Removed
 
-- La page Bonjourr, remplacée par Buroh
+- The Bonjourr page, replaced by Buroh
