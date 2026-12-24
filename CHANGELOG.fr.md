@@ -4,6 +4,8 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-24
+
 ### Nouveautés
 
 - Buroh, une page d'accueil personnelle à widgets : Horloge, Note, Liens, Météo, Compte à rebours et Calendrier. Les widgets s'ajoutent, se déplacent, changent de taille et se règlent à la souris ou au doigt, avec une disposition propre au téléphone
