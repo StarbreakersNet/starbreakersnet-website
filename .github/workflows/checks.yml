@@ -1,19 +1,29 @@
-name: CI
+name: checks
 
+# À chaque PR ; main.yml les reprend après un merge, release.yml avant d'ouvrir une PR de version
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_call:
 
 permissions:
   contents: read
 
+# github.workflow est le nom du workflow appelant : sans lui, un merge annulerait les vérifications d'une release
 concurrency:
-  group: ci-${{ github.ref }}
+  group: checks-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  changelog:
+    name: Changelog
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: StarbreakersNet/release-workflows/check-changelog@v1.1.0
+
   check:
+    # Nom exigé par la règle de main : le changer bloquerait toutes les PR
     name: Format, lint, types et build
     runs-on: ubuntu-latest
     steps:
