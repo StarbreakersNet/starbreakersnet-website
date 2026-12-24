@@ -1,0 +1,33 @@
+name: main
+run-name: "${{ contains(join(github.event.commits.*.message, ' '), 'chore(release): version ') && 'Release' || '' }}"
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  arrived:
+    uses: StarbreakersNet/release-workflows/.github/workflows/merged.yml@v1.1.0
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+
+  checks:
+    needs: arrived
+    if: needs.arrived.outputs.action != 'publish'
+    uses: ./.github/workflows/checks.yml
+
+  publish:
+    needs: arrived
+    if: needs.arrived.outputs.action == 'publish'
+    uses: StarbreakersNet/release-workflows/.github/workflows/publish.yml@v1.1.0
+    with:
+      version: ${{ needs.arrived.outputs.version }}
+      commit: ${{ needs.arrived.outputs.commit }}
+    permissions:
+      actions: read
+      contents: write

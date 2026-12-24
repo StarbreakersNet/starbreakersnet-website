@@ -18,6 +18,8 @@ Lire d'abord le fichier de [`docs/conventions/`](docs/conventions/README.md) qui
 ## Avant de rendre la main
 
 - `yarn format`, `yarn lint` et `yarn type-check` : aucune nouvelle erreur ni nouvel avertissement dans les fichiers touchés.
+- Un changement que les visiteurs remarquent ajoute sa ligne, écrite pour eux, sous `## [Unreleased]`, en anglais dans [`CHANGELOG.md`](CHANGELOG.md) et en français à la même place dans [`CHANGELOG.fr.md`](CHANGELOG.fr.md). Outillage, CI et refactorisations n'y figurent pas.
+- Aucune PR ne change la version de `package.json` ni `.github/release-version` : le workflow `release` les écrit. Voir [`README.md`](README.md#branches-et-mises-en-production).
 - Si une règle de la charte semble inadaptée, le signaler plutôt que la contourner.
 
 ## Nommage

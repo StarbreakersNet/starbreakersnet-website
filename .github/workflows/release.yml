@@ -1,0 +1,45 @@
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      type:
+        description: Version bump
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+      dry_run:
+        description: Dry run (publishes nothing)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  plan:
+    uses: StarbreakersNet/release-workflows/.github/workflows/plan.yml@v1.1.0
+    with:
+      channel: stable
+      type: ${{ inputs.type }}
+      dry_run: ${{ inputs.dry_run }}
+
+  checks:
+    needs: plan
+    if: needs.plan.outputs.action != ''
+    uses: ./.github/workflows/checks.yml
+
+  version-pr:
+    needs: [plan, checks]
+    if: needs.plan.outputs.action == 'prepare'
+    uses: StarbreakersNet/release-workflows/.github/workflows/version-pr.yml@v1.1.0
+    with:
+      version: ${{ needs.plan.outputs.version }}
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      statuses: write

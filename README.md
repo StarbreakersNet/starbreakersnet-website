@@ -188,7 +188,7 @@ Les conventions du front (structure d'un composant, syntaxes à préférer, wrap
 yarn format && yarn lint && yarn type-check
 ```
 
-La CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) refait ces vérifications sur chaque PR et chaque push sur `main`, sans corriger : format, oxlint, ESLint, noms de fichiers, types et build. Toute erreur la fait échouer.
+La CI ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)) refait ces vérifications sur chaque PR, après chaque merge sur `main` et avant chaque version, sans corriger : format, oxlint, ESLint, noms de fichiers, types et build. Toute erreur la fait échouer.
 
 ## Déploiement (staging / prod)
 
@@ -197,13 +197,28 @@ La CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) refait ces vérif
 Une seule branche de référence, `main` :
 
 ```
-feature/xxx ──PR──▶ main   ──push──▶ beta (staging), en continu
-                       └──tag X.Y.Z───▶ live (production), une fois la beta validée
+feat/xxx ──PR──▶ main ──push──▶ beta (staging), en continu
+                  └──release──▶ PR de version ──merge──▶ tag X.Y.Z ──▶ live (production)
 ```
 
 - **`main` doit toujours être livrable** : on n'y fusionne (par PR) que des fonctionnalités terminées. La beta reflète `main` en permanence.
-- **Mise en production** : un tag `X.Y.Z` (sans « v », comme les tags existants) sur un commit déjà validé en beta. Les migrations SQL passent donc toujours par la beta avant la prod.
-- **Correctif urgent** quand `main` contient un travail pas prêt : branche depuis le tag en prod (`git checkout -b hotfix/xyz X.Y.Z`), correctif, nouveau tag `X.Y.(Z+1)`, puis PR de la branche vers `main`.
+- **Une PR que les visiteurs remarquent ajoute sa ligne** sous `## [Unreleased]`, en anglais dans [`CHANGELOG.md`](CHANGELOG.md) (`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`) et en français à la même place dans [`CHANGELOG.fr.md`](CHANGELOG.fr.md) (`Nouveautés`, `Changements`, `Déprécié`, `Retiré`, `Corrections`, `Sécurité`). `Unreleased` décrit la différence avec la version en production : un défaut qui n'a existé que sur la beta n'y figure pas, ni l'outillage ou la CI.
+- **Aucune PR ne change le numéro de version** de `package.json` : la PR de version s'en charge. Aucun tag n'est créé à la main.
+
+#### Mettre une version en production
+
+Une fois `main` validée sur la beta (les migrations SQL passent donc toujours par la beta avant la prod) :
+
+1. Onglet **Actions** → **release** → **Run workflow**, sur `main`, avec le type de version (**Version bump**) : `patch`, `minor` ou `major`. Le numéro se compte depuis le dernier tag stable. **Dry run** montre le numéro et les notes sans rien publier.
+2. Les vérifications passent, puis une PR de version s'ouvre, avec le numéro et les notes. Ses notes peuvent être retouchées dans les deux changelogs.
+3. Dans cette PR, cliquer sur **Approve workflows to run** : la règle de `main` exige ses vérifications, et GitHub ne les lance pas seul sur une PR ouverte par un workflow.
+4. L'équipe `release-approvers` l'approuve. **La merger publie la version** (tag `X.Y.Z`, sans « v », et release GitHub), que Dokploy déploie en production ; **la fermer ne publie rien**.
+
+Entre le lancement de `release` et la fin du déploiement, **ne rien merger d'autre sur `main`** : en « On Tag », Dokploy se sert du tag comme d'un signal et déploie le dernier commit de la branche configurée, `main`. En cas de problème, le déploiement manuel reste possible dans Dokploy.
+
+**Correctif urgent**, quand `main` contient un travail pas prêt : branche `fix/…` depuis le tag en production (`git checkout -b fix/xyz X.Y.Z`), avec le correctif et sa ligne dans les deux changelogs, PR vers `main`, puis `release` lancé sur cette branche (et non sur `main`). La version s'ajoute à cette PR, dont le merge publie le correctif seul. Attention : tant que Dokploy déploie `main` au signal du tag, la production reçoit quand même le reste de `main`.
+
+Le numéro, les notes, la PR de version et la publication viennent de [`release-workflows`](https://github.com/StarbreakersNet/release-workflows), commun aux projets StarbreakersNet : son guide dit aussi [quoi faire en cas d'échec](https://github.com/StarbreakersNet/release-workflows#when-something-goes-wrong). Seules des versions stables sont proposées ici : le tag d'une beta ou d'une alpha partirait lui aussi en production. La beta du site n'est pas concernée, elle suit `main`.
 
 ### Environnements Dokploy
 
@@ -238,7 +253,7 @@ Ensuite : compléter `SMTP_USER` et `SMTP_PASS` dans l'application Supabase, ran
 
 ### Application « Supabase » (type Compose)
 
-- **Source** : branche `main`. Déclenchement : **On Push** en staging, **On Tag** en production (à vérifier au premier tag : commit déployé et tags qui déclenchent ; à défaut, déploiement manuel)
+- **Source** : branche `main`. Déclenchement : **On Push** en staging, **On Tag** en production : n'importe quel tag déclenche, et c'est le dernier commit de la branche qui est déployé
 - **Compose Path** : `./supabase/docker/docker-compose.yml`
 - **Advanced → Command** (remplace la commande par défaut, et Dokploy ajoute `docker` devant ; `<appName>` est le nom technique de l'application, affiché sous son titre) :
     ```
@@ -246,7 +261,7 @@ Ensuite : compléter `SMTP_USER` et `SMTP_PASS` dans l'application Supabase, ran
     ```
     Pas de `--force-recreate` : avec, une migration en échec couperait l'API au lieu de la laisser tourner sur l'ancien schéma.
 - **Environment** : le contenu de `supabase/docker/.env.<env>`, généré par `yarn env:deploy` (voir [Générer les `.env` d'un environnement](#générer-les-env-dun-environnement)), complété de `SMTP_USER` et `SMTP_PASS` (boîte OVH).
-- **Watch Paths** : `supabase/**`
+- **Watch Paths** : `supabase/**` (sans effet en « On Tag » : chaque version redéploie aussi Supabase, et applique les migrations en attente)
 - **Isolated Deployments** : activé
 - **Volume Backups** : `db-data` (et `storage-data` pour les fichiers)
 
