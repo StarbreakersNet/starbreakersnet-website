@@ -14,3 +14,8 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 ### Retiré
 
 - La page Bonjourr, remplacée par Buroh
+
+### Sécurité
+
+- Le lien de confirmation reçu par email ne laisse plus la session dans l'adresse de la page : la copier donnait accès au compte
+- S'inscrire avec une adresse déjà utilisée ne révèle plus qu'un compte existe

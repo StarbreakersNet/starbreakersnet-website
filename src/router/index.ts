@@ -60,6 +60,12 @@ router.beforeEach(async to => {
   // On attend de connaître la session initiale avant toute navigation (loader affiché par AppLayout)
   await useAuthStore().whenReady();
 
+  // Lien reçu par mail : Supabase a déjà lu la session dans l'adresse. Sans ce nettoyage, vue-router
+  // l'y remettrait, et copier l'adresse donnerait accès au compte
+  if (to.hash.includes("access_token=")) {
+    return { path: to.path, query: to.query, hash: "", replace: true };
+  }
+
   // Route protégée sans session : retour à l'accueil avec la modale de connexion ouverte,
   // puis retour sur la route demandée une fois connecté (voir UserMenu.vue)
   if (to.meta.requiresAuth && !useUserStore().infos.connected) {
