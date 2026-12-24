@@ -31,3 +31,31 @@ jobs:
     permissions:
       actions: read
       contents: write
+
+  # Dokploy déploie la branche production. Un tag ne suffirait pas : il en ferait seulement un signal
+  production:
+    name: Production
+    needs: [arrived, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      deployments: write
+    env:
+      VERSION: ${{ needs.arrived.outputs.version }}
+      COMMIT: ${{ needs.arrived.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Avancer la branche production
+        run: git push origin "$COMMIT:refs/heads/production"
+
+      - name: Suivi du déploiement
+        run: node scripts/track-deployment.mjs production "$VERSION" "$COMMIT"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

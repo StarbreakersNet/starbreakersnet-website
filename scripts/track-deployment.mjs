@@ -4,6 +4,8 @@
 //
 //   node scripts/track-deployment.mjs staging
 //       Attend le dernier commit de main qui touche au front.
+//   node scripts/track-deployment.mjs production <version> <commit>
+//       Attend exactement ce commit, celui de la version publiée.
 //
 // Lancé par les workflows, avec GITHUB_TOKEN (deployments: write) et l'historique git complet.
 // Aucune dépendance.
@@ -13,6 +15,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 
 const SITES = {
   staging: "https://beta.starbreakers.net",
+  production: "https://starbreakers.net",
 };
 
 // Les Watch Paths de l'application Front dans Dokploy (voir le README) : à modifier ensemble
@@ -109,23 +112,26 @@ async function readSite(url) {
   return { version, commit };
 }
 
-// Dokploy clone le dernier commit de main : le site peut être en avance sur le commit attendu
-async function includesCommit(online, commit) {
+// En staging, Dokploy clone le dernier commit de main : le site peut être en avance sur le commit attendu
+async function isExpected(online, commit, environment) {
   if (online === commit) {
     return true;
+  }
+  if (environment === "production") {
+    return false;
   }
   const { status } = await github(`compare/${commit}...${online}`);
   return status === "ahead";
 }
 
-async function waitForCommit(url, commit) {
+async function waitForCommit(environment, commit) {
   const deadline = Date.now() + TIMEOUT;
   let lastMessage;
   while (Date.now() < deadline) {
     let message;
     try {
-      const site = await readSite(url);
-      if (await includesCommit(site.commit, commit)) {
+      const site = await readSite(SITES[environment]);
+      if (await isExpected(site.commit, commit, environment)) {
         return site;
       }
       message = `En ligne : version ${site.version}, commit ${site.commit}`;
@@ -141,13 +147,12 @@ async function waitForCommit(url, commit) {
   return undefined;
 }
 
-const [environment] = process.argv.slice(2);
-const url = SITES[environment];
-if (!url) {
-  throw new Error(`Environnement inconnu : ${environment}`);
+const [environment, version, releasedCommit] = process.argv.slice(2);
+if (!SITES[environment] || (environment === "production" && !COMMIT_PATTERN.test(releasedCommit))) {
+  throw new Error("Paramètres attendus : staging, ou production <version> <commit>");
 }
 
-const commit = lastFrontCommit();
+const commit = releasedCommit ?? lastFrontCommit();
 const deployments = await listDeployments(environment);
 const current = deployments.find(({ sha, state }) => sha === commit && state !== "inactive");
 
@@ -156,11 +161,11 @@ if (current?.state === "success") {
 } else {
   const others = deployments.filter(({ id }) => id !== current?.id);
   await deactivate(others, UNFINISHED_STATES);
-  const deployment = current ?? (await createDeployment(environment, commit));
+  const deployment = current ?? (await createDeployment(environment, version ?? commit));
   await setState(deployment, "in_progress", "Attente de la version sur le site");
-  console.log(`Attendu sur ${url} : ${commit}`);
+  console.log(`Attendu sur ${SITES[environment]} : ${commit}`);
 
-  const site = await waitForCommit(url, commit);
+  const site = await waitForCommit(environment, commit);
   if (site) {
     await setState(
       deployment,
