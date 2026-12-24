@@ -4,6 +4,8 @@ What changes on the site from one version to the next, starting with the one aft
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-24
+
 ### Added
 
 - Buroh, a personal home page made of widgets: Clock, Note, Links, Weather, Countdown and Calendar. Widgets can be added, moved, resized and set up with the mouse or a finger, with a separate layout on phones
