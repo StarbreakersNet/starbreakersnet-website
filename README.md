@@ -32,6 +32,7 @@ Aucun service tiers : tout tourne sur nos serveurs.
 | `supabase/docker/check-secrets.sh` | Garde-fou : refuse de démarrer avec des secrets d'exemple |
 | `docker-compose.front.yml`, `Dockerfile.prod`, `nginx.conf` | Image du front (staging/prod) |
 | `scripts/setup-env.mjs` | Génération des `.env` (`yarn env:local`, `yarn env:deploy`) |
+| `scripts/track-deployment.mjs` | Suivi des déploiements sur GitHub ([voir plus bas](#suivi-des-déploiements-sur-github)) |
 | `caddy/Caddyfile` | Proxy HTTPS local |
 
 **Règle : on ne modifie pas les fichiers officiels de `supabase/docker/`.** Tout ce qui est propre au projet passe par le `.env` et par les trois fichiers d'override ci-dessus, pour que [`update.sh`](#mettre-à-jour-supabase) puisse mettre la stack à jour. Seule exception : les quatre lignes de `docker-compose.yml` activées par `utils/add-new-auth-keys.sh`, comme le fait l'installation officielle.
@@ -171,6 +172,8 @@ yarn build      # type-check + build Vite dans dist/
 yarn preview    # sert dist/ en local
 ```
 
+Le build écrit aussi `/version.json` : la version de `package.json` et le commit construit, pour savoir ce qui est réellement en ligne.
+
 L'image (`Dockerfile.prod`) installe les dépendances avec `yarn install --immutable`, construit le front avec `VITE_SUPABASE_URL` et `VITE_SUPABASE_PUBLISHABLE_KEY` passées en build args (le `.env` n'entre pas dans l'image), puis le sert avec nginx. `nginx.conf` est un modèle traité au démarrage du conteneur : fallback SPA, compression gzip, cache d'un an sur `/assets/` (fichiers nommés d'après leur contenu) et revalidation d'`index.html`, et en-tête `X-Robots-Tag` pris dans la variable `ROBOTS_TAG` (vide en prod : pas d'en-tête). Pour la tester en local :
 
 ```bash
@@ -274,7 +277,17 @@ Le dossier du code étant re-cloné à chaque déploiement, les conteneurs déj�
 - **Source** : branche `main`, même déclenchement que l'application Supabase de l'environnement
 - **Compose Path** : `./docker-compose.front.yml` (commande par défaut)
 - **Environment** : le contenu de `.env.<env>`, généré en même temps
-- **Watch Paths** : `src/**`, `public/**`, `index.html`, `package.json`, `yarn.lock`, `.yarnrc.yml`, `vite.config.ts`, `tsconfig*.json`, `env.d.ts`, `Dockerfile.prod`, `nginx.conf`, `docker-compose.front.yml`
+- **Watch Paths** : `src/**`, `public/**`, `index.html`, `package.json`, `yarn.lock`, `.yarnrc.yml`, `vite.config.ts`, `tsconfig*.json`, `env.d.ts`, `Dockerfile.prod`, `nginx.conf`, `docker-compose.front.yml`. La même liste est dans `FRONT_PATHS` (`scripts/track-deployment.mjs`) : modifier les deux ensemble.
+
+### Suivi des déploiements sur GitHub
+
+La page d'accueil du dépôt et son onglet **Deployments** montrent ce qui est en ligne sur l'environnement `staging`, avec l'historique et le lien vers le site.
+
+Dokploy déploie sans passer par GitHub : après chaque push sur `main`, le workflow [`staging`](.github/workflows/staging.yml) lit `https://beta.starbreakers.net/version.json` et n'annonce un déploiement réussi qu'une fois le commit attendu, ou un plus récent, réellement en ligne. Au bout de 10 minutes, le déploiement est en échec : voir la cause dans Dokploy, puis relancer le workflow une fois le site à jour.
+
+- Un push qui ne touche pas au front (documentation, Supabase) ne crée pas de déploiement.
+- Le statut porte sur le front : une migration en échec ne se voit que dans Dokploy.
+- Un déploiement lancé à la main dans Dokploy n'est pas suivi.
 
 ### Ingressi
 

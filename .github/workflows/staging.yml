@@ -1,0 +1,31 @@
+name: staging
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  deployments: write
+
+# Un push plus récent reprend le suivi : Dokploy déploie le dernier commit de main
+concurrency:
+  group: staging
+  cancel-in-progress: true
+
+jobs:
+  track:
+    name: Suivi du déploiement
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: node scripts/track-deployment.mjs staging
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
