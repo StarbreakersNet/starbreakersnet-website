@@ -11,6 +11,11 @@ dist
 supabase
 caddy
 
-.git
+# Du dépôt git, seulement de quoi lire le commit construit (versionFile, dans vite.config.ts)
+.git/*
+!.git/HEAD
+!.git/packed-refs
+!.git/refs
+
 .idea
 .DS_Store
