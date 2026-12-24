@@ -197,11 +197,11 @@ La CI ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)) refait ce
 
 ### Branches et mises en production
 
-Une seule branche de référence, `main` :
+Une seule branche de travail, `main`. La branche `production` contient la version en ligne : seule la CI la fait avancer, personne n'y pousse ni n'y ouvre de PR.
 
 ```
 feat/xxx ──PR──▶ main ──push──▶ beta (staging), en continu
-                  └──release──▶ PR de version ──merge──▶ tag X.Y.Z ──▶ live (production)
+                  └──release──▶ PR de version ──merge──▶ release X.Y.Z ──▶ branche production ──▶ live
 ```
 
 - **`main` doit toujours être livrable** : on n'y fusionne (par PR) que des fonctionnalités terminées. La beta reflète `main` en permanence.
@@ -215,13 +215,14 @@ Une fois `main` validée sur la beta (les migrations SQL passent donc toujours p
 1. Onglet **Actions** → **release** → **Run workflow**, sur `main`, avec le type de version (**Version bump**) : `patch`, `minor` ou `major`. Le numéro se compte depuis le dernier tag stable. **Dry run** montre le numéro et les notes sans rien publier.
 2. Les vérifications passent, puis une PR de version s'ouvre, avec le numéro et les notes. Ses notes peuvent être retouchées dans les deux changelogs.
 3. Dans cette PR, cliquer sur **Approve workflows to run** : la règle de `main` exige ses vérifications, et GitHub ne les lance pas seul sur une PR ouverte par un workflow.
-4. L'équipe `release-approvers` l'approuve. **La merger publie la version** (tag `X.Y.Z`, sans « v », et release GitHub), que Dokploy déploie en production ; **la fermer ne publie rien**.
+4. L'équipe `release-approvers` l'approuve. **La merger publie la version** (tag `X.Y.Z`, sans « v », et release GitHub), puis avance la branche `production` sur son commit, que Dokploy déploie ; **la fermer ne publie rien**.
+5. Le déploiement apparaît sur GitHub, réussi une fois la version en ligne ([suivi des déploiements](#suivi-des-déploiements-sur-github)).
 
-Entre le lancement de `release` et la fin du déploiement, **ne rien merger d'autre sur `main`** : en « On Tag », Dokploy se sert du tag comme d'un signal et déploie le dernier commit de la branche configurée, `main`. En cas de problème, le déploiement manuel reste possible dans Dokploy.
+La production reçoit exactement le contenu de la version, même si `main` a avancé entre-temps. Dans Dokploy, un déploiement manuel de la production réinstalle cette version.
 
-**Correctif urgent**, quand `main` contient un travail pas prêt : branche `fix/…` depuis le tag en production (`git checkout -b fix/xyz X.Y.Z`), avec le correctif et sa ligne dans les deux changelogs, PR vers `main`, puis `release` lancé sur cette branche (et non sur `main`). La version s'ajoute à cette PR, dont le merge publie le correctif seul. Attention : tant que Dokploy déploie `main` au signal du tag, la production reçoit quand même le reste de `main`.
+**Correctif urgent**, quand `main` contient un travail pas prêt : branche `fix/…` depuis le tag en production (`git checkout -b fix/xyz X.Y.Z`), avec le correctif et sa ligne dans les deux changelogs, PR vers `main`, puis `release` lancé sur cette branche (et non sur `main`). La version s'ajoute à cette PR, dont le merge publie le correctif seul.
 
-Le numéro, les notes, la PR de version et la publication viennent de [`release-workflows`](https://github.com/StarbreakersNet/release-workflows), commun aux projets StarbreakersNet : son guide dit aussi [quoi faire en cas d'échec](https://github.com/StarbreakersNet/release-workflows#when-something-goes-wrong). Seules des versions stables sont proposées ici : le tag d'une beta ou d'une alpha partirait lui aussi en production. La beta du site n'est pas concernée, elle suit `main`.
+Le numéro, les notes, la PR de version et la publication viennent de [`release-workflows`](https://github.com/StarbreakersNet/release-workflows), commun aux projets StarbreakersNet : son guide dit aussi [quoi faire en cas d'échec](https://github.com/StarbreakersNet/release-workflows#when-something-goes-wrong). Seules des versions stables sont proposées ici : la beta du site suit `main`, sans numéro de version.
 
 ### Environnements Dokploy
 
@@ -256,7 +257,7 @@ Ensuite : compléter `SMTP_USER` et `SMTP_PASS` dans l'application Supabase, ran
 
 ### Application « Supabase » (type Compose)
 
-- **Source** : branche `main`. Déclenchement : **On Push** en staging, **On Tag** en production : n'importe quel tag déclenche, et c'est le dernier commit de la branche qui est déployé
+- **Source** : branche `main` en staging, `production` en production. Déclenchement : **On Push** dans les deux cas. Pas de « On Tag » : Dokploy déploierait le dernier commit de la branche, pas celui du tag
 - **Compose Path** : `./supabase/docker/docker-compose.yml`
 - **Advanced → Command** (remplace la commande par défaut, et Dokploy ajoute `docker` devant ; `<appName>` est le nom technique de l'application, affiché sous son titre) :
     ```
@@ -264,7 +265,7 @@ Ensuite : compléter `SMTP_USER` et `SMTP_PASS` dans l'application Supabase, ran
     ```
     Pas de `--force-recreate` : avec, une migration en échec couperait l'API au lieu de la laisser tourner sur l'ancien schéma.
 - **Environment** : le contenu de `supabase/docker/.env.<env>`, généré par `yarn env:deploy` (voir [Générer les `.env` d'un environnement](#générer-les-env-dun-environnement)), complété de `SMTP_USER` et `SMTP_PASS` (boîte OVH).
-- **Watch Paths** : `supabase/**` (sans effet en « On Tag » : chaque version redéploie aussi Supabase, et applique les migrations en attente)
+- **Watch Paths** : `supabase/**`
 - **Isolated Deployments** : activé
 - **Volume Backups** : `db-data` (et `storage-data` pour les fichiers)
 
@@ -274,18 +275,23 @@ Le dossier du code étant re-cloné à chaque déploiement, les conteneurs déj�
 
 ### Application « Front » (type Compose)
 
-- **Source** : branche `main`, même déclenchement que l'application Supabase de l'environnement
+- **Source** : même branche et même déclenchement que l'application Supabase de l'environnement
 - **Compose Path** : `./docker-compose.front.yml` (commande par défaut)
 - **Environment** : le contenu de `.env.<env>`, généré en même temps
 - **Watch Paths** : `src/**`, `public/**`, `index.html`, `package.json`, `yarn.lock`, `.yarnrc.yml`, `vite.config.ts`, `tsconfig*.json`, `env.d.ts`, `Dockerfile.prod`, `nginx.conf`, `docker-compose.front.yml`. La même liste est dans `FRONT_PATHS` (`scripts/track-deployment.mjs`) : modifier les deux ensemble.
 
 ### Suivi des déploiements sur GitHub
 
-La page d'accueil du dépôt et son onglet **Deployments** montrent ce qui est en ligne sur l'environnement `staging`, avec l'historique et le lien vers le site.
+La page d'accueil du dépôt et son onglet **Deployments** montrent ce qui est en ligne sur `staging` et `production`, avec l'historique et le lien vers chaque site.
 
-Dokploy déploie sans passer par GitHub : après chaque push sur `main`, le workflow [`staging`](.github/workflows/staging.yml) lit `https://beta.starbreakers.net/version.json` et n'annonce un déploiement réussi qu'une fois le commit attendu, ou un plus récent, réellement en ligne. Au bout de 10 minutes, le déploiement est en échec : voir la cause dans Dokploy, puis relancer le workflow une fois le site à jour.
+Dokploy déploie sans passer par GitHub : un workflow lit donc `/version.json` sur le site, et n'annonce un déploiement réussi qu'une fois le bon commit réellement en ligne. Au bout de 10 minutes, le déploiement est en échec : voir la cause dans Dokploy, puis relancer le job une fois le site à jour.
 
-- Un push qui ne touche pas au front (documentation, Supabase) ne crée pas de déploiement.
+| | `staging` | `production` |
+|---|---|---|
+| Workflow | [`staging`](.github/workflows/staging.yml), après chaque push sur `main` | [`main`](.github/workflows/main.yml), après la publication d'une version |
+| Commit attendu | Le dernier qui touche au front, ou un plus récent | Exactement celui de la version |
+
+- En staging, un push qui ne touche pas au front (documentation, Supabase) ne crée pas de déploiement.
 - Le statut porte sur le front : une migration en échec ne se voit que dans Dokploy.
 - Un déploiement lancé à la main dans Dokploy n'est pas suivi.
 
