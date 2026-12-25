@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { IconArrowLeft } from "@tabler/icons-vue";
 import { RouterView, useRoute, useRouter } from "vue-router";
+import AppLoader from "@/components/AppLoader.vue";
 import MainMenu from "@/components/MainMenu.vue";
 import { ref, watch } from "vue";
 import MaintenanceView from "@/views/MaintenanceView.vue";
@@ -13,7 +14,6 @@ import { useAuthStore } from "@/stores/auth";
 import { useUserStore } from "@/stores/user";
 import HButton from "@/components/c/hButton.vue";
 import HFlex from "@/components/c/hFlex.vue";
-import HSpin from "@/components/c/hSpin.vue";
 
 const { maintenanceMode = false } = defineProps<{
   maintenanceMode?: boolean;
@@ -74,9 +74,7 @@ watch(
 
 <template>
   <transition>
-    <div v-if="!auth.isReady" class="app-loader">
-      <h-spin size="large" />
-    </div>
+    <app-loader v-if="!auth.isReady" />
   </transition>
   <transition mode="out-in" name="scale">
     <maintenance-view v-if="maintenanceMode" />
@@ -117,15 +115,6 @@ watch(
 
 <style lang="scss" scoped>
 @use "@/assets/variables";
-
-.app-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
 .main-container {
   min-height: 100vh;

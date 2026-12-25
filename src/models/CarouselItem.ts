@@ -41,7 +41,7 @@ export const CAROUSEL_ITEMS: CarouselItem[] = [
       align: "center",
     },
     thumbnail: {
-      src: "/starbreakers/logo-star.png",
+      src: "/logo/logo-jaune.svg",
       alt: "Logo des Starbreakers",
     },
     actions: [
