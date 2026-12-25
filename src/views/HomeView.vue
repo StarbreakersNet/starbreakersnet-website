@@ -148,8 +148,8 @@ $slider-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   .scene {
     height: 100%;
     transition:
-      transform 0.7s var(--ease-settle),
-      filter 0.7s var(--ease-settle);
+      transform 0.7s var(--cubic-bezier-ease-out),
+      filter 0.7s var(--cubic-bezier-ease-out);
   }
 
   &.drawer .scene {
@@ -239,7 +239,7 @@ $slider-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
       left: 100%;
       width: 100%;
       height: 3px;
-      background: var(--sb-primary);
+      background: var(--brand-primary-color);
       transition: left animations.$default-animation;
       transition-delay: 0.1s;
     }
