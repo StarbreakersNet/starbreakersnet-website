@@ -2,37 +2,15 @@
   justify-content: flex-end;
 
   > .n-notification {
-    --notification-color: var(--color-text);
-    --notification-background: var(--color-popover);
-
     min-width: min(35rem, calc(100vw - 2rem));
-    border-radius: 22px;
-    color: var(--color-text);
-    background: var(--notification-background);
 
-    &:has(.notification-info) {
-      --notification-color: var(--color-info);
-      --notification-background: var(--color-info-soft);
-    }
+    // Naive UI n'a qu'un fond pour tous les types de notification
+    @each $type in info, success, warning, error {
+      &:has(.notification-#{$type}) {
+        --n-header-text-color: var(--#{$type}-color);
 
-    &:has(.notification-success) {
-      --notification-color: var(--color-success);
-      --notification-background: var(--color-success-soft);
-    }
-
-    &:has(.notification-warning) {
-      --notification-color: var(--color-warning);
-      --notification-background: var(--color-warning-soft);
-    }
-
-    &:has(.notification-error) {
-      --notification-color: var(--color-danger);
-      --notification-background: var(--color-danger-soft);
-    }
-
-    > .n-notification__avatar > *,
-    .n-notification-main__header {
-      color: var(--notification-color);
+        background: color-mix(in srgb, var(--#{$type}-color-suppl) 16%, var(--popover-color));
+      }
     }
   }
 }

@@ -11,7 +11,8 @@ Dans l'ordre de préférence :
 Et :
 
 - Valeurs du design (espacements, rayons, flous) : les variables de `assets/variables.scss`, avec `@use "@/assets/variables";` puis `variables.$sn-main-padding`. Une valeur qui revient devient une variable.
-- Couleurs : les variables CSS de `assets/colors.scss`, choisies par leur rôle (`var(--color-action)`, `var(--color-text-soft)`) et non par leur valeur. Elles changent seules avec le thème. Les thèmes de Naive UI (`assets/themes/`) reprennent les mêmes valeurs en dur, parce que Naive en calcule des teintes : une couleur modifiée d'un côté l'est aussi de l'autre.
+- Couleurs, rayons, tailles de texte : le thème de Naive UI (`assets/themes/`) est la seule source. Dans un style, on lit ses variables, sous les mêmes noms que son composant `n-el` : `primaryColor` devient `var(--primary-color)`, `cardColor` devient `var(--card-color)`. Dans un script, `useThemeVars()`. Elles changent seules avec le thème. L'apparence d'un composant Naive UI se règle dans `createThemeOverrides` (`naive.common.ts`), pas en CSS.
+- Pas de variable CSS globale à côté du thème. Si Naive UI n'a vraiment pas d'équivalent, comme pour les couleurs de la marque, on ajoute une clé au thème, déclarée dans `types/Theme.ts`. Une variable CSS reste possible à l'intérieur d'un composant, pour une valeur calculée ou réglée par son parent.
 - `scoped` toujours. Les classes partagées par plusieurs composants (`.apple-blurred`, `.apple-menu`) vivent dans `assets/main.scss`.
 - Un `<style>` non scoped dans un composant ne sert qu'à cibler du contenu téléporté hors du composant (menu déroulant, modale), avec un commentaire qui le dit.
 - `:deep()` sert dans les wrappers à ajuster l'intérieur d'un composant Naive UI. Ailleurs, c'est le signe qu'il manque une prop ou une variante au wrapper.
