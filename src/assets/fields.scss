@@ -21,3 +21,38 @@
 .n-switch.n-switch--active .n-switch__button {
   background-color: var(--color-on-action);
 }
+
+// Choix parmi quelques options : la charte les réunit dans une gélule, sans bordure entre elles
+.n-radio-group {
+  --n-height: 42px;
+
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 25px;
+  background: var(--color-control);
+
+  .n-radio-button.n-radio-button {
+    height: var(--n-height);
+    padding: 0 18px;
+    border: none;
+    border-radius: 21px;
+    line-height: var(--n-height);
+    font-weight: 600;
+
+    .n-radio-button__state-border {
+      display: none;
+    }
+
+    &:has(:focus-visible) {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+  }
+}
+
+// Bouton accolé à un champ : même hauteur que lui
+.n-input-group .n-button {
+  --n-height: 54px;
+}

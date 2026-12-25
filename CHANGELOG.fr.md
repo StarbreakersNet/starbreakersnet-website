@@ -19,6 +19,8 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - Le carrousel de l'accueil est redessiné : les jeux occupent tout l'écran, chacun avec sa couleur, et viser une app dans le menu montre à quoi elle sert. Il se met en pause et se parcourt au clavier, au doigt ou avec ses points
 - La connexion, l'inscription et l'oubli du mot de passe s'ouvrent en plein écran, étape par étape, au lieu de fenêtres empilées
 - La page du compte est redessinée, et une barre propose d'enregistrer ou d'annuler dès qu'un champ change
+- Buroh change de look : widgets en verre clair, touches de jaune, liens en grandes tuiles et fond vert par défaut. Le fond déjà choisi est conservé
+- Buroh : la galerie de widgets s'ouvre avec le bouton "Ajouter un widget" et ne couvre plus les widgets à déplacer. Sur tablette, la page reprend la disposition du téléphone
 
 ### Corrections
 

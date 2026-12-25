@@ -92,7 +92,7 @@ onBeforeUnmount(() => clearInterval(timer));
       <template v-if="current">
         <span class="temperature">{{ current.temperature }}</span>
         <footer class="condition">
-          <component :class="current.tone" :is="current.icon" class="icon" />
+          <component :is="current.icon" class="icon" />
           <span class="label">{{ current.label }}</span>
           <span class="range">H : {{ current.max }} B : {{ current.min }}</span>
         </footer>
@@ -102,7 +102,7 @@ onBeforeUnmount(() => clearInterval(timer));
     <ol v-if="size === 'medium' && days.length" class="days">
       <li v-for="day in days" :key="day.date" class="day">
         <span class="day-label">{{ day.label }}</span>
-        <component :class="day.tone" :is="day.icon" class="icon" />
+        <component :is="day.icon" class="icon" />
         <span class="day-max">{{ day.max }}</span>
         <span class="day-min">{{ day.min }}</span>
       </li>
@@ -136,8 +136,8 @@ onBeforeUnmount(() => clearInterval(timer));
   display: flex;
   align-items: center;
   gap: 0.35em;
-  font-size: 9.5cqh;
-  font-weight: 600;
+  font-size: 8.5cqh;
+  font-weight: 700;
 
   .name {
     overflow: hidden;
@@ -152,9 +152,11 @@ onBeforeUnmount(() => clearInterval(timer));
 }
 
 .temperature {
-  font-size: 30cqh;
-  font-weight: 300;
-  letter-spacing: -0.03em;
+  margin-top: 0.1em;
+  font-size: 28cqh;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
   line-height: 1;
 }
 
@@ -218,25 +220,6 @@ onBeforeUnmount(() => clearInterval(timer));
   .day-min {
     color: var(--glass-text-soft);
     font-weight: 500;
-  }
-}
-
-// Couleurs des icônes, comme dans l'app Météo
-.icon {
-  &.sun {
-    color: rgb(255 204 0);
-  }
-
-  &.moon {
-    color: rgb(255 236 170);
-  }
-
-  &.rain {
-    color: rgb(100 180 255);
-  }
-
-  &.storm {
-    color: rgb(255 214 10);
   }
 }
 </style>

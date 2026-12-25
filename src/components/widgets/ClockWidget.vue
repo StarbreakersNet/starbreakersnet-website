@@ -81,18 +81,7 @@ const angles = computed(() => {
   };
 });
 
-const numerals = Array.from({ length: 12 }, (_, index) => {
-  const value = index + 1;
-  const angle = (value * 30 * Math.PI) / 180;
-
-  return {
-    value,
-    x: 50 + 36 * Math.sin(angle),
-    y: 50 - 36 * Math.cos(angle),
-  };
-});
-
-const ticks = Array.from({ length: 60 }, (_, index) => index * 6);
+const marks = Array.from({ length: 12 }, (_, index) => index * 30);
 
 // Premier tic au montage, puis à chaque changement de rythme (avec ou sans trotteuse)
 watch(() => settings.seconds, tick, { immediate: true });
@@ -108,41 +97,29 @@ onBeforeUnmount(() => clearTimeout(timer));
       class="face"
       role="img"
       viewBox="0 0 100 100">
-      <circle class="dial" cx="50" cy="50" r="48" />
       <line
-        v-for="angle in ticks"
+        v-for="angle in marks"
         :key="angle"
-        :class="{ major: angle % 30 === 0 }"
+        :class="{ quarter: angle % 90 === 0 }"
         :transform="`rotate(${angle} 50 50)`"
-        class="tick"
+        class="mark"
         x1="50"
         x2="50"
         y1="4.5"
-        :y2="angle % 30 === 0 ? 8.5 : 6.5" />
-      <text
-        v-for="numeral in numerals"
-        :key="numeral.value"
-        :x="numeral.x"
-        :y="numeral.y"
-        class="numeral"
-        dominant-baseline="central"
-        text-anchor="middle">
-        {{ numeral.value }}
-      </text>
-      <text v-if="size === 'small'" class="city" x="50" y="68" text-anchor="middle">
+        :y2="angle % 90 === 0 ? 10 : 8" />
+      <text v-if="size === 'small'" class="city" x="50" y="73" text-anchor="middle">
         {{ label.slice(0, 3).toUpperCase() }}
       </text>
       <g :transform="`rotate(${angles.hour} 50 50)`">
-        <line class="hand hour" x1="50" x2="50" y1="52" y2="27" />
+        <line class="hand hour" x1="50" x2="50" y1="50" y2="27" />
       </g>
       <g :transform="`rotate(${angles.minute} 50 50)`">
-        <line class="hand minute" x1="50" x2="50" y1="52" y2="12" />
+        <line class="hand minute" x1="50" x2="50" y1="50" y2="14" />
       </g>
       <g v-if="settings.seconds" :transform="`rotate(${angles.second} 50 50)`">
         <line class="hand second" x1="50" x2="50" y1="58" y2="9" />
       </g>
-      <circle class="pin" cx="50" cy="50" r="1.8" />
-      <circle class="pin-center" cx="50" cy="50" r="0.8" />
+      <circle class="pin" cx="50" cy="50" r="3.6" />
     </svg>
     <div v-if="settings.style === 'digital' || size !== 'small'" class="details">
       <span class="label">{{ label }}</span>
@@ -157,23 +134,19 @@ onBeforeUnmount(() => clearTimeout(timer));
 .clock {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 20px;
   width: 100%;
   height: 100%;
-  padding: 12px;
+  padding: 14px 22px 14px 14px;
   container-type: size;
 
   &.analog.small {
     justify-content: center;
-    padding: 10px;
+    padding: 14px;
   }
 
   &.digital {
-    padding: 16px 18px;
-  }
-
-  &.medium {
-    padding: 14px 20px 14px 14px;
+    padding: 20px 22px;
   }
 }
 
@@ -182,67 +155,43 @@ onBeforeUnmount(() => clearTimeout(timer));
   height: 100%;
   aspect-ratio: 1;
 
-  --face: rgb(255 255 255);
-  --ink: rgb(29 29 31);
-  --ink-soft: rgb(29 29 31 / 0.35);
-
-  :root[data-theme="dark"] & {
-    --face: rgb(28 28 30 / 0.9);
-    --ink: rgb(255 255 255);
-    --ink-soft: rgb(255 255 255 / 0.35);
+  .mark,
+  .hand {
+    stroke: currentcolor;
+    stroke-linecap: round;
   }
 
-  .dial {
-    fill: var(--face);
-  }
+  .mark {
+    stroke-width: 1.4;
 
-  .tick {
-    stroke: var(--ink-soft);
-    stroke-width: 0.6;
-
-    &.major {
-      stroke: var(--ink);
-      stroke-width: 1;
+    &.quarter {
+      stroke-width: 2.4;
     }
-  }
-
-  .numeral {
-    fill: var(--ink);
-    font-size: 9px;
-    font-weight: 600;
   }
 
   .city {
-    fill: var(--ink-soft);
-    font-size: 7px;
+    fill: currentcolor;
+    font-size: 9px;
     font-weight: 700;
-    letter-spacing: 0.08em;
   }
 
   .hand {
-    stroke: var(--ink);
-    stroke-linecap: round;
-
     &.hour {
-      stroke-width: 3.4;
+      stroke-width: 4.4;
     }
 
     &.minute {
-      stroke-width: 2.4;
+      stroke-width: 3;
     }
 
     &.second {
-      stroke: rgb(255 149 0);
-      stroke-width: 0.9;
+      stroke: var(--glass-accent);
+      stroke-width: 1.2;
     }
   }
 
   .pin {
-    fill: rgb(255 149 0);
-  }
-
-  .pin-center {
-    fill: var(--face);
+    fill: var(--sb-accent);
   }
 }
 
@@ -250,42 +199,35 @@ onBeforeUnmount(() => clearTimeout(timer));
   display: flex;
   flex-direction: column;
   min-width: 0;
-  line-height: 1.15;
+  line-height: 1.3;
 
   .label {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--glass-text-soft);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-size: clamp(15px, 8.5cqh, 18px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
 
   .time {
-    margin-top: 0.15em;
-    font-size: clamp(1.6rem, 22cqh, 3.2rem);
+    margin: 0.12em 0;
+    font-size: clamp(1.75rem, 24cqh, 3.25rem);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.04em;
+    line-height: 1;
   }
 
-  .date {
-    margin-top: 0.35em;
-    font-size: 0.9rem;
-    color: var(--glass-text-soft);
-
-    &::first-letter {
-      text-transform: uppercase;
-    }
-  }
-
+  .date,
   .offset {
-    margin-top: 0.2em;
-    font-size: 0.8rem;
+    font-size: clamp(13px, 7.4cqh, 16px);
     color: var(--glass-text-soft);
+  }
+
+  .date::first-letter {
+    text-transform: uppercase;
   }
 }
 
 .digital.small .details .time {
-  font-size: clamp(1.4rem, 20cqh, 2.4rem);
+  font-size: clamp(1.4rem, 20cqh, 2.5rem);
 }
 </style>

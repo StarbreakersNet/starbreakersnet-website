@@ -3,10 +3,7 @@
 // Choix de performance : pas de backdrop-filter sur les widgets. Ils reposent sur un fond en
 // dégradé lisse, que le flou ne modifierait presque pas, alors que chaque élément flouté coûte une
 // passe de rendu à chaque image (glisser-déposer compris). L'effet vient de ce qui est peu coûteux :
-// - un remplissage translucide (on voit le fond au travers) ;
-// - un reflet spéculaire : liseré lumineux en haut, plus sombre en bas (ombres internes) ;
-// - un éclat courbe, comme la lumière sur une surface bombée (dégradé radial, sans masque) ;
-// - une ombre portée douce.
+// un remplissage translucide et un liseré lumineux (ombres internes).
 // Seuls les panneaux posés au-dessus de vrais contenus (barre d'outils, galerie) gardent un flou.
 //
 // Ailleurs, le verre de la charte a quatre épaisseurs (.glass--thin à .glass--dense) : plus il y a de
@@ -16,19 +13,12 @@
 // "Augmenter le contraste" (bord marqué).
 
 :root {
-  --glass-radius: 26px;
-  --glass-bg: rgb(255 255 255 / 0.1);
-  --glass-bg-strong: rgb(36 30 34 / 0.72);
-  --glass-sheen: rgb(255 255 255 / 0.14);
-  --glass-rim-top: rgb(255 255 255 / 0.45);
-  --glass-rim-bottom: rgb(0 0 0 / 0.18);
-  --glass-hairline: rgb(255 255 255 / 0.12);
-  --glass-shadow: 0 10px 30px rgb(0 0 0 / 0.28);
-  --glass-text: rgb(255 255 255);
-  --glass-text-soft: rgb(255 255 255 / 0.68);
-  --glass-separator: rgb(255 255 255 / 0.14);
-  --glass-control: rgb(255 255 255 / 0.14);
-  --glass-control-hover: rgb(255 255 255 / 0.24);
+  --glass-bg: rgb(8 20 18 / 0.36);
+  --glass-text: #fff;
+  --glass-text-soft: rgb(255 255 255 / 0.84);
+  --glass-accent: var(--sb-accent);
+  --glass-separator: rgb(255 255 255 / 0.16);
+  --glass-control: rgb(255 255 255 / 0.16);
 
   --glass-thin: rgb(255 255 255 / 0.1);
   --glass-medium: rgb(14 11 13 / 0.6);
@@ -41,18 +31,12 @@
     inset -1.5px 0 1px -0.5px var(--glass-side);
 
   &[data-theme="light"] {
-    --glass-bg: rgb(255 255 255 / 0.45);
-    --glass-bg-strong: rgb(255 255 255 / 0.8);
-    --glass-sheen: rgb(255 255 255 / 0.55);
-    --glass-rim-top: rgb(255 255 255 / 0.95);
-    --glass-rim-bottom: rgb(120 60 80 / 0.12);
-    --glass-hairline: rgb(255 255 255 / 0.6);
-    --glass-shadow: 0 10px 30px rgb(60 20 40 / 0.14);
-    --glass-text: rgb(29 29 31);
-    --glass-text-soft: rgb(29 29 31 / 0.62);
-    --glass-separator: rgb(29 29 31 / 0.1);
-    --glass-control: rgb(29 29 31 / 0.07);
-    --glass-control-hover: rgb(29 29 31 / 0.13);
+    --glass-bg: rgb(255 252 250 / 0.84);
+    --glass-text: #24110f;
+    --glass-text-soft: #63484a;
+    --glass-accent: var(--sb-primary);
+    --glass-separator: rgb(60 10 10 / 0.13);
+    --glass-control: rgb(60 10 10 / 0.1);
 
     --glass-thin: rgb(255 255 255 / 0.32);
     --glass-medium: rgb(255 252 250 / 0.86);
@@ -63,16 +47,13 @@
   }
 
   @media (prefers-reduced-transparency: reduce) {
-    --glass-bg: rgb(48 36 40);
-    --glass-bg-strong: rgb(48 36 40);
-    --glass-sheen: transparent;
+    --glass-bg: rgb(16 34 30);
     --glass-medium: rgb(30 14 16);
     --glass-thick: rgb(30 14 16);
     --glass-dense: rgb(42 8 9);
 
     &[data-theme="light"] {
-      --glass-bg: rgb(246 240 242);
-      --glass-bg-strong: rgb(246 240 242);
+      --glass-bg: rgb(255 252 250);
       --glass-medium: rgb(255 252 250);
       --glass-thick: rgb(255 252 250);
       --glass-dense: rgb(255 251 249);
@@ -80,11 +61,9 @@
   }
 
   @media (prefers-contrast: more) {
-    --glass-hairline: rgb(255 255 255 / 0.6);
     --glass-side: rgb(255 255 255 / 0.6);
 
     &[data-theme="light"] {
-      --glass-hairline: rgb(29 29 31 / 0.5);
       --glass-side: rgb(29 29 31 / 0.5);
     }
   }
@@ -94,24 +73,9 @@
   position: relative;
   isolation: isolate;
   color: var(--glass-text);
-  border-radius: var(--glass-radius);
-  // Éclat courbe en haut à gauche, par-dessus le remplissage translucide
-  background:
-    radial-gradient(120% 90% at 0% 0%, var(--glass-sheen), transparent 55%), var(--glass-bg);
-  box-shadow:
-    var(--glass-shadow),
-    inset 0 1px 0 var(--glass-rim-top),
-    inset 0 -1px 0 var(--glass-rim-bottom),
-    inset 0 0 0 1px var(--glass-hairline);
-
-  // Panneau posé au-dessus d'autres contenus (barre d'outils, galerie) : flou réel, un seul élément
-  &.liquid-glass--overlay {
-    background:
-      radial-gradient(120% 90% at 0% 0%, var(--glass-sheen), transparent 55%),
-      var(--glass-bg-strong);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-  }
+  border-radius: var(--radius-widget);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-rim);
 }
 
 .glass {

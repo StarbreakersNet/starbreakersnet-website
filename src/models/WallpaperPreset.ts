@@ -12,6 +12,16 @@ export interface WallpaperPreset {
 
 export const WALLPAPER_PRESETS: WallpaperPreset[] = [
   {
+    id: "vert-buroh",
+    label: "Vert Buroh",
+    gradient: { dark: "linear-gradient(155deg, #12705b, #0b4f41 55%, #073a30)" },
+  },
+  {
+    id: "bordeaux",
+    label: "Bordeaux",
+    gradient: { dark: "linear-gradient(155deg, #7a0c10, #4c0404 60%)" },
+  },
+  {
     id: "starbreakers",
     label: "Starbreakers",
     gradient: {
@@ -120,4 +130,4 @@ export const WALLPAPER_PRESETS: WallpaperPreset[] = [
   },
 ];
 
-export const DEFAULT_WALLPAPER: Wallpaper = { source: "preset", preset: "starbreakers" };
+export const DEFAULT_WALLPAPER: Wallpaper = { source: "preset", preset: "vert-buroh" };

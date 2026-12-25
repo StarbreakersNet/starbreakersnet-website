@@ -154,17 +154,18 @@ onBeforeUnmount(() => clearInterval(timer));
   min-width: 0;
 
   .weekday {
-    font-size: 9.5cqh;
-    font-weight: 600;
-    color: rgb(255 69 58);
+    font-size: 8.5cqh;
+    font-weight: 700;
+    color: var(--glass-accent);
     text-transform: capitalize;
   }
 
   .day-number {
-    margin-top: 0.05em;
-    font-size: 38cqh;
-    font-weight: 300;
-    letter-spacing: -0.03em;
+    margin-top: 0.1em;
+    font-size: 32cqh;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
   }
 
   .month-year {
@@ -186,9 +187,11 @@ onBeforeUnmount(() => clearInterval(timer));
   margin-bottom: 3cqh;
   font-size: 8.5cqh;
   font-weight: 700;
-  color: rgb(255 69 58);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  color: var(--glass-accent);
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
 
   .medium & {
     display: none;
@@ -230,8 +233,9 @@ onBeforeUnmount(() => clearInterval(timer));
   }
 
   .today .day {
-    color: white;
-    background: rgb(255 69 58);
+    font-weight: 800;
+    color: var(--sb-primary-deep);
+    background: var(--sb-accent);
   }
 }
 </style>

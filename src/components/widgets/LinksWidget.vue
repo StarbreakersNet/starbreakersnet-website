@@ -1,8 +1,6 @@
 <script lang="ts" setup>
 import { computed, reactive, useTemplateRef } from "vue";
 import HFlex from "@/components/c/hFlex.vue";
-import HGrid from "@/components/c/hGrid.vue";
-import HGridItem from "@/components/c/hGridItem.vue";
 import { type FitState, useFitContent } from "@/composables/useFitContent";
 import type { LinksSettings } from "@/types/Widget";
 
@@ -13,9 +11,6 @@ const { settings } = defineProps<{
 const emit = defineEmits<{
   fit: [state: FitState];
 }>();
-
-// Colonnes selon la largeur du widget : petit, moyen et grand
-const COLUMNS = "2 160:3 260:4 340:5";
 
 // Icônes servies par DuckDuckGo (seul le nom de domaine lui est transmis), lettre à défaut
 const failedIcons = reactive(new Set<string>());
@@ -59,25 +54,26 @@ const { overflowing } = useFitContent(rootRef, [links], {
     <h-flex v-if="links.length === 0" class="empty" justify="center">
       Aucun lien pour l'instant. Ajoutez-en dans les réglages du widget.
     </h-flex>
-    <h-grid v-else :cols="COLUMNS" :x-gap="6" :y-gap="8" responsive="self" role="list">
-      <h-grid-item v-for="link in links" :key="link.id" role="listitem">
+    <ul v-else class="list">
+      <li v-for="link in links" :key="link.id">
         <a :href="link.url" :rel="rel" :target="target" :title="link.url" class="link">
           <span class="icon">
             <img
               v-if="!failedIcons.has(link.id)"
+              class="site-icon"
               :src="link.icon"
               alt=""
               loading="lazy"
               referrerpolicy="no-referrer"
               @error="failedIcons.add(link.id)" />
-            <span v-else :style="{ background: `hsl(${link.hue} 55% 45%)` }" class="initial">
+            <span v-else :style="{ '--hue': link.hue }" class="initial">
               {{ link.initial }}
             </span>
           </span>
           <span class="title">{{ link.title }}</span>
         </a>
-      </h-grid-item>
-    </h-grid>
+      </li>
+    </ul>
   </div>
 </template>
 
@@ -86,12 +82,28 @@ const { overflowing } = useFitContent(rootRef, [links], {
 .links {
   width: 100%;
   height: 100%;
-  padding: 14px;
+  padding: 16px 18px;
   overflow: hidden;
+  align-content: safe center;
   font-size: calc(var(--fit, 1) * 15px);
 
   &.clipped {
     mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  }
+}
+
+// Colonnes calculées en CSS et non par h-grid, qui mesure sa largeur après coup : l'échelle des
+// icônes serait calculée sur une seule colonne
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @container (min-width: 300px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -107,33 +119,39 @@ const { overflowing } = useFitContent(rootRef, [links], {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.4em;
-  padding: 0.4em 0.15em;
-  border-radius: 0.9em;
-  transition: background 0.2s ease;
+  gap: 0.55em;
+  padding: 0.3em 0;
+  border-radius: 20px;
 
-  &:hover {
-    background: var(--glass-control);
+  &:hover .icon,
+  &:focus-visible .icon {
+    scale: 1.12;
+    box-shadow:
+      inset 0 1.5px 1px -0.5px rgb(255 255 255 / 0.5),
+      0 14px 22px -8px rgb(0 0 0 / 0.55);
   }
 
   &:focus-visible {
-    outline: 2px solid rgb(10 132 255);
+    outline: 2px solid var(--glass-text);
   }
 }
 
 .icon {
   display: grid;
   place-items: center;
-  width: 3em;
-  height: 3em;
-  border-radius: 0.8em;
-  background: rgb(255 255 255 / 0.9);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+  width: 4.4em;
+  height: 4.4em;
+  border-radius: 1.32em;
+  background: linear-gradient(155deg, #fff, #ebe4e1 62%);
+  box-shadow: inset 0 1.5px 1px -0.5px rgb(255 255 255 / 0.5);
   overflow: hidden;
+  transition:
+    scale 0.35s var(--ease-glide),
+    box-shadow 0.35s var(--ease-glide);
 
-  img {
-    width: 1.85em;
-    height: 1.85em;
+  .site-icon {
+    width: 2.2em;
+    height: 2.2em;
     object-fit: contain;
   }
 
@@ -142,8 +160,9 @@ const { overflowing } = useFitContent(rootRef, [links], {
     place-items: center;
     width: 100%;
     height: 100%;
+    background: linear-gradient(155deg, hsl(var(--hue) 50% 50%), hsl(var(--hue) 60% 30%) 62%);
     color: white;
-    font-size: 1.2em;
+    font-size: 2em;
     font-weight: 700;
   }
 }
@@ -153,7 +172,7 @@ const { overflowing } = useFitContent(rootRef, [links], {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.8em;
-  color: var(--glass-text);
+  font-size: 0.93em;
+  font-weight: 600;
 }
 </style>

@@ -225,16 +225,16 @@ onBeforeUnmount(() => editor.value?.destroy());
   display: flex;
   flex-direction: column;
   border: 1px solid var(--glass-separator);
-  border-radius: 12px;
+  border-radius: var(--radius-field);
   background: var(--glass-control);
   transition: border-color 0.2s ease;
 
   &:focus-within {
-    border-color: rgb(10 132 255);
+    border-color: var(--color-focus);
   }
 
   &.invalid {
-    border-color: rgb(255 69 58);
+    border-color: var(--color-danger);
   }
 }
 
@@ -269,7 +269,7 @@ onBeforeUnmount(() => editor.value?.destroy());
   opacity: 0.6;
 
   &.error {
-    color: rgb(255 69 58);
+    color: var(--color-danger);
     opacity: 1;
   }
 }

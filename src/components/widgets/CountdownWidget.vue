@@ -105,9 +105,9 @@ onBeforeUnmount(() => clearInterval(timer));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 9.5cqh;
-  font-weight: 600;
-  color: rgb(255 159 10);
+  font-size: 8.5cqh;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .headline {
@@ -119,12 +119,13 @@ onBeforeUnmount(() => clearInterval(timer));
     font-size: 30cqh;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.04em;
+    line-height: 1;
   }
 
   .unit {
-    font-size: 10cqh;
-    color: var(--glass-text-soft);
+    font-size: 9cqh;
+    font-weight: 700;
   }
 
   // Dernier jour, au format 00:00:00
@@ -147,18 +148,19 @@ onBeforeUnmount(() => clearInterval(timer));
   flex-direction: column;
   align-items: center;
   padding: 5cqh 0;
-  border-radius: 6cqh;
+  border-radius: 20px;
   background: var(--glass-control);
 
   .value {
-    font-size: 22cqh;
+    font-size: 20cqh;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
   }
 
   .unit {
-    font-size: 8cqh;
-    color: var(--glass-text-soft);
+    font-size: 7.4cqh;
+    font-weight: 600;
   }
 }
 
@@ -171,7 +173,7 @@ onBeforeUnmount(() => clearInterval(timer));
   font-weight: 600;
 
   .done-icon {
-    color: rgb(48 209 88);
+    color: var(--glass-accent);
   }
 }
 

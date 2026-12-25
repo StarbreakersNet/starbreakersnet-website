@@ -200,18 +200,12 @@ export default <GlobalThemeOverrides>{
     padding: "14px 18px",
   },
   Radio: {
-    buttonHeightSmall: "44px",
-    buttonHeightMedium: "50px",
-    buttonBorderRadius: "25px",
     fontSizeMedium: "16px",
     buttonColor: "transparent",
     buttonColorActive: "var(--color-action)",
     buttonTextColor: TEXT,
     buttonTextColorHover: TEXT,
     buttonTextColorActive: ON_ACTION,
-    buttonBorderColor: "var(--color-field-border)",
-    buttonBorderColorHover: "var(--color-field-border)",
-    buttonBorderColorActive: "var(--color-action)",
   },
   Select: {
     peers: {
@@ -237,6 +231,12 @@ export default <GlobalThemeOverrides>{
         optionColorPending: CONTROL,
       },
     },
+  },
+  Tabs: {
+    colorSegment: CONTROL,
+    tabBorderRadius: "18px",
+    tabFontSizeMedium: "16px",
+    tabPaddingMediumSegment: "9px 0",
   },
   Tooltip: {
     color: "var(--glass-dense)",

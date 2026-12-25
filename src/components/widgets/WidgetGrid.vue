@@ -183,8 +183,9 @@ onBeforeUnmount(() => {
   }
 
   :deep(.grid-stack-placeholder > .placeholder-content) {
-    background: rgb(255 255 255 / 0.18);
-    border-radius: var(--glass-radius);
+    border-radius: var(--radius-widget);
+    background: none;
+    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.4);
   }
 
   // Widget saisi : ombre plus portée. Pas de transform : il décalerait la miniature floue du fond

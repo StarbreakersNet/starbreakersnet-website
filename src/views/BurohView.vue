@@ -25,7 +25,7 @@ import type { GridItem, GridPosition, NewWidget } from "@/types/Widget";
 
 const GAP = 16;
 const MOBILE_GAP = 14;
-const MOBILE_QUERY = "(max-width: 720px)";
+const MOBILE_QUERY = "(max-width: 980px)";
 
 // Barre d'outils masquée après ce délai sans activité (souris, clavier, toucher)
 const TOOLBAR_IDLE_DELAY = 1500;
@@ -66,18 +66,15 @@ function handleMoved(positions: GridPosition[]) {
 
 // --- Édition
 
-// Sur mobile, la galerie couvrirait les widgets à déplacer : elle s'ouvre avec le bouton "+",
-// comme sur iPhone, et se referme après un ajout
 const galleryOpen = ref(false);
-
-const showGallery = computed(() => editing.value && (!isMobile.value || galleryOpen.value));
 
 const galleryLabel = computed(() =>
   galleryOpen.value ? "Fermer la galerie" : "Ajouter un widget"
 );
 
 function addWidget({ type, size }: NewWidget) {
-  galleryOpen.value = false;
+  // Sur mobile, la galerie cache le widget qui vient d'être ajouté
+  galleryOpen.value = !isMobile.value;
 
   const widget = store.add(type, size);
 
@@ -236,7 +233,7 @@ onBeforeUnmount(() => {
     </widget-grid>
     <div class="dock">
       <transition name="slide-up">
-        <widget-gallery v-if="showGallery" @add="addWidget($event)" />
+        <widget-gallery v-if="galleryOpen" @add="addWidget($event)" />
       </transition>
       <div
         :class="{ hidden: !toolbarVisible }"
@@ -245,8 +242,14 @@ onBeforeUnmount(() => {
         @focusout="toolbarFocused = false"
         @pointerenter="toolbarHovered = true"
         @pointerleave="toolbarHovered = false">
+        <h-button quaternary @click="showWallpaper = true">
+          <template #icon>
+            <icon-photo />
+          </template>
+          <span class="label">Fond d'écran</span>
+        </h-button>
         <h-button
-          v-if="editing && isMobile"
+          v-if="editing"
           :aria-expanded="galleryOpen"
           quaternary
           @click="galleryOpen = !galleryOpen">
@@ -254,12 +257,6 @@ onBeforeUnmount(() => {
             <component :is="galleryOpen ? IconX : IconPlus" />
           </template>
           <span class="label">{{ galleryLabel }}</span>
-        </h-button>
-        <h-button quaternary @click="showWallpaper = true">
-          <template #icon>
-            <icon-photo />
-          </template>
-          <span class="label">Fond d'écran</span>
         </h-button>
         <h-popconfirm
           v-if="editing"
@@ -276,7 +273,11 @@ onBeforeUnmount(() => {
           </template>
           Remplacer vos widgets par ceux d'origine ?
         </h-popconfirm>
-        <h-button :type="editing ? 'primary' : 'default'" @click="toggleEditing()">
+        <h-button
+          :quaternary="!editing"
+          :type="editing ? 'primary' : 'default'"
+          class="edit"
+          @click="toggleEditing()">
           <template #icon>
             <component :is="editing ? IconCheck : IconPencil" />
           </template>
@@ -299,6 +300,8 @@ onBeforeUnmount(() => {
 </template>
 
 <style lang="scss" scoped>
+@use "@/assets/variables";
+
 .buroh {
   position: relative;
   display: flex;
@@ -319,9 +322,11 @@ onBeforeUnmount(() => {
 // Photo : verre dépoli, avec la miniature floue du fond derrière chaque widget, alignée sur le
 // fond (fixed). Calculée une fois, sans backdrop-filter.
 .buroh.has-backdrop {
+  // Un widget réduit décalerait la miniature : le navigateur ignore "fixed" sur un élément transformé
+  --editing-scale: none;
+
   :deep(.widget.liquid-glass) {
     background:
-      radial-gradient(120% 90% at 0% 0%, var(--glass-sheen), transparent 55%),
       linear-gradient(var(--glass-bg), var(--glass-bg)),
       var(--wallpaper-backdrop) center / cover fixed;
   }
@@ -336,12 +341,14 @@ onBeforeUnmount(() => {
 
   &.mobile {
     --grid-gap: 14px;
+    align-self: center;
+    width: calc(min(560px, 100%) + var(--grid-gap));
   }
 }
 
 .dock {
   position: sticky;
-  bottom: 16px;
+  bottom: 20px;
   z-index: 20;
   display: flex;
   flex-direction: column;
@@ -355,15 +362,15 @@ onBeforeUnmount(() => {
   }
 
   .gallery {
-    width: min(100%, 980px);
+    width: min(100%, 1040px);
   }
 }
 
 .toolbar {
   border-radius: 32px;
   display: flex;
-  gap: 8px;
-  padding: 6px;
+  gap: 6px;
+  padding: 7px;
   transition:
     opacity 0.25s ease,
     transform 0.25s ease;
@@ -374,10 +381,14 @@ onBeforeUnmount(() => {
     pointer-events: none;
   }
 
-  // Petit écran : icônes seules (libellés gardés pour les lecteurs d'écran), sauf "Terminé"
-  @media (max-width: 720px) {
-    .n-button:not(.n-button--primary-type) {
-      width: 2.25rem;
+  .n-button {
+    --n-height: 48px;
+  }
+
+  // Petit écran : icônes seules (libellés gardés pour les lecteurs d'écran), sauf le dernier bouton
+  @media (max-width: variables.$sn-phone) {
+    .n-button:not(.edit) {
+      width: 48px;
       padding: 0;
 
       :deep(.n-button__icon) {

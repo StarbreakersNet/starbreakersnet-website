@@ -27,6 +27,7 @@ const router = createRouter({
       path: "/buroh",
       name: "buroh",
       component: () => import("@/views/BurohView.vue"),
+      meta: { layout: "wallpaper" },
     },
     {
       path: "/discord",
