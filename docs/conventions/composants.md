@@ -63,10 +63,8 @@ async function handleRemove() {
 </template>
 
 <style lang="scss" scoped>
-@use "@/assets/variables";
-
 .member-card {
-  border-radius: variables.$sn-apple-border-radius;
+  border-radius: var(--radius-tile);
 }
 </style>
 ```

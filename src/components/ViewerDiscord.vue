@@ -8,17 +8,18 @@ const isIframeLoaded = ref(false);
 
 <template>
   <app-container :loaded="isIframeLoaded" app-id="discord">
-    <iframe :src="DISCORD_WIDGET_URL" allowtransparency="true" @load="isIframeLoaded = true" />
+    <iframe
+      :src="DISCORD_WIDGET_URL"
+      title="Salon Discord des Starbreakers"
+      allowtransparency="true"
+      @load="isIframeLoaded = true" />
   </app-container>
 </template>
 
 <style lang="scss" scoped>
-@use "@/assets/variables";
-
 iframe {
   width: 100%;
   height: 100%;
   border: none;
-  border-radius: variables.$sn-apple-border-radius;
 }
 </style>

@@ -22,6 +22,7 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - La page du compte est redessinée, et une barre propose d'enregistrer ou d'annuler dès qu'un champ change
 - Buroh change de look : widgets en verre clair, touches de jaune, liens en grandes tuiles et fond vert par défaut. Le fond déjà choisi est conservé
 - Buroh : la galerie de widgets s'ouvre avec le bouton "Ajouter un widget" et ne couvre plus les widgets à déplacer. Sur tablette, la page reprend la disposition du téléphone
+- Discord et Le Zap s'ouvrent dans un grand panneau, avec l'anneau qui tourne pendant le chargement. La page des mentions légales est plus lisible, et les mails du compte prennent la nouvelle identité
 
 ### Corrections
 

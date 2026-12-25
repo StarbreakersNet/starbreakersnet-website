@@ -76,7 +76,7 @@ function generateSecrets(dir) {
 const PROJECT_VALUES = {
   STUDIO_DEFAULT_ORGANIZATION: "StarbreakersNet",
   STUDIO_DEFAULT_PROJECT: "starbreakersnet-website",
-  SMTP_SENDER_NAME: "StarbreakersNet",
+  SMTP_SENDER_NAME: "Starbreakers",
 };
 
 function frontEnv(path, vars) {

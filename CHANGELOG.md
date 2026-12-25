@@ -22,6 +22,7 @@ What changes on the site from one version to the next, starting with the one aft
 - The account page is redrawn, and a bar offers to save or cancel as soon as something changes
 - Buroh has a new look: clear glass widgets, yellow accents, links as large tiles, and a green background by default. If you already chose a background, it stays
 - Buroh: the widget gallery opens with an "Ajouter un widget" button, so it no longer covers the widgets being moved. Tablets use the two-column layout
+- Discord and Le Zap open in a full panel, with the ring turning while they load. The legal page is easier to read, and account emails carry the new brand
 
 ### Fixed
 

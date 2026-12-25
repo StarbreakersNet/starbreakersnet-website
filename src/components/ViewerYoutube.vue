@@ -12,17 +12,15 @@ const isIframeLoaded = ref(false);
       :src="YOUTUBE_ZAP_URL"
       allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
       allowfullscreen
+      title="Le Zap, sur YouTube"
       @load="isIframeLoaded = true" />
   </app-container>
 </template>
 
 <style lang="scss" scoped>
-@use "@/assets/variables";
-
 iframe {
   width: 100%;
   height: 100%;
   border: none;
-  border-radius: variables.$sn-apple-border-radius;
 }
 </style>

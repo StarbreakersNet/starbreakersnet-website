@@ -40,10 +40,10 @@ services:
       GOTRUE_MAILER_TEMPLATES_RECOVERY: http://mail-templates/recovery.html
       GOTRUE_MAILER_TEMPLATES_EMAIL_CHANGE: http://mail-templates/email_change.html
       GOTRUE_MAILER_TEMPLATES_INVITE: http://mail-templates/invite.html
-      GOTRUE_MAILER_SUBJECTS_CONFIRMATION: '{{ if and .Data (eq (printf "%v" .Data.locale) "en") }}Confirm your StarbreakersNet sign-up{{ else }}Confirmez votre inscription sur StarbreakersNet{{ end }}'
-      GOTRUE_MAILER_SUBJECTS_RECOVERY: '{{ if and .Data (eq (printf "%v" .Data.locale) "en") }}Reset your StarbreakersNet password{{ else }}Réinitialisation de votre mot de passe StarbreakersNet{{ end }}'
+      GOTRUE_MAILER_SUBJECTS_CONFIRMATION: '{{ if and .Data (eq (printf "%v" .Data.locale) "en") }}Confirm your Starbreakers sign-up{{ else }}Confirmez votre inscription sur Starbreakers{{ end }}'
+      GOTRUE_MAILER_SUBJECTS_RECOVERY: '{{ if and .Data (eq (printf "%v" .Data.locale) "en") }}Reset your Starbreakers password{{ else }}Réinitialisation de votre mot de passe Starbreakers{{ end }}'
       GOTRUE_MAILER_SUBJECTS_EMAIL_CHANGE: '{{ if and .Data (eq (printf "%v" .Data.locale) "en") }}Confirm your new email address{{ else }}Confirmez votre nouvelle adresse email{{ end }}'
-      GOTRUE_MAILER_SUBJECTS_INVITE: '{{ if and .Data (eq (printf "%v" .Data.locale) "en") }}You''re invited to StarbreakersNet{{ else }}Invitation à rejoindre StarbreakersNet{{ end }}'
+      GOTRUE_MAILER_SUBJECTS_INVITE: '{{ if and .Data (eq (printf "%v" .Data.locale) "en") }}You''re invited to Starbreakers{{ else }}Invitation à rejoindre Starbreakers{{ end }}'
   # Sert les modèles de mail de GoTrue (../templates), uniquement sur le réseau interne de la stack.
   # Modèles copiés dans l'image plutôt que montés : Dokploy re-clone le code à chaque déploiement, et
   # un conteneur qui monte le dossier supprimé continuerait de tourner en servant un dossier vide.
