@@ -16,18 +16,18 @@ const hasSubject = computed(() => Boolean(slide.subjectSrc) && !subjectFailed.va
 
 // Sans couleur d'action, le bouton principal garde le jaune des Starbreakers
 const colors = computed(() =>
-  slide.brand ? { "--slide-color": slide.color } : getSlideColors(slide.color)
+  slide.brand ? { bodyColor: slide.color } : getSlideColors(slide.color)
 );
 </script>
 
 <template>
   <slide-panel
     :class="slide.layout"
+    :colors
     :description="slide.description"
     :heading="slide.brand ? 'h1' : 'h2'"
     :layout="slide.layout"
     :narrow="hasSubject"
-    :style="colors"
     :title="slide.title"
     class="home-slide">
     <template #background>
@@ -38,7 +38,6 @@ const colors = computed(() =>
       <video
         v-else-if="slide.videoSrc"
         :src="slide.videoSrc"
-        aria-hidden="true"
         autoplay
         class="video"
         loop

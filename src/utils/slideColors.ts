@@ -1,3 +1,5 @@
+import type { ThemeColors } from "@/assets/themes/naive.common";
+
 type Hsv = [hue: number, saturation: number, value: number];
 
 // Contrastes du blanc sur chaque couleur, tels que la charte les fixe
@@ -69,8 +71,8 @@ export function getPanelColor(color: string) {
   return darken(hexToHsv(color), PANEL_CONTRAST);
 }
 
-/** Les variables CSS d'une diapo : son aplat, et les états de son bouton principal dans la même teinte */
-export function getSlideColors(color: string) {
+/** Le thème d'une diapo : son aplat, et les états de son bouton principal dans la même teinte */
+export function getSlideColors(color: string): Partial<ThemeColors> {
   const [hue, saturation] = hexToHsv(color);
   // Une teinte à peine colorée (GitHub) reste neutre, les autres sont ravivées
   const vividSaturation =
@@ -78,10 +80,10 @@ export function getSlideColors(color: string) {
   const vivid: Hsv = [hue, vividSaturation, 1];
 
   return {
-    "--slide-color": color,
-    "--slide-action": darken(vivid, ACTION_CONTRAST),
-    "--slide-action-hover": darken(vivid, ACTION_HOVER_CONTRAST),
-    "--slide-action-pressed": darken(vivid, ACTION_PRESSED_CONTRAST),
-    "--slide-on-action": "#fff",
+    bodyColor: color,
+    baseColor: "#fff",
+    primaryColor: darken(vivid, ACTION_CONTRAST),
+    primaryColorHover: darken(vivid, ACTION_HOVER_CONTRAST),
+    primaryColorPressed: darken(vivid, ACTION_PRESSED_CONTRAST),
   };
 }
