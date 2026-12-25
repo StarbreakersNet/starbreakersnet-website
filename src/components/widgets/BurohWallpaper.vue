@@ -1,7 +1,8 @@
 <script lang="ts" setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import AnimatedWallpaper from "@/components/widgets/AnimatedWallpaper.vue";
-import { createBackdrop } from "@/utils/backdrop";
+import { isAnimatedImage } from "@/utils/animatedImage";
+import { createBackdrop, createStill } from "@/utils/backdrop";
 import { fetchRandomPhoto, withReferral } from "@/utils/unsplash";
 import { loadWallpaperFile } from "@/utils/wallpaperFile";
 import { isStale, pickVideo, presetById, videoById } from "@/utils/wallpaper";
@@ -53,6 +54,8 @@ const motion = computed(() => {
 // --- Média affiché par-dessus
 
 const fileUrl = ref<string | null>(null);
+// Première image d'un GIF, affichée à sa place avec "Réduire les animations"
+const still = ref<string | null>(null);
 const loaded = ref(false);
 const failed = ref(false);
 
@@ -132,20 +135,35 @@ function handleFileChange() {
 function handleMediaChange() {
   loaded.value = false;
   failed.value = false;
+  still.value = null;
   emit("appearance", GRADIENT_APPEARANCE);
 }
 
-async function handleLoaded() {
-  const current = media.value;
-
+function handleVideoLoaded() {
   loaded.value = true;
+  emit("appearance", { kind: "video", backdrop: null });
+}
 
-  if (current) {
-    const backdrop = current.kind === "image" ? await createBackdrop(current.src) : null;
+async function handleImageLoaded() {
+  const { src } = media.value!;
+  const displayed = still.value ?? src;
 
-    // Média inchangé pendant le calcul de la miniature
-    if (media.value?.src === current.src) {
-      emit("appearance", { kind: current.kind, backdrop });
+  // Avec "Réduire les animations", rien ne bouge avant de savoir si l'image est animée
+  loaded.value = !reducedMotion;
+
+  const animated = await isAnimatedImage(displayed);
+  const firstFrame = animated && reducedMotion ? await createStill(displayed) : null;
+  // Une miniature garderait les couleurs de la première image pendant que le fond change
+  const backdrop = animated ? null : await createBackdrop(displayed);
+
+  // Sinon, un autre fond a été choisi pendant ces calculs
+  if (media.value?.src === src) {
+    still.value ??= firstFrame;
+
+    // L'image fixe vient de remplacer le GIF : elle repasse ici une fois chargée
+    if (!firstFrame) {
+      loaded.value = true;
+      emit("appearance", { kind: "image", backdrop });
     }
   }
 }
@@ -257,12 +275,12 @@ onBeforeUnmount(() => {
         v-if="media.kind === 'image'"
         :key="media.src"
         :class="{ loaded }"
-        :src="media.src"
+        :src="still ?? media.src"
         alt=""
         class="media"
         decoding="async"
         @error="handleError()"
-        @load="handleLoaded()" />
+        @load="handleImageLoaded()" />
       <video
         v-else
         :key="media.src"
@@ -276,7 +294,7 @@ onBeforeUnmount(() => {
         playsinline
         preload="auto"
         @error="handleError()"
-        @loadeddata="handleLoaded()"
+        @loadeddata="handleVideoLoaded()"
         @loadedmetadata="handleVideoMetadata($event)" />
     </template>
   </div>

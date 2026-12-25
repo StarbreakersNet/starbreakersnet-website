@@ -76,6 +76,6 @@ export type WallpaperSource = Wallpaper["source"];
 // Apparence du fond, transmise au verre des widgets
 export interface WallpaperAppearance {
   kind: "gradient" | MediaKind;
-  // Miniature floue pour le verre (photos uniquement, voir utils/backdrop.ts)
+  // Miniature floue pour le verre (photos fixes uniquement, voir utils/backdrop.ts)
   backdrop: string | null;
 }
