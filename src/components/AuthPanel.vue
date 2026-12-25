@@ -72,7 +72,7 @@ watch(
   .welcome {
     position: relative;
     overflow: hidden;
-    background: var(--sb-primary-deep);
+    background: var(--brand-deep-color);
     color: #fff;
   }
 
@@ -105,7 +105,7 @@ watch(
     place-items: center;
     font-weight: 800;
     letter-spacing: -0.03em;
-    animation: subject-in 0.6s var(--ease-ring) 0.1s backwards;
+    animation: subject-in 0.6s variables.$sn-ring-timing 0.1s backwards;
   }
 
   .message {
@@ -118,7 +118,7 @@ watch(
 
     > * {
       margin: 0;
-      animation: step-in 0.7s var(--ease-glide) backwards;
+      animation: step-in 0.7s var(--cubic-bezier-ease-in-out) backwards;
     }
   }
 
@@ -154,7 +154,7 @@ watch(
 
     > :deep(*),
     > :deep(.n-form > *) {
-      animation: step-in 0.55s var(--ease-glide) backwards;
+      animation: step-in 0.55s var(--cubic-bezier-ease-in-out) backwards;
     }
 
     > :deep(.n-form > :nth-child(2)) {
@@ -200,7 +200,7 @@ watch(
   @media (max-width: variables.$sn-tablet) {
     display: block;
     overflow-y: auto;
-    background: var(--glass-dense);
+    background: color-mix(in srgb, var(--modal-color) 60%, var(--body-color));
 
     .welcome {
       height: calc(268px + var(--header-space, 0px));

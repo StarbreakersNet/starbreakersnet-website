@@ -313,7 +313,7 @@ onBeforeUnmount(() => {
 // Verre sur une photo ou une vidéo : plus couvrant, pour que le texte reste lisible
 .buroh[data-wallpaper="image"],
 .buroh[data-wallpaper="video"] {
-  --glass-bg: var(--glass-medium);
+  --glass-bg: light-dark(rgb(255 252 250 / 0.86), rgb(14 11 13 / 0.6));
 }
 
 // Photo : verre dépoli, avec la miniature floue du fond derrière chaque widget, alignée sur le

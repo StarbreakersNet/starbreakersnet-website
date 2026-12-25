@@ -317,7 +317,7 @@ onMounted(() => {
     top: 0;
     height: 100dvh;
     overflow: hidden;
-    background: var(--sb-primary-deep);
+    background: var(--brand-deep-color);
     color: #fff;
   }
 
@@ -378,8 +378,8 @@ onMounted(() => {
 
   .panel {
     padding: 26px 28px 12px;
-    border-radius: var(--radius-card);
-    background: var(--color-surface);
+    border-radius: var(--border-radius-large);
+    background: var(--card-color);
   }
 
   .deletion {
@@ -392,7 +392,7 @@ onMounted(() => {
     p {
       max-width: 26em;
       margin: 0;
-      color: var(--color-text-soft);
+      color: var(--text-color-3);
       font-size: 17px;
       line-height: 1.5;
     }
@@ -414,7 +414,7 @@ onMounted(() => {
     border-radius: 34px;
     font-weight: 600;
     box-shadow:
-      var(--glass-rim),
+      variables.$sn-glass-rim,
       0 24px 50px -16px rgb(0 0 0 / 0.55);
   }
 
@@ -425,8 +425,8 @@ onMounted(() => {
   .save-bar-enter-active,
   .save-bar-leave-active {
     transition:
-      opacity 0.4s var(--ease-settle),
-      translate 0.5s var(--ease-settle);
+      opacity 0.4s var(--cubic-bezier-ease-out),
+      translate 0.5s var(--cubic-bezier-ease-out);
   }
 
   .save-bar-enter-from,

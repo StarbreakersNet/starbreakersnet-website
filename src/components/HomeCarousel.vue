@@ -3,6 +3,7 @@ import { computed, ref } from "vue";
 import { IconPlayerPauseFilled, IconPlayerPlayFilled } from "@tabler/icons-vue";
 import AppSlide from "@/components/AppSlide.vue";
 import HButton from "@/components/c/hButton.vue";
+import HThemeProvider from "@/components/c/hThemeProvider.vue";
 import HomeSlide from "@/components/HomeSlide.vue";
 import type { AppItem } from "@/models/AppItem";
 import { useCatalogStore } from "@/stores/catalog";
@@ -72,12 +73,10 @@ defineExpose({ move });
         @text-entered="emit('textEntered')"
         @text-left="emit('textLeft')" />
     </transition>
-    <div v-if="!aimedApp" :class="{ running: isRunning }" class="pages on-slide">
+    <h-theme-provider v-if="!aimedApp" :class="{ running: isRunning }" class="pages" theme="dark">
       <h-button
         v-for="(slide, index) in catalog.slides"
         :key="slide.id"
-        :aria-current="index === current"
-        :aria-label="slide.title"
         :class="{ current: index === current }"
         class="page"
         text
@@ -87,15 +86,11 @@ defineExpose({ move });
           <span v-if="index === current" class="progress" @animationend="move(1)" />
         </span>
       </h-button>
-      <h-button
-        :aria-label="playing ? 'Arrêter le défilement' : 'Relancer le défilement'"
-        class="toggle"
-        text
-        @click="togglePlaying()">
+      <h-button class="toggle" text @click="togglePlaying()">
         <icon-player-pause-filled v-if="playing" />
         <icon-player-play-filled v-else />
       </h-button>
-    </div>
+    </h-theme-provider>
   </div>
 </template>
 
@@ -111,20 +106,20 @@ defineExpose({ move });
   .forward-enter-active,
   .backward-enter-active {
     z-index: 2;
-    animation: panel-in 1s var(--ease-glide);
+    animation: panel-in 1s var(--cubic-bezier-ease-in-out);
 
     :deep(.moving) {
-      animation: text-in 1s var(--ease-glide) var(--moving-delay, 0s) backwards;
+      animation: text-in 1s var(--cubic-bezier-ease-in-out) var(--moving-delay, 0s) backwards;
     }
   }
 
   .forward-leave-active,
   .backward-leave-active {
     z-index: 1;
-    animation: panel-out 1s var(--ease-glide) both;
+    animation: panel-out 1s var(--cubic-bezier-ease-in-out) both;
 
     :deep(.moving) {
-      animation: text-out 1s var(--ease-glide) both;
+      animation: text-out 1s var(--cubic-bezier-ease-in-out) both;
     }
   }
 
@@ -187,7 +182,7 @@ defineExpose({ move });
     align-items: center;
     height: 44px;
     transform: translateX(-50%);
-    transition: bottom 0.6s var(--ease-settle);
+    transition: bottom 0.6s var(--cubic-bezier-ease-out);
   }
 
   .page.n-button {
@@ -212,7 +207,7 @@ defineExpose({ move });
     overflow: hidden;
     border-radius: 4px;
     background: rgb(255 255 255 / 0.5);
-    transition: width 0.4s var(--ease-settle);
+    transition: width 0.4s var(--cubic-bezier-ease-out);
   }
 
   .page:hover .dot {
