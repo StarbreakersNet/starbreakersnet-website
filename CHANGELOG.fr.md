@@ -18,12 +18,14 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - Le menu d'apps de l'accueil a maintenant de grandes tuiles qui suivent la souris, et de petites icônes sur téléphone
 - Le carrousel de l'accueil est redessiné : les jeux occupent tout l'écran, chacun avec sa couleur, et viser une app dans le menu montre à quoi elle sert. Il se met en pause et se parcourt au clavier, au doigt ou avec ses points
 - La connexion, l'inscription et l'oubli du mot de passe s'ouvrent en plein écran, étape par étape, au lieu de fenêtres empilées
+- La page du compte est redessinée, et une barre propose d'enregistrer ou d'annuler dès qu'un champ change
 
 ### Corrections
 
 - Après une déconnexion, votre Buroh ne reste plus dans le navigateur et ne passe plus au compte suivant créé dessus. Il revient quand vous vous reconnectez
 - Quand un compte est supprimé depuis un autre appareil, les autres sont bien déconnectés, avec un message
 - Un lien de confirmation expiré ou déjà utilisé l'explique maintenant, et propose d'en recevoir un nouveau
+- Changer son pseudo et son email en même temps modifie bien les deux
 
 ## [4.1.0] - 2026-12-24
 

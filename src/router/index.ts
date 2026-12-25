@@ -47,14 +47,14 @@ const router = createRouter({
       path: "/account",
       name: "account",
       component: AccountView,
-      meta: { requiresAuth: true },
+      meta: { layout: "split", requiresAuth: true },
     },
     {
       // Cible du lien envoyé par resetPasswordForEmail (voir stores/auth.ts)
       path: "/reset-password",
       name: "reset-password",
       component: () => import("@/views/ResetPasswordView.vue"),
-      meta: { layout: "brand" },
+      meta: { layout: "split" },
     },
     {
       // Toute adresse inconnue (doit rester la dernière route)

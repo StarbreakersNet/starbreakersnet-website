@@ -68,6 +68,13 @@ export const passwordRule: FormItemRule = {
   validator: (_rule, value: Value) => checkPassword(value),
 };
 
+// Vérifié par GoTrue, donc seulement rempli : les règles de complexité s'appliquent à sa création
+export const currentPasswordRule: FormItemRule = {
+  required: true,
+  trigger: TRIGGER,
+  message: "Saisissez votre mot de passe actuel",
+};
+
 // Confirmation : doit être identique à la valeur renvoyée par getPassword
 export function passwordConfirmationRule(getPassword: () => Value): FormItemRule {
   return {
