@@ -12,6 +12,13 @@
   font-weight: normal;
 }
 
+// Les icônes Tabler ont une marge dans leur tracé : à 1em, elles paraissent trop petites
+.tabler-icon {
+  flex: none;
+  width: 1.35em;
+  height: 1.35em;
+}
+
 .fullscreen-container {
   height: 100vh;
   width: 100vw;

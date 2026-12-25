@@ -1,7 +1,7 @@
 <script lang="ts" setup>
+import { IconUser } from "@tabler/icons-vue";
 import { computed } from "vue";
 import { MENU_ITEMS } from "@/models/MenuItem";
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 
 const { app, loaded = false } = defineProps<{
   app?: string;
@@ -20,7 +20,7 @@ const componentStyle = {
 <template>
   <transition-group :style="componentStyle" class="app-container" tag="div">
     <div v-if="!loaded" key="icon" class="icon-wrapper">
-      <font-awesome-icon :icon="icon ?? 'user'" class="icon" />
+      <component :is="icon ?? IconUser" class="icon" />
     </div>
     <div v-show="loaded" key="app" class="app-wrapper">
       <slot name="default" />

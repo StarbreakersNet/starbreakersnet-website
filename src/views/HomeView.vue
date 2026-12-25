@@ -70,7 +70,7 @@ function calculateDelays(item: CarouselItem) {
                 class="btn-action"
                 target="_blank">
                 <h-flex wrap align="stretch" size="small">
-                  <font-awesome-icon :icon="action.icon" />
+                  <component :is="action.icon" />
                   {{ action.label }}
                 </h-flex>
               </h-button>

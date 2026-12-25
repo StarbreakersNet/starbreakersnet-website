@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { IconPlus } from "@tabler/icons-vue";
 import { reactive } from "vue";
 import HButton from "@/components/c/hButton.vue";
 import HFlex from "@/components/c/hFlex.vue";
@@ -37,7 +38,7 @@ function shapeStyle(size: WidgetSize) {
         <h-flex :size="10" class="item" vertical>
           <h-flex :size="12" :wrap="false">
             <div class="icon">
-              <font-awesome-icon :icon="WIDGET_DEFINITIONS[type].icon" />
+              <component :is="WIDGET_DEFINITIONS[type].icon" />
             </div>
             <div class="text">
               <span class="label">{{ WIDGET_DEFINITIONS[type].label }}</span>
@@ -63,7 +64,7 @@ function shapeStyle(size: WidgetSize) {
             </h-flex>
             <h-button glass @click="emit('add', { type, size: selectedSizes[type] })">
               <template #icon>
-                <font-awesome-icon icon="plus" />
+                <icon-plus />
               </template>
               Ajouter
             </h-button>

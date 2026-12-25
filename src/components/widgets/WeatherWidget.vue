@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { IconCurrentLocation } from "@tabler/icons-vue";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { DateTime } from "luxon";
 import { describeWeather, fetchForecast, type Forecast } from "@/utils/weather";
@@ -61,8 +62,8 @@ const days = computed(() => {
 
   return next.map(day => ({
     ...day,
+    ...describeWeather(day.code),
     label: dayLabel(day.date),
-    icon: describeWeather(day.code).icon,
     max: degrees(day.max),
     min: degrees(day.min),
   }));
@@ -86,12 +87,12 @@ onBeforeUnmount(() => clearInterval(timer));
     <section class="now">
       <header class="place">
         <span class="name">{{ settings.location.name }}</span>
-        <font-awesome-icon class="arrow" icon="location-arrow" />
+        <icon-current-location class="arrow" />
       </header>
       <template v-if="current">
         <span class="temperature">{{ current.temperature }}</span>
         <footer class="condition">
-          <font-awesome-icon :class="current.icon" :icon="current.icon" class="icon" />
+          <component :class="current.tone" :is="current.icon" class="icon" />
           <span class="label">{{ current.label }}</span>
           <span class="range">H : {{ current.max }} B : {{ current.min }}</span>
         </footer>
@@ -101,7 +102,7 @@ onBeforeUnmount(() => clearInterval(timer));
     <ol v-if="size === 'medium' && days.length" class="days">
       <li v-for="day in days" :key="day.date" class="day">
         <span class="day-label">{{ day.label }}</span>
-        <font-awesome-icon :class="day.icon" :icon="day.icon" class="icon" />
+        <component :class="day.tone" :is="day.icon" class="icon" />
         <span class="day-max">{{ day.max }}</span>
         <span class="day-min">{{ day.min }}</span>
       </li>
@@ -222,22 +223,19 @@ onBeforeUnmount(() => clearInterval(timer));
 
 // Couleurs des icônes, comme dans l'app Météo
 .icon {
-  &.sun,
-  &.cloud-sun {
+  &.sun {
     color: rgb(255 204 0);
   }
 
-  &.moon,
-  &.cloud-moon {
+  &.moon {
     color: rgb(255 236 170);
   }
 
-  &.cloud-rain,
-  &.cloud-showers-heavy {
+  &.rain {
     color: rgb(100 180 255);
   }
 
-  &.cloud-bolt {
+  &.storm {
     color: rgb(255 214 10);
   }
 }

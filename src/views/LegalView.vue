@@ -1,4 +1,13 @@
 <script lang="ts" setup>
+import {
+  IconClock,
+  IconCookie,
+  IconDatabase,
+  IconMail,
+  IconScale,
+  IconServer,
+  IconUserShield,
+} from "@tabler/icons-vue";
 import HCard from "@/components/c/hCard.vue";
 import HFlex from "@/components/c/hFlex.vue";
 import HButton from "@/components/c/hButton.vue";
@@ -48,7 +57,7 @@ function handleAccountClick() {
         <h-card :bordered="false" embedded segmented size="small">
           <template #header>
             <h-flex size="small">
-              <font-awesome-icon icon="scale-balanced" />
+              <icon-scale />
               Mentions légales
             </h-flex>
           </template>
@@ -85,7 +94,7 @@ function handleAccountClick() {
         <h-card :bordered="false" embedded segmented size="small">
           <template #header>
             <h-flex size="small">
-              <font-awesome-icon icon="database" />
+              <icon-database />
               Données collectées
             </h-flex>
           </template>
@@ -121,7 +130,7 @@ function handleAccountClick() {
             <h-card :bordered="false" class="tw:h-full" embedded segmented size="small">
               <template #header>
                 <h-flex size="small">
-                  <font-awesome-icon icon="user-shield" />
+                  <icon-user-shield />
                   Utilisation
                 </h-flex>
               </template>
@@ -140,7 +149,7 @@ function handleAccountClick() {
             <h-card :bordered="false" class="tw:h-full" embedded segmented size="small">
               <template #header>
                 <h-flex size="small">
-                  <font-awesome-icon icon="server" />
+                  <icon-server />
                   Stockage et accès
                 </h-flex>
               </template>
@@ -158,7 +167,7 @@ function handleAccountClick() {
             <h-card :bordered="false" class="tw:h-full" embedded segmented size="small">
               <template #header>
                 <h-flex size="small">
-                  <font-awesome-icon icon="clock" />
+                  <icon-clock />
                   Durée de conservation
                 </h-flex>
               </template>
@@ -176,7 +185,7 @@ function handleAccountClick() {
             <h-card :bordered="false" class="tw:h-full" embedded segmented size="small">
               <template #header>
                 <h-flex size="small">
-                  <font-awesome-icon icon="cookie-bite" />
+                  <icon-cookie />
                   Cookies et stockage local
                 </h-flex>
               </template>
@@ -209,7 +218,7 @@ function handleAccountClick() {
         <h-card :bordered="false" embedded segmented size="small">
           <template #header>
             <h-flex size="small">
-              <font-awesome-icon icon="envelope" />
+              <icon-mail />
               Vos droits
             </h-flex>
           </template>

@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { IconPlayerPlayFilled, IconRefresh, IconUpload } from "@tabler/icons-vue";
 import { computed, reactive, ref, useTemplateRef, watch } from "vue";
 import AnimatedWallpaper from "@/components/widgets/AnimatedWallpaper.vue";
 import HButton from "@/components/c/hButton.vue";
@@ -538,7 +539,7 @@ watch(
             </h-button>
             <h-button v-else :disabled="!hasKey" :loading="fetching.loading" @click="nextPhoto()">
               <template #icon>
-                <font-awesome-icon icon="rotate" />
+                <icon-refresh />
               </template>
               Autre photo
             </h-button>
@@ -556,7 +557,7 @@ watch(
                 @click="chooseVideo(video.id)">
                 <span class="preview">
                   <video :src="`${video.src}#t=8`" muted playsinline preload="metadata" />
-                  <font-awesome-icon class="play" icon="play" />
+                  <icon-player-play-filled class="play" />
                 </span>
                 <span class="label">{{ video.label }}</span>
               </h-button>
@@ -578,7 +579,7 @@ watch(
             </h-button>
             <h-button v-else :disabled="WALLPAPER_VIDEOS.length < 2" @click="nextVideo()">
               <template #icon>
-                <font-awesome-icon icon="rotate" />
+                <icon-refresh />
               </template>
               Autre vidéo
             </h-button>
@@ -609,7 +610,7 @@ watch(
             <h-flex>
               <h-button :loading="saving.loading" @click="fileInputRef?.click()">
                 <template #icon>
-                  <font-awesome-icon icon="upload" />
+                  <icon-upload />
                 </template>
                 Choisir une image ou une vidéo
               </h-button>

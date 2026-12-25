@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { IconCurrentLocation } from "@tabler/icons-vue";
 import { computed, onBeforeUnmount, ref } from "vue";
 import { useLoader } from "@/composables/useLoader";
 import _ from "lodash";
@@ -128,7 +129,7 @@ onBeforeUnmount(() => searchLater.cancel());
           title="Ma position"
           @click="locate()">
           <template #icon>
-            <font-awesome-icon icon="location-arrow" />
+            <icon-current-location />
           </template>
           <span class="locate-label">Ma position</span>
         </h-button>

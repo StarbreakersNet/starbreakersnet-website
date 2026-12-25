@@ -1,5 +1,5 @@
 <script generic="T = any" lang="ts" setup>
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
+import { IconSearch } from "@tabler/icons-vue";
 import { NList, type ListProps } from "naive-ui";
 import { computed, type VNode } from "vue";
 import HAlert from "@/components/c/hAlert.vue";
@@ -72,7 +72,7 @@ function handleItemClick(item: T) {
           <h-list-item>
             <h-alert :show-icon="false" type="info">
               <div class="hm-list hm-subtitle">
-                <font-awesome-icon :icon="['fas', 'magnifying-glass']" />
+                <icon-search />
                 <span>Aucun élément disponible</span>
               </div>
             </h-alert>

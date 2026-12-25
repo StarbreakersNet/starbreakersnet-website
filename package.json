@@ -18,12 +18,8 @@
     "env:deploy": "node scripts/setup-env.mjs deploy"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^6.5.1",
-    "@fortawesome/free-brands-svg-icons": "^6.5.1",
-    "@fortawesome/free-regular-svg-icons": "^6.5.1",
-    "@fortawesome/free-solid-svg-icons": "^6.5.1",
-    "@fortawesome/vue-fontawesome": "^3.0.6",
     "@supabase/supabase-js": "^2.112.2",
+    "@tabler/icons-vue": "^3.62.0",
     "@tailwindcss/postcss": "^4.1.16",
     "@tailwindcss/vite": "^4.1.16",
     "@tiptap/markdown": "^3.33.1",

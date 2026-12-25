@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { IconCheck, IconPencil, IconPhoto, IconPlus, IconRotate2, IconX } from "@tabler/icons-vue";
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import HButton from "@/components/c/hButton.vue";
 import HDropdown from "@/components/c/hDropdown.vue";
@@ -252,13 +253,13 @@ onBeforeUnmount(() => {
           glass
           @click="galleryOpen = !galleryOpen">
           <template #icon>
-            <font-awesome-icon :icon="galleryOpen ? 'xmark' : 'plus'" />
+            <component :is="galleryOpen ? IconX : IconPlus" />
           </template>
           <span class="label">{{ galleryLabel }}</span>
         </h-button>
         <h-button glass @click="showWallpaper = true">
           <template #icon>
-            <font-awesome-icon icon="image" />
+            <icon-photo />
           </template>
           <span class="label">Fond d'écran</span>
         </h-button>
@@ -270,7 +271,7 @@ onBeforeUnmount(() => {
           <template #trigger>
             <h-button glass>
               <template #icon>
-                <font-awesome-icon icon="rotate-left" />
+                <icon-rotate2 />
               </template>
               <span class="label">Réinitialiser</span>
             </h-button>
@@ -279,7 +280,7 @@ onBeforeUnmount(() => {
         </h-popconfirm>
         <h-button :type="editing ? 'primary' : 'default'" glass @click="toggleEditing()">
           <template #icon>
-            <font-awesome-icon :icon="editing ? 'check' : 'pen'" />
+            <component :is="editing ? IconCheck : IconPencil" />
           </template>
           <span class="label">{{ editing ? "Terminé" : "Modifier les widgets" }}</span>
         </h-button>

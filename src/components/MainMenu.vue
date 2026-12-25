@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import { type MenuItem, MENU_ITEMS } from "@/models/MenuItem";
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 import { useRouter } from "vue-router";
 import HButton from "@/components/c/hButton.vue";
 import HFlex from "@/components/c/hFlex.vue";
@@ -24,7 +23,7 @@ function handleClick(item: MenuItem) {
         :text-color="item.textColor ?? (item.color ? 'white' : '')"
         @click="handleClick(item)">
         <h-flex wrap :size="10" align="center" justify="center" vertical>
-          <font-awesome-icon v-if="item.icon" :icon="item.icon" class="fa-icon" />
+          <component v-if="item.icon" :is="item.icon" class="icon" />
           <span v-if="item.label" class="label">{{ item.label }}</span>
         </h-flex>
       </h-button>
@@ -66,7 +65,7 @@ function handleClick(item: MenuItem) {
       box-shadow: 0 4px 6px rgb(0 0 0 / 0.1);
     }
 
-    .fa-icon {
+    .icon {
       font-size: 3vw;
     }
 

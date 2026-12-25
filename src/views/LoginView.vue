@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { IconKey, IconUserPlus } from "@tabler/icons-vue";
 import { reactive, ref, useTemplateRef } from "vue";
 import { useLoader } from "@/composables/useLoader";
 import type { FormRules } from "naive-ui";
@@ -16,7 +17,7 @@ import type { HFormInst } from "@/types/components/c/hForm";
 import { useAuthStore } from "@/stores/auth";
 import { useUserStore } from "@/stores/user";
 import { emailRule } from "@/utils/validation";
-import { renderNaiveFontAwesomeIcon } from "@/utils/naiveIcons";
+import { renderIcon } from "@/utils/icons";
 import HA from "@/components/c/hA.vue";
 
 const emit = defineEmits<{
@@ -122,7 +123,7 @@ function handleRegistered() {
     </h-form>
     <h-modal
       v-model:show="showRegisterModal"
-      :icon="() => renderNaiveFontAwesomeIcon({ fas: 'user-plus' })"
+      :icon="() => renderIcon(IconUserPlus)"
       :mask-closable="false"
       class="apple-menu"
       preset="dialog"
@@ -134,7 +135,7 @@ function handleRegistered() {
     </h-modal>
     <h-modal
       v-model:show="showForgotPasswordModal"
-      :icon="() => renderNaiveFontAwesomeIcon({ fas: 'key' })"
+      :icon="() => renderIcon(IconKey)"
       class="apple-menu"
       preset="dialog"
       title="Mot de passe oublié"

@@ -1,8 +1,9 @@
 import HButton from "@/components/c/hButton.vue";
 import HFlex from "@/components/c/hFlex.vue";
-import { renderedFontAwesomeIcon } from "@/utils/naiveIcons";
+import { renderIcon } from "@/utils/icons";
 import { CONTACT_EMAIL } from "@/utils/contact";
 import type { NotificationOptions } from "@/types/components/AppNotification";
+import { IconExternalLink, IconMessage } from "@tabler/icons-vue";
 import { DateTime } from "luxon";
 import type {
   NotificationApi,
@@ -31,7 +32,7 @@ function getNotificationApi() {
 
 export function useAppNotification() {
   function custom(options: NotificationOptions): NotificationReactive {
-    const clickIcon = options.clickIcon || "arrow-up-right-from-square";
+    const clickIcon = options.clickIcon || IconExternalLink;
 
     function getMinimalContent() {
       if (typeof options.content === "function") {
@@ -55,7 +56,7 @@ export function useAppNotification() {
               onClick: options.onClick,
             },
             {
-              icon: () => h(renderedFontAwesomeIcon(["fas", clickIcon])),
+              icon: () => renderIcon(clickIcon),
             }
           ),
       ]);
@@ -144,9 +145,8 @@ export function useAppNotification() {
           h("div", {}, "Objet : " + content),
         ]),
       duration,
-      avatar: renderedFontAwesomeIcon(["fas", "message"]),
+      avatar: () => renderIcon(IconMessage),
       onClick: onClickAction,
-      clickIcon: "arrow-up-right-from-square",
     });
   }
 

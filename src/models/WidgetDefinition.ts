@@ -1,3 +1,12 @@
+import {
+  type Icon,
+  IconCalendar,
+  IconClock,
+  IconCloud,
+  IconHourglass,
+  IconLink,
+  IconNote,
+} from "@tabler/icons-vue";
 import { DateTime } from "luxon";
 import { isValidTimezone } from "@/utils/timezone";
 import { roundCoordinates } from "@/utils/weather";
@@ -18,7 +27,7 @@ import type {
 export interface WidgetDefinition<T extends WidgetType> {
   label: string;
   description: string;
-  icon: string;
+  icon: Icon;
   sizes: WidgetSize[];
   defaultSize: WidgetSize;
   defaultSettings: () => WidgetSettingsMap[T];
@@ -40,7 +49,7 @@ export const WIDGET_DEFINITIONS: { [T in WidgetType]: WidgetDefinition<T> } = {
   clock: {
     label: "Horloge",
     description: "L'heure ici ou ailleurs, à aiguilles ou en chiffres.",
-    icon: "clock",
+    icon: IconClock,
     sizes: ["small", "medium"],
     defaultSize: "small",
     defaultSettings: (): ClockSettings => ({
@@ -60,7 +69,7 @@ export const WIDGET_DEFINITIONS: { [T in WidgetType]: WidgetDefinition<T> } = {
   markdown: {
     label: "Note",
     description: "Un bloc de texte mis en forme avec Markdown.",
-    icon: "note-sticky",
+    icon: IconNote,
     sizes: ["small", "medium", "large"],
     defaultSize: "medium",
     defaultSettings: (): MarkdownSettings => ({
@@ -73,7 +82,7 @@ export const WIDGET_DEFINITIONS: { [T in WidgetType]: WidgetDefinition<T> } = {
   links: {
     label: "Liens",
     description: "Vos sites favoris, à portée de clic.",
-    icon: "link",
+    icon: IconLink,
     sizes: ["small", "medium", "large"],
     defaultSize: "medium",
     defaultSettings: (): LinksSettings => ({ links: [], newTab: true }),
@@ -87,7 +96,7 @@ export const WIDGET_DEFINITIONS: { [T in WidgetType]: WidgetDefinition<T> } = {
   weather: {
     label: "Météo",
     description: "Le temps qu'il fait, et les jours à venir.",
-    icon: "cloud-sun",
+    icon: IconCloud,
     sizes: ["small", "medium"],
     defaultSize: "small",
     defaultSettings: (): WeatherSettings => ({
@@ -113,7 +122,7 @@ export const WIDGET_DEFINITIONS: { [T in WidgetType]: WidgetDefinition<T> } = {
   countdown: {
     label: "Compte à rebours",
     description: "Le temps qui reste avant un évènement.",
-    icon: "hourglass-half",
+    icon: IconHourglass,
     sizes: ["small", "medium"],
     defaultSize: "small",
     defaultSettings: (): CountdownSettings => ({
@@ -131,7 +140,7 @@ export const WIDGET_DEFINITIONS: { [T in WidgetType]: WidgetDefinition<T> } = {
   calendar: {
     label: "Calendrier",
     description: "Le mois en cours, et la date du jour.",
-    icon: "calendar-days",
+    icon: IconCalendar,
     sizes: ["small", "medium"],
     defaultSize: "small",
     defaultSettings: (): CalendarSettings => ({ weekNumbers: false }),

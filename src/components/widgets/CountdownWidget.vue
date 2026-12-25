@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { IconCheck } from "@tabler/icons-vue";
 import { computed, onBeforeUnmount, ref } from "vue";
 import { DateTime } from "luxon";
 import type { CountdownSettings, WidgetSize } from "@/types/Widget";
@@ -72,7 +73,7 @@ onBeforeUnmount(() => clearInterval(timer));
   <div :class="size" class="countdown">
     <header class="title">{{ settings.title || "Évènement" }}</header>
     <p v-if="past" class="done">
-      <font-awesome-icon class="done-icon" icon="check" />
+      <icon-check class="done-icon" />
       C'est arrivé !
     </p>
     <p v-else-if="size === 'small'" :class="{ 'last-day': !headline.label }" class="headline">

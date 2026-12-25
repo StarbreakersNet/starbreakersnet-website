@@ -246,7 +246,7 @@ export default defineConfigWithVueTs(
       "vue/no-undef-components": [
         "error",
         // Composants globaux qui ne viennent pas de Naive UI
-        { ignorePatterns: ["^router-(view|link)$", "^font-awesome-icon$", "^vue-particles$"] },
+        { ignorePatterns: ["^router-(view|link)$", "^vue-particles$"] },
       ],
       "no-restricted-imports": restrictedImports({ naiveComponents: true }),
     },
@@ -257,7 +257,7 @@ export default defineConfigWithVueTs(
     name: "app/naive-imports",
     files: ["src/components/c/**/*.vue", "src/App.vue"],
     rules: {
-      "vue/no-undef-components": ["error", { ignorePatterns: ["^font-awesome-icon$"] }],
+      "vue/no-undef-components": "error",
     },
   },
 
