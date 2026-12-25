@@ -10,6 +10,7 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - Nouvelles couleurs du site, bordeaux et jaune, dans le thème sombre comme dans le clair, et nouvelle police, Figtree
 - Boutons, champs, fenêtres et messages redessinés : plus grands, plus lisibles, et plus faciles à atteindre au doigt ou au clavier
 - Nouveau logo des Starbreakers, sur l'accueil, dans l'onglet du navigateur et sur l'écran d'accueil des téléphones
+- Nouvel en-tête et nouveau menu du profil, et nouvelles pages pour une adresse introuvable et pour la maintenance
 
 ## [4.1.0] - 2026-12-24
 

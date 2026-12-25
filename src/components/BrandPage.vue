@@ -1,0 +1,108 @@
+<script lang="ts" setup>
+import AppRing from "@/components/AppRing.vue";
+import HFlex from "@/components/c/hFlex.vue";
+import HThemeProvider from "@/components/c/hThemeProvider.vue";
+
+// Page entière aux couleurs de Starbreakers, la même dans les deux thèmes : un grand anneau et un message
+const { loading = false } = defineProps<{
+  title: string;
+  description: string;
+  loading?: boolean;
+}>();
+</script>
+
+<template>
+  <h-theme-provider class="brand-page" tag="main" theme="dark">
+    <app-ring :loading class="ring">
+      <slot name="ring" />
+    </app-ring>
+    <div class="message">
+      <h1 class="title">{{ title }}</h1>
+      <p class="description">{{ description }}</p>
+      <h-flex v-if="$slots.actions" :size="12" class="actions" wrap>
+        <slot name="actions" />
+      </h-flex>
+    </div>
+  </h-theme-provider>
+</template>
+
+<style lang="scss" scoped>
+@use "@/assets/variables";
+
+.brand-page {
+  position: relative;
+  height: 100dvh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--brand-deep-color);
+
+  .ring {
+    --ring-size: min(66dvh, 44vw);
+
+    position: absolute;
+    top: 39dvh;
+    left: 73vw;
+    translate: -50% -50%;
+    color: var(--brand-accent-color);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .message {
+    position: absolute;
+    bottom: 64px;
+    left: var(--page-margin);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(42vw, 760px);
+  }
+
+  .title {
+    font-size: min(5.2vw, 8.8vh);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .description {
+    max-width: 30em;
+    font-size: 1.1875rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .actions {
+    margin-top: 8px;
+  }
+
+  @media (max-aspect-ratio: 1/1) {
+    .ring {
+      --ring-size: min(76vw, 46dvh);
+
+      top: 34dvh;
+      left: 50%;
+    }
+
+    .message {
+      width: min(80vw, 640px);
+    }
+  }
+
+  @media (max-width: variables.$sn-phone) {
+    .message {
+      right: var(--page-margin);
+      width: auto;
+    }
+
+    .title {
+      font-size: min(11vw, 8vh);
+    }
+
+    .description {
+      font-size: 1.0625rem;
+    }
+  }
+}
+</style>

@@ -46,6 +46,7 @@ const COMMON = {
   fontSizeHuge: "1.0625rem",
   lineHeight: "1.5",
   cubicBezierEaseOut: "cubic-bezier(0.25, 0.8, 0.25, 1)",
+  pageMargin: "max(22px, 4.45vw)",
   brandPrimaryColor: "#610505",
   brandDeepColor: "#4c0404",
   brandAccentColor: "#fcee00",
@@ -174,6 +175,7 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
       borderRadius: "28px",
       padding: "8px",
       optionHeightMedium: "48px",
+      optionIconSizeMedium: "22px",
     },
     Form: {
       labelFontSizeTopMedium: "0.9375rem",

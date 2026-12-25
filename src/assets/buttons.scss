@@ -28,3 +28,21 @@
   min-height: 24px;
   font-size: inherit;
 }
+
+// Pastilles de l'en-tête (retour, menu du profil). Elles flottent sur n'importe quel fond : verre sombre
+// et texte blanc dans les deux thèmes, bordeaux plein sur les pages claires.
+.capsule.n-button {
+  --n-color: var(--capsule-background);
+  --n-color-hover: var(--capsule-background-hover);
+  --n-color-focus: var(--capsule-background-hover);
+  --n-color-pressed: var(--capsule-background);
+  --n-text-color: #fff;
+  --n-text-color-hover: #fff;
+  --n-text-color-focus: #fff;
+  --n-text-color-pressed: #fff;
+  --n-height: 48px;
+  --n-font-size: 1.125rem;
+  --n-font-weight: 600;
+
+  backdrop-filter: blur(14px) saturate(1.3);
+}

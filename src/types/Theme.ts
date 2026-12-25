@@ -11,5 +11,7 @@ declare module "naive-ui" {
     brandInkColor: string;
     /** Cartes et grandes surfaces */
     borderRadiusLarge: string;
+    /** Entre le bord de l'écran et le contenu */
+    pageMargin: string;
   }
 }

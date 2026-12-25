@@ -1,90 +1,84 @@
 <script setup lang="ts">
-import { IconMenu2, IconUserCircle } from "@tabler/icons-vue";
-import TimeClock from "@/components/TimeClock.vue";
+import {
+  IconInfoCircle,
+  IconLogin2,
+  IconLogout,
+  IconMoon,
+  IconScale,
+  IconSun,
+  IconUser,
+  IconUserCircle,
+} from "@tabler/icons-vue";
+import type { DropdownOption } from "naive-ui";
 import { computed, h, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import AppVersion from "@/components/AppVersion.vue";
 import { version } from "@/../package.json";
-import LoginView from "@/views/LoginView.vue";
+import AboutModal from "@/components/AboutModal.vue";
+import TimeClock from "@/components/TimeClock.vue";
+import HButton from "@/components/c/hButton.vue";
+import HDropdown from "@/components/c/hDropdown.vue";
 import HModal from "@/components/c/hModal.vue";
 import { useAuthStore } from "@/stores/auth";
-import { useUserStore } from "@/stores/user";
 import { useSettingsStore } from "@/stores/settings";
+import { useUserStore } from "@/stores/user";
+import { renderIcon } from "@/utils/icons";
 import { formatUserTag } from "@/utils/userTag";
-import HDropdown from "@/components/c/hDropdown.vue";
-import HButton from "@/components/c/hButton.vue";
-import HFlex from "@/components/c/hFlex.vue";
-import HText from "@/components/c/hText.vue";
-import HTag from "@/components/c/hTag.vue";
-import HH4 from "@/components/c/hH4.vue";
-import HA from "@/components/c/hA.vue";
+import LoginView from "@/views/LoginView.vue";
 
 const auth = useAuthStore();
 const user = useUserStore();
 const settings = useSettingsStore();
 const route = useRoute();
 const router = useRouter();
-const packageVersion = ref(version);
-const currentYear = new Date().getFullYear();
-const options = computed(() => {
-  const items = [];
+
+const LOGIN_OPTION: DropdownOption = {
+  label: "Se connecter",
+  key: "login",
+  icon: () => renderIcon(IconLogin2),
+};
+const LOGOUT_OPTION: DropdownOption = {
+  label: "Se déconnecter",
+  key: "logout",
+  icon: () => renderIcon(IconLogout),
+};
+
+const isDark = computed(() => user.settings.theme === "dark");
+
+const options = computed<DropdownOption[]>(() => [
+  ...(user.infos.connected ? memberOptions() : [LOGIN_OPTION]),
+  {
+    label: isDark.value ? "Thème clair" : "Thème sombre",
+    key: "theme",
+    icon: () => renderIcon(isDark.value ? IconSun : IconMoon),
+  },
+  { label: "À propos", key: "about", icon: () => renderIcon(IconInfoCircle) },
+  { label: "Mentions légales", key: "legal", icon: () => renderIcon(IconScale) },
+  ...(user.infos.connected ? [LOGOUT_OPTION] : []),
+  { key: "version", type: "render", render: renderVersion },
+]);
+
+const showAbout = ref(false);
+
+// En tête du menu d'un membre : "Renard#0421"
+function memberOptions(): DropdownOption[] {
+  return [
+    { key: "identity", type: "render", render: renderIdentity },
+    { label: "Mon compte", key: "account", icon: () => renderIcon(IconUser) },
+  ];
+}
+
+function renderIdentity() {
   const me = user.infos.me;
 
-  if (user.infos.connected) {
-    // Membre connecté, en tête du menu : "Renard#0421"
-    if (me) {
-      items.push({
-        key: "identity",
-        type: "render",
-        render: () =>
-          h("div", { class: "user-identity" }, [
-            h("span", { class: "username" }, me.username ?? undefined),
-            h("span", { class: "tag" }, formatUserTag(me.tag)),
-          ]),
-      });
-      items.push({ key: "identity-divider", type: "divider" });
-    }
-    items.push({
-      label: "Mon compte",
-      key: "account",
-    });
-    items.push({
-      label: "Se déconnecter",
-      key: "logout",
-    });
-  } else {
-    items.push({
-      label: "Se connecter",
-      key: "login",
-    });
-  }
+  return h("div", { class: "user-identity" }, [
+    h("span", { class: "username" }, me?.username ?? undefined),
+    me && h("span", { class: "tag" }, formatUserTag(me.tag)),
+  ]);
+}
 
-  items.push({
-    label: user.settings.theme === "dark" ? "Thème clair" : "Thème sombre",
-    key: "theme",
-  });
-
-  items.push({
-    label: "À propos",
-    key: "about",
-  });
-
-  items.push({
-    label: "Mentions légales",
-    key: "legal",
-  });
-
-  items.push({
-    key: "version",
-    type: "render",
-    render: () => {
-      return h(AppVersion);
-    },
-  });
-
-  return items;
-});
-const showModal = ref(false);
+function renderVersion() {
+  return h("div", { class: "app-version" }, `Version ${version}`);
+}
 
 // La modale de connexion est pilotée par l'URL (?login=1&redirect=/account) :
 // le guard du router peut l'ouvrir, et le bouton "précédent" la referme.
@@ -133,7 +127,7 @@ function handleSelect(key: string) {
       settings.toggleTheme();
       break;
     case "about":
-      showModal.value = true;
+      showAbout.value = true;
       break;
     default:
       router.push({ name: key });
@@ -142,52 +136,24 @@ function handleSelect(key: string) {
 </script>
 
 <template>
-  <div>
-    <h-flex wrap key="menu" :size="0" align="center" class="apple-container">
-      <transition-group name="insert">
-        <h-tag key="icon" :bordered="false" :color="{ color: 'transparent' }" round>
-          <h-flex wrap align="center">
-            <time-clock key="time" />
-          </h-flex>
-        </h-tag>
-        <div key="menu">
-          <h-dropdown
-            :options="options"
-            class="apple-container"
-            trigger="click"
-            @select="handleSelect($event)">
-            <h-button :bordered="false" round>
-              <h-flex wrap align="center">
-                <transition mode="out-in" name="scale">
-                  <icon-user-circle v-if="user.infos.connected" key="icon-user-circle" />
-                  <icon-menu2 v-else key="icon-bars" />
-                </transition>
-              </h-flex>
-            </h-button>
-          </h-dropdown>
-        </div>
-      </transition-group>
-    </h-flex>
-    <h-modal v-model:show="showModal" :closable="false" preset="dialog" transform-origin="center">
-      <template #default>
-        <h-flex wrap align="center" justify="center" vertical>
-          <h-h4>Portail des Starbreakers</h-h4>
-          <h-text>
-            Actuellement un simple site vitrine mais comme il s'agit d'un grand terrain de jeu pour
-            votre renard, le site s'agrémentera de pleins de belles choses au fil du temps.
-          </h-text>
-          <h-text>
-            Si vous êtes intéressé pour participer au développement, n'hésitez pas à contacter
-            <h-text strong type="info">TheRedfoox</h-text>
-            sur Discord ou à passer sur notre
-            <h-a href="https://github.com/StarbreakersNet" target="_blank">GitHub</h-a>
-          </h-text>
-          <h-text code>
-            <p>Version {{ packageVersion }} © 2024–{{ currentYear }}</p>
-          </h-text>
-        </h-flex>
-      </template>
-    </h-modal>
+  <div class="user-menu">
+    <h-dropdown
+      :options="options"
+      class="user-dropdown"
+      placement="bottom-end"
+      trigger="click"
+      @select="handleSelect($event)">
+      <h-button class="capsule trigger">
+        <time-clock />
+        <span class="avatar">
+          <transition mode="out-in" name="scale">
+            <icon-user-circle v-if="user.infos.connected" key="member" />
+            <icon-user v-else key="visitor" />
+          </transition>
+        </span>
+      </h-button>
+    </h-dropdown>
+    <about-modal v-model:show="showAbout" />
     <h-modal
       :show="showLoginModal"
       preset="dialog"
@@ -201,23 +167,46 @@ function handleSelect(key: string) {
   </div>
 </template>
 
-<style lang="scss">
-@use "@/assets/variables";
+<style lang="scss" scoped>
+.trigger {
+  --n-padding: 0 6px 0 20px;
 
-.apple-container {
-  &.n-dropdown-menu:not(.n-dropdown-menu--scrollable) {
-    padding: variables.$sn-main-padding;
-    border-radius: variables.$sn-apple-border-radius;
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-left: 12px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.24);
+    font-size: 1rem;
   }
+}
+</style>
+
+<style lang="scss">
+// Non scoped : le menu est rendu hors du composant (téléporté dans body)
+.user-dropdown.n-dropdown-menu {
+  width: 272px;
 
   .user-identity {
-    padding: 0.25em 0.75em;
-    font-weight: 500;
+    padding: 8px 16px 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    .username {
+      font-weight: 700;
+    }
 
     .tag {
-      margin-left: 0.15em;
-      opacity: 0.6;
+      color: var(--text-color-3);
     }
+  }
+
+  .app-version {
+    padding: 8px 16px;
+    color: var(--text-color-3);
+    font-size: 0.875rem;
   }
 }
 </style>

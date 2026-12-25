@@ -1,27 +1,22 @@
 <script setup lang="ts">
 import { useCurrentTime } from "@/composables/useCurrentTime";
 import NumberAnimated from "@/components/NumberAnimated.vue";
-import { computed } from "vue";
-import HFlex from "@/components/c/hFlex.vue";
 
 const currentTime = useCurrentTime();
-const time = computed(() => {
-  return {
-    hours: currentTime.value.getHours(),
-    minutes: currentTime.value.getMinutes(),
-    seconds: currentTime.value.getSeconds(),
-  };
-});
 </script>
 
 <template>
-  <div class="time-clock">
-    <h-flex wrap :size="3" align="center" justify="center">
-      <number-animated :digits="2" :value="time.hours" />
-      <div>:</div>
-      <number-animated :digits="2" :value="time.minutes" />
-      <div>:</div>
-      <number-animated :digits="2" :value="time.seconds" />
-    </h-flex>
-  </div>
+  <time class="time-clock">
+    <number-animated :digits="2" :value="currentTime.getHours()" />
+    <span>:</span>
+    <number-animated :digits="2" :value="currentTime.getMinutes()" />
+  </time>
 </template>
+
+<style lang="scss" scoped>
+.time-clock {
+  display: inline-flex;
+  gap: 1px;
+  font-variant-numeric: tabular-nums;
+}
+</style>
