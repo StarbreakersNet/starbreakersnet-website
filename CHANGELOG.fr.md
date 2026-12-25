@@ -26,6 +26,8 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - Quand un compte est supprimé depuis un autre appareil, les autres sont bien déconnectés, avec un message
 - Un lien de confirmation expiré ou déjà utilisé l'explique maintenant, et propose d'en recevoir un nouveau
 - Changer son pseudo et son email en même temps modifie bien les deux
+- Buroh : sur une photo, le fond derrière les widgets est maintenant un flou doux, sans blocs visibles
+- Buroh : sur un GIF animé, les widgets ne gardent plus les couleurs de sa première image. Avec "Réduire les animations", le GIF reste fixe
 
 ## [4.1.0] - 2026-12-24
 

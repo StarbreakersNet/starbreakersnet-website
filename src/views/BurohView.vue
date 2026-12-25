@@ -313,22 +313,12 @@ onBeforeUnmount(() => {
 // Verre sur une photo ou une vidéo : plus couvrant, pour que le texte reste lisible
 .buroh[data-wallpaper="image"],
 .buroh[data-wallpaper="video"] {
-  --glass-bg: rgb(28 22 26 / 0.5);
-
-  :root[data-theme="light"] & {
-    --glass-bg: rgb(255 255 255 / 0.62);
-  }
+  --glass-bg: var(--glass-medium);
 }
 
 // Photo : verre dépoli, avec la miniature floue du fond derrière chaque widget, alignée sur le
 // fond (fixed). Calculée une fois, sans backdrop-filter.
 .buroh.has-backdrop {
-  --glass-bg: rgb(28 22 26 / 0.22);
-
-  :root[data-theme="light"] & {
-    --glass-bg: rgb(255 255 255 / 0.4);
-  }
-
   :deep(.widget.liquid-glass) {
     background:
       radial-gradient(120% 90% at 0% 0%, var(--glass-sheen), transparent 55%),
