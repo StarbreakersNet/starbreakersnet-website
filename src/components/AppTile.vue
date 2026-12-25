@@ -103,7 +103,7 @@ const link = computed(() =>
     align-items: center;
     justify-content: center;
     gap: calc(var(--tile-width) * 0.012);
-    font-size: max(14px, calc(var(--tile-width) * 0.078));
+    font-size: max(0.875rem, calc(var(--tile-width) * 0.078));
     font-weight: 800;
     line-height: 1.2;
     letter-spacing: -0.01em;
@@ -223,7 +223,7 @@ const link = computed(() =>
 
     .icon {
       margin: 0;
-      font-size: 40px;
+      font-size: 2.5rem;
     }
 
     .name-below {
@@ -232,7 +232,7 @@ const link = computed(() =>
       right: 0;
       left: 0;
       display: block;
-      font-size: 14px;
+      font-size: 0.875rem;
       font-weight: 600;
       line-height: 1.3;
       text-align: center;

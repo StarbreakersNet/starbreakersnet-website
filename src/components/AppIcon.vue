@@ -18,7 +18,7 @@ const SQUARE =
     <svg class="level level-1" viewBox="0 0 24 24"><path :d="FRAME" /></svg>
     <svg class="level level-2" viewBox="0 0 24 24"><path :d="SQUARE" /></svg>
     <svg class="level level-3" viewBox="0 0 24 24">
-      <text text-anchor="middle" x="12" y="16.1">{{ app.initial }}</text>
+      <text font-size="11.5" text-anchor="middle" x="12" y="16.1">{{ app.initial }}</text>
     </svg>
   </span>
 </template>
@@ -51,7 +51,6 @@ const SQUARE =
 
   .level-3 {
     fill: var(--app-color);
-    font-size: 11.5px;
     font-weight: 800;
   }
 }

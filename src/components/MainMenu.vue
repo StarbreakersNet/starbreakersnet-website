@@ -129,7 +129,7 @@ defineExpose({ isScrolled });
     top: 28px;
     left: var(--page-margin);
     z-index: 40;
-    font-size: 34px;
+    font-size: 2.125rem;
     font-weight: 700;
     line-height: 48px;
     letter-spacing: -0.025em;
@@ -222,7 +222,7 @@ defineExpose({ isScrolled });
   @media (max-width: variables.$sn-phone) {
     .title {
       top: 16px;
-      font-size: 30px;
+      font-size: 1.875rem;
     }
 
     .tray {

@@ -89,7 +89,7 @@ const emit = defineEmits<{
   width: 24px;
   height: 24px;
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .configure {
