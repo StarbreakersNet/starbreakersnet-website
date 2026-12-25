@@ -25,11 +25,11 @@ const { title } = defineProps<{
   gap: 32px 72px;
   margin-top: 56px;
   padding-top: 40px;
-  border-top: 1px solid var(--color-separator);
+  border-top: 1px solid var(--divider-color);
 
   .title {
     margin-bottom: 18px;
-    font-size: 34px;
+    font-size: 2.125rem;
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.025em;

@@ -8,6 +8,7 @@ import MaintenanceView from "@/views/MaintenanceView.vue";
 import { useMessage, useNotification } from "naive-ui";
 import { registerMessageApi } from "@/composables/useAppMessage";
 import { registerNotificationApi } from "@/composables/useAppNotification";
+import { useThemeCssVars } from "@/composables/useThemeCssVars";
 import { useAuthStore } from "@/stores/auth";
 import { useUserStore } from "@/stores/user";
 
@@ -17,6 +18,7 @@ const { maintenanceMode = false } = defineProps<{
 
 registerMessageApi(useMessage());
 registerNotificationApi(useNotification());
+useThemeCssVars();
 
 const route = useRoute();
 const router = useRouter();

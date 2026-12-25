@@ -35,7 +35,7 @@ const app = computed(() => catalog.findApp(appId));
   place-items: center;
   min-height: 320px;
   overflow: clip;
-  border-radius: var(--radius-card);
+  border-radius: var(--border-radius-large);
   background: var(--app-color);
 
   .ring {

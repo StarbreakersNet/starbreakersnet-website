@@ -5,7 +5,7 @@ const { title } = defineProps<{
 </script>
 
 <template>
-  <section :aria-label="title" class="charter-chapter">
+  <section class="charter-chapter">
     <h2 class="title">{{ title }}</h2>
     <slot />
   </section>
@@ -19,7 +19,7 @@ const { title } = defineProps<{
   scroll-margin-top: 0;
 
   .title {
-    font-size: clamp(44px, 6vw, 88px);
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.035em;

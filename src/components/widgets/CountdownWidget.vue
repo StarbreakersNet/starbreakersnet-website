@@ -149,7 +149,7 @@ onBeforeUnmount(() => clearInterval(timer));
   align-items: center;
   padding: 5cqh 0;
   border-radius: 20px;
-  background: var(--glass-control);
+  background: var(--button-color-2);
 
   .value {
     font-size: 20cqh;
@@ -173,7 +173,7 @@ onBeforeUnmount(() => clearInterval(timer));
   font-weight: 600;
 
   .done-icon {
-    color: var(--glass-accent);
+    color: var(--primary-color);
   }
 }
 
@@ -182,6 +182,6 @@ onBeforeUnmount(() => clearInterval(timer));
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 8cqh;
-  color: var(--glass-text-soft);
+  color: var(--text-color-3);
 }
 </style>

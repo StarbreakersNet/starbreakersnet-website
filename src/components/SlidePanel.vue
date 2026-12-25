@@ -1,12 +1,16 @@
 <script lang="ts" setup>
+import HThemeProvider from "@/components/c/hThemeProvider.vue";
+import type { ThemeColors } from "@/assets/themes/naive.common";
 import type { SlideLayout } from "@/types/SlideLayout";
 
-// Une diapo de l'accueil : son image, ses dégradés et son texte. Elle attend --slide-color, et se place
-// au-dessus du menu grâce à --slide-bottom, que donne HomeView.
+// Une diapo de l'accueil : son image, ses dégradés et son texte. Elle se place au-dessus du menu
+// grâce à --slide-bottom, que donne HomeView.
 const { heading = "h2", narrow = false } = defineProps<{
   title: string;
   description: string;
   layout: SlideLayout;
+  /** Aplat de la diapo (`bodyColor`) et couleurs de son bouton principal */
+  colors: Partial<ThemeColors>;
   heading?: "h1" | "h2";
   /** Resserre le texte pour laisser la place au sujet */
   narrow?: boolean;
@@ -19,7 +23,12 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <section :class="[layout, { narrow }]" class="slide-panel on-slide">
+  <h-theme-provider
+    :class="[layout, { narrow }]"
+    :colors
+    class="slide-panel"
+    tag="section"
+    theme="dark">
     <slot name="background" />
     <div class="side-shade" />
     <slot name="subject" />
@@ -33,7 +42,7 @@ const emit = defineEmits<{
         <slot name="actions" />
       </div>
     </div>
-  </section>
+  </h-theme-provider>
 </template>
 
 <style lang="scss" scoped>
@@ -47,7 +56,7 @@ const emit = defineEmits<{
   @each $opacity, $position in $steps {
     $stops: list.append(
       $stops,
-      color-mix(in srgb, var(--slide-color) $opacity * 1%, transparent) $position * 1%,
+      color-mix(in srgb, var(--body-color) $opacity * 1%, transparent) $position * 1%,
       $separator: comma
     );
   }
@@ -66,7 +75,7 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: var(--slide-color);
+  background: var(--body-color);
 
   .side-shade,
   .bottom-shade {
@@ -86,7 +95,7 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
     display: flex;
     flex-direction: column;
     gap: 16px;
-    transition: bottom 0.6s var(--ease-settle);
+    transition: bottom 0.6s var(--cubic-bezier-ease-out);
   }
 
   .words {
@@ -107,7 +116,7 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
   .description {
     max-width: 30em;
     margin: 0;
-    font-size: 19px;
+    font-size: 1.1875rem;
     line-height: 1.45;
     text-wrap: pretty;
   }
@@ -176,7 +185,7 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
 
     .description {
       max-width: 44em;
-      font-size: 18px;
+      font-size: 1.125rem;
     }
 
     .actions {
@@ -243,7 +252,7 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
       }
 
       .description {
-        font-size: 17px;
+        font-size: 1.0625rem;
       }
 
       .actions {

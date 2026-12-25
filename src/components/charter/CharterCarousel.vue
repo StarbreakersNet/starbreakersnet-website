@@ -64,7 +64,7 @@ const LAYOUTS: LayoutExample[] = [
       </template>
       <ul class="layouts">
         <li v-for="example in LAYOUTS" :key="example.id">
-          <div :class="example.layout" aria-hidden="true" class="screen">
+          <div :class="example.layout" class="screen">
             <span class="picture" />
             <img
               v-if="example.hasSubject"
@@ -90,9 +90,9 @@ const LAYOUTS: LayoutExample[] = [
 <style lang="scss" scoped>
 .charter-carousel {
   .soft {
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.45;
-    color: var(--color-text-soft);
+    color: var(--text-color-3);
   }
 
   .layouts {
@@ -139,7 +139,7 @@ const LAYOUTS: LayoutExample[] = [
   }
 
   .heading {
-    font-size: 28px;
+    font-size: 1.75rem;
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.02em;

@@ -72,7 +72,7 @@ watch(
   .welcome {
     position: relative;
     overflow: hidden;
-    background: var(--sb-primary-deep);
+    background: var(--brand-deep-color);
     color: #fff;
   }
 
@@ -105,7 +105,7 @@ watch(
     place-items: center;
     font-weight: 800;
     letter-spacing: -0.03em;
-    animation: subject-in 0.6s var(--ease-ring) 0.1s backwards;
+    animation: subject-in 0.6s variables.$sn-ring-timing 0.1s backwards;
   }
 
   .message {
@@ -118,12 +118,12 @@ watch(
 
     > * {
       margin: 0;
-      animation: step-in 0.7s var(--ease-glide) backwards;
+      animation: step-in 0.7s var(--cubic-bezier-ease-in-out) backwards;
     }
   }
 
   .greeting {
-    font-size: clamp(28px, 3.3vw, 50px);
+    font-size: clamp(1.75rem, 3.3vw, 3.125rem);
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -0.025em;
@@ -134,7 +134,7 @@ watch(
   .subtitle {
     max-width: 26em;
     margin: 10px auto 0;
-    font-size: 18px;
+    font-size: 1.125rem;
     line-height: 1.45;
     text-wrap: balance;
     animation-delay: 0.08s;
@@ -150,11 +150,11 @@ watch(
   }
 
   .form-column {
-    font-size: 16px;
+    font-size: 1rem;
 
     > :deep(*),
     > :deep(.n-form > *) {
-      animation: step-in 0.55s var(--ease-glide) backwards;
+      animation: step-in 0.55s var(--cubic-bezier-ease-in-out) backwards;
     }
 
     > :deep(.n-form > :nth-child(2)) {
@@ -188,7 +188,7 @@ watch(
 
   .heading {
     margin: 0 0 26px;
-    font-size: 44px;
+    font-size: 2.75rem;
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -0.025em;
@@ -200,7 +200,7 @@ watch(
   @media (max-width: variables.$sn-tablet) {
     display: block;
     overflow-y: auto;
-    background: var(--glass-dense);
+    background: color-mix(in srgb, var(--modal-color) 60%, var(--body-color));
 
     .welcome {
       height: calc(268px + var(--header-space, 0px));
@@ -222,7 +222,7 @@ watch(
     }
 
     .greeting {
-      font-size: 27px;
+      font-size: 1.6875rem;
     }
 
     .subtitle {
@@ -237,7 +237,7 @@ watch(
 
     .heading {
       margin-bottom: 20px;
-      font-size: 32px;
+      font-size: 2rem;
     }
   }
 

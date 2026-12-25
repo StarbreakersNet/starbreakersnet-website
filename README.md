@@ -84,7 +84,7 @@ Aucun service tiers : tout tourne sur nos serveurs.
     | `SMTP_HOST` / `SMTP_PORT` | `mailpit` / `1025` |
     | `SMTP_USER` / `SMTP_PASS` | vides |
     | `SMTP_ADMIN_EMAIL` | `noreply@starbreakers.localhost` |
-    | `SMTP_SENDER_NAME` | `Starbreakers` |
+    | `SMTP_SENDER_NAME` | `StarbreakersNet` |
     | `STUDIO_DEFAULT_ORGANIZATION` / `STUDIO_DEFAULT_PROJECT` | `StarbreakersNet` / `starbreakersnet-website` |
 
 3. Démarrer la stack (depuis `supabase/docker`, ou avec la run configuration IntelliJ **dev**) :

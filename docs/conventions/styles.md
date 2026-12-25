@@ -10,10 +10,11 @@ Dans l'ordre de préférence :
 
 Et :
 
-- Valeurs du design (marge de page, rayons, courbes d'animation) : les variables CSS de `assets/base.scss`, comme `var(--radius-card)`. Largeurs d'écran : celles de `assets/variables.scss`, avec `@use "@/assets/variables";` puis `variables.$sn-phone`. Une valeur qui revient devient une variable.
-- Couleurs : les variables CSS de `assets/colors.scss`, choisies par leur rôle (`var(--color-action)`, `var(--color-text-soft)`) et non par leur valeur. Elles changent seules avec le thème. Les thèmes de Naive UI (`assets/themes/`) reprennent les mêmes valeurs en dur, parce que Naive en calcule des teintes : une couleur modifiée d'un côté l'est aussi de l'autre. La page `/charte` montre ces couleurs, ces boutons et ces champs tels que le site les utilise : elle suit le code, mais ses textes se relisent quand une règle change.
+- Valeurs hors du thème (largeurs d'écran, reflet du verre, courbe de l'anneau) : les variables de `assets/variables.scss`, avec `@use "@/assets/variables";` puis `variables.$sn-phone`. Une valeur qui revient devient une variable.
+- Couleurs, rayons, marge de page, tailles de texte : le thème de Naive UI (`assets/themes/`) est la seule source. Dans un style, on lit ses variables, sous les mêmes noms que son composant `n-el` : `primaryColor` devient `var(--primary-color)`, `cardColor` devient `var(--card-color)`. Dans un script, `useThemeVars()`. Elles changent seules avec le thème. L'apparence d'un composant Naive UI se règle dans `createThemeOverrides` (`naive.common.ts`), pas en CSS. La page `/charte` montre ces couleurs, ces boutons et ces champs tels que le site les utilise : elle suit le code, mais ses textes se relisent quand une règle change.
+- Pas de variable CSS globale à côté du thème. Si Naive UI n'a vraiment pas d'équivalent, comme pour les couleurs de la marque, on ajoute une clé au thème, déclarée dans `types/Theme.ts`. Une variable CSS reste possible à l'intérieur d'un composant, pour une valeur calculée ou réglée par son parent.
 - Verre : `class="glass glass--thin|medium|thick|dense"` (`assets/glass.scss`). Plus il y a de texte à lire dessus, plus il est couvrant.
-- `scoped` toujours. Les classes partagées par plusieurs composants (`.glass--thick`, `.on-slide`) vivent dans `assets/`.
+- `scoped` toujours. Les classes partagées par plusieurs composants (`.glass--thick`, `.capsule`) vivent dans `assets/`.
 - Un `<style>` non scoped dans un composant ne sert qu'à cibler du contenu téléporté hors du composant (menu déroulant, modale), avec un commentaire qui le dit.
 - `:deep()` sert dans les wrappers à ajuster l'intérieur d'un composant Naive UI. Ailleurs, c'est le signe qu'il manque une prop ou une variante au wrapper.
 - Classes en kebab-case, imbriquées sous une classe racine au nom du composant (`.member-card .name`).

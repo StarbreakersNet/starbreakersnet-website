@@ -21,10 +21,10 @@ const { title } = defineProps<{
   grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
   gap: 18px 56px;
   padding: 36px 0 44px;
-  border-top: 1px solid var(--color-separator);
+  border-top: 1px solid var(--divider-color);
 
   .title {
-    font-size: 26px;
+    font-size: 1.625rem;
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.02em;

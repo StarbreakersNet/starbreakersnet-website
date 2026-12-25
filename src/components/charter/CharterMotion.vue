@@ -6,19 +6,16 @@ import CharterTopic from "@/components/charter/CharterTopic.vue";
 const EASINGS = [
   {
     name: "Glisse",
-    variable: "--ease-glide",
     description: "Diapos, connexion : part et arrive en douceur",
     points: [0.4, 0, 0.2, 1],
   },
   {
     name: "Pose",
-    variable: "--ease-settle",
     description: "Tuiles, tiroir, panneaux : réagit tout de suite",
     points: [0.25, 0.8, 0.25, 1],
   },
   {
     name: "Anneau",
-    variable: "--ease-ring",
     description: "Un grand élan, puis il se cale",
     points: [0.2, 0.8, 0.2, 1],
   },
@@ -80,12 +77,14 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
       </template>
       <div class="easings">
         <div v-for="easing in EASINGS" :key="easing.name" class="easing">
-          <svg aria-hidden="true" class="graph" viewBox="-6 -10 132 140">
+          <svg class="graph" viewBox="-6 -10 132 140">
             <path class="axes" d="M0 120H120M0 120V0" />
             <path :d="getCurve(easing.points)" class="curve" />
           </svg>
           <span class="track">
-            <span :style="{ animationTimingFunction: `var(${easing.variable})` }" class="runner" />
+            <span
+              :style="{ animationTimingFunction: `cubic-bezier(${easing.points.join()})` }"
+              class="runner" />
           </span>
           <strong>{{ easing.name }}</strong>
           <p class="soft">{{ easing.description }}</p>
@@ -107,13 +106,13 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
 <style lang="scss" scoped>
 .charter-motion {
   .soft {
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.45;
-    color: var(--color-text-soft);
+    color: var(--text-color-3);
   }
 
   code {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 
   .easings {
@@ -125,7 +124,7 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
   .easing {
     padding: 24px 26px;
     border-radius: 28px;
-    background: var(--color-surface);
+    background: var(--card-color);
   }
 
   .graph {
@@ -140,7 +139,7 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
   }
 
   .curve {
-    stroke: var(--color-action);
+    stroke: var(--primary-color);
     stroke-width: 5;
     stroke-linecap: round;
   }
@@ -150,7 +149,7 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
     height: 14px;
     margin: 16px 0;
     border-radius: 7px;
-    background: var(--color-control);
+    background: var(--button-color-2);
     container-type: inline-size;
   }
 
@@ -159,7 +158,7 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
     width: 14px;
     height: 14px;
     border-radius: 7px;
-    background: var(--color-action);
+    background: var(--primary-color);
     animation: charter-run 1.6s infinite alternate;
   }
 

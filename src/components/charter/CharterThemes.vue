@@ -35,7 +35,7 @@ const THEMES = [
             <strong class="heading">Informations</strong>
             <div class="group">
               <h-form-item :show-feedback="false" label="Nom d'utilisateur" label-placement="top">
-                <h-input :aria-label="`Nom d'utilisateur, ${theme.name}`" default-value="Camille" />
+                <h-input default-value="Camille" />
               </h-form-item>
             </div>
             <p class="soft">Visible par les autres membres.</p>
@@ -71,9 +71,9 @@ const THEMES = [
 
 .charter-themes {
   .soft {
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.45;
-    color: var(--color-text-soft);
+    color: var(--text-color-3);
   }
 
   .themes {
@@ -86,7 +86,8 @@ const THEMES = [
     display: grid;
     grid-template-columns: 36% minmax(0, 1fr);
     min-height: 420px;
-    border-radius: var(--radius-card);
+    border-radius: var(--border-radius-large);
+    background: var(--body-color);
     overflow: hidden;
 
     @media (max-width: variables.$sn-phone) {
@@ -100,7 +101,7 @@ const THEMES = [
     place-items: center;
     align-content: center;
     gap: 12px;
-    background: var(--sb-primary-deep);
+    background: var(--brand-deep-color);
     color: #fff;
   }
 
@@ -117,14 +118,14 @@ const THEMES = [
   }
 
   .heading {
-    font-size: 26px;
+    font-size: 1.625rem;
     letter-spacing: -0.02em;
   }
 
   .group {
     padding: 18px 20px 22px;
     border-radius: 24px;
-    background: var(--color-surface);
+    background: var(--card-color);
   }
 
   .rules {

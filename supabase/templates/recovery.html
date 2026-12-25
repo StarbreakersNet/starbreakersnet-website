@@ -10,7 +10,7 @@
 </head>
 <body style="margin:0;padding:0;background-color:#f8ece8;">
   <div style="display:none;max-height:0;overflow:hidden;">
-    {{ if $en }}Choose a new password for your Starbreakers account.{{ else }}Choisissez un nouveau mot de passe pour votre compte Starbreakers.{{ end }}
+    {{ if $en }}Choose a new password for your StarbreakersNet account.{{ else }}Choisissez un nouveau mot de passe pour votre compte StarbreakersNet.{{ end }}
   </div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f8ece8;">
     <tr>
@@ -18,17 +18,17 @@
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background-color:#ffffff;border-radius:28px;">
           <tr>
             <td align="center" bgcolor="#4c0404" style="padding:32px;background-color:#4c0404;border-radius:28px 28px 0 0;">
-              <img src="{{ .SiteURL }}/icon-192.png" width="72" height="72" alt="Starbreakers" style="display:block;border:0;">
+              <img src="{{ .SiteURL }}/icon-192.png" width="72" height="72" alt="StarbreakersNet" style="display:block;border:0;">
             </td>
           </tr>
           <tr>
             <td style="padding:32px 32px 0;font-family:Figtree,Arial,Helvetica,sans-serif;color:#2a0a0b;font-size:16px;line-height:24px;">
               {{ if $en }}
               <h1 style="margin:0 0 16px;font-size:26px;line-height:32px;letter-spacing:-0.5px;">Reset your password</h1>
-              <p style="margin:0 0 16px;">We received a request to reset the password of the Starbreakers account linked to {{ .Email }}. Click the button below to choose a new one.</p>
+              <p style="margin:0 0 16px;">We received a request to reset the password of the StarbreakersNet account linked to {{ .Email }}. Click the button below to choose a new one.</p>
               {{ else }}
               <h1 style="margin:0 0 16px;font-size:26px;line-height:32px;letter-spacing:-0.5px;">Réinitialisez votre mot de passe</h1>
-              <p style="margin:0 0 16px;">Nous avons reçu une demande de réinitialisation du mot de passe du compte Starbreakers associé à {{ .Email }}. Cliquez sur le bouton ci-dessous pour en choisir un nouveau.</p>
+              <p style="margin:0 0 16px;">Nous avons reçu une demande de réinitialisation du mot de passe du compte StarbreakersNet associé à {{ .Email }}. Cliquez sur le bouton ci-dessous pour en choisir un nouveau.</p>
               {{ end }}
             </td>
           </tr>
@@ -55,7 +55,7 @@
         </table>
         <p style="margin:16px 0 0;font-family:Figtree,Arial,Helvetica,sans-serif;color:#6b4546;font-size:12px;line-height:18px;">
           {{ if $en }}Automated email, please do not reply.{{ else }}Email automatique, merci de ne pas y répondre.{{ end }}
-          · <a href="{{ .SiteURL }}" style="color:#6b4546;">Starbreakers</a>
+          · <a href="{{ .SiteURL }}" style="color:#6b4546;">StarbreakersNet</a>
         </p>
       </td>
     </tr>

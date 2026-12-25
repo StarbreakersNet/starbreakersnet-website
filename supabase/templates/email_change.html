@@ -10,7 +10,7 @@
 </head>
 <body style="margin:0;padding:0;background-color:#f8ece8;">
   <div style="display:none;max-height:0;overflow:hidden;">
-    {{ if $en }}Confirm the change of email address of your Starbreakers account.{{ else }}Confirmez le changement d'adresse email de votre compte Starbreakers.{{ end }}
+    {{ if $en }}Confirm the change of email address of your StarbreakersNet account.{{ else }}Confirmez le changement d'adresse email de votre compte StarbreakersNet.{{ end }}
   </div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f8ece8;">
     <tr>
@@ -18,18 +18,18 @@
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background-color:#ffffff;border-radius:28px;">
           <tr>
             <td align="center" bgcolor="#4c0404" style="padding:32px;background-color:#4c0404;border-radius:28px 28px 0 0;">
-              <img src="{{ .SiteURL }}/icon-192.png" width="72" height="72" alt="Starbreakers" style="display:block;border:0;">
+              <img src="{{ .SiteURL }}/icon-192.png" width="72" height="72" alt="StarbreakersNet" style="display:block;border:0;">
             </td>
           </tr>
           <tr>
             <td style="padding:32px 32px 0;font-family:Figtree,Arial,Helvetica,sans-serif;color:#2a0a0b;font-size:16px;line-height:24px;">
               {{ if $en }}
               <h1 style="margin:0 0 16px;font-size:26px;line-height:32px;letter-spacing:-0.5px;">Confirm your new email address</h1>
-              <p style="margin:0 0 16px;">A request was made to change the email address of your Starbreakers account from <strong>{{ .Email }}</strong> to <strong>{{ .NewEmail }}</strong>.</p>
+              <p style="margin:0 0 16px;">A request was made to change the email address of your StarbreakersNet account from <strong>{{ .Email }}</strong> to <strong>{{ .NewEmail }}</strong>.</p>
               <p style="margin:0 0 16px;">A link is sent to both addresses: the change only takes effect once both have been confirmed.</p>
               {{ else }}
               <h1 style="margin:0 0 16px;font-size:26px;line-height:32px;letter-spacing:-0.5px;">Confirmez votre nouvelle adresse email</h1>
-              <p style="margin:0 0 16px;">Une demande de changement d'adresse email a été faite pour votre compte Starbreakers, de <strong>{{ .Email }}</strong> vers <strong>{{ .NewEmail }}</strong>.</p>
+              <p style="margin:0 0 16px;">Une demande de changement d'adresse email a été faite pour votre compte StarbreakersNet, de <strong>{{ .Email }}</strong> vers <strong>{{ .NewEmail }}</strong>.</p>
               <p style="margin:0 0 16px;">Un lien est envoyé aux deux adresses : le changement ne prend effet qu'une fois les deux confirmées.</p>
               {{ end }}
             </td>
@@ -57,7 +57,7 @@
         </table>
         <p style="margin:16px 0 0;font-family:Figtree,Arial,Helvetica,sans-serif;color:#6b4546;font-size:12px;line-height:18px;">
           {{ if $en }}Automated email, please do not reply.{{ else }}Email automatique, merci de ne pas y répondre.{{ end }}
-          · <a href="{{ .SiteURL }}" style="color:#6b4546;">Starbreakers</a>
+          · <a href="{{ .SiteURL }}" style="color:#6b4546;">StarbreakersNet</a>
         </p>
       </td>
     </tr>

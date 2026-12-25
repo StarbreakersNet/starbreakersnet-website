@@ -6,11 +6,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>{{ if $en }}You're invited to Starbreakers{{ else }}Invitation à rejoindre Starbreakers{{ end }}</title>
+  <title>{{ if $en }}You're invited to StarbreakersNet{{ else }}Invitation à rejoindre StarbreakersNet{{ end }}</title>
 </head>
 <body style="margin:0;padding:0;background-color:#f8ece8;">
   <div style="display:none;max-height:0;overflow:hidden;">
-    {{ if $en }}Accept the invitation to create your Starbreakers account.{{ else }}Acceptez l'invitation pour créer votre compte Starbreakers.{{ end }}
+    {{ if $en }}Accept the invitation to create your StarbreakersNet account.{{ else }}Acceptez l'invitation pour créer votre compte StarbreakersNet.{{ end }}
   </div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f8ece8;">
     <tr>
@@ -18,16 +18,16 @@
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background-color:#ffffff;border-radius:28px;">
           <tr>
             <td align="center" bgcolor="#4c0404" style="padding:32px;background-color:#4c0404;border-radius:28px 28px 0 0;">
-              <img src="{{ .SiteURL }}/icon-192.png" width="72" height="72" alt="Starbreakers" style="display:block;border:0;">
+              <img src="{{ .SiteURL }}/icon-192.png" width="72" height="72" alt="StarbreakersNet" style="display:block;border:0;">
             </td>
           </tr>
           <tr>
             <td style="padding:32px 32px 0;font-family:Figtree,Arial,Helvetica,sans-serif;color:#2a0a0b;font-size:16px;line-height:24px;">
               {{ if $en }}
-              <h1 style="margin:0 0 16px;font-size:26px;line-height:32px;letter-spacing:-0.5px;">You're invited to Starbreakers</h1>
+              <h1 style="margin:0 0 16px;font-size:26px;line-height:32px;letter-spacing:-0.5px;">You're invited to StarbreakersNet</h1>
               <p style="margin:0 0 16px;">An account has been prepared for {{ .Email }}. Accept the invitation to activate it.</p>
               {{ else }}
-              <h1 style="margin:0 0 16px;font-size:26px;line-height:32px;letter-spacing:-0.5px;">Vous êtes invité sur Starbreakers</h1>
+              <h1 style="margin:0 0 16px;font-size:26px;line-height:32px;letter-spacing:-0.5px;">Vous êtes invité sur StarbreakersNet</h1>
               <p style="margin:0 0 16px;">Un compte a été préparé pour {{ .Email }}. Acceptez l'invitation pour l'activer.</p>
               {{ end }}
             </td>
@@ -55,7 +55,7 @@
         </table>
         <p style="margin:16px 0 0;font-family:Figtree,Arial,Helvetica,sans-serif;color:#6b4546;font-size:12px;line-height:18px;">
           {{ if $en }}Automated email, please do not reply.{{ else }}Email automatique, merci de ne pas y répondre.{{ end }}
-          · <a href="{{ .SiteURL }}" style="color:#6b4546;">Starbreakers</a>
+          · <a href="{{ .SiteURL }}" style="color:#6b4546;">StarbreakersNet</a>
         </p>
       </td>
     </tr>

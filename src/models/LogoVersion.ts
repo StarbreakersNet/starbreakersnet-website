@@ -11,7 +11,7 @@ export const LOGO_VERSIONS: LogoVersion[] = [
     title: "Jaune",
     description: "Sur le bordeaux : la version par défaut",
     file: "/logo/logo-jaune.svg",
-    background: "var(--sb-primary)",
+    background: "var(--brand-primary-color)",
   },
   {
     title: "Bordeaux",
@@ -35,19 +35,19 @@ export const LOGO_VERSIONS: LogoVersion[] = [
     title: "Icône",
     description: "Icône d'app, coins arrondis",
     file: "/logo/logo-arrondi.svg",
-    background: "var(--sb-primary-deep)",
+    background: "var(--brand-deep-color)",
   },
   {
     title: "Étoile seule",
     description: "En dessous de 48 px",
     file: "/logo/etoile-jaune.svg",
-    background: "var(--sb-primary)",
+    background: "var(--brand-primary-color)",
   },
   {
     title: "Anneau jaune",
     description: "Sur les écrans Starbreakers",
     file: "/logo/anneau-jaune.svg",
-    background: "var(--sb-primary)",
+    background: "var(--brand-primary-color)",
   },
   {
     title: "Anneau blanc",

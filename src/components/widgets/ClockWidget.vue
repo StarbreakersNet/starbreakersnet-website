@@ -107,7 +107,7 @@ onBeforeUnmount(() => clearTimeout(timer));
         x2="50"
         y1="4.5"
         :y2="angle % 90 === 0 ? 10 : 8" />
-      <text v-if="size === 'small'" class="city" x="50" y="73" text-anchor="middle">
+      <text v-if="size === 'small'" class="city" font-size="9" x="50" y="73" text-anchor="middle">
         {{ label.slice(0, 3).toUpperCase() }}
       </text>
       <g :transform="`rotate(${angles.hour} 50 50)`">
@@ -171,7 +171,6 @@ onBeforeUnmount(() => clearTimeout(timer));
 
   .city {
     fill: currentcolor;
-    font-size: 9px;
     font-weight: 700;
   }
 
@@ -185,13 +184,13 @@ onBeforeUnmount(() => clearTimeout(timer));
     }
 
     &.second {
-      stroke: var(--glass-accent);
+      stroke: var(--primary-color);
       stroke-width: 1.2;
     }
   }
 
   .pin {
-    fill: var(--sb-accent);
+    fill: var(--brand-accent-color);
   }
 }
 
@@ -202,7 +201,7 @@ onBeforeUnmount(() => clearTimeout(timer));
   line-height: 1.3;
 
   .label {
-    font-size: clamp(15px, 8.5cqh, 18px);
+    font-size: clamp(0.9375rem, 8.5cqh, 1.125rem);
     font-weight: 700;
     letter-spacing: -0.01em;
   }
@@ -218,8 +217,8 @@ onBeforeUnmount(() => clearTimeout(timer));
 
   .date,
   .offset {
-    font-size: clamp(13px, 7.4cqh, 16px);
-    color: var(--glass-text-soft);
+    font-size: clamp(0.8125rem, 7.4cqh, 1rem);
+    color: var(--text-color-3);
   }
 
   .date::first-letter {

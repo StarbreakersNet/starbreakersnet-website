@@ -101,7 +101,7 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
         </p>
       </template>
       <div class="construction">
-        <svg aria-hidden="true" class="grid" viewBox="-512 -512 1024 1024">
+        <svg class="grid" viewBox="-512 -512 1024 1024">
           <rect class="ground" height="1024" rx="60" width="1024" x="-512" y="-512" />
           <image height="824" href="/logo/logo-jaune.svg" width="824" x="-412" y="-412" />
           <g class="guides">
@@ -169,7 +169,7 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
           :key="use.id"
           :class="['forbidden', use.id]"
           :title="use.title"
-          background="var(--sb-primary)">
+          background="var(--brand-primary-color)">
           <img alt="" class="version" src="/logo/logo-jaune.svg" />
           <img v-if="use.id === 'closed'" alt="" class="ring" src="/logo/anneau-jaune.svg" />
         </charter-figure>
@@ -202,19 +202,19 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
           </app-ring>
         </charter-figure>
         <charter-figure
-          background="var(--sb-primary)"
+          background="var(--brand-primary-color)"
           description="Connexion et compte"
           title="Un membre">
           <app-ring class="example-ring"><icon-user-filled /></app-ring>
         </charter-figure>
         <charter-figure
-          background="var(--sb-primary)"
+          background="var(--brand-primary-color)"
           description="Page introuvable"
           title="Un message">
           <app-ring class="example-ring"><span class="code">404</span></app-ring>
         </charter-figure>
         <charter-figure
-          background="var(--sb-primary)"
+          background="var(--brand-primary-color)"
           description="Il tourne pendant un chargement"
           title="Une attente">
           <app-ring class="example-ring" loading />
@@ -245,6 +245,7 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
           Starbreakers prend une seule majuscule, au début. Le nom ne se dessine pas : il s'écrit en
           Figtree gras, comme un titre.
         </p>
+        <p>Le site, lui, s'appelle StarbreakersNet.</p>
         <p>
           <strong>Le site vouvoie,</strong>
           avec le sourire. On parle comme à quelqu'un qui passe à la maison.
@@ -253,7 +254,7 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
       <div class="rules">
         <div class="spelling">
           <strong class="word">Starbreakers</strong>
-          <span class="soft">Partout</span>
+          <span class="soft">La communauté et le logo</span>
         </div>
         <div class="spelling">
           <s class="word">StarBreakers</s>
@@ -281,9 +282,9 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
 .charter-logo {
   .soft {
     display: block;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.45;
-    color: var(--color-text-soft);
+    color: var(--text-color-3);
   }
 
   td.soft {
@@ -294,8 +295,8 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
     display: grid;
     place-items: center;
     padding: 56px 24px;
-    border-radius: var(--radius-card);
-    background: var(--sb-primary);
+    border-radius: var(--border-radius-large);
+    background: var(--brand-primary-color);
 
     .logo {
       width: min(440px, 80%);
@@ -313,7 +314,7 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
     width: 100%;
 
     .ground {
-      fill: var(--sb-primary);
+      fill: var(--brand-primary-color);
     }
 
     .guides {
@@ -326,7 +327,7 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
 
     .measures {
       fill: #fff;
-      font-size: 27px;
+      font-size: 1.6875rem;
       font-weight: 600;
     }
   }
@@ -350,7 +351,7 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
       place-items: center;
       height: 116px;
       border-radius: 28px;
-      background: var(--sb-primary);
+      background: var(--brand-primary-color);
     }
   }
 
@@ -378,7 +379,7 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
 
   .download {
     margin-top: 4px;
-    font-size: 16px;
+    font-size: 1rem;
   }
 
   .forbidden {
@@ -396,7 +397,7 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
           no-repeat,
         linear-gradient(-45deg, transparent 46%, #fff 46% 54%, transparent 54%) center / 16px 16px
           no-repeat,
-        var(--sb-danger);
+        var(--error-color);
     }
 
     &.stretched .version {
@@ -462,16 +463,16 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
   .spelling {
     padding: 24px 26px;
     border-radius: 28px;
-    background: var(--color-surface);
+    background: var(--card-color);
 
     .word {
-      font-size: 30px;
+      font-size: 1.875rem;
       font-weight: 700;
       letter-spacing: -0.03em;
     }
 
     s {
-      text-decoration: line-through 3px var(--color-danger);
+      text-decoration: line-through 3px var(--error-color);
     }
   }
 }

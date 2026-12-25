@@ -4,7 +4,7 @@ import { formatComputedColor } from "@/utils/colorFormat";
 
 // Une couleur et sa valeur, lue dans la page : la charte montre toujours ce que le site utilise
 const { color } = defineProps<{
-  /** Valeur CSS, "var(--color-action)" par exemple */
+  /** Valeur CSS, "var(--primary-color)" par exemple */
   color: string;
 }>();
 

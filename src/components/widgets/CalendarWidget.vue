@@ -20,7 +20,7 @@ const TABLE_THEME: TableProps["themeOverrides"] = {
   thColorModal: "transparent",
   tdColor: "transparent",
   tdColorModal: "transparent",
-  thTextColor: "var(--glass-text-soft)",
+  thTextColor: "var(--text-color-3)",
   tdTextColor: "inherit",
   thFontWeight: "600",
   thPaddingMedium: "0",
@@ -156,7 +156,7 @@ onBeforeUnmount(() => clearInterval(timer));
   .weekday {
     font-size: 8.5cqh;
     font-weight: 700;
-    color: var(--glass-accent);
+    color: var(--primary-color);
     text-transform: capitalize;
   }
 
@@ -171,7 +171,7 @@ onBeforeUnmount(() => clearInterval(timer));
   .month-year {
     margin-top: auto;
     font-size: 8cqh;
-    color: var(--glass-text-soft);
+    color: var(--text-color-3);
     text-transform: capitalize;
   }
 }
@@ -187,7 +187,7 @@ onBeforeUnmount(() => clearInterval(timer));
   margin-bottom: 3cqh;
   font-size: 8.5cqh;
   font-weight: 700;
-  color: var(--glass-accent);
+  color: var(--primary-color);
 
   &::first-letter {
     text-transform: uppercase;
@@ -214,14 +214,14 @@ onBeforeUnmount(() => clearInterval(timer));
   }
 
   .weekend {
-    color: var(--glass-text-soft);
+    color: var(--text-color-3);
   }
 
   .week {
     width: 1.6em;
     font-size: 0.8em;
     font-weight: 500;
-    color: var(--glass-text-soft);
+    color: var(--text-color-3);
   }
 
   .day {
@@ -234,8 +234,8 @@ onBeforeUnmount(() => clearInterval(timer));
 
   .today .day {
     font-weight: 800;
-    color: var(--sb-primary-deep);
-    background: var(--sb-accent);
+    color: var(--brand-deep-color);
+    background: var(--brand-accent-color);
   }
 }
 </style>
