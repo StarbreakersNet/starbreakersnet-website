@@ -28,7 +28,7 @@ watch(
 
 <template>
   <div :class="{ loading }" class="app-ring">
-    <svg :key="turns" :viewBox="RING_VIEW_BOX" aria-hidden="true" class="ring">
+    <svg :key="turns" :viewBox="RING_VIEW_BOX" class="ring">
       <g class="lines">
         <g :transform="`scale(${RING_SCALE})`">
           <path :d="RING_LINES" :transform="RING_LINES_OFFSET" />
