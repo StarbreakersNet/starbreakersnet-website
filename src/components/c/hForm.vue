@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { HFormInst } from "@/types/components/c/hForm";
 import _ from "lodash";
-import type { FormItemRule, FormRules, FormValidationError } from "naive-ui";
+import { NForm, type FormItemRule, type FormRules, type FormValidationError } from "naive-ui";
 import { onMounted, provide, ref, useTemplateRef, watch } from "vue";
 
 defineOptions({ inheritAttrs: false });

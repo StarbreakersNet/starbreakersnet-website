@@ -3,7 +3,14 @@ import { nextTick, onMounted, ref, watch } from "vue";
 import { getNaiveOverrideTheme, getNaiveTheme } from "@/utils/naiveTheme";
 import { vKonami } from "vue-konami";
 import AppLayout from "@/AppLayout.vue";
-import { dateFrFR, frFR } from "naive-ui";
+import {
+  dateFrFR,
+  frFR,
+  NConfigProvider,
+  NMessageProvider,
+  NModalProvider,
+  NNotificationProvider,
+} from "naive-ui";
 import { useUserStore } from "@/stores/user";
 import type { ThemeType } from "@/types/User";
 
