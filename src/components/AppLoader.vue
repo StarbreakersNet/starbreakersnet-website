@@ -22,12 +22,12 @@ import { LOGO_STAR, LOGO_STAR_VIEW_BOX } from "@/models/LogoShape";
   place-items: center;
 
   .ring {
-    --ring-color: var(--color-action);
+    --ring-color: var(--primary-color);
   }
 
   .star {
     width: 1.6em;
-    fill: var(--color-action);
+    fill: var(--primary-color);
   }
 }
 </style>

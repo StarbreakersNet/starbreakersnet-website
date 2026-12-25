@@ -7,6 +7,7 @@ import {
   dateFrFR,
   frFR,
   NConfigProvider,
+  NGlobalStyle,
   NMessageProvider,
   NModalProvider,
   NNotificationProvider,
@@ -40,7 +41,7 @@ watch(
   () => user.settings.theme,
   value => {
     setAppTheme(value);
-    // Utilisé par base.scss pour les couleurs hors composants Naive UI (fond de page…)
+    // Pour base.scss : barres de défilement et champs natifs du navigateur
     document.documentElement.dataset.theme = value;
   },
   { immediate: true }
@@ -59,6 +60,7 @@ onMounted(async () => {
     :theme="theme"
     :theme-overrides="themeOverride"
     inline-theme-disabled>
+    <n-global-style />
     <n-message-provider placement="bottom">
       <n-notification-provider container-class="h-notification" placement="bottom-right">
         <n-modal-provider>

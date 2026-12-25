@@ -199,13 +199,13 @@ function handleSelect(key: string) {
     }
 
     .tag {
-      color: var(--color-text-soft);
+      color: var(--text-color-3);
     }
   }
 
   .app-version {
     padding: 8px 16px;
-    color: var(--color-text-soft);
+    color: var(--text-color-3);
     font-size: 14px;
   }
 }

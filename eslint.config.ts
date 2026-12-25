@@ -114,7 +114,7 @@ const SCRIPT_SYNTAX = [
     message: `async / await à la place de .then() (${COMPONENTS_DOC})`,
   },
   {
-    selector: "MemberExpression[object.name='_'][property.name!=/^(debounce|isEqual|cloneDeep)$/]",
+    selector: "MemberExpression[object.name='_'][property.name!=/^(debounce|isEqual|cloneDeep|kebabCase)$/]",
     message: `Natif d'abord : find, some, structuredClone… plutôt que lodash (${ORGANISATION_DOC})`,
   },
   {
