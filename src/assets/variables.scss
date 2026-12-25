@@ -1,6 +1,3 @@
-// Colors
-$sn-default-dark: #333;
-
 // Largeurs d'écran
 $sn-phone: 760px;
 $sn-tablet: 980px;
@@ -11,12 +8,5 @@ $sn-main-padding-inverse: -1em;
 $sn-main-border-radius: 18px;
 $sn-apple-border-radius: 16px;
 
-// Shadows
-$sn-text-shadow: 0 0 10px $sn-default-dark;
-
 // Timing-functions
 $sn-default-timing: cubic-bezier(0.9, 0, 0.1, 1);
-
-// Other
-$sn-apple-blur: 30px;
-$sn-apple-border: 1px solid rgb(255 255 255 / 0.1);

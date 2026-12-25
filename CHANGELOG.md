@@ -16,6 +16,7 @@ What changes on the site from one version to the next, starting with the one aft
 - New Starbreakers logo, on the home page, in the browser tab and on the home screen of phones
 - New header and profile menu, and new pages for a missing address and for maintenance
 - The app menu on the home page now has large tiles that follow the mouse, and small icons on phones
+- The home carousel is redrawn: games now fill the whole screen, each with its own colour, and aiming at an app in the menu shows what it does. It can be paused, and moved with the arrow keys, a finger or its dots
 
 ## [4.1.0] - 2026-12-24
 
