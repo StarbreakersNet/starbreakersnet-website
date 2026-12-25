@@ -90,7 +90,7 @@ defineExpose({ isScrolled });
   <div :class="level" class="main-menu">
     <div class="shade" @click="level = 'menu'" />
     <h2 class="title">Applications</h2>
-    <nav ref="trayRef" aria-label="Applications" class="tray" @keydown="handleArrow($event)">
+    <nav ref="trayRef" class="tray" @keydown="handleArrow($event)">
       <div class="dock" @focusin="handleDockFocus()">
         <app-tile
           v-for="app in dockApps"
@@ -104,12 +104,7 @@ defineExpose({ isScrolled });
       </div>
       <div v-if="drawerApps.length" class="drawer" @focusin="handleDrawerFocus()">
         <app-tile v-for="app in drawerApps" :key="app.id" :app="app" />
-        <h-button
-          v-if="level !== 'drawer'"
-          aria-label="Voir toutes les applications"
-          class="open"
-          text
-          @click="level = 'drawer'" />
+        <h-button v-if="level !== 'drawer'" class="open" text @click="level = 'drawer'" />
       </div>
     </nav>
   </div>
@@ -123,7 +118,7 @@ defineExpose({ isScrolled });
     position: absolute;
     inset: 0;
     z-index: 20;
-    background: var(--color-mask);
+    background: color-mix(in srgb, var(--modal-color) 70%, transparent);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.6s;
@@ -134,7 +129,7 @@ defineExpose({ isScrolled });
     top: 28px;
     left: var(--page-margin);
     z-index: 40;
-    font-size: 34px;
+    font-size: 2.125rem;
     font-weight: 700;
     line-height: 48px;
     letter-spacing: -0.025em;
@@ -151,7 +146,7 @@ defineExpose({ isScrolled });
     padding-top: 30px;
     pointer-events: none;
     transform: translateY(calc(100dvh - var(--dock-height) - 74px));
-    transition: transform 0.7s var(--ease-settle);
+    transition: transform 0.7s var(--cubic-bezier-ease-out);
   }
 
   .dock,
@@ -175,9 +170,9 @@ defineExpose({ isScrolled });
       content: "";
       position: absolute;
       inset: 0;
-      border-radius: var(--radius-panel);
-      background: var(--glass-thin);
-      box-shadow: var(--glass-rim);
+      border-radius: 40px;
+      background: light-dark(rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.1));
+      box-shadow: variables.$sn-glass-rim;
       backdrop-filter: blur(6px) saturate(1.15);
       transition: opacity 0.4s;
     }
@@ -227,7 +222,7 @@ defineExpose({ isScrolled });
   @media (max-width: variables.$sn-phone) {
     .title {
       top: 16px;
-      font-size: 30px;
+      font-size: 1.875rem;
     }
 
     .tray {

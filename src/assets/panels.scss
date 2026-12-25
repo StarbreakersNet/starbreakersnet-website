@@ -1,14 +1,14 @@
 @use "variables";
 
 .n-modal-mask {
-  background-color: var(--color-mask);
+  background-color: color-mix(in srgb, var(--modal-color) 70%, transparent);
   backdrop-filter: blur(22px) saturate(1.15);
 }
 
 .n-modal:is(.n-dialog, .n-card) {
-  border-radius: var(--radius-panel);
+  border-radius: 40px;
   box-shadow:
-    var(--glass-rim),
+    variables.$sn-glass-rim,
     0 40px 90px -20px rgb(0 0 0 / 0.55);
   backdrop-filter: blur(30px) saturate(1.4);
 
@@ -22,10 +22,10 @@
 
   @media (max-width: variables.$sn-phone) {
     padding: 28px 22px 24px;
-    font-size: 16px;
+    font-size: 1rem;
 
     .n-dialog__title {
-      font-size: 30px;
+      font-size: 1.875rem;
     }
   }
 }
@@ -39,7 +39,7 @@
 .n-popover:not(.n-tooltip),
 .n-dropdown-menu {
   box-shadow:
-    var(--glass-rim),
+    variables.$sn-glass-rim,
     0 24px 50px -18px rgb(0 0 0 / 0.55);
   backdrop-filter: blur(30px) saturate(1.5);
 }

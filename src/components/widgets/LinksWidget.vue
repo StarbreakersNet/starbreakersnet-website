@@ -85,7 +85,7 @@ const { overflowing } = useFitContent(rootRef, [links], {
   padding: 16px 18px;
   overflow: hidden;
   align-content: safe center;
-  font-size: calc(var(--fit, 1) * 15px);
+  font-size: calc(var(--fit, 1) * 0.9375rem);
 
   &.clipped {
     mask-image: linear-gradient(to bottom, #000 80%, transparent);
@@ -112,7 +112,7 @@ const { overflowing } = useFitContent(rootRef, [links], {
   padding: 0 0.5rem;
   text-align: center;
   font-size: 0.9rem;
-  color: var(--glass-text-soft);
+  color: var(--text-color-3);
 }
 
 .link {
@@ -132,7 +132,7 @@ const { overflowing } = useFitContent(rootRef, [links], {
   }
 
   &:focus-visible {
-    outline: 2px solid var(--glass-text);
+    outline: 2px solid var(--text-color-1);
   }
 }
 
@@ -146,8 +146,8 @@ const { overflowing } = useFitContent(rootRef, [links], {
   box-shadow: inset 0 1.5px 1px -0.5px rgb(255 255 255 / 0.5);
   overflow: hidden;
   transition:
-    scale 0.35s var(--ease-glide),
-    box-shadow 0.35s var(--ease-glide);
+    scale 0.35s var(--cubic-bezier-ease-in-out),
+    box-shadow 0.35s var(--cubic-bezier-ease-in-out);
 
   .site-icon {
     width: 2.2em;

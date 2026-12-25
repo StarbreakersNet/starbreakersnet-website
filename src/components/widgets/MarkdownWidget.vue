@@ -54,7 +54,7 @@ watch(() => settings.content, showContent);
   overflow: hidden;
   line-height: 1.45;
   font-size: calc(var(--fit, 1) * 1.05rem);
-  color: var(--glass-text);
+  color: var(--text-color-1);
   overflow-wrap: anywhere;
 
   // Trop long même réduit : la fin s'estompe au lieu d'afficher un ascenseur

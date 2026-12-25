@@ -179,7 +179,7 @@ onBeforeUnmount(() => clearInterval(timer));
   }
 
   .range {
-    color: var(--glass-text-soft);
+    color: var(--text-color-3);
     font-weight: 500;
   }
 }
@@ -187,7 +187,7 @@ onBeforeUnmount(() => clearInterval(timer));
 .status {
   margin-top: auto;
   font-size: 8cqh;
-  color: var(--glass-text-soft);
+  color: var(--text-color-3);
 }
 
 .days {
@@ -196,7 +196,7 @@ onBeforeUnmount(() => clearInterval(timer));
   justify-content: space-between;
   min-width: 0;
   padding: 0 0 0 6cqh;
-  border-left: 1px solid var(--glass-separator);
+  border-left: 1px solid var(--divider-color);
   list-style: none;
 }
 
@@ -209,7 +209,7 @@ onBeforeUnmount(() => clearInterval(timer));
   font-weight: 600;
 
   .day-label {
-    color: var(--glass-text-soft);
+    color: var(--text-color-3);
     text-transform: capitalize;
   }
 
@@ -218,7 +218,7 @@ onBeforeUnmount(() => clearInterval(timer));
   }
 
   .day-min {
-    color: var(--glass-text-soft);
+    color: var(--text-color-3);
     font-weight: 500;
   }
 }
