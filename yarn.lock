@@ -694,6 +694,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource-variable/figtree@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource-variable/figtree@npm:5.3.1"
+  checksum: 10c0/1c7ed5fdba5a519aea2fed373e21ad04c19cf140dc325e07e58b1d9ddc5fdc9488779ddd954f79e4d132908a6808069b92fda2ac7acb8da3df7ec3f786d2cd54
+  languageName: node
+  linkType: hard
+
 "@humanfs/core@npm:^0.19.1":
   version: 0.19.1
   resolution: "@humanfs/core@npm:0.19.1"
@@ -5462,6 +5469,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "starbreakersnet-website@workspace:."
   dependencies:
+    "@fontsource-variable/figtree": "npm:^5.3.1"
     "@prettier/plugin-oxc": "npm:^0.0.4"
     "@supabase/supabase-js": "npm:^2.112.2"
     "@tabler/icons-vue": "npm:^3.62.0"
