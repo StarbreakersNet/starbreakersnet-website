@@ -68,7 +68,7 @@ const { loading = false } = defineProps<{
 
   .description {
     max-width: 30em;
-    font-size: 19px;
+    font-size: 1.1875rem;
     line-height: 1.45;
     text-wrap: pretty;
   }
@@ -101,7 +101,7 @@ const { loading = false } = defineProps<{
     }
 
     .description {
-      font-size: 17px;
+      font-size: 1.0625rem;
     }
   }
 }
