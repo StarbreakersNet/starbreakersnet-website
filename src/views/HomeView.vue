@@ -188,7 +188,7 @@ main {
       left: 100%;
       width: 100%;
       height: 3px;
-      background: variables.$sn-primary-red;
+      background: var(--brand-primary-color);
       transition: left animations.$default-animation;
       transition-delay: 0.1s;
     }

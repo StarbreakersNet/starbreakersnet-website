@@ -2,42 +2,15 @@
   justify-content: flex-end;
 
   > .n-notification {
-    --background-color: var(--n-icon-color);
-    --text-color: white;
+    min-width: min(35rem, calc(100vw - 2rem));
 
-    &:has(.notification-default) {
-      --n-icon-color: var(--n-color) !important;
-      --text-color: var(--n-text-color);
-    }
-    &:has(.notification-default),
-    &:has(.notification-info),
-    &:has(.notification-success),
-    &:has(.notification-warning),
-    &:has(.notification-error) {
-      background: var(--background-color);
-      color: white;
-      min-width: 35em;
+    // Naive UI n'a qu'un fond pour tous les types de notification
+    @each $type in info, success, warning, error {
+      &:has(.notification-#{$type}) {
+        --n-header-text-color: var(--#{$type}-color);
 
-      > .n-notification__avatar {
-        > * {
-          color: var(--text-color);
-        }
+        background: color-mix(in srgb, var(--#{$type}-color-suppl) 16%, var(--popover-color));
       }
-      > .n-notification__close {
-        color: var(--text-color);
-      }
-      > .n-notification-main {
-        > .n-notification-main__header {
-          color: var(--text-color);
-        }
-        > .n-notification-main__content {
-          color: var(--text-color);
-        }
-      }
-    }
-
-    &:has(.notification-error) {
-      min-width: 40em;
     }
   }
 }

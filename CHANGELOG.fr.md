@@ -7,6 +7,7 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 ### Changements
 
 - Toutes les icônes du site sont redessinées dans un même style
+- Nouvelles couleurs du site, bordeaux et jaune, dans le thème sombre comme dans le clair, et nouvelle police, Figtree
 
 ## [4.1.0] - 2026-12-24
 

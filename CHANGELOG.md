@@ -7,6 +7,7 @@ What changes on the site from one version to the next, starting with the one aft
 ### Changed
 
 - All icons on the site are redrawn in one consistent style
+- New site colours, burgundy and yellow, in the dark theme and in the light one, and a new typeface, Figtree
 
 ## [4.1.0] - 2026-12-24
 
