@@ -150,7 +150,7 @@ watch(
           </div>
         </div>
       </auth-panel>
-      <h-button aria-label="Fermer" circle class="close" @click="close()">
+      <h-button circle class="close" @click="close()">
         <template #icon>
           <icon-x />
         </template>
