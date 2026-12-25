@@ -45,9 +45,11 @@ watch(
 </template>
 
 <style lang="scss" scoped>
+@use "@/assets/variables";
+
 .app-ring {
   --ring-size: 196px;
-  --ring-color: var(--sb-accent);
+  --ring-color: var(--brand-accent-color);
 
   position: relative;
   flex: none;
@@ -68,12 +70,12 @@ watch(
   }
 
   .lines {
-    animation: ring-turn 1.3s var(--ease-ring);
+    animation: ring-turn 1.3s variables.$sn-ring-timing;
   }
 
   // Les étoiles tournent en sens inverse pour rester droites
   .star {
-    animation: ring-turn-back 1.3s var(--ease-ring);
+    animation: ring-turn-back 1.3s variables.$sn-ring-timing;
   }
 
   .subject {

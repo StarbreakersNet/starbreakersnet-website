@@ -1,6 +1,6 @@
 .n-button {
   &:focus-visible {
-    outline: 3px solid var(--color-focus);
+    outline: 3px solid var(--text-color-base);
     outline-offset: 3px;
   }
 
@@ -19,7 +19,7 @@
   text-underline-offset: 4px;
 
   &:focus-visible {
-    outline: 3px solid var(--color-focus);
+    outline: 3px solid var(--text-color-base);
     outline-offset: 3px;
   }
 }

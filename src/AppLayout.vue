@@ -9,6 +9,7 @@ import UserMenu from "@/components/UserMenu.vue";
 import { useMessage, useNotification } from "naive-ui";
 import { registerMessageApi } from "@/composables/useAppMessage";
 import { registerNotificationApi } from "@/composables/useAppNotification";
+import { useThemeCssVars } from "@/composables/useThemeCssVars";
 import { useAuthStore } from "@/stores/auth";
 import { useUserStore } from "@/stores/user";
 import HButton from "@/components/c/hButton.vue";
@@ -20,6 +21,7 @@ const { maintenanceMode = false } = defineProps<{
 
 registerMessageApi(useMessage());
 registerNotificationApi(useNotification());
+useThemeCssVars();
 
 const route = useRoute();
 const router = useRouter();
