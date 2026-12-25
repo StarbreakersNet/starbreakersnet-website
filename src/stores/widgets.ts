@@ -27,6 +27,9 @@ const STORAGE_KEY = "widgets";
 // fermée ou rechargée avant l'envoi, elle est envoyée au chargement suivant
 const UNSAVED_KEY = "widgets-unsaved";
 
+// Compte dont vient la copie locale, absent pour un visiteur
+const OWNER_KEY = "widgets-owner";
+
 // Délai avant d'enregistrer sur le compte : un déplacement ou une saisie n'envoie qu'une requête
 const REMOTE_SAVE_DELAY = 800;
 
@@ -53,6 +56,26 @@ function writeLocal(widgets: Widget[], wallpaper: Wallpaper, unsplashKey: string
     localStorage.setItem(STORAGE_KEY, JSON.stringify(toDocument(widgets, wallpaper, unsplashKey)));
   } catch {
     // Pas de persistance locale possible : les widgets restent valables pour la session
+  }
+}
+
+function readOwner() {
+  try {
+    return localStorage.getItem(OWNER_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function writeOwner(ownerId: string | null) {
+  try {
+    if (ownerId) {
+      localStorage.setItem(OWNER_KEY, ownerId);
+    } else {
+      localStorage.removeItem(OWNER_KEY);
+    }
+  } catch {
+    // Pas de persistance locale possible : il n'y a pas non plus de copie locale à rattacher
   }
 }
 
@@ -97,6 +120,9 @@ export const useWidgetsStore = defineStore("widgets", () => {
   const widgets = ref<Widget[]>(local.widgets ?? defaultWidgets());
   const wallpaper = ref<Wallpaper>(local.wallpaper);
   const unsplashKey = ref(local.unsplashKey);
+
+  // Compte à qui appartient le Buroh affiché, null pour celui d'un visiteur
+  const ownerId = ref(readOwner());
 
   // Compte sur lequel enregistrer, connu une fois ses widgets chargés (null pour un visiteur, ou si
   // la colonne user_settings.widgets n'existe pas encore : front déployé avant la migration)
@@ -148,7 +174,26 @@ export const useWidgetsStore = defineStore("widgets", () => {
     scheduleRemoteSave();
   }
 
+  function setOwner(userId: string | null) {
+    ownerId.value = userId;
+    writeOwner(userId);
+  }
+
+  // Le Buroh d'un membre ne doit ni rester affiché après lui, ni devenir celui du compte suivant
+  function restoreDefaults() {
+    setOwner(null);
+    writeUnsaved(null);
+    widgets.value = defaultWidgets();
+    wallpaper.value = DEFAULT_WALLPAPER;
+    unsplashKey.value = "";
+    writeLocal(widgets.value, wallpaper.value, unsplashKey.value);
+  }
+
   async function load(userId: string) {
+    if (ownerId.value && ownerId.value !== userId) {
+      restoreDefaults();
+    }
+
     // Rechargement du même compte : une modification faite pendant la requête doit rester à envoyer
     if (accountId !== userId) {
       accountId = null;
@@ -163,6 +208,7 @@ export const useWidgetsStore = defineStore("widgets", () => {
     // En cas d'erreur, on garde simplement les widgets locaux, sans enregistrer sur le compte
     if (!error && data) {
       accountId = userId;
+      setOwner(userId);
 
       const remote = normalizeDocument(data.widgets);
 
@@ -180,20 +226,30 @@ export const useWidgetsStore = defineStore("widgets", () => {
     }
   }
 
-  // Déconnexion : on garde le Buroh affiché, qui n'est plus enregistré que dans le navigateur
+  // Appelé aussi à l'arrivée d'un visiteur, dont le Buroh est gardé
   function unload() {
     saveRemoteLater.cancel();
     savePending = false;
     accountId = null;
-    writeUnsaved(null);
+
+    if (ownerId.value) {
+      restoreDefaults();
+    }
+  }
+
+  // Compte supprimé : son fond d'écran n'a plus de raison de rester dans le navigateur
+  async function deleteLocalFile() {
+    if (wallpaper.value.source === "file") {
+      await deleteWallpaperFile(wallpaper.value.addedAt, wallpaper.value.name, ownerId.value);
+    }
   }
 
   // --- Fond d'écran
 
   // Un fichier de l'ordinateur remplacé est supprimé du navigateur
   function setWallpaper(next: Wallpaper) {
-    if (wallpaper.value.source === "file" && next.source !== "file") {
-      deleteWallpaperFile();
+    if (next.source !== "file") {
+      deleteLocalFile();
     }
 
     wallpaper.value = next;
@@ -320,6 +376,7 @@ export const useWidgetsStore = defineStore("widgets", () => {
 
   return {
     widgets,
+    ownerId,
     wallpaper,
     setWallpaper,
     unsplashKey,
@@ -327,6 +384,7 @@ export const useWidgetsStore = defineStore("widgets", () => {
     load,
     savePendingChanges,
     unload,
+    deleteLocalFile,
     add,
     remove,
     resize,
