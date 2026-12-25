@@ -36,7 +36,8 @@
   line-height: 1.1;
 }
 
-.n-popover:not(.n-tooltip) {
+.n-popover:not(.n-tooltip),
+.n-dropdown-menu {
   box-shadow:
     var(--glass-rim),
     0 24px 50px -18px rgb(0 0 0 / 0.55);

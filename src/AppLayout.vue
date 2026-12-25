@@ -1,18 +1,15 @@
 <script setup lang="ts">
-import { IconArrowLeft } from "@tabler/icons-vue";
 import { RouterView, useRoute, useRouter } from "vue-router";
 import AppLoader from "@/components/AppLoader.vue";
+import AppHeader from "@/components/AppHeader.vue";
 import MainMenu from "@/components/MainMenu.vue";
-import { ref, watch } from "vue";
+import { computed, watch } from "vue";
 import MaintenanceView from "@/views/MaintenanceView.vue";
-import UserMenu from "@/components/UserMenu.vue";
 import { useMessage, useNotification } from "naive-ui";
 import { registerMessageApi } from "@/composables/useAppMessage";
 import { registerNotificationApi } from "@/composables/useAppNotification";
 import { useAuthStore } from "@/stores/auth";
 import { useUserStore } from "@/stores/user";
-import HButton from "@/components/c/hButton.vue";
-import HFlex from "@/components/c/hFlex.vue";
 
 const { maintenanceMode = false } = defineProps<{
   maintenanceMode?: boolean;
@@ -26,26 +23,7 @@ const router = useRouter();
 const auth = useAuthStore();
 const user = useUserStore();
 
-const isHome = ref(true);
-const showHeader = ref(false);
-const showFooter = ref(false);
-
-function setUiVisibility(isHome: boolean) {
-  showHeader.value = true;
-  showFooter.value = isHome;
-}
-
-function handleHomeClick() {
-  router.push({ name: "home" });
-}
-
-watch(
-  () => route.name,
-  () => {
-    isHome.value = route.name === "home";
-    setUiVisibility(isHome.value);
-  }
-);
+const layout = computed(() => route.meta.layout ?? "page");
 
 // Déconnexion (bouton, session expirée ou autre onglet) depuis une route protégée : retour à l'accueil
 watch(
@@ -76,34 +54,19 @@ watch(
   </transition>
   <transition mode="out-in" name="scale">
     <maintenance-view v-if="maintenanceMode" />
-    <div v-else class="main-container">
+    <div v-else :class="layout" class="app-layout">
       <transition name="shrink">
-        <header v-if="showHeader">
-          <transition-group name="fade-y">
-            <h-button
-              v-if="!isHome"
-              key="home"
-              :bordered="false"
-              class="apple-blurred"
-              @click="handleHomeClick()">
-              <h-flex wrap align="center">
-                <icon-arrow-left />
-                Accueil
-              </h-flex>
-            </h-button>
-          </transition-group>
-          <user-menu />
-        </header>
+        <app-header v-if="route.name" />
       </transition>
-      <h-flex wrap align="stretch" class="router-view" justify="center">
+      <div class="content">
         <router-view #default="{ Component }">
           <transition mode="out-in" name="scale">
             <component :is="Component" />
           </transition>
         </router-view>
-      </h-flex>
+      </div>
       <transition name="fade-y">
-        <footer v-if="showFooter">
+        <footer v-if="route.name && layout === 'home'" class="menu">
           <main-menu />
         </footer>
       </transition>
@@ -114,44 +77,35 @@ watch(
 <style lang="scss" scoped>
 @use "@/assets/variables";
 
-.main-container {
-  min-height: 100vh;
+.app-layout {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  padding: variables.$sn-main-padding;
-  gap: variables.$sn-main-padding;
+  min-height: 100dvh;
 
-  header {
-    position: sticky;
-    top: variables.$sn-main-padding;
-    right: variables.$sn-main-padding;
-    bottom: variables.$sn-main-padding;
-    left: variables.$sn-main-padding;
-    z-index: 100;
+  .content {
     display: flex;
-    justify-content: space-between;
-
-    &:has(> *:only-child) {
-      justify-content: flex-end;
-    }
-
-    > * {
-      height: 2.5em;
-    }
-  }
-
-  .router-view {
-    display: flex;
-    flex-direction: column;
     flex: 1;
+    flex-direction: column;
   }
 
-  footer {
+  &.page .content {
+    padding: 104px var(--page-margin) 40px;
+
+    @media (max-width: variables.$sn-phone) {
+      padding: 80px 14px 24px;
+    }
+
+    > :deep(*) {
+      width: 100%;
+      margin-inline: auto;
+    }
+  }
+
+  .menu {
     position: absolute;
     right: variables.$sn-main-padding;
-    left: variables.$sn-main-padding;
     bottom: variables.$sn-main-padding;
+    left: variables.$sn-main-padding;
     z-index: 10;
   }
 }

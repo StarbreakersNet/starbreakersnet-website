@@ -10,6 +10,7 @@ What changes on the site from one version to the next, starting with the one aft
 - New site colours, burgundy and yellow, in the dark theme and in the light one, and a new typeface, Figtree
 - Buttons, fields, panels and messages redrawn: larger, easier to read and easier to reach with a finger or the keyboard
 - New Starbreakers logo, on the home page, in the browser tab and on the home screen of phones
+- New header and profile menu, and new pages for a missing address and for maintenance
 
 ## [4.1.0] - 2026-12-24
 

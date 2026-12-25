@@ -33,17 +33,14 @@ const componentStyle = {
 
 .app-container {
   position: relative;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  flex: 1;
+  min-height: 320px;
   border-radius: variables.$sn-apple-border-radius;
   overflow: clip;
-  padding: 3px;
 
   .app-wrapper {
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    inset: 3px;
     display: flex;
     align-items: center;
     justify-content: center;

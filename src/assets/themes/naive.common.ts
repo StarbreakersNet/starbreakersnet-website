@@ -155,6 +155,7 @@ export default <GlobalThemeOverrides>{
     padding: "8px",
     optionHeightMedium: "48px",
     fontSizeMedium: "17px",
+    optionIconSizeMedium: "22px",
     optionColorHover: CONTROL,
     dividerColor: "var(--color-separator)",
   },

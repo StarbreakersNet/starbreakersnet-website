@@ -15,7 +15,7 @@ Les règles marquées **`lint`** sont vérifiées par `yarn lint`.
 | `types/` | Types partagés ; `types/components/` pour les types publics des composants (`HFormInst`) | PascalCase : `User.ts` |
 | `models/` | Données statiques et leur type (menus, carrousel, fonds d'écran, définitions des widgets). Pas de fonction : elles vont dans `utils/` **`lint`** | PascalCase, au nom du type : `MenuItem.ts`. Constantes en UPPER_SNAKE_CASE : `MENU_ITEMS` **`lint`** |
 | `assets/` | Styles globaux (`variables.scss`, `main.scss`), thèmes Naive UI | |
-| `router/` | Routes et garde de navigation | |
+| `router/` | Routes et garde de navigation. `meta.layout` choisit la mise en page (`types/Router.ts`) : accueil, page, ou plein écran aux couleurs de Starbreakers | |
 
 Les noms de fichiers de ces dossiers sont vérifiés par `yarn lint` (`scripts/check-names.mjs`). **`lint`**
 

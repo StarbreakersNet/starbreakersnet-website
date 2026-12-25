@@ -1,8 +1,11 @@
 @use "@fontsource-variable/figtree";
 @use "colors";
+@use "variables";
 
 :root {
   --font-family: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --page-margin: max(28px, 4.45vw);
 
   --radius-field: 18px;
   --radius-tile: 20px;
@@ -13,6 +16,10 @@
   --ease-glide: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-settle: cubic-bezier(0.25, 0.8, 0.25, 1);
   --ease-ring: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  @media (max-width: variables.$sn-phone) {
+    --page-margin: 22px;
+  }
 }
 
 *,
