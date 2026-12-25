@@ -49,7 +49,7 @@ function handleHomeClick() {
     pointer-events: auto;
   }
 
-  &.page:where([data-theme="light"] *) {
+  &:is(.page, .split):where([data-theme="light"] *) {
     --capsule-background: var(--brand-primary-color);
     --capsule-background-hover: #7a0a0a;
   }
