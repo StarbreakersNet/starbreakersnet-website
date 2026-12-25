@@ -341,7 +341,7 @@ onMounted(() => {
 
   .username {
     margin: 0;
-    font-size: clamp(30px, 3.2vw, 48px);
+    font-size: clamp(1.875rem, 3.2vw, 3rem);
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -0.025em;
@@ -355,7 +355,7 @@ onMounted(() => {
 
   .page-name {
     margin: 8px 0 0;
-    font-size: 18px;
+    font-size: 1.125rem;
   }
 
   .groups {
@@ -370,7 +370,7 @@ onMounted(() => {
 
   .group-title {
     margin: 0 0 14px;
-    font-size: 26px;
+    font-size: 1.625rem;
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.02em;
@@ -393,7 +393,7 @@ onMounted(() => {
       max-width: 26em;
       margin: 0;
       color: var(--text-color-3);
-      font-size: 17px;
+      font-size: 1.0625rem;
       line-height: 1.5;
     }
   }
@@ -454,7 +454,7 @@ onMounted(() => {
     }
 
     .username {
-      font-size: 30px;
+      font-size: 1.875rem;
     }
 
     .page-name {
@@ -490,7 +490,7 @@ onMounted(() => {
 
     .group-title {
       padding: 0 8px;
-      font-size: 24px;
+      font-size: 1.5rem;
     }
 
     .panel {
@@ -519,7 +519,7 @@ onMounted(() => {
     .state {
       flex: 1;
       margin: 0;
-      font-size: 15px;
+      font-size: 0.9375rem;
       line-height: 1.25;
     }
   }

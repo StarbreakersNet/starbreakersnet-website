@@ -196,7 +196,7 @@ defineExpose({ move });
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     opacity: 0.85;
   }
 

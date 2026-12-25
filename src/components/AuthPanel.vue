@@ -123,7 +123,7 @@ watch(
   }
 
   .greeting {
-    font-size: clamp(28px, 3.3vw, 50px);
+    font-size: clamp(1.75rem, 3.3vw, 3.125rem);
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -0.025em;
@@ -134,7 +134,7 @@ watch(
   .subtitle {
     max-width: 26em;
     margin: 10px auto 0;
-    font-size: 18px;
+    font-size: 1.125rem;
     line-height: 1.45;
     text-wrap: balance;
     animation-delay: 0.08s;
@@ -150,7 +150,7 @@ watch(
   }
 
   .form-column {
-    font-size: 16px;
+    font-size: 1rem;
 
     > :deep(*),
     > :deep(.n-form > *) {
@@ -188,7 +188,7 @@ watch(
 
   .heading {
     margin: 0 0 26px;
-    font-size: 44px;
+    font-size: 2.75rem;
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -0.025em;
@@ -222,7 +222,7 @@ watch(
     }
 
     .greeting {
-      font-size: 27px;
+      font-size: 1.6875rem;
     }
 
     .subtitle {
@@ -237,7 +237,7 @@ watch(
 
     .heading {
       margin-bottom: 20px;
-      font-size: 32px;
+      font-size: 2rem;
     }
   }
 

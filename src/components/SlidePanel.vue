@@ -116,7 +116,7 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
   .description {
     max-width: 30em;
     margin: 0;
-    font-size: 19px;
+    font-size: 1.1875rem;
     line-height: 1.45;
     text-wrap: pretty;
   }
@@ -185,7 +185,7 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
 
     .description {
       max-width: 44em;
-      font-size: 18px;
+      font-size: 1.125rem;
     }
 
     .actions {
@@ -252,7 +252,7 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
       }
 
       .description {
-        font-size: 17px;
+        font-size: 1.0625rem;
       }
 
       .actions {
