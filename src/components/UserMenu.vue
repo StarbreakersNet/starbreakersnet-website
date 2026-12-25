@@ -137,7 +137,7 @@ function handleSelect(key: string) {
     margin-left: 12px;
     border-radius: 50%;
     background: rgb(255 255 255 / 0.24);
-    font-size: 16px;
+    font-size: 1rem;
   }
 }
 </style>
@@ -164,7 +164,7 @@ function handleSelect(key: string) {
   .app-version {
     padding: 8px 16px;
     color: var(--text-color-3);
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 }
 </style>
