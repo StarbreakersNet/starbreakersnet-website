@@ -50,11 +50,11 @@ watch(() => settings.content, showContent);
 .markdown {
   width: 100%;
   height: 100%;
-  padding: 16px 18px;
+  padding: 24px 26px;
   overflow: hidden;
   line-height: 1.45;
-  font-size: calc(var(--fit, 1) * 0.95rem);
-  color: var(--glass-text);
+  font-size: calc(var(--fit, 1) * 1.05rem);
+  color: var(--text-color-1);
   overflow-wrap: anywhere;
 
   // Trop long même réduit : la fin s'estompe au lieu d'afficher un ascenseur

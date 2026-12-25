@@ -89,7 +89,16 @@ watch(
     flex-direction: column;
   }
 
-  &.page .content {
+  // En-tête aligné sur les colonnes de widgets
+  &.wallpaper {
+    --page-margin: max(28px, (100vw - 1320px) / 2);
+
+    @media (max-width: variables.$sn-tablet) {
+      --page-margin: max(22px, (100vw - 560px) / 2);
+    }
+  }
+
+  &:is(.page, .wallpaper) .content {
     padding: 104px var(--page-margin) 40px;
 
     @media (max-width: variables.$sn-phone) {

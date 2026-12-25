@@ -131,57 +131,48 @@ function locateErrorMessage(error: GeolocationPositionError) {
   }
 }
 
-interface WeatherIcon {
-  icon: Icon;
-  tone: "sun" | "moon" | "rain" | "storm" | "plain";
-}
-
 interface WeatherCondition {
   codes: number[];
   label: string;
-  day: WeatherIcon;
-  night?: WeatherIcon;
+  day: Icon;
+  night?: Icon;
 }
-
-const CLOUD: WeatherIcon = { icon: IconCloud, tone: "plain" };
-const RAIN: WeatherIcon = { icon: IconCloudRain, tone: "rain" };
 
 // Codes météo WMO, regroupés comme dans l'app Météo. Sans "night", l'icône est la même la nuit.
 const CONDITIONS: WeatherCondition[] = [
   {
     codes: [0],
     label: "Ciel dégagé",
-    day: { icon: IconSun, tone: "sun" },
-    night: { icon: IconMoonStars, tone: "moon" },
+    day: IconSun,
+    night: IconMoonStars,
   },
   {
     codes: [1],
     label: "Plutôt dégagé",
-    day: { icon: IconSunLow, tone: "sun" },
-    night: { icon: IconMoon, tone: "moon" },
+    day: IconSunLow,
+    night: IconMoon,
   },
   {
     codes: [2],
     label: "Partiellement nuageux",
-    day: { icon: IconCloud, tone: "sun" },
-    night: { icon: IconCloud, tone: "moon" },
+    day: IconCloud,
   },
-  { codes: [3], label: "Couvert", day: CLOUD },
-  { codes: [45, 48], label: "Brouillard", day: { icon: IconMist, tone: "plain" } },
-  { codes: [51, 53, 55, 56, 57], label: "Bruine", day: RAIN },
-  { codes: [61, 63, 66, 80, 81], label: "Pluie", day: RAIN },
-  { codes: [65, 67, 82], label: "Forte pluie", day: { icon: IconCloudStorm, tone: "rain" } },
+  { codes: [3], label: "Couvert", day: IconCloud },
+  { codes: [45, 48], label: "Brouillard", day: IconMist },
+  { codes: [51, 53, 55, 56, 57], label: "Bruine", day: IconCloudRain },
+  { codes: [61, 63, 66, 80, 81], label: "Pluie", day: IconCloudRain },
+  { codes: [65, 67, 82], label: "Forte pluie", day: IconCloudStorm },
   {
     codes: [71, 73, 75, 77, 85, 86],
     label: "Neige",
-    day: { icon: IconCloudSnow, tone: "plain" },
+    day: IconCloudSnow,
   },
-  { codes: [95, 96, 99], label: "Orage", day: { icon: IconCloudBolt, tone: "storm" } },
+  { codes: [95, 96, 99], label: "Orage", day: IconCloudBolt },
 ];
 
 export function describeWeather(code: number, isDay = true) {
   const condition = CONDITIONS.find(item => item.codes.includes(code));
-  const { label, day, night = day } = condition ?? { label: "Couvert", day: CLOUD };
+  const { label, day, night = day } = condition ?? { label: "Couvert", day: IconCloud };
 
-  return { label, ...(isDay ? day : night) };
+  return { label, icon: isDay ? day : night };
 }

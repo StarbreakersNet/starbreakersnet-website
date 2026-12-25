@@ -27,9 +27,6 @@ const emit = defineEmits<{
         :bordered="false"
         circle
         class="remove no-drag"
-        color="#f5f5f7"
-        size="tiny"
-        text-color="#1d1d1f"
         @click="emit('remove')">
         <icon-minus />
       </h-button>
@@ -40,7 +37,7 @@ const emit = defineEmits<{
         :aria-label="`Régler le widget ${label}`"
         circle
         class="configure no-drag"
-        size="small"
+        :bordered="false"
         @click="emit('configure')">
         <icon-adjustments-horizontal />
       </h-button>
@@ -53,8 +50,8 @@ const emit = defineEmits<{
   width: 100%;
   height: 100%;
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+    scale 0.4s var(--cubic-bezier-ease-in-out),
+    box-shadow 0.4s var(--cubic-bezier-ease-in-out);
 
   // Conteneur de référence des tailles en cqh des widgets (le contenu suit la taille du cadre)
   .content {
@@ -66,6 +63,7 @@ const emit = defineEmits<{
   }
 
   &.editing {
+    scale: var(--editing-scale, 0.955);
     cursor: grab;
 
     // Contenu inerte pendant l'édition : un clic déplace le widget au lieu d'ouvrir un lien
@@ -80,24 +78,52 @@ const emit = defineEmits<{
   }
 }
 
-// Pastille grise de macOS, la même dans les deux thèmes (couleurs données au bouton)
-.remove {
+.widget .remove,
+.widget .configure {
+  --n-color: rgb(20 6 8 / 0.72);
+  --n-color-hover: rgb(20 6 8 / 0.86);
+  --n-color-focus: rgb(20 6 8 / 0.86);
+  --n-color-pressed: rgb(20 6 8);
+  --n-text-color: #fff;
+  --n-text-color-hover: #fff;
+  --n-text-color-focus: #fff;
+  --n-text-color-pressed: #fff;
+  --n-width: 44px;
+  --n-height: 44px;
+}
+
+.widget .remove {
+  --n-color: #fff;
+  --n-color-hover: #f1e6e3;
+  --n-color-focus: #f1e6e3;
+  --n-color-pressed: #e0d2ce;
+  --n-text-color: var(--brand-ink-color);
+  --n-text-color-hover: var(--brand-ink-color);
+  --n-text-color-focus: var(--brand-ink-color);
+  --n-text-color-pressed: var(--brand-ink-color);
+  --n-width: 34px;
+  --n-height: 34px;
+
   position: absolute;
-  top: -8px;
-  left: -8px;
+  top: -10px;
+  left: -10px;
   z-index: 1;
-  width: 24px;
-  height: 24px;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
-  font-size: 0.75rem;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.35);
+  font-size: 1rem;
+
+  // Surface de clic de 46 px
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
 }
 
 .configure {
   position: absolute;
-  right: 8px;
-  bottom: 8px;
+  right: 12px;
+  bottom: 12px;
   z-index: 1;
-  background-color: var(--glass-bg-strong);
 }
 
 .pop-enter-active,

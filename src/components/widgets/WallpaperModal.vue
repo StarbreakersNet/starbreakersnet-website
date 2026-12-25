@@ -636,8 +636,8 @@ watch(
 // d'une grille à deux colonnes et la fenêtre grandissait le temps de la transition
 .previews {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(max(96px, (100% - 36px) / 4), 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(max(96px, (100% - 48px) / 4), 1fr));
+  gap: 16px;
 }
 
 // Vignette : bouton texte de Naive (sans fond), aperçu au-dessus du nom
@@ -651,7 +651,7 @@ watch(
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 6px;
+    gap: 10px;
     width: 100%;
   }
 
@@ -660,10 +660,10 @@ watch(
     display: grid;
     place-items: center;
     aspect-ratio: 16 / 10;
-    border-radius: 12px;
+    border-radius: 20px;
     background: rgb(0 0 0);
-    outline: 2px solid transparent;
-    outline-offset: 2px;
+    outline: 3px solid transparent;
+    outline-offset: 3px;
     overflow: hidden;
     transition: outline-color 0.2s ease;
 
@@ -684,18 +684,22 @@ watch(
 
   // Nom toujours de la couleur du texte : la vignette choisie se repère à son contour
   .label {
-    font-size: 0.85rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
     text-align: center;
     color: var(--n-text-color);
   }
 
   &:hover .preview {
-    outline-color: rgb(10 132 255 / 0.4);
+    outline-color: var(--divider-color);
   }
 
-  &.selected .preview,
-  &:focus-visible .preview {
-    outline-color: rgb(10 132 255);
+  &.selected .preview {
+    outline-color: var(--text-color-1);
+  }
+
+  &:focus-visible {
+    border-radius: 20px;
   }
 }
 
@@ -712,8 +716,8 @@ watch(
 
 // Marge pour le contour de la vignette choisie, que le conteneur animé des onglets rognait
 .tabs :deep(.n-tabs-pane-wrapper) {
-  margin-inline: -4px;
-  padding-inline: 4px;
+  margin-inline: -6px;
+  padding-inline: 6px;
 }
 
 .preset-group + .preset-group {
@@ -750,6 +754,6 @@ watch(
 
 <style lang="scss">
 .wallpaper-modal {
-  width: min(640px, calc(100vw - 32px));
+  width: min(760px, calc(100vw - 28px));
 }
 </style>

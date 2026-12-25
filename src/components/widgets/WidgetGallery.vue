@@ -16,7 +16,7 @@ const emit = defineEmits<{
 }>();
 
 // Une carte par colonne sur mobile, jusqu'à trois sur un grand écran
-const COLUMNS = "1 500:2 760:3";
+const COLUMNS = "1 620:2 900:3";
 
 // Taille choisie pour chaque type, la taille par défaut au départ
 const defaultSizes = WIDGET_TYPES.map(type => [type, WIDGET_DEFINITIONS[type].defaultSize]);
@@ -33,9 +33,9 @@ function shapeStyle(size: WidgetSize) {
 <template>
   <section aria-label="Ajouter un widget" class="gallery glass glass--thick">
     <h2 class="title">Ajouter un widget</h2>
-    <h-grid :cols="COLUMNS" :x-gap="10" :y-gap="10" responsive="self" role="list">
+    <h-grid :cols="COLUMNS" :x-gap="12" :y-gap="12" responsive="self" role="list">
       <h-grid-item v-for="type in WIDGET_TYPES" :key="type" role="listitem">
-        <h-flex :size="10" class="item" vertical>
+        <h-flex :size="10" class="item" justify="space-between" vertical>
           <h-flex :size="12" :wrap="false">
             <div class="icon">
               <component :is="WIDGET_DEFINITIONS[type].icon" />
@@ -75,37 +75,44 @@ function shapeStyle(size: WidgetSize) {
 </template>
 
 <style lang="scss" scoped>
+@use "@/assets/variables";
+
 .gallery {
   border-radius: 36px;
-  padding: 14px 16px 16px;
+  padding: 22px 24px 24px;
+
+  @media (max-width: variables.$sn-phone) {
+    max-height: 56vh;
+    padding: 20px 16px;
+    border-radius: 30px;
+    overflow-y: auto;
+  }
 }
 
 .title {
-  margin-bottom: 10px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--glass-text-soft);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  margin-bottom: 14px;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .item {
   height: 100%;
   padding: 12px;
-  border-radius: 16px;
-  background: var(--glass-control);
+  border-radius: 24px;
+  background: var(--button-color-2);
 }
 
 .icon {
   flex: none;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
   color: white;
-  background: linear-gradient(135deg, rgb(255 69 58), rgb(175 30 90));
-  font-size: 1.1rem;
+  background: linear-gradient(155deg, #2fa98b, #0f6b57 62%);
+  font-size: 1.4rem;
 }
 
 .text {
@@ -114,29 +121,30 @@ function shapeStyle(size: WidgetSize) {
   line-height: 1.25;
 
   .label {
-    font-weight: 600;
-    color: var(--glass-text);
+    font-weight: 700;
   }
 
   .description {
-    font-size: 0.82rem;
-    color: var(--glass-text-soft);
+    font-size: 0.875rem;
+    color: var(--text-color-3);
   }
 }
 
 // Taille choisie : bouton rempli ; les autres, transparents (quaternary)
 .size {
-  width: 2.25rem;
+  --n-height: 44px;
+
+  width: 44px;
   padding: 0;
-  border-radius: 9px;
+  border-radius: 14px;
 
   .shape {
     border-radius: 3px;
-    background: var(--glass-text-soft);
+    background: var(--text-color-3);
   }
 
   &.selected .shape {
-    background: var(--glass-text);
+    background: var(--text-color-1);
   }
 }
 </style>

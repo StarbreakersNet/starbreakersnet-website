@@ -224,24 +224,24 @@ onBeforeUnmount(() => editor.value?.destroy());
 .note-editor {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--glass-separator);
-  border-radius: 12px;
-  background: var(--glass-control);
+  border: 1px solid var(--divider-color);
+  border-radius: var(--border-radius);
+  background: var(--button-color-2);
   transition: border-color 0.2s ease;
 
   &:focus-within {
-    border-color: rgb(10 132 255);
+    border-color: var(--text-color-base);
   }
 
   &.invalid {
-    border-color: rgb(255 69 58);
+    border-color: var(--error-color);
   }
 }
 
 .toolbar,
 .link-row {
   padding: 6px;
-  border-bottom: 1px solid var(--glass-separator);
+  border-bottom: 1px solid var(--divider-color);
 }
 
 .content {
@@ -269,7 +269,7 @@ onBeforeUnmount(() => editor.value?.destroy());
   opacity: 0.6;
 
   &.error {
-    color: rgb(255 69 58);
+    color: var(--error-color);
     opacity: 1;
   }
 }

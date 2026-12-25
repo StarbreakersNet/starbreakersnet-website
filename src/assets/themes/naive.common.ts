@@ -222,14 +222,13 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
       padding: "14px 18px",
     },
     Radio: {
-      buttonHeightMedium: "50px",
-      buttonBorderRadius: "25px",
+      buttonHeightMedium: "42px",
+      buttonBorderRadius: "21px",
       fontSizeMedium: "1rem",
       buttonColor: "transparent",
       buttonColorActive: colors.primaryColor,
       buttonTextColorHover: colors.textColor2,
       buttonTextColorActive: colors.baseColor,
-      buttonBorderColorHover: colors.borderColor,
     },
     Select: {
       peers: {
@@ -248,6 +247,12 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
           optionHeightMedium: "44px",
         },
       },
+    },
+    Tabs: {
+      colorSegment: colors.buttonColor2,
+      tabBorderRadius: COMMON.borderRadius,
+      tabFontSizeMedium: "1rem",
+      tabPaddingMediumSegment: "9px 0",
     },
     Tooltip: {
       color: mix(colors.modalColor, 60, colors.bodyColor),
