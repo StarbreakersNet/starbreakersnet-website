@@ -96,15 +96,15 @@ onBeforeUnmount(() => document.removeEventListener("keydown", handleKeydown));
   position: relative;
   height: 100dvh;
   overflow: hidden;
-  background: var(--sb-primary-deep);
+  background: var(--brand-deep-color);
 
   // Le menu et le carrousel gèrent eux-mêmes les glissements du doigt
   touch-action: pinch-zoom;
 
   .scene {
     transition:
-      transform 0.7s var(--ease-settle),
-      filter 0.7s var(--ease-settle);
+      transform 0.7s var(--cubic-bezier-ease-out),
+      filter 0.7s var(--cubic-bezier-ease-out);
   }
 
   &.drawer .scene {
