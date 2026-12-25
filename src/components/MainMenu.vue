@@ -2,10 +2,21 @@
 import { computed, useTemplateRef } from "vue";
 import AppTile from "@/components/AppTile.vue";
 import HButton from "@/components/c/hButton.vue";
+import type { AimedApp } from "@/composables/useAimedApp";
+import type { AppItem } from "@/models/AppItem";
 import { useCatalogStore } from "@/stores/catalog";
 import type { HomeLevel } from "@/types/HomeLevel";
 
 const level = defineModel<HomeLevel>("level", { required: true });
+
+const { aimedApp } = defineProps<{
+  aimedApp?: AppItem;
+}>();
+
+const emit = defineEmits<{
+  aimed: [aimed: AimedApp];
+  released: [];
+}>();
 
 // Au-delà, les apps vont dans le tiroir
 const DOCK_SIZE = 5;
@@ -35,6 +46,19 @@ function handleDrawerFocus() {
 function handleDockFocus() {
   if (level.value === "image") {
     level.value = "menu";
+  }
+}
+
+// Le doigt ne vise pas : il ouvre l'app directement
+function handlePointerEnter(event: PointerEvent, app: AppItem) {
+  if (event.pointerType === "mouse" && level.value === "menu") {
+    emit("aimed", { app, source: "pointer" });
+  }
+}
+
+function handleTileFocus(event: FocusEvent, app: AppItem) {
+  if ((event.target as HTMLElement).matches(":focus-visible")) {
+    emit("aimed", { app, source: "focus" });
   }
 }
 
@@ -68,7 +92,15 @@ defineExpose({ isScrolled });
     <h2 class="title">Applications</h2>
     <nav ref="trayRef" class="tray" @keydown="handleArrow($event)">
       <div class="dock" @focusin="handleDockFocus()">
-        <app-tile v-for="app in dockApps" :key="app.id" :app="app" />
+        <app-tile
+          v-for="app in dockApps"
+          :key="app.id"
+          :aimed="level === 'menu' && app.id === aimedApp?.id"
+          :app="app"
+          @blur="emit('released')"
+          @focus="handleTileFocus($event, app)"
+          @pointerenter="handlePointerEnter($event, app)"
+          @pointerleave="emit('released')" />
       </div>
       <div v-if="drawerApps.length" class="drawer" @focusin="handleDrawerFocus()">
         <app-tile v-for="app in drawerApps" :key="app.id" :app="app" />
@@ -174,6 +206,7 @@ defineExpose({ isScrolled });
       height: calc(100dvh - 74px);
       overflow-y: auto;
       pointer-events: auto;
+      touch-action: pan-y;
       transform: translateY(74px);
     }
 

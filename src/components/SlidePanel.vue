@@ -1,0 +1,288 @@
+<script lang="ts" setup>
+import HThemeProvider from "@/components/c/hThemeProvider.vue";
+import type { ThemeColors } from "@/assets/themes/naive.common";
+import type { SlideLayout } from "@/types/SlideLayout";
+
+// Une diapo de l'accueil : son image, ses dégradés et son texte. Elle se place au-dessus du menu
+// grâce à --slide-bottom, que donne HomeView.
+const { heading = "h2", narrow = false } = defineProps<{
+  title: string;
+  description: string;
+  layout: SlideLayout;
+  /** Aplat de la diapo (`bodyColor`) et couleurs de son bouton principal */
+  colors: Partial<ThemeColors>;
+  heading?: "h1" | "h2";
+  /** Resserre le texte pour laisser la place au sujet */
+  narrow?: boolean;
+}>();
+
+const emit = defineEmits<{
+  textEntered: [];
+  textLeft: [];
+}>();
+</script>
+
+<template>
+  <h-theme-provider
+    :class="[layout, { narrow }]"
+    :colors
+    class="slide-panel"
+    tag="section"
+    theme="dark">
+    <slot name="background" />
+    <div class="side-shade" />
+    <slot name="subject" />
+    <div class="bottom-shade" />
+    <div class="text" @pointerenter="emit('textEntered')" @pointerleave="emit('textLeft')">
+      <div class="words">
+        <component :is="heading" class="title moving">{{ title }}</component>
+        <p class="description moving">{{ description }}</p>
+      </div>
+      <div class="actions moving">
+        <slot name="actions" />
+      </div>
+    </div>
+  </h-theme-provider>
+</template>
+
+<style lang="scss" scoped>
+@use "sass:list";
+@use "@/assets/variables";
+
+// Dégradé de l'aplat vers l'image ; chaque étape donne son opacité puis sa position, en %
+@function shade($angle, $steps) {
+  $stops: ();
+
+  @each $opacity, $position in $steps {
+    $stops: list.append(
+      $stops,
+      color-mix(in srgb, var(--body-color) $opacity * 1%, transparent) $position * 1%,
+      $separator: comma
+    );
+  }
+
+  @return linear-gradient($angle, $stops);
+}
+
+$side: (100 0, 100 16, 90 26, 62 38, 28 50, 8 60, 0 68);
+$bottom: (100 0, 86 10, 46 24, 12 38, 0 48);
+$bottom-banner: (100 0, 96 16, 84 30, 48 42, 14 54, 0 64);
+$bottom-center: (100 0, 98 26, 90 38, 62 50, 24 64, 0 78);
+$bottom-portrait: (100 0, 100 38, 88 44, 46 54, 10 66, 0 72);
+$bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
+
+.slide-panel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--body-color);
+
+  .side-shade,
+  .bottom-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .bottom-shade {
+    background: shade(0deg, $bottom);
+  }
+
+  .text {
+    position: absolute;
+    bottom: var(--slide-bottom);
+    left: var(--slide-margin);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: bottom 0.6s var(--cubic-bezier-ease-out);
+  }
+
+  .words {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .title {
+    margin: 0;
+    font-size: min(5.2vw, 8.8dvh);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .description {
+    max-width: 30em;
+    margin: 0;
+    font-size: 1.1875rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  &:is(.left, .right) .text {
+    width: min(42vw, 760px);
+  }
+
+  &.narrow .text {
+    width: min(42vw, 760px, 48vw - var(--slide-margin));
+  }
+
+  &.left .side-shade {
+    background: shade(90deg, $side);
+  }
+
+  &.right {
+    .side-shade {
+      background: shade(270deg, $side);
+    }
+
+    .text {
+      right: var(--slide-margin);
+      left: auto;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .words {
+      align-items: flex-end;
+    }
+
+    .actions {
+      justify-content: flex-end;
+    }
+  }
+
+  &.banner {
+    .bottom-shade {
+      background: shade(0deg, $bottom-banner);
+    }
+
+    .text {
+      right: var(--slide-margin);
+      flex-direction: row;
+      gap: 40px;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .words {
+      gap: 6px;
+    }
+
+    .title {
+      font-size: min(3.4vw, 5.6dvh);
+      line-height: 1.08;
+    }
+
+    .description {
+      max-width: 44em;
+      font-size: 1.125rem;
+    }
+
+    .actions {
+      flex-wrap: nowrap;
+      margin: 0;
+    }
+  }
+
+  &.center {
+    .bottom-shade {
+      background: shade(0deg, $bottom-center);
+    }
+
+    .text {
+      bottom: calc(var(--slide-bottom) + 14px);
+      left: calc(50vw - min(40vw, 430px));
+      align-items: center;
+      width: min(80vw, 860px);
+      text-align: center;
+    }
+
+    .words {
+      gap: 8px;
+      align-items: center;
+    }
+
+    .title {
+      font-size: min(5vw, 8.2dvh);
+      line-height: 1.04;
+    }
+
+    .actions {
+      justify-content: center;
+    }
+  }
+
+  @media (max-aspect-ratio: 1 / 1) {
+    &:is(.left, .right, .center, .banner) .bottom-shade {
+      background: shade(0deg, $bottom-portrait);
+    }
+
+    &:is(.left, .right) .side-shade {
+      background: none;
+    }
+
+    &:is(.left, .right, .narrow) .text {
+      width: min(80vw, 640px);
+    }
+  }
+
+  @media (max-width: variables.$sn-phone) {
+    &:is(.left, .right, .center, .banner) {
+      .text {
+        right: var(--slide-margin);
+        bottom: var(--slide-bottom);
+        left: var(--slide-margin);
+        flex-direction: column;
+        gap: 10px;
+        width: auto;
+      }
+
+      .title {
+        font-size: min(11vw, 8dvh);
+      }
+
+      .description {
+        font-size: 1.0625rem;
+      }
+
+      .actions {
+        flex-wrap: wrap;
+        margin-top: 6px;
+      }
+    }
+
+    &.banner {
+      .text {
+        align-items: flex-start;
+      }
+
+      .title {
+        font-size: min(9.4vw, 7dvh);
+      }
+    }
+  }
+
+  @media (max-width: variables.$sn-phone) and (max-height: 700px) {
+    &:is(.left, .right, .center, .banner) .bottom-shade {
+      background: shade(0deg, $bottom-short);
+    }
+  }
+
+  // Téléphone couché : le titre et les boutons d'abord
+  @media (max-height: 480px) {
+    .description {
+      display: none;
+    }
+  }
+}
+</style>

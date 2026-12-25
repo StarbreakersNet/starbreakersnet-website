@@ -119,14 +119,3 @@ $default-animation: $default-duration $timing-function;
   max-height: 0 !important;
   max-width: 0 !important;
 }
-
-.carousel-slide-enter-from,
-.carousel-slide-leave-to {
-  opacity: 0;
-  transform: translateX(-100%);
-}
-
-.carousel-slide-enter-active,
-.carousel-slide-leave-active {
-  transition: all 0.3s ease;
-}

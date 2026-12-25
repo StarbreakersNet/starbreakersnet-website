@@ -1,0 +1,79 @@
+<script lang="ts" setup>
+import { computed } from "vue";
+import AppIcon from "@/components/AppIcon.vue";
+import AppRing from "@/components/AppRing.vue";
+import HButton from "@/components/c/hButton.vue";
+import SlidePanel from "@/components/SlidePanel.vue";
+import type { AppItem } from "@/models/AppItem";
+import { getPanelColor, getSlideColors } from "@/utils/slideColors";
+
+// Grande illustration d'une app, affichée quand on vise sa tuile
+const { app } = defineProps<{
+  app: AppItem;
+}>();
+
+const colors = computed(() => getSlideColors(getPanelColor(app.color)));
+</script>
+
+<template>
+  <slide-panel
+    :colors
+    :description="app.description"
+    :title="app.name"
+    class="app-slide"
+    layout="left">
+    <template #background>
+      <app-ring class="ring">
+        <app-icon :app="app" class="icon" />
+      </app-ring>
+    </template>
+    <template #actions>
+      <router-link
+        v-if="app.routeName"
+        v-slot="{ href, navigate }"
+        :to="{ name: app.routeName }"
+        custom>
+        <h-button :href="href" tag="a" type="primary" @click="navigate($event)">
+          {{ app.actionLabel }}
+        </h-button>
+      </router-link>
+      <h-button
+        v-else
+        :href="app.externalLink"
+        rel="noopener"
+        tag="a"
+        target="_blank"
+        type="primary">
+        {{ app.actionLabel }}
+      </h-button>
+    </template>
+  </slide-panel>
+</template>
+
+<style lang="scss" scoped>
+.app-slide {
+  .ring {
+    --ring-size: min(66dvh, 44vw);
+    --ring-color: #fff;
+
+    position: absolute;
+    top: 39dvh;
+    left: 73vw;
+    margin: calc(var(--ring-size) / -2) 0 0 calc(var(--ring-size) / -2);
+    transform: translate(calc(var(--parallax-x, 0) * -6px), calc(var(--parallax-y, 0) * -6px));
+  }
+
+  .icon {
+    transform: translate(calc(var(--parallax-x, 0) * -10px), calc(var(--parallax-y, 0) * -10px));
+  }
+
+  @media (max-aspect-ratio: 1 / 1) {
+    .ring {
+      --ring-size: min(76vw, 46dvh);
+
+      top: 32dvh;
+      left: 50vw;
+    }
+  }
+}
+</style>

@@ -246,7 +246,7 @@ export default defineConfigWithVueTs(
       "vue/no-undef-components": [
         "error",
         // Composants globaux qui ne viennent pas de Naive UI
-        { ignorePatterns: ["^router-(view|link)$", "^vue-particles$"] },
+        { ignorePatterns: ["^router-(view|link)$"] },
       ],
       "no-restricted-imports": restrictedImports({ naiveComponents: true }),
     },

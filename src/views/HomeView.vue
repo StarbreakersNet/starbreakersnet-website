@@ -1,23 +1,22 @@
 <script setup lang="ts">
-import { type CarouselItem, CAROUSEL_ITEMS } from "@/models/CarouselItem";
-import { PARTICLES_OPTIONS } from "@/models/ParticlesConfig";
-import HCarousel from "@/components/c/hCarousel.vue";
-import HButton from "@/components/c/hButton.vue";
-import HFlex from "@/components/c/hFlex.vue";
-import HText from "@/components/c/hText.vue";
-import HCard from "@/components/c/hCard.vue";
-import HH1 from "@/components/c/hH1.vue";
+import { onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
+import HomeCarousel from "@/components/HomeCarousel.vue";
 import MainMenu from "@/components/MainMenu.vue";
+import { useAimedApp } from "@/composables/useAimedApp";
 import { useSwipe, type SwipeDirection } from "@/composables/useSwipe";
+import { useTilt } from "@/composables/useTilt";
 import type { HomeLevel } from "@/types/HomeLevel";
-import { ref, useTemplateRef } from "vue";
 
 const LEVELS: HomeLevel[] = ["image", "menu", "drawer"];
 
 const level = ref<HomeLevel>("menu");
 
+const homeRef = useTemplateRef<HTMLElement>("homeRef");
+const carouselRef = useTemplateRef<InstanceType<typeof HomeCarousel>>("carouselRef");
 const menuRef = useTemplateRef<InstanceType<typeof MainMenu>>("menuRef");
 
+const { aimedApp, aim, release, hold } = useAimedApp();
+const { tilt } = useTilt(homeRef, "parallax");
 const { handleWheel, handleTouchStart, handleTouchEnd } = useSwipe(handleSwipe);
 
 function handleSwipe(direction: SwipeDirection) {
@@ -27,126 +26,82 @@ function handleSwipe(direction: SwipeDirection) {
     level.value = LEVELS[current + 1] ?? level.value;
   } else if (direction === "down" && !menuRef.value?.isScrolled()) {
     level.value = LEVELS[current - 1] ?? level.value;
+  } else if (level.value !== "drawer" && (direction === "left" || direction === "right")) {
+    carouselRef.value?.move(direction === "left" ? 1 : -1);
   }
 }
 
-const carouselItemsStyle = CAROUSEL_ITEMS.map(item => {
-  const align = item.style.align;
-  const delay = calculateDelays(item);
-
-  return { align, delay };
-});
-
-function calculateDelays(item: CarouselItem) {
-  const baseDelay = 0.1;
-  let list;
-
-  if (item.style.align === "center") {
-    list = ["thumbnail", "title", "description", "actions"];
-  } else {
-    list = ["title", "description", "actions", "thumbnail"];
+function moveWithArrow(key: string) {
+  if (key === "ArrowRight") {
+    carouselRef.value?.move(1);
+  } else if (key === "ArrowLeft") {
+    carouselRef.value?.move(-1);
   }
-
-  return list.map((_, index) => {
-    return baseDelay * index + "s";
-  });
 }
+
+// Écouté sur le document : à l'arrivée sur la page, rien n'a encore le focus
+function handleKeydown(event: KeyboardEvent) {
+  const target = event.target as HTMLElement;
+  const isHere = target === document.body || homeRef.value?.contains(target);
+
+  if (isHere && !event.defaultPrevented && event.key === "Escape") {
+    level.value = "menu";
+  } else if (isHere && !event.defaultPrevented && level.value !== "drawer") {
+    moveWithArrow(event.key);
+  }
+}
+
+onMounted(() => document.addEventListener("keydown", handleKeydown));
+
+onBeforeUnmount(() => document.removeEventListener("keydown", handleKeydown));
 </script>
 
 <template>
   <main
+    ref="homeRef"
     :class="level"
     class="home"
-    @keydown.esc="level = 'menu'"
+    @pointermove="tilt($event)"
     @touchend.passive="handleTouchEnd($event)"
     @touchstart.passive="handleTouchStart($event)"
     @wheel.passive="handleWheel($event)">
-    <div class="scene">
-      <vue-particles id="tsparticles" :options="PARTICLES_OPTIONS" />
-      <h-carousel :interval="15000" autoplay dot-placement="top" dot-type="line" draggable keyboard>
-        <div v-for="(item, itemIndex) in CAROUSEL_ITEMS" :key="item.title.toLowerCase()">
-          <h-flex wrap :align="item.style.align" class="content-container" size="large" vertical>
-            <div
-              v-if="item.thumbnail"
-              :class="{ absolute: item.style.align !== 'center' }"
-              :style="{ transitionDelay: carouselItemsStyle[itemIndex]?.delay[0] }"
-              class="thumbnail-container">
-              <img :alt="item.thumbnail.alt" :src="item.thumbnail.src" class="thumbnail" />
-            </div>
-            <div
-              :style="{ transitionDelay: carouselItemsStyle[itemIndex]?.delay[1] }"
-              class="title-container">
-              <h-h1>
-                {{ item.title }}
-              </h-h1>
-            </div>
-            <h-card
-              :bordered="false"
-              :style="{ transitionDelay: carouselItemsStyle[itemIndex]?.delay[2] }"
-              class="description-container card-blurred">
-              <h-text>{{ item.description }}</h-text>
-            </h-card>
-            <h-flex
-              wrap
-              align="stretch"
-              :style="{ transitionDelay: carouselItemsStyle[itemIndex]?.delay[3] }"
-              class="actions-container">
-              <template v-for="action in item.actions" :key="action.label">
-                <h-button
-                  :href="action.externalLink"
-                  :tag="action.externalLink ? 'a' : 'button'"
-                  :type="action.type"
-                  class="btn-action"
-                  target="_blank">
-                  <h-flex wrap align="stretch" size="small">
-                    <component :is="action.icon" />
-                    {{ action.label }}
-                  </h-flex>
-                </h-button>
-              </template>
-            </h-flex>
-          </h-flex>
-          <div class="background-container">
-            <video
-              v-if="item.background?.videoSrc"
-              :src="item.background?.videoSrc"
-              autoplay
-              loop
-              muted
-              playsinline />
-            <img
-              v-else-if="item.background?.imageSrc"
-              :alt="item.background?.alt"
-              :src="item.background?.imageSrc" />
-          </div>
-        </div>
-      </h-carousel>
-    </div>
-    <main-menu ref="menuRef" v-model:level="level" />
+    <home-carousel
+      ref="carouselRef"
+      :aimed-app="aimedApp"
+      :paused="level === 'drawer'"
+      class="scene"
+      @text-entered="hold()"
+      @text-left="release()" />
+    <main-menu
+      ref="menuRef"
+      v-model:level="level"
+      :aimed-app="aimedApp"
+      @aimed="aim($event)"
+      @released="release()" />
   </main>
 </template>
 
 <style lang="scss" scoped>
 @use "@/assets/variables";
-@use "@/assets/animations";
-
-$x-margin: 10vw;
-$y-margin: 10vh;
-$slider-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 
 .home {
   --dock-width: min(91.1vw, calc(128dvh + 120px));
   --tile-width: calc((var(--dock-width) - 120px) / 5);
   --tile-height: calc(var(--tile-width) * 0.6);
   --dock-height: calc(var(--tile-height) + 40px);
+  --slide-margin: calc((100vw - var(--dock-width)) / 2);
+  --slide-bottom: calc(var(--dock-height) + 78px);
+  --dots-bottom: calc(var(--dock-height) + 38px);
 
   position: relative;
   height: 100dvh;
-  min-height: 600px;
   overflow: hidden;
+  background: var(--brand-deep-color);
+
+  // Le menu et le carrousel gèrent eux-mêmes les glissements du doigt
+  touch-action: pinch-zoom;
 
   .scene {
-    height: 100%;
     transition:
       transform 0.7s var(--cubic-bezier-ease-out),
       filter 0.7s var(--cubic-bezier-ease-out);
@@ -157,182 +112,27 @@ $slider-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     filter: blur(26px) saturate(1.2);
   }
 
+  &.image {
+    --slide-bottom: 64px;
+    --dots-bottom: 14px;
+  }
+
   @media (max-width: variables.$sn-phone) {
     --dock-height: 112px;
     --tile-width: 20%;
-  }
+    --slide-margin: 22px;
+    --slide-bottom: 192px;
+    --dots-bottom: 142px;
 
-  .content-container {
-    padding-top: $y-margin;
-    margin: 0 $x-margin $y-margin $x-margin;
-
-    .n-h1,
-    .n-card {
-      max-width: 40vw;
-    }
-
-    .n-h1 {
-      font-size: 5vmin;
-      font-weight: bold;
-      text-transform: uppercase;
-      margin: unset;
-      filter: drop-shadow(0 0 10px variables.$sn-default-dark);
-    }
-
-    .n-text {
-      font-size: 1.5vmin;
-    }
-
-    .n-card {
-      border-radius: 0.75rem;
-      width: unset;
-    }
-
-    .n-button {
-      border-radius: 0.75rem;
-      height: 3rem;
-      width: unset;
+    &.image {
+      --slide-bottom: 84px;
+      --dots-bottom: 26px;
     }
   }
 
-  .background-container {
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: -1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-
-    video,
-    img {
-      width: 100%;
-      height: 120%;
-      object-fit: cover;
-      z-index: 0;
-    }
-  }
-
-  .btn-action {
-    position: relative;
-    overflow: hidden;
-    border: unset;
-    transition: all animations.$default-animation;
-
-    &:hover {
-      scale: 1.1;
-    }
-
-    &:active {
-      scale: 1.05;
-    }
-
-    &::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 100%;
-      width: 100%;
-      height: 3px;
-      background: var(--brand-primary-color);
-      transition: left animations.$default-animation;
-      transition-delay: 0.1s;
-    }
-
-    &:hover::after {
-      left: 0;
-    }
-
-    ::v-deep() {
-      .n-button__border,
-      .n-button__state-border {
-        border: unset !important;
-      }
-    }
-  }
-
-  .thumbnail-container {
-    &.absolute {
-      position: absolute;
-      left: calc($x-margin / 2);
-      bottom: calc($y-margin / 2);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-
-      > img {
-        width: 50vw;
-      }
-    }
-
-    > img {
-      width: 20vw;
-      height: auto;
-      object-fit: cover;
-      border-radius: variables.$sn-apple-border-radius;
-      filter: drop-shadow(variables.$sn-text-shadow);
-    }
-  }
-
-  :deep() {
-    .n-carousel__slide--prev,
-    .n-carousel__slide--next,
-    .n-carousel__slide--current {
-      .title-container,
-      .description-container,
-      .actions-container,
-      .thumbnail-container {
-        transition: all 1s $slider-timing-function;
-      }
-    }
-
-    .n-carousel__slide {
-      .title-container,
-      .description-container,
-      .actions-container,
-      .thumbnail-container {
-        transform: translateX(40vw);
-        opacity: 0;
-        filter: blur(10px);
-      }
-    }
-
-    .n-carousel__slide--prev {
-      .title-container,
-      .description-container,
-      .actions-container,
-      .thumbnail-container {
-        transform: translateX(-40vw);
-        opacity: 0;
-        filter: blur(10px);
-      }
-    }
-
-    .n-carousel__slide--next {
-      .title-container,
-      .description-container,
-      .actions-container,
-      .thumbnail-container {
-        transform: translateX(40vw);
-        opacity: 0;
-        filter: blur(10px);
-      }
-    }
-
-    .n-carousel__slide--current {
-      .title-container,
-      .description-container,
-      .actions-container,
-      .thumbnail-container {
-        transform: translateX(0vw);
-        opacity: 1;
-        filter: blur(0);
-      }
+  @media (prefers-reduced-motion: reduce) {
+    .scene {
+      transition: none;
     }
   }
 }

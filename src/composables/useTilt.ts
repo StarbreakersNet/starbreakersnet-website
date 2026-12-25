@@ -9,10 +9,10 @@ function clamp(value: number) {
 }
 
 /**
- * Suit la souris au-dessus d'un élément, avec un ressort amorti : l'élément reçoit --tilt-x et --tilt-y,
- * de -1 à 1, à lire dans ses styles.
+ * Suit la souris au-dessus d'un élément, avec un ressort amorti : l'élément reçoit --tilt-x et --tilt-y
+ * (ou un autre nom), de -1 à 1, à lire dans ses styles.
  */
-export function useTilt(target: Readonly<Ref<HTMLElement | null>>) {
+export function useTilt(target: Readonly<Ref<HTMLElement | null>>, name = "tilt") {
   const position = { x: 0, y: 0 };
   const speed = { x: 0, y: 0 };
   let goal = { x: 0, y: 0 };
@@ -23,7 +23,7 @@ export function useTilt(target: Readonly<Ref<HTMLElement | null>>) {
   function advance(axis: "x" | "y") {
     speed[axis] = (speed[axis] + (goal[axis] - position[axis]) * STIFFNESS) * DAMPING;
     position[axis] += speed[axis];
-    target.value?.style.setProperty(`--tilt-${axis}`, position[axis].toFixed(4));
+    target.value?.style.setProperty(`--${name}-${axis}`, position[axis].toFixed(4));
 
     return Math.abs(goal[axis] - position[axis]) + Math.abs(speed[axis]);
   }
