@@ -32,13 +32,6 @@
   overflow: hidden;
 }
 
-.apple-blurred {
-  border-radius: calc(#{variables.$sn-apple-border-radius} * 2);
-  border: variables.$sn-apple-border;
-  background: rgb(83 83 83 / 0.25);
-  backdrop-filter: blur(variables.$sn-apple-blur);
-}
-
 .card-blurred {
   border: variables.$sn-apple-border;
   background: hsl(0 100% 0% / 0.25);

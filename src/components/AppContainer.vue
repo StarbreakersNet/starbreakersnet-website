@@ -1,26 +1,22 @@
 <script lang="ts" setup>
-import { IconUser } from "@tabler/icons-vue";
 import { computed } from "vue";
-import { MENU_ITEMS } from "@/models/MenuItem";
+import AppIcon from "@/components/AppIcon.vue";
+import { useCatalogStore } from "@/stores/catalog";
 
-const { app, loaded = false } = defineProps<{
-  app?: string;
+const { appId, loaded = false } = defineProps<{
+  appId: string;
   loaded?: boolean;
 }>();
 
-const appFind = computed(() => {
-  return MENU_ITEMS.find(item => item.routeName === app);
-});
-const icon = computed(() => appFind.value?.icon);
-const componentStyle = {
-  background: appFind.value?.color,
-};
+const catalog = useCatalogStore();
+
+const app = computed(() => catalog.findApp(appId));
 </script>
 
 <template>
-  <transition-group :style="componentStyle" class="app-container" tag="div">
+  <transition-group :style="{ background: app?.color }" class="app-container" tag="div">
     <div v-if="!loaded" key="icon" class="icon-wrapper">
-      <component :is="icon ?? IconUser" class="icon" />
+      <app-icon v-if="app" :app="app" class="icon" />
     </div>
     <div v-show="loaded" key="app" class="app-wrapper">
       <slot name="default" />
@@ -57,8 +53,7 @@ const componentStyle = {
     justify-content: center;
 
     .icon {
-      font-size: 10vmin;
-      color: white;
+      font-size: 22vmin;
     }
   }
 }
