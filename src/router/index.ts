@@ -1,4 +1,10 @@
-import { createRouter, createWebHistory } from "vue-router";
+import {
+  createRouter,
+  createWebHistory,
+  type RouteLocationNormalized,
+  type RouteLocationRaw,
+} from "vue-router";
+import { useAppMessage } from "@/composables/useAppMessage";
 import HomeView from "@/views/HomeView.vue";
 import ViewerDiscord from "@/components/ViewerDiscord.vue";
 import ViewerYoutube from "@/components/ViewerYoutube.vue";
@@ -48,6 +54,7 @@ const router = createRouter({
       path: "/reset-password",
       name: "reset-password",
       component: () => import("@/views/ResetPasswordView.vue"),
+      meta: { layout: "brand" },
     },
     {
       // Toute adresse inconnue (doit rester la dernière route)
@@ -59,6 +66,15 @@ const router = createRouter({
   ],
 });
 
+function handleLinkError(to: RouteLocationNormalized): RouteLocationRaw {
+  if (useUserStore().infos.connected) {
+    useAppMessage().warning("Ce lien de confirmation a expiré ou a déjà servi", { duration: 8000 });
+    return { path: to.path, query: to.query, hash: "", replace: true };
+  }
+
+  return { name: "home", query: { login: "expired" }, replace: true };
+}
+
 router.beforeEach(async to => {
   // On attend de connaître la session initiale avant toute navigation (loader affiché par AppLayout)
   await useAuthStore().whenReady();
@@ -69,8 +85,14 @@ router.beforeEach(async to => {
     return { path: to.path, query: to.query, hash: "", replace: true };
   }
 
-  // Route protégée sans session : retour à l'accueil avec la modale de connexion ouverte,
-  // puis retour sur la route demandée une fois connecté (voir UserMenu.vue)
+  // Lien reçu par mail, expiré ou déjà utilisé : GoTrue renvoie sur le site avec l'erreur dans l'adresse.
+  // /reset-password l'explique dans sa page
+  if (to.hash.includes("error_code=") && to.name !== "reset-password") {
+    return handleLinkError(to);
+  }
+
+  // Route protégée sans session : retour à l'accueil avec la connexion ouverte, puis retour sur la
+  // route demandée une fois connecté (voir AuthGate.vue)
   if (to.meta.requiresAuth && !useUserStore().infos.connected) {
     return { name: "home", query: { login: "1", redirect: to.fullPath } };
   }

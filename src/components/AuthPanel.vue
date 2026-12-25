@@ -1,0 +1,269 @@
+<script lang="ts" setup>
+import { nextTick, useTemplateRef, watch } from "vue";
+import AppRing from "@/components/AppRing.vue";
+
+// Écran de connexion en deux colonnes : l'anneau et son message à gauche, le formulaire à droite
+const {
+  step = "",
+  backward = false,
+  loading = false,
+} = defineProps<{
+  /** Étape affichée : l'anneau fait un demi-tour et le formulaire glisse quand elle change */
+  step?: string;
+  heading: string;
+  greeting: string;
+  subtitle: string;
+  /** Le formulaire arrive par la gauche, pour un retour en arrière */
+  backward?: boolean;
+  loading?: boolean;
+}>();
+
+const headingRef = useTemplateRef<HTMLElement>("headingRef");
+
+// Le bouton qui avait le focus vient de disparaître : sans cela, le clavier repartirait du début
+watch(
+  () => step,
+  async () => {
+    await nextTick();
+    headingRef.value?.focus({ preventScroll: true });
+  }
+);
+</script>
+
+<template>
+  <div :class="{ backward }" class="auth-panel">
+    <section class="welcome">
+      <div class="halo" />
+      <app-ring :loading="loading" :subject="step" class="ring">
+        <span :key="step" class="ring-subject">
+          <slot name="ring" />
+        </span>
+      </app-ring>
+      <div :key="step" class="message">
+        <p class="greeting">{{ greeting }}</p>
+        <p class="subtitle">{{ subtitle }}</p>
+      </div>
+    </section>
+    <section class="form-side glass--dense">
+      <div :key="step" class="form-column">
+        <h1 ref="headingRef" class="heading" tabindex="-1">{{ heading }}</h1>
+        <slot />
+      </div>
+    </section>
+  </div>
+</template>
+
+<style lang="scss" scoped>
+@use "@/assets/variables";
+
+.auth-panel {
+  --from: 1;
+
+  display: grid;
+  grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+
+  &.backward {
+    --from: -1;
+  }
+
+  .welcome {
+    position: relative;
+    overflow: hidden;
+    background: var(--brand-deep-color);
+    color: #fff;
+  }
+
+  .halo {
+    position: absolute;
+    top: 41dvh;
+    left: 50%;
+    width: min(74vw, 120dvh);
+    aspect-ratio: 1;
+    background: radial-gradient(
+      closest-side,
+      rgb(154 22 20 / 0.75),
+      rgb(120 12 12 / 0.35) 45%,
+      transparent
+    );
+    translate: -50% -50%;
+  }
+
+  .ring {
+    --ring-size: min(33vw, 54dvh);
+
+    position: absolute;
+    top: 41dvh;
+    left: 50%;
+    translate: -50% -50%;
+  }
+
+  .ring-subject {
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    animation: subject-in 0.6s variables.$sn-ring-timing 0.1s backwards;
+  }
+
+  .message {
+    position: absolute;
+    top: calc(41dvh + min(16.5vw, 27dvh) + 34px);
+    right: 0;
+    left: 0;
+    padding: 0 32px;
+    text-align: center;
+
+    > * {
+      margin: 0;
+      animation: step-in 0.7s var(--cubic-bezier-ease-in-out) backwards;
+    }
+  }
+
+  .greeting {
+    font-size: clamp(1.75rem, 3.3vw, 3.125rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .subtitle {
+    max-width: 26em;
+    margin: 10px auto 0;
+    font-size: 1.125rem;
+    line-height: 1.45;
+    text-wrap: balance;
+    animation-delay: 0.08s;
+  }
+
+  .form-side {
+    display: grid;
+    grid-template-columns: minmax(0, 440px);
+    align-items: center;
+    justify-content: center;
+    padding: 72px 28px;
+    overflow-y: auto;
+  }
+
+  .form-column {
+    font-size: 1rem;
+
+    > :deep(*),
+    > :deep(.n-form > *) {
+      animation: step-in 0.55s var(--cubic-bezier-ease-in-out) backwards;
+    }
+
+    > :deep(.n-form > :nth-child(2)) {
+      animation-delay: 0.05s;
+    }
+
+    > :deep(.n-form > :nth-child(3)) {
+      animation-delay: 0.1s;
+    }
+
+    > :deep(.n-form > :nth-child(n + 4)) {
+      animation-delay: 0.15s;
+    }
+
+    :deep(p) {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    :deep(.footer) {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    :deep(.submit) {
+      width: 100%;
+    }
+  }
+
+  .heading {
+    margin: 0 0 26px;
+    font-size: 2.75rem;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    outline: none;
+  }
+
+  // Tablette et téléphone : l'anneau au-dessus du formulaire, le tout défile ensemble
+  @media (max-width: variables.$sn-tablet) {
+    display: block;
+    overflow-y: auto;
+    background: color-mix(in srgb, var(--modal-color) 60%, var(--body-color));
+
+    .welcome {
+      height: calc(268px + var(--header-space, 0px));
+    }
+
+    .halo {
+      top: calc(108px + var(--header-space, 0px));
+      width: 520px;
+    }
+
+    .ring {
+      --ring-size: 164px;
+
+      top: calc(108px + var(--header-space, 0px));
+    }
+
+    .message {
+      top: calc(204px + var(--header-space, 0px));
+    }
+
+    .greeting {
+      font-size: 1.6875rem;
+    }
+
+    .subtitle {
+      display: none;
+    }
+
+    .form-side {
+      padding: 30px 24px 40px;
+      overflow: visible;
+      background: none;
+    }
+
+    .heading {
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ring-subject,
+    .message > *,
+    .form-column > :deep(*),
+    .form-column > :deep(.n-form > *) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes subject-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    scale: 0.5;
+  }
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    translate: calc(var(--from) * 90px) 0;
+  }
+}
+</style>

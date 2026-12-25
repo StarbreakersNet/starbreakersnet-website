@@ -2,6 +2,7 @@
 import { RouterView, useRoute, useRouter } from "vue-router";
 import AppLoader from "@/components/AppLoader.vue";
 import AppHeader from "@/components/AppHeader.vue";
+import AuthGate from "@/components/AuthGate.vue";
 import { computed, watch } from "vue";
 import MaintenanceView from "@/views/MaintenanceView.vue";
 import { useMessage, useNotification } from "naive-ui";
@@ -41,7 +42,10 @@ watch(
 // formulaire quelle que soit la page d'arrivée.
 watch(
   () => auth.passwordRecovery,
-  recovery => {
+  async recovery => {
+    // Avant la fin de la première navigation, celle-ci reprendrait la main
+    await router.isReady();
+
     if (recovery && route.name !== "reset-password") {
       router.replace({ name: "reset-password" });
     }
@@ -66,6 +70,7 @@ watch(
           </transition>
         </router-view>
       </div>
+      <auth-gate />
     </div>
   </transition>
 </template>

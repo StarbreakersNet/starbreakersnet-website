@@ -1,33 +1,29 @@
 <script lang="ts" setup>
-import { reactive, ref, useTemplateRef } from "vue";
-import { useLoader } from "@/composables/useLoader";
 import type { FormRules } from "naive-ui";
-import RegisterView from "@/views/RegisterView.vue";
-import ForgotPasswordView from "@/views/ForgotPasswordView.vue";
-import HModal from "@/components/c/hModal.vue";
+import { computed, reactive, ref, useTemplateRef, watch } from "vue";
+import HAlert from "@/components/c/hAlert.vue";
+import HButton from "@/components/c/hButton.vue";
+import HFlex from "@/components/c/hFlex.vue";
 import HForm from "@/components/c/hForm.vue";
 import HFormItem from "@/components/c/hFormItem.vue";
 import HInput from "@/components/c/hInput.vue";
-import HFlex from "@/components/c/hFlex.vue";
-import HButton from "@/components/c/hButton.vue";
-import HText from "@/components/c/hText.vue";
-import HAlert from "@/components/c/hAlert.vue";
-import type { HFormInst } from "@/types/components/c/hForm";
+import { useLoader } from "@/composables/useLoader";
 import { useAuthStore } from "@/stores/auth";
-import { useUserStore } from "@/stores/user";
+import type { HFormInst } from "@/types/components/c/hForm";
 import { emailRule } from "@/utils/validation";
 
+const email = defineModel<string>("email", { required: true });
+
 const emit = defineEmits<{
-  connected: [];
+  forgotten: [];
+  registerAsked: [];
+  confirmationSent: [];
 }>();
+
 const auth = useAuthStore();
-const user = useUserStore();
 
 const formRef = useTemplateRef<HFormInst>("formRef");
-const form = reactive({
-  email: "",
-  password: "",
-});
+const form = reactive({ email: email.value, password: "" });
 // À la connexion, on vérifie seulement que les champs sont remplis : les règles de complexité du
 // mot de passe s'appliquent à sa création, pas aux comptes existants
 const rules: FormRules = {
@@ -38,8 +34,8 @@ const loggingIn = useLoader();
 const resending = useLoader();
 // Email du compte non confirmé, pour proposer le renvoi du lien
 const unconfirmedEmail = ref<string | null>(null);
-const showRegisterModal = ref(false);
-const showForgotPasswordModal = ref(false);
+
+const loading = computed(() => loggingIn.loading);
 
 async function isFormValid() {
   try {
@@ -57,87 +53,69 @@ async function handleSubmit() {
     const result = await loggingIn.run(() => auth.login(form.email, form.password));
 
     unconfirmedEmail.value = result === "unconfirmed" ? form.email : null;
-
-    if (result === "ok") {
-      emit("connected");
-    }
   }
 }
 
 async function handleResend() {
-  const email = unconfirmedEmail.value;
+  const address = unconfirmedEmail.value;
 
-  if (email && (await resending.run(() => auth.resendConfirmation(email)))) {
-    unconfirmedEmail.value = null;
+  if (address && (await resending.run(() => auth.resendConfirmation(address)))) {
+    emit("confirmationSent");
   }
 }
 
-function handleRegistered() {
-  showRegisterModal.value = false;
-
-  // Sans confirmation d'email (autoconfirm), l'inscription connecte directement l'utilisateur
-  if (user.infos.connected) {
-    emit("connected");
+// Un formulaire lié directement au modèle serait validé avec une frappe de retard : le parent ne renvoie
+// la valeur qu'au rendu suivant
+watch(
+  () => form.email,
+  value => {
+    email.value = value;
   }
-}
+);
+
+defineExpose({ loading });
 </script>
 
 <template>
-  <div class="login-container">
-    <h-form ref="formRef" :model="form" :rules="rules" @submit.prevent="handleSubmit()">
-      <h-form-item label="Email" path="email">
-        <h-input
-          placeholder=""
-          v-model:value="form.email"
-          :input-props="{ type: 'email', autocomplete: 'email', name: 'email' }" />
-      </h-form-item>
-      <h-form-item label="Mot de passe" path="password">
-        <h-input
-          placeholder=""
-          v-model:value="form.password"
-          :input-props="{ autocomplete: 'current-password', name: 'password' }"
-          show-password-on="click"
-          type="password" />
-      </h-form-item>
-      <h-flex vertical>
-        <h-alert v-if="unconfirmedEmail" type="warning">
-          <h-flex vertical>
-            <span>Votre adresse n'est pas encore confirmée. Lien perdu ou expiré ?</span>
-            <h-button :loading="resending.loading" size="small" @click="handleResend()">
-              Renvoyer le mail de confirmation
-            </h-button>
-          </h-flex>
-        </h-alert>
-        <h-button :loading="loggingIn.loading" attr-type="submit" type="primary">
-          Se connecter
-        </h-button>
-        <h-text>
-          <h-button link @click="showForgotPasswordModal = true">Mot de passe oublié ?</h-button>
-        </h-text>
-        <h-text>
-          Vous n'avez pas de compte ?
-          <h-button link @click="showRegisterModal = true">S'inscrire</h-button>
-        </h-text>
-      </h-flex>
-    </h-form>
-    <h-modal
-      v-model:show="showRegisterModal"
-      :mask-closable="false"
-      preset="dialog"
-      title="Inscription"
-      transform-origin="center">
-      <template #default>
-        <register-view @registered="handleRegistered()" />
-      </template>
-    </h-modal>
-    <h-modal
-      v-model:show="showForgotPasswordModal"
-      preset="dialog"
-      title="Mot de passe oublié"
-      transform-origin="center">
-      <template #default>
-        <forgot-password-view :email="form.email" @sent="showForgotPasswordModal = false" />
-      </template>
-    </h-modal>
-  </div>
+  <h-form ref="formRef" :model="form" :rules="rules" @submit="handleSubmit()">
+    <h-form-item label="Email" path="email">
+      <h-input
+        v-model:value="form.email"
+        :input-props="{ type: 'email', autocomplete: 'email', name: 'email' }"
+        placeholder="" />
+    </h-form-item>
+    <h-form-item label="Mot de passe" path="password">
+      <h-input
+        v-model:value="form.password"
+        :input-props="{ autocomplete: 'current-password', name: 'password' }"
+        placeholder=""
+        show-password-on="click"
+        type="password" />
+    </h-form-item>
+    <h-flex :size="20" vertical>
+      <h-alert v-if="unconfirmedEmail" type="warning">
+        <h-flex vertical>
+          <span>Votre adresse n'est pas encore confirmée. Lien perdu ou expiré ?</span>
+          <h-button :loading="resending.loading" size="small" @click="handleResend()">
+            Renvoyer le mail de confirmation
+          </h-button>
+        </h-flex>
+      </h-alert>
+      <h-button
+        :loading="loggingIn.loading"
+        attr-type="submit"
+        class="submit"
+        size="large"
+        type="primary">
+        Se connecter
+      </h-button>
+    </h-flex>
+    <div class="footer">
+      <p><h-button link @click="emit('forgotten')">Mot de passe oublié ?</h-button></p>
+      <p>
+        Vous n'avez pas de compte ?
+        <h-button link @click="emit('registerAsked')">S'inscrire</h-button>
+      </p>
+    </div>
+  </h-form>
 </template>
