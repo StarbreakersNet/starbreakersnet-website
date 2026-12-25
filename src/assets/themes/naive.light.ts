@@ -44,14 +44,4 @@ export default <GlobalThemeOverrides>{
     popoverColor: "#fff",
     actionColor: "#fbf4f1",
   },
-  Button: {
-    textColorGhostError: "#b00d28",
-    textColorGhostHoverError: "#d62a45",
-    textColorGhostPressedError: "#850a1e",
-    textColorGhostFocusError: "#d62a45",
-  },
-  Form: {
-    feedbackTextColorError: "#b00d28",
-    asteriskColor: "#b00d28",
-  },
 };

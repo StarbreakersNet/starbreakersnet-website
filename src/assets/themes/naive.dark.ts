@@ -43,26 +43,4 @@ export default <GlobalThemeOverrides>{
     modalColor: "#4a1717",
     popoverColor: "#4a1717",
   },
-  Button: {
-    textColorPrimary: "#4c0404",
-    textColorHoverPrimary: "#4c0404",
-    textColorPressedPrimary: "#4c0404",
-    textColorFocusPrimary: "#4c0404",
-    textColorDisabledPrimary: "#4c0404",
-    textColorError: "#fff",
-    textColorHoverError: "#fff",
-    textColorPressedError: "#fff",
-    textColorFocusError: "#fff",
-    textColorDisabledError: "#fff",
-    // Contour rouge posé sur la page : le rouge plein n'y serait pas lisible
-    textColorGhostError: "#ff9c99",
-    textColorGhostHoverError: "#ffc4c2",
-    textColorGhostPressedError: "#e07b78",
-    textColorGhostFocusError: "#ffc4c2",
-    textColorGhostDisabledError: "#ff9c99",
-  },
-  Form: {
-    feedbackTextColorError: "#ff9c99",
-    asteriskColor: "#ff9c99",
-  },
 };

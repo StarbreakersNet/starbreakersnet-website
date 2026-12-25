@@ -1,0 +1,44 @@
+@use "variables";
+
+.n-modal-mask {
+  background-color: var(--color-mask);
+  backdrop-filter: blur(22px) saturate(1.15);
+}
+
+.n-modal:is(.n-dialog, .n-card) {
+  border-radius: var(--radius-panel);
+  box-shadow:
+    var(--glass-rim),
+    0 40px 90px -20px rgb(0 0 0 / 0.55);
+  backdrop-filter: blur(30px) saturate(1.4);
+
+  @media (max-width: variables.$sn-phone) {
+    border-radius: 34px;
+  }
+}
+
+.n-modal.n-dialog {
+  width: min(468px, calc(100vw - 24px));
+
+  @media (max-width: variables.$sn-phone) {
+    padding: 28px 22px 24px;
+    font-size: 16px;
+
+    .n-dialog__title {
+      font-size: 30px;
+    }
+  }
+}
+
+.n-dialog__title,
+.n-card-header__main {
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.n-popover:not(.n-tooltip) {
+  box-shadow:
+    var(--glass-rim),
+    0 24px 50px -18px rgb(0 0 0 / 0.55);
+  backdrop-filter: blur(30px) saturate(1.5);
+}

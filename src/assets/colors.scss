@@ -20,13 +20,24 @@
   --color-text-soft: #6b4546;
   --color-separator: rgb(76 4 4 / 0.13);
   --color-focus: var(--sb-primary);
+  --color-mask: rgb(255 250 247 / 0.62);
 
   --color-action: var(--sb-primary);
   --color-action-hover: #8f1616;
   --color-action-pressed: #450303;
   --color-on-action: #fff;
 
+  --color-control: rgb(76 4 4 / 0.1);
+  --color-control-hover: rgb(76 4 4 / 0.16);
+  --color-control-pressed: rgb(76 4 4 / 0.24);
+
+  --color-field: #fff;
+  --color-field-border: rgb(76 4 4 / 0.52);
+  --shadow-field-focus: inset 0 0 0 2.5px var(--sb-primary), 0 18px 34px -14px rgb(76 4 4 / 0.5);
+
   --color-danger: #b00d28;
+  --color-danger-hover: #d62a45;
+  --color-danger-pressed: #850a1e;
   --color-warning: #8f4700;
   --color-success: #136b3f;
   --color-info: #1a5a9a;
@@ -47,13 +58,24 @@
   --color-text-soft: #e3c9c5;
   --color-separator: rgb(255 255 255 / 0.16);
   --color-focus: #fff;
+  --color-mask: rgb(12 4 5 / 0.5);
 
   --color-action: var(--sb-accent);
   --color-action-hover: #fff780;
   --color-action-pressed: #dccf00;
   --color-on-action: var(--sb-primary-deep);
 
+  --color-control: rgb(255 255 255 / 0.16);
+  --color-control-hover: rgb(255 255 255 / 0.28);
+  --color-control-pressed: rgb(255 255 255 / 0.1);
+
+  --color-field: rgb(255 255 255 / 0.1);
+  --color-field-border: rgb(255 255 255 / 0.46);
+  --shadow-field-focus: 0 18px 34px -10px rgb(0 0 0 / 0.55);
+
   --color-danger: #ff9c99;
+  --color-danger-hover: #ffc4c2;
+  --color-danger-pressed: #e07b78;
   --color-warning: #ffb052;
   --color-success: #7be0a6;
   --color-info: #9ccbff;

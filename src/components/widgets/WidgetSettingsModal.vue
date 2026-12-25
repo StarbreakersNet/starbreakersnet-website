@@ -63,7 +63,7 @@ function handleUpdateShow(show: boolean) {
 <template>
   <h-modal
     :show="!!widget"
-    class="widget-settings apple-menu"
+    class="widget-settings"
     preset="card"
     @update:show="handleUpdateShow($event)">
     <template #header>

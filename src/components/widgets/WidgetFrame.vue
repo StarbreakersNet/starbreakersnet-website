@@ -40,7 +40,6 @@ const emit = defineEmits<{
         :aria-label="`Régler le widget ${label}`"
         circle
         class="configure no-drag"
-        glass
         size="small"
         @click="emit('configure')">
         <icon-adjustments-horizontal />

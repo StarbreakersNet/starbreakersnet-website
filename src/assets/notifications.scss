@@ -6,7 +6,7 @@
     --notification-background: var(--color-popover);
 
     min-width: min(35rem, calc(100vw - 2rem));
-    border-radius: 22px;
+    border-radius: var(--radius-message);
     color: var(--color-text);
     background: var(--notification-background);
 

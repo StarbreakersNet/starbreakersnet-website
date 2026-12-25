@@ -1,0 +1,30 @@
+.n-button {
+  &:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  // Suppression proposée dans la page : contour seul, le rouge plein est gardé pour la confirmation
+  &.n-button--ghost > :is(.n-button__border, .n-button__state-border) {
+    border: 2px solid currentColor;
+  }
+}
+
+.h-button--link,
+.n-a {
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+
+  &:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+}
+
+.h-button--link.n-button {
+  min-height: 24px;
+  font-size: inherit;
+}

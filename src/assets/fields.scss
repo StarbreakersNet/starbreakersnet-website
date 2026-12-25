@@ -1,0 +1,23 @@
+.n-input {
+  transition:
+    scale 0.3s var(--ease-settle),
+    background-color 0.2s,
+    box-shadow 0.3s;
+
+  // Champ actif : fond blanc dans les deux thèmes, donc texte à l'encre dans les deux thèmes
+  &.n-input--focus {
+    --n-text-color: var(--sb-ink);
+    --n-caret-color: var(--sb-ink);
+    --n-placeholder-color: rgb(42 10 11 / 0.62);
+    --n-icon-color: #6b4546;
+    --n-icon-color-hover: var(--sb-ink);
+    --n-suffix-text-color: #6b4546;
+
+    z-index: 1;
+    scale: 1.025;
+  }
+}
+
+.n-switch.n-switch--active .n-switch__button {
+  background-color: var(--color-on-action);
+}

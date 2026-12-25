@@ -52,7 +52,11 @@ async function handleSubmit() {
           v-model:value="form.email"
           :input-props="{ type: 'email', autocomplete: 'email', name: 'email' }" />
       </h-form-item>
-      <h-button :disabled="!formRef?.isValid" :loading="sending.loading" attr-type="submit">
+      <h-button
+        :disabled="!formRef?.isValid"
+        :loading="sending.loading"
+        attr-type="submit"
+        type="primary">
         Envoyer le lien
       </h-button>
     </h-flex>

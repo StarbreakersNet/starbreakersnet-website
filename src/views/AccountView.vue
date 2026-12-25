@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { IconAlertTriangle, IconDeviceFloppy, IconLoader2 } from "@tabler/icons-vue";
+import { IconDeviceFloppy, IconLoader2 } from "@tabler/icons-vue";
 import HCard from "@/components/c/hCard.vue";
 import HFlex from "@/components/c/hFlex.vue";
 import HForm from "@/components/c/hForm.vue";
@@ -11,7 +11,6 @@ import HFormItem from "@/components/c/hFormItem.vue";
 import HButton from "@/components/c/hButton.vue";
 import HModal from "@/components/c/hModal.vue";
 import HText from "@/components/c/hText.vue";
-import { renderIcon } from "@/utils/icons";
 import type { FormItemRule, FormRules } from "naive-ui";
 import { computed, onMounted, reactive, ref, useTemplateRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -308,8 +307,6 @@ onMounted(() => {
       </h-flex>
       <h-modal
         v-model:show="showDeleteModal"
-        :icon="() => renderIcon(IconAlertTriangle)"
-        class="apple-menu"
         preset="dialog"
         title="Supprimer mon compte"
         transform-origin="center"
