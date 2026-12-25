@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconMenu2, IconUser, IconUserCircle } from "@tabler/icons-vue";
+import { IconMenu2, IconUserCircle } from "@tabler/icons-vue";
 import TimeClock from "@/components/TimeClock.vue";
 import { computed, h, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -10,7 +10,6 @@ import HModal from "@/components/c/hModal.vue";
 import { useAuthStore } from "@/stores/auth";
 import { useUserStore } from "@/stores/user";
 import { useSettingsStore } from "@/stores/settings";
-import { renderIcon } from "@/utils/icons";
 import { formatUserTag } from "@/utils/userTag";
 import HDropdown from "@/components/c/hDropdown.vue";
 import HButton from "@/components/c/hButton.vue";
@@ -169,13 +168,7 @@ function handleSelect(key: string) {
         </div>
       </transition-group>
     </h-flex>
-    <h-modal
-      v-model:show="showModal"
-      :closable="false"
-      :show-icon="false"
-      class="apple-menu"
-      preset="dialog"
-      transform-origin="center">
+    <h-modal v-model:show="showModal" :closable="false" preset="dialog" transform-origin="center">
       <template #default>
         <h-flex wrap align="center" justify="center" vertical>
           <h-h4>Portail des Starbreakers</h-h4>
@@ -196,9 +189,7 @@ function handleSelect(key: string) {
       </template>
     </h-modal>
     <h-modal
-      :icon="() => renderIcon(IconUser)"
       :show="showLoginModal"
-      class="apple-menu"
       preset="dialog"
       title="Connexion"
       transform-origin="center"

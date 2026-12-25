@@ -8,5 +8,8 @@ declare module "naive-ui" {
     brandPrimaryColor: string;
     brandDeepColor: string;
     brandAccentColor: string;
+    brandInkColor: string;
+    /** Cartes et grandes surfaces */
+    borderRadiusLarge: string;
   }
 }

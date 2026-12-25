@@ -415,11 +415,7 @@ watch(
 </script>
 
 <template>
-  <h-modal
-    v-model:show="show"
-    class="wallpaper-modal apple-menu"
-    preset="card"
-    title="Fond d'écran">
+  <h-modal v-model:show="show" class="wallpaper-modal" preset="card" title="Fond d'écran">
     <h-tabs v-model:value="tab" animated class="tabs" type="segment">
       <h-tab-pane name="presets" tab="Fonds maison">
         <section v-for="group in PRESET_GROUPS" :key="group.label" class="preset-group">

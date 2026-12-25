@@ -31,7 +31,7 @@ function shapeStyle(size: WidgetSize) {
 </script>
 
 <template>
-  <section aria-label="Ajouter un widget" class="gallery liquid-glass liquid-glass--overlay">
+  <section aria-label="Ajouter un widget" class="gallery glass glass--thick">
     <h2 class="title">Ajouter un widget</h2>
     <h-grid :cols="COLUMNS" :x-gap="10" :y-gap="10" responsive="self" role="list">
       <h-grid-item v-for="type in WIDGET_TYPES" :key="type" role="listitem">
@@ -56,13 +56,12 @@ function shapeStyle(size: WidgetSize) {
                 :quaternary="selectedSizes[type] !== size"
                 :title="WIDGET_SIZES[size].label"
                 class="size"
-                glass
                 role="radio"
                 @click="selectedSizes[type] = size">
                 <span :style="shapeStyle(size)" class="shape" />
               </h-button>
             </h-flex>
-            <h-button glass @click="emit('add', { type, size: selectedSizes[type] })">
+            <h-button size="small" @click="emit('add', { type, size: selectedSizes[type] })">
               <template #icon>
                 <icon-plus />
               </template>
@@ -77,7 +76,7 @@ function shapeStyle(size: WidgetSize) {
 
 <style lang="scss" scoped>
 .gallery {
-  --glass-radius: 22px;
+  border-radius: 36px;
   padding: 14px 16px 16px;
 }
 

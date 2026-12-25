@@ -22,8 +22,6 @@ import type { GridItem, GridPosition, NewWidget } from "@/types/Widget";
 // et règle ses widgets.
 // Sur petit écran, grille de 4 colonnes (deux petits widgets par ligne), avec sa propre disposition :
 // déplacer un widget sur mobile ne change pas la disposition de l'ordinateur.
-// Barre d'outils et galerie en verre (glass.scss) plutôt qu'avec les boutons de Naive UI, pour
-// rester dans le style Liquid Glass.
 
 const GAP = 16;
 const MOBILE_GAP = 14;
@@ -242,7 +240,7 @@ onBeforeUnmount(() => {
       </transition>
       <div
         :class="{ hidden: !toolbarVisible }"
-        class="toolbar liquid-glass liquid-glass--overlay"
+        class="toolbar glass glass--thick"
         @focusin="handleToolbarFocusIn($event)"
         @focusout="toolbarFocused = false"
         @pointerenter="toolbarHovered = true"
@@ -250,14 +248,14 @@ onBeforeUnmount(() => {
         <h-button
           v-if="editing && isMobile"
           :aria-expanded="galleryOpen"
-          glass
+          quaternary
           @click="galleryOpen = !galleryOpen">
           <template #icon>
             <component :is="galleryOpen ? IconX : IconPlus" />
           </template>
           <span class="label">{{ galleryLabel }}</span>
         </h-button>
-        <h-button glass @click="showWallpaper = true">
+        <h-button quaternary @click="showWallpaper = true">
           <template #icon>
             <icon-photo />
           </template>
@@ -269,7 +267,7 @@ onBeforeUnmount(() => {
           positive-text="Réinitialiser"
           @positive-click="store.reset()">
           <template #trigger>
-            <h-button glass>
+            <h-button quaternary>
               <template #icon>
                 <icon-rotate2 />
               </template>
@@ -278,7 +276,7 @@ onBeforeUnmount(() => {
           </template>
           Remplacer vos widgets par ceux d'origine ?
         </h-popconfirm>
-        <h-button :type="editing ? 'primary' : 'default'" glass @click="toggleEditing()">
+        <h-button :type="editing ? 'primary' : 'default'" @click="toggleEditing()">
           <template #icon>
             <component :is="editing ? IconCheck : IconPencil" />
           </template>
@@ -372,7 +370,7 @@ onBeforeUnmount(() => {
 }
 
 .toolbar {
-  --glass-radius: 999px;
+  border-radius: 32px;
   display: flex;
   gap: 8px;
   padding: 6px;
@@ -388,7 +386,7 @@ onBeforeUnmount(() => {
 
   // Petit écran : icônes seules (libellés gardés pour les lecteurs d'écran), sauf "Terminé"
   @media (max-width: 720px) {
-    .h-button--glass:not(.n-button--primary-type) {
+    .n-button:not(.n-button--primary-type) {
       width: 2.25rem;
       padding: 0;
 

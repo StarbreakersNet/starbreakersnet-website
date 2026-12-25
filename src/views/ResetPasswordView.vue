@@ -71,7 +71,11 @@ async function handleSubmit() {
             type="password" />
         </h-form-item>
         <h-flex vertical>
-          <h-button :disabled="!formRef?.isValid" :loading="saving.loading" attr-type="submit">
+          <h-button
+            :disabled="!formRef?.isValid"
+            :loading="saving.loading"
+            attr-type="submit"
+            type="primary">
             Enregistrer le mot de passe
           </h-button>
         </h-flex>

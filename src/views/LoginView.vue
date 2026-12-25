@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { IconKey, IconUserPlus } from "@tabler/icons-vue";
 import { reactive, ref, useTemplateRef } from "vue";
 import { useLoader } from "@/composables/useLoader";
 import type { FormRules } from "naive-ui";
@@ -17,8 +16,6 @@ import type { HFormInst } from "@/types/components/c/hForm";
 import { useAuthStore } from "@/stores/auth";
 import { useUserStore } from "@/stores/user";
 import { emailRule } from "@/utils/validation";
-import { renderIcon } from "@/utils/icons";
-import HA from "@/components/c/hA.vue";
 
 const emit = defineEmits<{
   connected: [];
@@ -111,21 +108,21 @@ function handleRegistered() {
             </h-button>
           </h-flex>
         </h-alert>
-        <h-button :loading="loggingIn.loading" attr-type="submit">Se connecter</h-button>
+        <h-button :loading="loggingIn.loading" attr-type="submit" type="primary">
+          Se connecter
+        </h-button>
         <h-text>
-          <h-a @click="showForgotPasswordModal = true">Mot de passe oublié ?</h-a>
+          <h-button link @click="showForgotPasswordModal = true">Mot de passe oublié ?</h-button>
         </h-text>
         <h-text>
           Vous n'avez pas de compte ?
-          <h-a @click="showRegisterModal = true">S'inscrire</h-a>
+          <h-button link @click="showRegisterModal = true">S'inscrire</h-button>
         </h-text>
       </h-flex>
     </h-form>
     <h-modal
       v-model:show="showRegisterModal"
-      :icon="() => renderIcon(IconUserPlus)"
       :mask-closable="false"
-      class="apple-menu"
       preset="dialog"
       title="Inscription"
       transform-origin="center">
@@ -135,8 +132,6 @@ function handleRegistered() {
     </h-modal>
     <h-modal
       v-model:show="showForgotPasswordModal"
-      :icon="() => renderIcon(IconKey)"
-      class="apple-menu"
       preset="dialog"
       title="Mot de passe oublié"
       transform-origin="center">
