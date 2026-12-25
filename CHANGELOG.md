@@ -4,6 +4,10 @@ What changes on the site from one version to the next, starting with the one aft
 
 ## [Unreleased]
 
+### Added
+
+- A drawer with every Starbreakers app, opened from the home page by scrolling, swiping up or using the arrow keys. Baskul, Metrx and Miroar join the menu
+
 ### Changed
 
 - All icons on the site are redrawn in one consistent style
@@ -11,6 +15,7 @@ What changes on the site from one version to the next, starting with the one aft
 - Buttons, fields, panels and messages redrawn: larger, easier to read and easier to reach with a finger or the keyboard
 - New Starbreakers logo, on the home page, in the browser tab and on the home screen of phones
 - New header and profile menu, and new pages for a missing address and for maintenance
+- The app menu on the home page now has large tiles that follow the mouse, and small icons on phones
 
 ## [4.1.0] - 2026-12-24
 

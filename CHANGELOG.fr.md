@@ -4,6 +4,10 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 
 ## [Unreleased]
 
+### Nouveautés
+
+- Un tiroir avec toutes les apps des Starbreakers, qui s'ouvre depuis l'accueil avec la molette, le doigt ou les flèches du clavier. Baskul, Metrx et Miroar rejoignent le menu
+
 ### Changements
 
 - Toutes les icônes du site sont redessinées dans un même style
@@ -11,6 +15,7 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - Boutons, champs, fenêtres et messages redessinés : plus grands, plus lisibles, et plus faciles à atteindre au doigt ou au clavier
 - Nouveau logo des Starbreakers, sur l'accueil, dans l'onglet du navigateur et sur l'écran d'accueil des téléphones
 - Nouvel en-tête et nouveau menu du profil, et nouvelles pages pour une adresse introuvable et pour la maintenance
+- Le menu d'apps de l'accueil a maintenant de grandes tuiles qui suivent la souris, et de petites icônes sur téléphone
 
 ## [4.1.0] - 2026-12-24
 

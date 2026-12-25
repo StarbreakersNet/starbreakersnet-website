@@ -2,7 +2,6 @@
 import { RouterView, useRoute, useRouter } from "vue-router";
 import AppLoader from "@/components/AppLoader.vue";
 import AppHeader from "@/components/AppHeader.vue";
-import MainMenu from "@/components/MainMenu.vue";
 import { computed, watch } from "vue";
 import MaintenanceView from "@/views/MaintenanceView.vue";
 import { useMessage, useNotification } from "naive-ui";
@@ -67,11 +66,6 @@ watch(
           </transition>
         </router-view>
       </div>
-      <transition name="fade-y">
-        <footer v-if="route.name && layout === 'home'" class="menu">
-          <main-menu />
-        </footer>
-      </transition>
     </div>
   </transition>
 </template>
@@ -101,14 +95,6 @@ watch(
       width: 100%;
       margin-inline: auto;
     }
-  }
-
-  .menu {
-    position: absolute;
-    right: variables.$sn-main-padding;
-    bottom: variables.$sn-main-padding;
-    left: variables.$sn-main-padding;
-    z-index: 10;
   }
 }
 </style>

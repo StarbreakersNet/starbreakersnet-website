@@ -1,77 +1,225 @@
 <script lang="ts" setup>
-import { type MenuItem, MENU_ITEMS } from "@/models/MenuItem";
-import { useRouter } from "vue-router";
+import { computed, useTemplateRef } from "vue";
+import AppTile from "@/components/AppTile.vue";
 import HButton from "@/components/c/hButton.vue";
-import HFlex from "@/components/c/hFlex.vue";
+import { useCatalogStore } from "@/stores/catalog";
+import type { HomeLevel } from "@/types/HomeLevel";
 
-const router = useRouter();
+const level = defineModel<HomeLevel>("level", { required: true });
 
-function handleClick(item: MenuItem) {
-  if (item.routeName) {
-    router.push({ name: item.routeName });
-  } else if (item.externalLink) {
-    window.open(item.externalLink, "_blank");
+// Au-delà, les apps vont dans le tiroir
+const DOCK_SIZE = 5;
+
+const ARROW_STEPS: Record<string, number> = {
+  ArrowRight: 1,
+  ArrowLeft: -1,
+  ArrowDown: DOCK_SIZE,
+  ArrowUp: -DOCK_SIZE,
+};
+
+const catalog = useCatalogStore();
+
+const trayRef = useTemplateRef<HTMLElement>("trayRef");
+
+const dockApps = computed(() => catalog.apps.slice(0, DOCK_SIZE));
+const drawerApps = computed(() => catalog.apps.slice(DOCK_SIZE));
+
+function isScrolled() {
+  return (trayRef.value?.scrollTop ?? 0) > 0;
+}
+
+function handleDrawerFocus() {
+  level.value = "drawer";
+}
+
+function handleDockFocus() {
+  if (level.value === "image") {
+    level.value = "menu";
   }
 }
+
+// Flèches du clavier d'une tuile à l'autre, comme sur une télécommande
+function handleArrow(event: KeyboardEvent) {
+  const tiles = [...(trayRef.value?.querySelectorAll<HTMLElement>(".app-tile") ?? [])];
+  const step = ARROW_STEPS[event.key];
+  const current = tiles.indexOf(event.target as HTMLElement);
+
+  if (step && current >= 0) {
+    const next = Math.min(tiles.length - 1, current + step);
+
+    event.preventDefault();
+
+    if (next >= 0) {
+      tiles[next]?.focus({ preventScroll: true });
+    }
+
+    if (next < DOCK_SIZE && event.key === "ArrowUp") {
+      level.value = "menu";
+    }
+  }
+}
+
+defineExpose({ isScrolled });
 </script>
 
 <template>
-  <h-flex wrap :size="30" align="center" class="component apple-blurred" justify="center">
-    <div v-for="item in MENU_ITEMS" :key="item.label" class="item">
-      <h-button
-        :color="item.color"
-        :text-color="item.textColor ?? (item.color ? 'white' : '')"
-        @click="handleClick(item)">
-        <h-flex wrap :size="10" align="center" justify="center" vertical>
-          <component v-if="item.icon" :is="item.icon" class="icon" />
-          <span v-if="item.label" class="label">{{ item.label }}</span>
-        </h-flex>
-      </h-button>
-    </div>
-  </h-flex>
+  <div :class="level" class="main-menu">
+    <div class="shade" @click="level = 'menu'" />
+    <h2 class="title">Applications</h2>
+    <nav ref="trayRef" class="tray" @keydown="handleArrow($event)">
+      <div class="dock" @focusin="handleDockFocus()">
+        <app-tile v-for="app in dockApps" :key="app.id" :app="app" />
+      </div>
+      <div v-if="drawerApps.length" class="drawer" @focusin="handleDrawerFocus()">
+        <app-tile v-for="app in drawerApps" :key="app.id" :app="app" />
+        <h-button v-if="level !== 'drawer'" class="open" text @click="level = 'drawer'" />
+      </div>
+    </nav>
+  </div>
 </template>
 
 <style lang="scss" scoped>
 @use "@/assets/variables";
 
-.component {
-  padding: 1em;
-  margin: unset;
+.main-menu {
+  .shade {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--modal-color) 70%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s;
+  }
 
-  .item {
-    button {
-      height: auto;
-      width: 15vw;
-      aspect-ratio: 16 / 9;
-      border-radius: variables.$sn-apple-border-radius;
-      transition:
-        transform 0.2s ease-in-out,
-        box-shadow 0.2s ease-in-out;
-      padding: 0.5em 1em;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 6px rgb(0 0 0 / 0.1);
+  .title {
+    position: absolute;
+    top: 28px;
+    left: var(--page-margin);
+    z-index: 40;
+    font-size: 2.125rem;
+    font-weight: 700;
+    line-height: 48px;
+    letter-spacing: -0.025em;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+  }
+
+  .tray {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 30;
+    height: 100%;
+    padding-top: 30px;
+    pointer-events: none;
+    transform: translateY(calc(100dvh - var(--dock-height) - 74px));
+    transition: transform 0.7s var(--cubic-bezier-ease-out);
+  }
+
+  .dock,
+  .drawer {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: var(--dock-width);
+    margin: 0 auto;
+    padding: 20px;
+    pointer-events: auto;
+  }
+
+  .dock {
+    justify-content: center;
+    height: var(--dock-height);
+
+    // Le verre est à part : un backdrop-filter sur .dock aplatirait la perspective des tuiles
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 40px;
+      background: light-dark(rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.1));
+      box-shadow: variables.$sn-glass-rim;
+      backdrop-filter: blur(6px) saturate(1.15);
+      transition: opacity 0.4s;
+    }
+  }
+
+  .drawer {
+    padding-top: 10px;
+  }
+
+  // Le haut des tuiles du tiroir dépasse en bas de l'écran : viser cette bande ouvre le tiroir
+  .open {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  &.drawer {
+    .shade,
+    .title {
+      opacity: 1;
     }
 
-    &:hover {
-      transform: scale(1.05);
-      box-shadow: 0 8px 12px rgb(0 0 0 / 0.2);
+    .shade {
+      pointer-events: auto;
     }
 
-    &:active {
-      transform: scale(1);
-      box-shadow: 0 4px 6px rgb(0 0 0 / 0.1);
+    .tray {
+      height: calc(100dvh - 74px);
+      overflow-y: auto;
+      pointer-events: auto;
+      transform: translateY(74px);
     }
 
-    .icon {
-      font-size: 3vw;
+    .dock::before {
+      opacity: 0;
+    }
+  }
+
+  &.image .tray {
+    transform: translateY(calc(100dvh + 20px));
+  }
+
+  @media (max-width: variables.$sn-phone) {
+    .title {
+      top: 16px;
+      font-size: 1.875rem;
     }
 
-    .label {
-      font-size: 1vw;
-      font-weight: bold;
+    .tray {
+      transform: translateY(calc(100dvh - 166px));
+    }
+
+    .dock,
+    .drawer {
+      gap: 0;
+      width: auto;
+      margin: 0 12px;
+      padding: 14px 6px 8px;
+    }
+
+    .dock::before {
+      border-radius: 36px;
+    }
+
+    .drawer {
+      row-gap: 18px;
+      padding-top: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shade,
+    .title,
+    .tray,
+    .dock::before {
+      transition: none;
     }
   }
 }

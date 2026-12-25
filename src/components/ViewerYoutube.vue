@@ -7,7 +7,7 @@ const isIframeLoaded = ref(false);
 </script>
 
 <template>
-  <app-container :loaded="isIframeLoaded" app="youtube">
+  <app-container :loaded="isIframeLoaded" app-id="youtube">
     <iframe
       :src="YOUTUBE_ZAP_URL"
       allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"

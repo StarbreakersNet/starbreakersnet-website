@@ -7,7 +7,7 @@ const isIframeLoaded = ref(false);
 </script>
 
 <template>
-  <app-container :loaded="isIframeLoaded" app="discord">
+  <app-container :loaded="isIframeLoaded" app-id="discord">
     <iframe :src="DISCORD_WIDGET_URL" allowtransparency="true" @load="isIframeLoaded = true" />
   </app-container>
 </template>
