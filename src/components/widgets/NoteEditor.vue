@@ -1,4 +1,17 @@
 <script lang="ts" setup>
+import {
+  type Icon,
+  IconBold,
+  IconCode,
+  IconHeading,
+  IconItalic,
+  IconLink,
+  IconList,
+  IconListNumbers,
+  IconQuote,
+  IconStrikethrough,
+  IconUnlink,
+} from "@tabler/icons-vue";
 import { computed, nextTick, onBeforeUnmount, ref, useTemplateRef } from "vue";
 import { EditorContent, useEditor, type Editor } from "@tiptap/vue-3";
 import HButton from "@/components/c/hButton.vue";
@@ -46,7 +59,7 @@ const editor = useEditor({
 
 interface Action {
   label: string;
-  icon: string;
+  icon: Icon;
   active: (editor: Editor) => boolean;
   run: (editor: Editor) => void;
 }
@@ -54,49 +67,49 @@ interface Action {
 const ACTIONS: Action[] = [
   {
     label: "Titre",
-    icon: "heading",
+    icon: IconHeading,
     active: editor => editor.isActive("heading"),
     run: editor => editor.chain().focus().toggleHeading({ level: 2 }).run(),
   },
   {
     label: "Gras",
-    icon: "bold",
+    icon: IconBold,
     active: editor => editor.isActive("bold"),
     run: editor => editor.chain().focus().toggleBold().run(),
   },
   {
     label: "Italique",
-    icon: "italic",
+    icon: IconItalic,
     active: editor => editor.isActive("italic"),
     run: editor => editor.chain().focus().toggleItalic().run(),
   },
   {
     label: "Barré",
-    icon: "strikethrough",
+    icon: IconStrikethrough,
     active: editor => editor.isActive("strike"),
     run: editor => editor.chain().focus().toggleStrike().run(),
   },
   {
     label: "Liste à puces",
-    icon: "list-ul",
+    icon: IconList,
     active: editor => editor.isActive("bulletList"),
     run: editor => editor.chain().focus().toggleBulletList().run(),
   },
   {
     label: "Liste numérotée",
-    icon: "list-ol",
+    icon: IconListNumbers,
     active: editor => editor.isActive("orderedList"),
     run: editor => editor.chain().focus().toggleOrderedList().run(),
   },
   {
     label: "Citation",
-    icon: "quote-left",
+    icon: IconQuote,
     active: editor => editor.isActive("blockquote"),
     run: editor => editor.chain().focus().toggleBlockquote().run(),
   },
   {
     label: "Code",
-    icon: "code",
+    icon: IconCode,
     active: editor => editor.isActive("code"),
     run: editor => editor.chain().focus().toggleCode().run(),
   },
@@ -170,7 +183,7 @@ onBeforeUnmount(() => editor.value?.destroy());
         quaternary
         size="small"
         @click="action.run(editor)">
-        <font-awesome-icon :icon="action.icon" />
+        <component :is="action.icon" />
       </h-button>
       <h-button
         :aria-label="linkLabel"
@@ -180,7 +193,7 @@ onBeforeUnmount(() => editor.value?.destroy());
         quaternary
         size="small"
         @click="toggleLink()">
-        <font-awesome-icon :icon="onLink ? 'link-slash' : 'link'" />
+        <component :is="onLink ? IconUnlink : IconLink" />
       </h-button>
     </h-flex>
     <h-flex v-if="linkOpen" :size="6" :wrap="false" class="link-row">

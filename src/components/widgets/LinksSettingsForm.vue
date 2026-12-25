@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { IconArrowDown, IconArrowUp, IconTrash } from "@tabler/icons-vue";
 import { ref } from "vue";
 import HButton from "@/components/c/hButton.vue";
 import HFlex from "@/components/c/hFlex.vue";
@@ -89,7 +90,7 @@ function updateNewTab(newTab: boolean) {
                 size="small"
                 tooltip="Monter"
                 @click="moveLink(index, -1)">
-                <font-awesome-icon icon="arrow-up" />
+                <icon-arrow-up />
               </h-button>
               <h-button
                 :disabled="index === settings.links.length - 1"
@@ -98,7 +99,7 @@ function updateNewTab(newTab: boolean) {
                 size="small"
                 tooltip="Descendre"
                 @click="moveLink(index, 1)">
-                <font-awesome-icon icon="arrow-down" />
+                <icon-arrow-down />
               </h-button>
               <h-button
                 aria-label="Supprimer"
@@ -107,7 +108,7 @@ function updateNewTab(newTab: boolean) {
                 tooltip="Supprimer"
                 type="error"
                 @click="removeLink(link.id)">
-                <font-awesome-icon icon="trash" />
+                <icon-trash />
               </h-button>
             </h-flex>
           </h-flex>

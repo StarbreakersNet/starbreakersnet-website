@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { IconMenu2, IconUser, IconUserCircle } from "@tabler/icons-vue";
 import TimeClock from "@/components/TimeClock.vue";
 import { computed, h, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -9,7 +10,7 @@ import HModal from "@/components/c/hModal.vue";
 import { useAuthStore } from "@/stores/auth";
 import { useUserStore } from "@/stores/user";
 import { useSettingsStore } from "@/stores/settings";
-import { renderNaiveFontAwesomeIcon } from "@/utils/naiveIcons";
+import { renderIcon } from "@/utils/icons";
 import { formatUserTag } from "@/utils/userTag";
 import HDropdown from "@/components/c/hDropdown.vue";
 import HButton from "@/components/c/hButton.vue";
@@ -159,11 +160,8 @@ function handleSelect(key: string) {
             <h-button :bordered="false" round>
               <h-flex wrap align="center">
                 <transition mode="out-in" name="scale">
-                  <font-awesome-icon
-                    v-if="user.infos.connected"
-                    key="icon-user-circle"
-                    icon="user-circle" />
-                  <font-awesome-icon v-else key="icon-bars" icon="bars" />
+                  <icon-user-circle v-if="user.infos.connected" key="icon-user-circle" />
+                  <icon-menu2 v-else key="icon-bars" />
                 </transition>
               </h-flex>
             </h-button>
@@ -198,7 +196,7 @@ function handleSelect(key: string) {
       </template>
     </h-modal>
     <h-modal
-      :icon="() => renderNaiveFontAwesomeIcon({ fas: 'user' })"
+      :icon="() => renderIcon(IconUser)"
       :show="showLoginModal"
       class="apple-menu"
       preset="dialog"

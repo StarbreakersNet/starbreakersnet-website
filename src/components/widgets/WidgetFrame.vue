@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { IconAdjustmentsHorizontal, IconMinus } from "@tabler/icons-vue";
 import HButton from "@/components/c/hButton.vue";
 
 // Cadre commun des widgets : verre Liquid Glass et, en mode édition, boutons Supprimer et Réglages.
@@ -30,7 +31,7 @@ const emit = defineEmits<{
         size="tiny"
         text-color="#1d1d1f"
         @click="emit('remove')">
-        <font-awesome-icon icon="minus" />
+        <icon-minus />
       </h-button>
     </transition>
     <transition name="pop">
@@ -42,7 +43,7 @@ const emit = defineEmits<{
         glass
         size="small"
         @click="emit('configure')">
-        <font-awesome-icon icon="sliders" />
+        <icon-adjustments-horizontal />
       </h-button>
     </transition>
   </article>

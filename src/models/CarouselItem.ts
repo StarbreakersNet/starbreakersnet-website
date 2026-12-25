@@ -1,6 +1,14 @@
+import {
+  type Icon,
+  IconDownload,
+  IconExternalLink,
+  IconLogin2,
+  IconShoppingCart,
+} from "@tabler/icons-vue";
+
 export interface CarouselAction {
   label: string;
-  icon?: string[];
+  icon?: Icon;
   routeName?: string;
   externalLink?: string;
   type: "default" | "tertiary" | "primary" | "success" | "info" | "warning" | "error";
@@ -39,7 +47,7 @@ export const CAROUSEL_ITEMS: CarouselItem[] = [
     actions: [
       {
         label: "Rejoindre",
-        icon: ["fas", "sign-in-alt"],
+        icon: IconLogin2,
         externalLink: "https://discord.gg/starbreakers",
         type: "primary",
       },
@@ -64,13 +72,13 @@ export const CAROUSEL_ITEMS: CarouselItem[] = [
     actions: [
       {
         label: "Jouez gratuitement",
-        icon: ["fas", "download"],
+        icon: IconDownload,
         externalLink: "https://playvalorant.com/fr-fr/platform-selection/",
         type: "primary",
       },
       {
         label: "En savoir plus",
-        icon: ["fas", "external-link-alt"],
+        icon: IconExternalLink,
         externalLink: "https://playvalorant.com/fr-fr/",
         type: "info",
       },
@@ -91,13 +99,13 @@ export const CAROUSEL_ITEMS: CarouselItem[] = [
     actions: [
       {
         label: "Acheter",
-        icon: ["fas", "shopping-cart"],
+        icon: IconShoppingCart,
         externalLink: "https://store.steampowered.com/app/1517290/Battlefield_2042/",
         type: "primary",
       },
       {
         label: "En savoir plus",
-        icon: ["fas", "external-link-alt"],
+        icon: IconExternalLink,
         externalLink: "https://www.ea.com/fr-fr/games/battlefield/battlefield-2042",
         type: "info",
       },
@@ -117,13 +125,13 @@ export const CAROUSEL_ITEMS: CarouselItem[] = [
     actions: [
       {
         label: "Rejoindre la faille",
-        icon: ["fas", "download"],
+        icon: IconDownload,
         externalLink: "https://www.leagueoflegends.com/fr-fr/download/",
         type: "primary",
       },
       {
         label: "En savoir plus",
-        icon: ["fas", "external-link-alt"],
+        icon: IconExternalLink,
         externalLink: "https://leagueoflegends.com",
         type: "info",
       },
@@ -147,13 +155,13 @@ export const CAROUSEL_ITEMS: CarouselItem[] = [
     actions: [
       {
         label: "Acheter",
-        icon: ["fas", "shopping-cart"],
+        icon: IconShoppingCart,
         externalLink: "https://store.steampowered.com/app/271590/Grand_Theft_Auto_V/",
         type: "primary",
       },
       {
         label: "En savoir plus",
-        icon: ["fas", "external-link-alt"],
+        icon: IconExternalLink,
         externalLink: "https://www.rockstargames.com/V/",
         type: "info",
       },

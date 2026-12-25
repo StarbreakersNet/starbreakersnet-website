@@ -1,3 +1,4 @@
+import type { Icon } from "@tabler/icons-vue";
 import type { VNodeChild } from "vue";
 
 export type NotificationType = "info" | "success" | "warning" | "error";
@@ -11,7 +12,7 @@ export interface NotificationOptions {
   keepAliveOnHover?: boolean;
   onClose?: () => void;
   onClick?: () => void;
-  clickIcon?: string;
+  clickIcon?: Icon;
   avatar?: () => VNodeChild;
   action?: () => VNodeChild;
 }

@@ -68,7 +68,7 @@ function handleUpdateShow(show: boolean) {
     @update:show="handleUpdateShow($event)">
     <template #header>
       <h-flex size="small">
-        <font-awesome-icon v-if="definition" :icon="definition.icon" />
+        <component v-if="definition" :is="definition.icon" />
         {{ definition?.label }}
       </h-flex>
     </template>

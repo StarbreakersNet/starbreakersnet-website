@@ -4,6 +4,10 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 
 ## [Unreleased]
 
+### Changements
+
+- Toutes les icônes du site sont redessinées dans un même style
+
 ## [4.1.0] - 2026-12-24
 
 ### Nouveautés

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { IconArrowLeft } from "@tabler/icons-vue";
 import { RouterView, useRoute, useRouter } from "vue-router";
 import MainMenu from "@/components/MainMenu.vue";
 import { ref, watch } from "vue";
@@ -88,7 +89,7 @@ watch(
               class="apple-blurred"
               @click="handleHomeClick()">
               <h-flex wrap align="center">
-                <font-awesome-icon icon="arrow-left" />
+                <icon-arrow-left />
                 Accueil
               </h-flex>
             </h-button>

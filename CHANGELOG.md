@@ -4,6 +4,10 @@ What changes on the site from one version to the next, starting with the one aft
 
 ## [Unreleased]
 
+### Changed
+
+- All icons on the site are redrawn in one consistent style
+
 ## [4.1.0] - 2026-12-24
 
 ### Added
