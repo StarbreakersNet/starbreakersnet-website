@@ -1,3 +1,5 @@
+@use "variables";
+
 // Verre "Liquid Glass" à la manière de macOS, pour Buroh (views/BurohView.vue).
 //
 // Choix de performance : pas de backdrop-filter sur les widgets. Ils reposent sur un fond en
@@ -30,16 +32,6 @@
   --glass-control: rgb(255 255 255 / 0.14);
   --glass-control-hover: rgb(255 255 255 / 0.24);
 
-  --glass-thin: rgb(255 255 255 / 0.1);
-  --glass-medium: rgb(14 11 13 / 0.6);
-  --glass-thick: rgb(30 14 16 / 0.72);
-  --glass-dense: rgb(42 8 9 / 0.84);
-  --glass-edge: rgb(255 255 255 / 0.36);
-  --glass-side: rgb(255 255 255 / 0.12);
-  --glass-rim:
-    inset 0 2px 1px -0.5px var(--glass-edge), inset 1.5px 0 1px -0.5px var(--glass-side),
-    inset -1.5px 0 1px -0.5px var(--glass-side);
-
   &[data-theme="light"] {
     --glass-bg: rgb(255 255 255 / 0.45);
     --glass-bg-strong: rgb(255 255 255 / 0.8);
@@ -53,39 +45,24 @@
     --glass-separator: rgb(29 29 31 / 0.1);
     --glass-control: rgb(29 29 31 / 0.07);
     --glass-control-hover: rgb(29 29 31 / 0.13);
-
-    --glass-thin: rgb(255 255 255 / 0.32);
-    --glass-medium: rgb(255 252 250 / 0.86);
-    --glass-thick: rgb(255 252 250 / 0.82);
-    --glass-dense: rgb(255 251 249 / 0.9);
-    --glass-edge: rgb(255 255 255 / 0.85);
-    --glass-side: rgb(255 255 255 / 0.4);
   }
 
   @media (prefers-reduced-transparency: reduce) {
     --glass-bg: rgb(48 36 40);
     --glass-bg-strong: rgb(48 36 40);
     --glass-sheen: transparent;
-    --glass-medium: rgb(30 14 16);
-    --glass-thick: rgb(30 14 16);
-    --glass-dense: rgb(42 8 9);
 
     &[data-theme="light"] {
       --glass-bg: rgb(246 240 242);
       --glass-bg-strong: rgb(246 240 242);
-      --glass-medium: rgb(255 252 250);
-      --glass-thick: rgb(255 252 250);
-      --glass-dense: rgb(255 251 249);
     }
   }
 
   @media (prefers-contrast: more) {
     --glass-hairline: rgb(255 255 255 / 0.6);
-    --glass-side: rgb(255 255 255 / 0.6);
 
     &[data-theme="light"] {
       --glass-hairline: rgb(29 29 31 / 0.5);
-      --glass-side: rgb(29 29 31 / 0.5);
     }
   }
 }
@@ -115,26 +92,39 @@
 }
 
 .glass {
-  box-shadow: var(--glass-rim);
+  box-shadow: variables.$sn-glass-rim;
 }
 
 .glass--thin {
-  background: var(--glass-thin);
+  background: light-dark(rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.1));
   backdrop-filter: blur(6px) saturate(1.15);
 }
 
 .glass--medium {
-  background: var(--glass-medium);
+  background: light-dark(rgb(255 252 250 / 0.86), rgb(14 11 13 / 0.6));
   backdrop-filter: blur(20px) saturate(1.3);
 }
 
 .glass--thick {
-  color: var(--color-text);
-  background: var(--glass-thick);
+  color: var(--text-color-1);
+  background: var(--modal-color);
   backdrop-filter: blur(30px) saturate(1.4);
 }
 
 .glass--dense {
-  color: var(--color-text);
-  background: var(--glass-dense);
+  color: var(--text-color-1);
+  background: color-mix(in srgb, var(--modal-color) 60%, var(--body-color));
+}
+
+.glass:not(.glass--thin),
+.glass--dense,
+.n-modal:is(.n-dialog, .n-card),
+.n-popover:not(.n-tooltip) {
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--popover-color);
+  }
+
+  @media (prefers-contrast: more) {
+    outline: 1.5px solid var(--border-color);
+  }
 }

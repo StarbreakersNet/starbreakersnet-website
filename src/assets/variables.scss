@@ -14,6 +14,12 @@ $sn-apple-border-radius: 16px;
 // Shadows
 $sn-text-shadow: 0 0 10px $sn-default-dark;
 
+// Bord d'un verre éclairé par le haut, voir glass.scss
+$sn-glass-rim:
+  inset 0 2px 1px -0.5px light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.36)),
+  inset 1.5px 0 1px -0.5px light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.12)),
+  inset -1.5px 0 1px -0.5px light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.12));
+
 // Timing-functions
 $sn-default-timing: cubic-bezier(0.9, 0, 0.1, 1);
 

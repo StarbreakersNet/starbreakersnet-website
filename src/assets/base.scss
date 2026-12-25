@@ -1,18 +1,22 @@
 @use "@fontsource-variable/figtree";
-@use "colors";
 
 :root {
-  --font-family: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
 
-  --radius-field: 18px;
-  --radius-tile: 20px;
-  --radius-message: 22px;
-  --radius-card: 32px;
-  --radius-panel: 40px;
+  &[data-theme="dark"] {
+    color-scheme: dark;
+  }
 
-  --ease-glide: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-settle: cubic-bezier(0.25, 0.8, 0.25, 1);
-  --ease-ring: cubic-bezier(0.2, 0.8, 0.2, 1);
+  // Avant que Naive UI ne pose la couleur de son thème : préférence du système, pour ne pas éblouir au
+  // chargement
+  &:not([data-theme]) {
+    background: #f8ece8;
+
+    @media (prefers-color-scheme: dark) {
+      color-scheme: dark;
+      background: #3a0303;
+    }
+  }
 }
 
 *,
@@ -24,14 +28,6 @@
 
 body {
   min-height: 100vh;
-  color: var(--color-text);
-  background: var(--color-page);
-  transition:
-    color 0.5s,
-    background-color 0.5s;
-  line-height: 1.5;
-  font-family: var(--font-family);
-  font-size: 17px;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

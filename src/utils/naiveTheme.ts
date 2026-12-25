@@ -1,13 +1,14 @@
 import { darkTheme, lightTheme } from "naive-ui";
-import naiveDark from "@/assets/themes/naive.dark";
-import naiveLight from "@/assets/themes/naive.light";
+import { createThemeOverrides } from "@/assets/themes/naive.common";
+import { DARK_COLORS } from "@/assets/themes/naive.dark";
+import { LIGHT_COLORS } from "@/assets/themes/naive.light";
 import type { ThemeType } from "@/types/User";
 
 type ThemeChoice = ThemeType | "system";
 
 const THEMES = {
-  dark: { base: darkTheme, overrides: naiveDark },
-  light: { base: lightTheme, overrides: naiveLight },
+  dark: { base: darkTheme, overrides: createThemeOverrides(DARK_COLORS) },
+  light: { base: lightTheme, overrides: createThemeOverrides(LIGHT_COLORS) },
 };
 
 export function getOsTheme(): ThemeType {
