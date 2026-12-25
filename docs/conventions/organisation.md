@@ -8,7 +8,7 @@ Les règles marquées **`lint`** sont vérifiées par `yarn lint`.
 |---|---|---|
 | `components/c/` | Wrappers des composants Naive UI, réduits au minimum : seulement ce qu'ils ajoutent ou modifient ([voir wrappers.md](wrappers.md)). Aucune logique métier | `hXxx.vue`, importé `HXxx`, utilisé `<h-xxx>` |
 | `components/` | Composants de l'application | PascalCase, au moins deux mots : `UserMenu.vue`, `TimeClock.vue` |
-| `views/` | Pages routées et contenus de modale (`LoginView` dans la modale de connexion) | `XxxView.vue` |
+| `views/` | Pages routées et contenus de fenêtre (`LoginView` dans la connexion en plein écran) | `XxxView.vue` |
 | `stores/` | Stores Pinia, seuls à parler à Supabase | `auth.ts` → `useAuthStore()`, id `"auth"` |
 | `composables/` | Fonctions `useXxx()` liées à l'application en cours : état, service (messages, notifications), réactivité ou cycle de vie de Vue | `useXxx.ts` |
 | `utils/` | Fonctions et constantes TypeScript indépendantes de l'application en cours (calculs, formats, constantes), clients (Supabase). Un fichier par sujet | camelCase, au nom du sujet : `userTag.ts`, jamais `utils.ts` ni `helpers.ts` |

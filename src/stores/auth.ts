@@ -20,13 +20,6 @@ type ProfileUpdate = Pick<UserType, "username" | "firstName" | "lastName">;
 // Résultat de la connexion : "unconfirmed" permet de proposer le renvoi du mail de confirmation
 export type LoginResult = "ok" | "unconfirmed" | "error";
 
-const CONFIRMATION_TEXT =
-  "Merci de votre inscription ! Consultez vos emails et cliquez sur le lien de confirmation pour vous connecter";
-const CONFIRMATION_DURATION = 10000;
-// Message identique que le compte existe ou non, pour ne pas révéler quels emails sont inscrits
-const PASSWORD_RESET_TEXT =
-  "Si un compte existe avec cette adresse, un email contenant un lien de réinitialisation vient d'être envoyé";
-
 // Code de PostgREST quand la ligne demandée n'existe pas
 const NO_ROW_CODE = "PGRST116";
 const LOST_SESSION_TEXT = "Votre session a pris fin, reconnectez-vous pour continuer";
@@ -191,9 +184,13 @@ export const useAuthStore = defineStore("auth", () => {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
     if (error) {
-      message.error(getAuthErrorMessage(error, "Email ou mot de passe incorrect"));
       // GoTrue ne renvoie ce code qu'avec le bon mot de passe : il ne révèle pas quels emails existent
-      return error.code === "email_not_confirmed" ? "unconfirmed" : "error";
+      if (error.code === "email_not_confirmed") {
+        return "unconfirmed";
+      }
+
+      message.error(getAuthErrorMessage(error, "Email ou mot de passe incorrect"));
+      return "error";
     }
 
     await loadUser(data.user);
@@ -214,9 +211,6 @@ export const useAuthStore = defineStore("auth", () => {
       return false;
     }
 
-    message.success("Un nouveau lien de confirmation vient de vous être envoyé", {
-      duration: CONFIRMATION_DURATION,
-    });
     return true;
   }
 
@@ -248,8 +242,6 @@ export const useAuthStore = defineStore("auth", () => {
     if (data.session) {
       await loadUser(data.session.user);
       message.success("Bienvenue ! Votre compte est créé et vous êtes connecté");
-    } else {
-      message.success(CONFIRMATION_TEXT, { duration: CONFIRMATION_DURATION });
     }
 
     return true;
@@ -384,7 +376,6 @@ export const useAuthStore = defineStore("auth", () => {
       console.warn("resetPasswordForEmail", error);
     }
 
-    message.info(PASSWORD_RESET_TEXT, { duration: CONFIRMATION_DURATION });
     return true;
   }
 

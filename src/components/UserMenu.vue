@@ -17,13 +17,11 @@ import AboutModal from "@/components/AboutModal.vue";
 import TimeClock from "@/components/TimeClock.vue";
 import HButton from "@/components/c/hButton.vue";
 import HDropdown from "@/components/c/hDropdown.vue";
-import HModal from "@/components/c/hModal.vue";
 import { useAuthStore } from "@/stores/auth";
 import { useSettingsStore } from "@/stores/settings";
 import { useUserStore } from "@/stores/user";
 import { renderIcon } from "@/utils/icons";
 import { formatUserTag } from "@/utils/userTag";
-import LoginView from "@/views/LoginView.vue";
 
 const auth = useAuthStore();
 const user = useUserStore();
@@ -80,45 +78,15 @@ function renderVersion() {
   return h("div", { class: "app-version" }, `Version ${version}`);
 }
 
-// La modale de connexion est pilotée par l'URL (?login=1&redirect=/account) :
-// le guard du router peut l'ouvrir, et le bouton "précédent" la referme.
-const showLoginModal = computed(() => route.query.login === "1");
-
-function getRedirect() {
-  const redirect = route.query.redirect;
-
-  // Uniquement un chemin interne, pour éviter une redirection vers un autre site
-  if (typeof redirect === "string" && redirect.startsWith("/") && !redirect.startsWith("//")) {
-    return redirect;
-  }
-  return null;
-}
-
-function openLoginModal() {
+// Voir AuthGate.vue
+function openLogin() {
   router.push({ query: { ...route.query, login: "1" } });
-}
-
-function closeLoginModal() {
-  const query = { ...route.query };
-  delete query.login;
-  delete query.redirect;
-  router.replace({ query });
-}
-
-function handleConnected() {
-  const redirect = getRedirect();
-
-  if (redirect) {
-    router.replace(redirect);
-  } else {
-    closeLoginModal();
-  }
 }
 
 function handleSelect(key: string) {
   switch (key) {
     case "login":
-      openLoginModal();
+      openLogin();
       break;
     case "logout":
       auth.logout();
@@ -154,16 +122,6 @@ function handleSelect(key: string) {
       </h-button>
     </h-dropdown>
     <about-modal v-model:show="showAbout" />
-    <h-modal
-      :show="showLoginModal"
-      preset="dialog"
-      title="Connexion"
-      transform-origin="center"
-      @update:show="!$event && closeLoginModal()">
-      <template #default>
-        <login-view @connected="handleConnected()" />
-      </template>
-    </h-modal>
   </div>
 </template>
 
