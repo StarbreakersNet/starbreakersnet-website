@@ -1,25 +1,10 @@
 <script lang="ts" setup>
-import {
-  IconClock,
-  IconCookie,
-  IconDatabase,
-  IconMail,
-  IconScale,
-  IconServer,
-  IconUserShield,
-} from "@tabler/icons-vue";
-import HCard from "@/components/c/hCard.vue";
 import HFlex from "@/components/c/hFlex.vue";
 import HButton from "@/components/c/hButton.vue";
-import HText from "@/components/c/hText.vue";
-import HDescriptionsItem from "@/components/c/hDescriptionsItem.vue";
-import HDescriptions from "@/components/c/hDescriptions.vue";
-import HGrid from "@/components/c/hGrid.vue";
-import HTag from "@/components/c/hTag.vue";
 import HUl from "@/components/c/hUl.vue";
 import HLi from "@/components/c/hLi.vue";
-import HGridItem from "@/components/c/hGridItem.vue";
 import HA from "@/components/c/hA.vue";
+import LegalSection from "@/components/LegalSection.vue";
 import { CONTACT_EMAIL } from "@/utils/contact";
 import { useRouter } from "vue-router";
 
@@ -47,214 +32,186 @@ function handleAccountClick() {
 </script>
 
 <template>
-  <h-card class="legal tw:max-w-3xl tw:self-start">
-    <template #header>Mentions légales et confidentialité</template>
-    <template #header-extra>
-      <h-tag :bordered="false" round size="small">Mis à jour le {{ UPDATED_AT }}</h-tag>
-    </template>
-    <template #default>
-      <h-flex vertical>
-        <h-card :bordered="false" embedded segmented size="small">
-          <template #header>
-            <h-flex size="small">
-              <icon-scale />
-              Mentions légales
-            </h-flex>
-          </template>
-          <template #default>
-            <h-flex vertical>
-              <h-text>
-                StarbreakersNet est un site communautaire, sans but lucratif, édité à titre
-                personnel et non professionnel. Conformément à l'article 6, III-2 de la loi n°
-                2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, l'éditeur a
-                choisi de ne pas rendre publique son identité, qu'il a communiquée à l'hébergeur.
-              </h-text>
-              <h-descriptions
-                :column="1"
-                :label-style="{ whiteSpace: 'nowrap' }"
-                bordered
-                label-placement="left"
-                size="small">
-                <h-descriptions-item label="Éditeur">{{ EDITOR }}</h-descriptions-item>
-                <h-descriptions-item label="Contact">
-                  <h-a :href="`mailto:${CONTACT_EMAIL}`">{{ CONTACT_EMAIL }}</h-a>
-                </h-descriptions-item>
-                <h-descriptions-item label="Hébergeur">
-                  <h-flex :size="0" vertical>
-                    <strong>{{ HOST.name }}</strong>
-                    <span>{{ HOST.address }}</span>
-                    <span>Téléphone : {{ HOST.phone }}</span>
-                  </h-flex>
-                </h-descriptions-item>
-              </h-descriptions>
-            </h-flex>
-          </template>
-        </h-card>
+  <div class="legal-view">
+    <header class="head">
+      <h1 class="title">Mentions légales et confidentialité</h1>
+      <p class="soft">Mis à jour le {{ UPDATED_AT }}</p>
+    </header>
 
-        <h-card :bordered="false" embedded segmented size="small">
-          <template #header>
-            <h-flex size="small">
-              <icon-database />
-              Données collectées
-            </h-flex>
-          </template>
-          <template #default>
-            <h-flex vertical>
-              <h-text>
-                Un compte n'est pas nécessaire pour consulter le site. Si vous en créez un, nous
-                traitons les données ci-dessous. Le responsable du traitement est l'éditeur du site,
-                {{ EDITOR }}, joignable à {{ CONTACT_EMAIL }}.
-              </h-text>
-              <h-ul class="tw:m-0 tw:list-disc">
-                <h-li>votre adresse email et votre pseudo, à l'inscription ;</h-li>
-                <h-li>
-                  votre mot de passe, enregistré uniquement sous forme chiffrée (hachée) ;
-                </h-li>
-                <h-li>votre prénom et votre nom, seulement si vous les renseignez ;</h-li>
-                <h-li>
-                  vos préférences d'affichage (thème clair ou sombre) et les widgets de votre page
-                  Buroh, avec leur contenu (notes, liens) et votre clé d'accès Unsplash si vous la
-                  renseignez ;
-                </h-li>
-                <h-li>
-                  des données techniques de connexion (adresse IP, date, navigateur), conservées
-                  dans les journaux du serveur pour la sécurité des comptes.
-                </h-li>
-              </h-ul>
-            </h-flex>
-          </template>
-        </h-card>
+    <legal-section title="Mentions légales">
+      <p>
+        StarbreakersNet est un site communautaire, sans but lucratif, édité à titre personnel et non
+        professionnel. Conformément à l'article 6, III-2 de la loi n° 2004-575 du 21 juin 2004 pour
+        la confiance dans l'économie numérique, l'éditeur a choisi de ne pas rendre publique son
+        identité, qu'il a communiquée à l'hébergeur.
+      </p>
+      <dl class="contacts">
+        <div>
+          <dt>Éditeur</dt>
+          <dd>{{ EDITOR }}</dd>
+        </div>
+        <div>
+          <dt>Contact</dt>
+          <dd>
+            <h-a :href="`mailto:${CONTACT_EMAIL}`">{{ CONTACT_EMAIL }}</h-a>
+          </dd>
+        </div>
+        <div>
+          <dt>Hébergeur</dt>
+          <dd>
+            <strong>{{ HOST.name }}</strong>
+            <br />
+            {{ HOST.address }}
+            <br />
+            Téléphone : {{ HOST.phone }}
+          </dd>
+        </div>
+      </dl>
+    </legal-section>
 
-        <h-grid cols="1 m:2" responsive="screen" :x-gap="12" :y-gap="12">
-          <h-grid-item>
-            <h-card :bordered="false" class="tw:h-full" embedded segmented size="small">
-              <template #header>
-                <h-flex size="small">
-                  <icon-user-shield />
-                  Utilisation
-                </h-flex>
-              </template>
-              <template #default>
-                <h-text>
-                  Ces données servent uniquement à faire fonctionner votre compte : vous connecter,
-                  vous envoyer les emails liés au compte (confirmation d'inscription, mot de passe
-                  oublié, changement d'adresse) et protéger le site contre les abus. Elles ne sont
-                  ni vendues, ni utilisées à des fins publicitaires. Ce traitement repose sur
-                  l'exécution du service que vous demandez en créant un compte.
-                </h-text>
-              </template>
-            </h-card>
-          </h-grid-item>
-          <h-grid-item>
-            <h-card :bordered="false" class="tw:h-full" embedded segmented size="small">
-              <template #header>
-                <h-flex size="small">
-                  <icon-server />
-                  Stockage et accès
-                </h-flex>
-              </template>
-              <template #default>
-                <h-text>
-                  Les données sont stockées sur un serveur loué chez {{ HOST.name }}, que nous
-                  administrons nous-mêmes, sans service d'analyse ni de publicité. Seuls les
-                  administrateurs du site y ont accès. Les emails liés au compte sont envoyés par le
-                  service de messagerie d'OVHcloud.
-                </h-text>
-              </template>
-            </h-card>
-          </h-grid-item>
-          <h-grid-item>
-            <h-card :bordered="false" class="tw:h-full" embedded segmented size="small">
-              <template #header>
-                <h-flex size="small">
-                  <icon-clock />
-                  Durée de conservation
-                </h-flex>
-              </template>
-              <template #default>
-                <h-text>
-                  Vos données sont conservées tant que votre compte existe. Lorsque vous le
-                  supprimez, votre compte, votre profil et vos préférences sont effacés
-                  immédiatement ; les copies de sauvegarde du serveur disparaissent ensuite au fil
-                  de leur renouvellement.
-                </h-text>
-              </template>
-            </h-card>
-          </h-grid-item>
-          <h-grid-item>
-            <h-card :bordered="false" class="tw:h-full" embedded segmented size="small">
-              <template #header>
-                <h-flex size="small">
-                  <icon-cookie />
-                  Cookies et stockage local
-                </h-flex>
-              </template>
-              <template #default>
-                <h-flex vertical>
-                  <h-text>
-                    Aucun cookie publicitaire ni de mesure d'audience. Votre navigateur garde
-                    seulement votre session, votre choix de thème et les widgets de votre page
-                    Buroh, nécessaires au fonctionnement du site : ils ne demandent donc pas de
-                    consentement. Le fond d'écran de Buroh y est gardé aussi : une image ou une
-                    vidéo choisie sur votre ordinateur n'est jamais envoyée au site.
-                  </h-text>
-                  <h-text depth="3">
-                    Les pages Discord et Le Zap affichent des contenus de services tiers, qui
-                    peuvent déposer leurs propres cookies. La vidéo YouTube est intégrée en mode
-                    "confidentialité renforcée". Sur Buroh, les icônes du widget Liens viennent de
-                    DuckDuckGo, qui ne reçoit que le nom de domaine de chaque lien, et la météo
-                    d'Open-Meteo, qui ne reçoit que les coordonnées de la ville choisie, ou de votre
-                    position arrondies à environ 1 km si vous l'utilisez. Les photos de fond d'écran
-                    viennent d'Unsplash, qui reçoit votre clé d'accès si vous en avez renseigné une.
-                    Une image ou une vidéo donnée par son adresse est chargée depuis le site qui
-                    l'héberge.
-                  </h-text>
-                </h-flex>
-              </template>
-            </h-card>
-          </h-grid-item>
-        </h-grid>
+    <legal-section title="Données collectées">
+      <p>
+        Un compte n'est pas nécessaire pour consulter le site. Si vous en créez un, nous traitons
+        les données ci-dessous. Le responsable du traitement est l'éditeur du site, {{ EDITOR }},
+        joignable à {{ CONTACT_EMAIL }}.
+      </p>
+      <h-ul class="tw:list-disc">
+        <h-li>votre adresse email et votre pseudo, à l'inscription ;</h-li>
+        <h-li>votre mot de passe, enregistré uniquement sous forme chiffrée (hachée) ;</h-li>
+        <h-li>votre prénom et votre nom, seulement si vous les renseignez ;</h-li>
+        <h-li>
+          vos préférences d'affichage (thème clair ou sombre) et les widgets de votre page Buroh,
+          avec leur contenu (notes, liens) et votre clé d'accès Unsplash si vous la renseignez ;
+        </h-li>
+        <h-li>
+          des données techniques de connexion (adresse IP, date, navigateur), conservées dans les
+          journaux du serveur pour la sécurité des comptes.
+        </h-li>
+      </h-ul>
+    </legal-section>
 
-        <h-card :bordered="false" embedded segmented size="small">
-          <template #header>
-            <h-flex size="small">
-              <icon-mail />
-              Vos droits
-            </h-flex>
-          </template>
-          <template #default>
-            <h-flex vertical>
-              <h-text>
-                Vous pouvez consulter, modifier et supprimer votre compte depuis la page "Mon
-                compte". Pour toute autre demande (accès, rectification, opposition, portabilité),
-                écrivez-nous. Si vous estimez que vos droits ne sont pas respectés, vous pouvez
-                saisir la CNIL (Commission nationale de l'informatique et des libertés).
-              </h-text>
-              <h-flex wrap>
-                <h-button @click="handleAccountClick()">Mon compte</h-button>
-                <h-button :href="`mailto:${CONTACT_EMAIL}`" tag="a">Nous écrire</h-button>
-                <h-button :href="CNIL_COMPLAINT_URL" tag="a" target="_blank">
-                  Saisir la CNIL
-                </h-button>
-              </h-flex>
-            </h-flex>
-          </template>
-        </h-card>
+    <legal-section title="Utilisation">
+      <p>
+        Ces données servent uniquement à faire fonctionner votre compte : vous connecter, vous
+        envoyer les emails liés au compte (confirmation d'inscription, mot de passe oublié,
+        changement d'adresse) et protéger le site contre les abus. Elles ne sont ni vendues, ni
+        utilisées à des fins publicitaires. Ce traitement repose sur l'exécution du service que vous
+        demandez en créant un compte.
+      </p>
+    </legal-section>
+
+    <legal-section title="Stockage et accès">
+      <p>
+        Les données sont stockées sur un serveur loué chez {{ HOST.name }}, que nous administrons
+        nous-mêmes, sans service d'analyse ni de publicité. Seuls les administrateurs du site y ont
+        accès. Les emails liés au compte sont envoyés par le service de messagerie d'OVHcloud.
+      </p>
+    </legal-section>
+
+    <legal-section title="Durée de conservation">
+      <p>
+        Vos données sont conservées tant que votre compte existe. Lorsque vous le supprimez, votre
+        compte, votre profil et vos préférences sont effacés immédiatement ; les copies de
+        sauvegarde du serveur disparaissent ensuite au fil de leur renouvellement.
+      </p>
+    </legal-section>
+
+    <legal-section title="Cookies et stockage local">
+      <p>
+        Aucun cookie publicitaire ni de mesure d'audience. Votre navigateur garde seulement votre
+        session, votre choix de thème et les widgets de votre page Buroh, nécessaires au
+        fonctionnement du site : ils ne demandent donc pas de consentement. Le fond d'écran de Buroh
+        y est gardé aussi : une image ou une vidéo choisie sur votre ordinateur n'est jamais envoyée
+        au site.
+      </p>
+      <p class="soft">
+        Les pages Discord et Le Zap affichent des contenus de services tiers, qui peuvent déposer
+        leurs propres cookies. La vidéo YouTube est intégrée en mode "confidentialité renforcée".
+        Sur Buroh, les icônes du widget Liens viennent de DuckDuckGo, qui ne reçoit que le nom de
+        domaine de chaque lien, et la météo d'Open-Meteo, qui ne reçoit que les coordonnées de la
+        ville choisie, ou de votre position arrondies à environ 1 km si vous l'utilisez. Les photos
+        de fond d'écran viennent d'Unsplash, qui reçoit votre clé d'accès si vous en avez renseigné
+        une. Une image ou une vidéo donnée par son adresse est chargée depuis le site qui l'héberge.
+      </p>
+    </legal-section>
+
+    <legal-section title="Vos droits">
+      <p>
+        Vous pouvez consulter, modifier et supprimer votre compte depuis la page "Mon compte". Pour
+        toute autre demande (accès, rectification, opposition, portabilité), écrivez-nous. Si vous
+        estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (Commission
+        nationale de l'informatique et des libertés).
+      </p>
+      <h-flex wrap>
+        <h-button @click="handleAccountClick()">Mon compte</h-button>
+        <h-button :href="`mailto:${CONTACT_EMAIL}`" tag="a">Nous écrire</h-button>
+        <h-button :href="CNIL_COMPLAINT_URL" tag="a" target="_blank">Saisir la CNIL</h-button>
       </h-flex>
-    </template>
-  </h-card>
+    </legal-section>
+  </div>
 </template>
 
 <style lang="scss" scoped>
-// En-tête de la carte principale : sur un écran étroit, l'étiquette de mise à jour passe sous le
-// titre au lieu de l'écraser
-.legal > :deep(.n-card-header) {
-  flex-wrap: wrap;
-  row-gap: 0.5em;
+@use "@/assets/variables";
 
-  .n-card-header__main {
-    flex: 1 1 auto;
-    min-width: 14em;
+.legal-view {
+  max-width: 1080px;
+
+  .head {
+    padding: 24px 0 56px;
+  }
+
+  .title {
+    max-width: 14em;
+    margin-bottom: 16px;
+    font-size: clamp(2.375rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .soft {
+    color: var(--text-color-3);
+  }
+
+  .contacts {
+    display: grid;
+    gap: 14px;
+    padding: 24px 28px;
+    border-radius: var(--border-radius-large);
+    background: var(--card-color);
+
+    div {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    dt {
+      color: var(--text-color-3);
+    }
+
+    dd {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  @media (max-width: variables.$sn-phone) {
+    padding: 0 8px;
+
+    .head {
+      padding: 16px 0 40px;
+    }
+
+    .contacts {
+      padding: 22px;
+
+      div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+      }
+    }
   }
 }
 </style>

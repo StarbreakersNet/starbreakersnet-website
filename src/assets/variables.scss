@@ -2,12 +2,6 @@
 $sn-phone: 760px;
 $sn-tablet: 980px;
 
-// Values
-$sn-main-padding: 1em;
-$sn-main-padding-inverse: -1em;
-$sn-main-border-radius: 18px;
-$sn-apple-border-radius: 16px;
-
 // Bord d'un verre éclairé par le haut, voir glass.scss
 $sn-glass-rim:
   inset 0 2px 1px -0.5px light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.36)),
