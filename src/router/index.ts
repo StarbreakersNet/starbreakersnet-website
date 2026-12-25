@@ -45,6 +45,12 @@ const router = createRouter({
       component: () => import("@/views/LegalView.vue"),
     },
     {
+      path: "/charte",
+      name: "charter",
+      component: () => import("@/views/CharterView.vue"),
+      meta: { layout: "wide" },
+    },
+    {
       path: "/account",
       name: "account",
       component: AccountView,

@@ -53,6 +53,9 @@ const COMMON = {
   brandInkColor: "#2a0a0b",
 } satisfies GlobalThemeOverrides["common"];
 
+/** Rouge d'un bouton plein, plus soutenu que celui d'un texte (`errorColor`) */
+export const DANGER_BUTTON = { color: "#c8102e", hover: "#de2743", pressed: "#a00b23" };
+
 const NO_BORDER = "none";
 const BUTTON_RADIUS = "999px";
 
@@ -134,12 +137,11 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
       textColorTextHover: colors.textColor2,
       textColorTextPressed: colors.textColor2,
       textColorTextFocus: colors.textColor2,
-      // Le rouge d'un texte n'est pas celui d'un bouton plein, plus soutenu
-      colorError: "#c8102e",
-      colorHoverError: "#de2743",
-      colorPressedError: "#a00b23",
-      colorFocusError: "#de2743",
-      colorDisabledError: "#c8102e",
+      colorError: DANGER_BUTTON.color,
+      colorHoverError: DANGER_BUTTON.hover,
+      colorPressedError: DANGER_BUTTON.pressed,
+      colorFocusError: DANGER_BUTTON.hover,
+      colorDisabledError: DANGER_BUTTON.color,
       textColorError: "#fff",
       textColorHoverError: "#fff",
       textColorPressedError: "#fff",

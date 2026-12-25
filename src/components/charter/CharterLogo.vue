@@ -1,0 +1,479 @@
+<script lang="ts" setup>
+import { IconDownload, IconUserFilled } from "@tabler/icons-vue";
+import AppIcon from "@/components/AppIcon.vue";
+import AppRing from "@/components/AppRing.vue";
+import CharterChapter from "@/components/charter/CharterChapter.vue";
+import CharterFigure from "@/components/charter/CharterFigure.vue";
+import CharterTable from "@/components/charter/CharterTable.vue";
+import CharterTopic from "@/components/charter/CharterTopic.vue";
+import HButton from "@/components/c/hButton.vue";
+import { APP_ITEMS } from "@/models/AppItem";
+import { LOGO_VERSIONS } from "@/models/LogoVersion";
+import { getPanelColor } from "@/utils/slideColors";
+
+const LOGO_SIZES = [
+  {
+    size: 96,
+    file: "/logo/logo-jaune.svg",
+    title: "96 px et plus",
+    description: "Logo complet, dans toutes ses formes",
+  },
+  {
+    size: 48,
+    file: "/logo/logo-jaune.svg",
+    title: "48 px",
+    description: "La plus petite taille du logo complet. En imprimé : 15 mm",
+  },
+  {
+    size: 28,
+    file: "/logo/etoile-jaune.svg",
+    title: "De 16 à 47 px",
+    description: "L'étoile seule : onglet du navigateur, notification",
+  },
+];
+
+const FORBIDDEN_USES = [
+  { id: "stretched", title: "L'étirer ou l'écraser" },
+  { id: "tilted", title: "L'incliner" },
+  { id: "recolored", title: "Changer ses couleurs" },
+  { id: "unreadable", title: "Le jaune sur un fond clair" },
+  { id: "shadowed", title: "Ajouter une ombre ou un halo" },
+  { id: "crowded", title: "Le poser sur une photo chargée" },
+  { id: "closed", title: "Refermer l'anneau derrière l'étoile" },
+  { id: "cut", title: "Couper ou retirer un morceau" },
+];
+
+const WORDINGS = [
+  {
+    good: "Une grande famille ouverte à tous, surtout aux plus marrants !",
+    bad: "Rejoignez notre communauté de joueurs",
+    reason: "On reconnaît la bande, pas une agence",
+  },
+  { good: "Se connecter", bad: "Connexion", reason: "Un bouton dit ce qu'il fait" },
+  {
+    good: "Votre adresse n'est pas encore confirmée. Lien perdu ou expiré ?",
+    bad: "Erreur : email non vérifié",
+    reason: "On explique, puis on propose la suite",
+  },
+  {
+    good: "Supprimer définitivement",
+    bad: "OK",
+    reason: "Quand c'est grave, le bouton le dit",
+  },
+  {
+    good: "Cette page n'existe pas ou a été déplacée.",
+    bad: "Oups ! Une erreur est survenue",
+    reason: 'Pas de "Oups", pas de jargon',
+  },
+];
+
+const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
+</script>
+
+<template>
+  <charter-chapter class="charter-logo" title="Logo">
+    <charter-topic title="Le logo">
+      <template #intro>
+        <p>
+          Une étoile qui sert de boussole, et deux petites étoiles qui tournent autour, chacune
+          poursuivie par une ligne.
+        </p>
+      </template>
+      <div class="showcase">
+        <img alt="Logo des Starbreakers" class="logo" src="/logo/logo-jaune.svg" />
+      </div>
+    </charter-topic>
+
+    <charter-topic title="Construction">
+      <template #intro>
+        <p>
+          Le logo se pose sur une grille de 1024. Il en occupe 824, centré, avec 100 de marge tout
+          autour.
+        </p>
+        <p>
+          <strong>Zone de protection.</strong>
+          Rien n'entre dans cette marge : un huitième de la hauteur du logo, de chaque côté.
+        </p>
+        <p>
+          <strong>Taille minimale.</strong>
+          L'anneau disparaît quand le logo est trop petit. En dessous de 48 px, on garde l'étoile
+          seule.
+        </p>
+      </template>
+      <div class="construction">
+        <svg class="grid" viewBox="-512 -512 1024 1024">
+          <rect class="ground" height="1024" rx="60" width="1024" x="-512" y="-512" />
+          <image height="824" href="/logo/logo-jaune.svg" width="824" x="-412" y="-412" />
+          <g class="guides">
+            <path d="M-412-512V512M412-512V512M-512-412H512M-512 412H512M-412 0H412M0-412V412" />
+            <circle r="304" />
+          </g>
+          <g class="measures" text-anchor="middle">
+            <text x="-462" y="-450">100</text>
+            <text x="0" y="-450">824</text>
+            <text x="462" y="-450">100</text>
+          </g>
+        </svg>
+        <ul class="sizes">
+          <li v-for="{ size, file, title, description } in LOGO_SIZES" :key="size" class="size">
+            <span class="sample"><img :src="file" :width="size" alt="" /></span>
+            <span>
+              <strong>{{ title }}</strong>
+              <span class="soft">{{ description }}</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </charter-topic>
+
+    <charter-topic title="Versions et fichiers">
+      <template #intro>
+        <p>Le logo est jaune sur le bordeaux primaire. C'est la version à prendre par défaut.</p>
+        <p>
+          Les autres existent pour des cas précis, et il n'y en a pas d'autres. Pour un avatar, on
+          garde le fond bordeaux : carré sur GitHub, rond sur Discord.
+        </p>
+        <h-button class="download-all" download href="/logo/logo-starbreakers.zip" type="primary">
+          <template #icon>
+            <icon-download />
+          </template>
+          Télécharger les logos
+        </h-button>
+      </template>
+      <div class="figures">
+        <charter-figure
+          v-for="version in LOGO_VERSIONS"
+          :key="version.file"
+          :background="version.background"
+          :description="version.description"
+          :title="version.title">
+          <img :src="version.file" alt="" class="version" />
+          <template #actions>
+            <h-button :href="version.file" class="download" download link>
+              Télécharger en SVG
+            </h-button>
+          </template>
+        </charter-figure>
+      </div>
+    </charter-topic>
+
+    <charter-topic title="Usages interdits">
+      <template #intro>
+        <p>
+          Le logo ne se modifie pas. Si aucune version ne convient, on change le fond, pas le logo.
+        </p>
+      </template>
+      <div class="figures">
+        <charter-figure
+          v-for="use in FORBIDDEN_USES"
+          :key="use.id"
+          :class="['forbidden', use.id]"
+          :title="use.title"
+          background="var(--brand-primary-color)">
+          <img alt="" class="version" src="/logo/logo-jaune.svg" />
+          <img v-if="use.id === 'closed'" alt="" class="ring" src="/logo/anneau-jaune.svg" />
+        </charter-figure>
+      </div>
+    </charter-topic>
+
+    <charter-topic title="L'anneau">
+      <template #intro>
+        <p>
+          Il quitte le logo pour entourer ce qui compte sur l'écran : une app, un avatar, un
+          message.
+        </p>
+        <p>
+          <strong>Toujours complet.</strong>
+          Deux lignes, chacune à la poursuite de son étoile : fines au départ, épaisses à l'arrivée.
+          On ne reprend jamais l'anneau coupé du logo.
+        </p>
+        <p>
+          <strong>Il tourne dans le sens des aiguilles d'une montre,</strong>
+          pour que les lignes suivent les étoiles. Les étoiles restent droites.
+        </p>
+      </template>
+      <div class="figures">
+        <charter-figure
+          :background="getPanelColor(exampleApp.color)"
+          description="Blanc, sur sa diapo"
+          title="Une app">
+          <app-ring class="example-ring white">
+            <app-icon :app="exampleApp" />
+          </app-ring>
+        </charter-figure>
+        <charter-figure
+          background="var(--brand-primary-color)"
+          description="Connexion et compte"
+          title="Un membre">
+          <app-ring class="example-ring"><icon-user-filled /></app-ring>
+        </charter-figure>
+        <charter-figure
+          background="var(--brand-primary-color)"
+          description="Page introuvable"
+          title="Un message">
+          <app-ring class="example-ring"><span class="code">404</span></app-ring>
+        </charter-figure>
+        <charter-figure
+          background="var(--brand-primary-color)"
+          description="Il tourne pendant un chargement"
+          title="Une attente">
+          <app-ring class="example-ring" loading />
+        </charter-figure>
+      </div>
+      <div class="rules">
+        <div>
+          <strong>Ses proportions</strong>
+          <p class="soft">
+            Le sujet occupe au plus les trois quarts du diamètre. Il est toujours centré. Les deux
+            étoiles sont face à face, inclinées de 30°.
+          </p>
+        </div>
+        <div>
+          <strong>Sa taille</strong>
+          <p class="soft">120 px au minimum. En dessous, les lignes sont trop fines.</p>
+        </div>
+        <div>
+          <strong>Sa couleur</strong>
+          <p class="soft">Jaune sur les écrans Starbreakers, blanc sur la diapo d'une app.</p>
+        </div>
+      </div>
+    </charter-topic>
+
+    <charter-topic title="Le nom et le ton">
+      <template #intro>
+        <p>
+          Starbreakers prend une seule majuscule, au début. Le nom ne se dessine pas : il s'écrit en
+          Figtree gras, comme un titre.
+        </p>
+        <p>Le site, lui, s'appelle StarbreakersNet.</p>
+        <p>
+          <strong>Le site vouvoie,</strong>
+          avec le sourire. On parle comme à quelqu'un qui passe à la maison.
+        </p>
+      </template>
+      <div class="rules">
+        <div class="spelling">
+          <strong class="word">Starbreakers</strong>
+          <span class="soft">La communauté et le logo</span>
+        </div>
+        <div class="spelling">
+          <s class="word">StarBreakers</s>
+          <span class="soft">Pas de majuscule au milieu</span>
+        </div>
+        <div class="spelling">
+          <s class="word">STARBREAKERS</s>
+          <span class="soft">Pas tout en capitales</span>
+        </div>
+      </div>
+      <charter-table :columns="['On écrit', 'Plutôt que', 'Pourquoi']">
+        <tr v-for="{ good, bad, reason } in WORDINGS" :key="good">
+          <td class="wide">{{ good }}</td>
+          <td class="wide">{{ bad }}</td>
+          <td class="soft wide">{{ reason }}</td>
+        </tr>
+      </charter-table>
+    </charter-topic>
+  </charter-chapter>
+</template>
+
+<style lang="scss" scoped>
+@use "@/assets/variables";
+
+.charter-logo {
+  .soft {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--text-color-3);
+  }
+
+  td.soft {
+    display: table-cell;
+  }
+
+  .showcase {
+    display: grid;
+    place-items: center;
+    padding: 56px 24px;
+    border-radius: var(--border-radius-large);
+    background: var(--brand-primary-color);
+
+    .logo {
+      width: min(440px, 80%);
+    }
+  }
+
+  .construction {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    align-items: center;
+    gap: 40px;
+  }
+
+  .grid {
+    width: 100%;
+
+    .ground {
+      fill: var(--brand-primary-color);
+    }
+
+    .guides {
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2.5;
+      stroke-dasharray: 10 9;
+      opacity: 0.75;
+    }
+
+    .measures {
+      fill: #fff;
+      font-size: 1.6875rem;
+      font-weight: 600;
+    }
+  }
+
+  .sizes {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .size {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+
+    .sample {
+      display: grid;
+      place-items: center;
+      height: 116px;
+      border-radius: 28px;
+      background: var(--brand-primary-color);
+    }
+  }
+
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 20px;
+
+    @media (max-width: variables.$sn-tablet) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: variables.$sn-phone) {
+      --figure-height: 170px;
+    }
+  }
+
+  .version {
+    width: min(170px, 78%);
+  }
+
+  .download-all {
+    margin-top: 24px;
+  }
+
+  .download {
+    margin-top: 4px;
+    font-size: 1rem;
+  }
+
+  .forbidden {
+    // Une croix dans le coin, dans la couleur du danger
+    :deep(.frame)::after {
+      content: "";
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background:
+        linear-gradient(45deg, transparent 46%, #fff 46% 54%, transparent 54%) center / 16px 16px
+          no-repeat,
+        linear-gradient(-45deg, transparent 46%, #fff 46% 54%, transparent 54%) center / 16px 16px
+          no-repeat,
+        var(--error-color);
+    }
+
+    &.stretched .version {
+      transform: scale(1.25, 0.75);
+    }
+
+    &.tilted .version {
+      transform: rotate(24deg);
+    }
+
+    &.recolored .version {
+      filter: hue-rotate(130deg);
+    }
+
+    &.unreadable :deep(.frame) {
+      background-color: #fff !important;
+    }
+
+    &.shadowed .version {
+      filter: drop-shadow(0 0 16px #ff7a00) drop-shadow(0 10px 6px #000);
+    }
+
+    &.crowded :deep(.frame) {
+      background: #6f3d2c url("/games/gta/gta_characters.png") center / cover !important;
+    }
+
+    &.closed .ring {
+      position: absolute;
+      width: min(144px, 66%);
+    }
+
+    &.cut .version {
+      clip-path: inset(0 0 0 32%);
+    }
+  }
+
+  .example-ring {
+    --ring-size: 168px;
+
+    color: #fff;
+
+    &.white {
+      --ring-color: #fff;
+    }
+
+    .code {
+      font-size: 0.8em;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    @media (max-width: variables.$sn-phone) {
+      --ring-size: 130px;
+    }
+  }
+
+  .rules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    gap: 24px 20px;
+  }
+
+  .spelling {
+    padding: 24px 26px;
+    border-radius: 28px;
+    background: var(--card-color);
+
+    .word {
+      font-size: 1.875rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    s {
+      text-decoration: line-through 3px var(--error-color);
+    }
+  }
+}
+</style>
