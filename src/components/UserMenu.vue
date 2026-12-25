@@ -143,7 +143,7 @@ function handleSelect(key: string) {
       placement="bottom-end"
       trigger="click"
       @select="handleSelect($event)">
-      <h-button aria-label="Menu du profil" class="capsule trigger">
+      <h-button class="capsule trigger">
         <time-clock />
         <span class="avatar">
           <transition mode="out-in" name="scale">

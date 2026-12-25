@@ -4,9 +4,9 @@ import { LOGO_STAR, LOGO_STAR_VIEW_BOX } from "@/models/LogoShape";
 </script>
 
 <template>
-  <div aria-label="Chargement" class="app-loader" role="status">
+  <div class="app-loader">
     <app-ring class="ring" loading>
-      <svg :viewBox="LOGO_STAR_VIEW_BOX" aria-hidden="true" class="star">
+      <svg :viewBox="LOGO_STAR_VIEW_BOX" class="star">
         <path :d="LOGO_STAR" />
       </svg>
     </app-ring>
