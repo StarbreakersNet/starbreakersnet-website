@@ -34,6 +34,6 @@ const currentYear = new Date().getFullYear();
 
 <style lang="scss" scoped>
 .version {
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 </style>
