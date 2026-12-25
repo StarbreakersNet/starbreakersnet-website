@@ -27,12 +27,24 @@ const currentYear = new Date().getFullYear();
         sur Discord ou à passer sur notre
         <h-a href="https://github.com/StarbreakersNet" target="_blank">GitHub</h-a>
       </h-text>
+      <h-text>
+        Pour parler des Starbreakers en images, tout est dans la
+        <router-link :to="{ name: 'charter' }" class="n-a charter-link" @click="show = false">
+          charte graphique
+        </router-link>
+        : logos à télécharger, couleurs et composants.
+      </h-text>
       <h-text class="version" depth="3">Version {{ version }} © 2024–{{ currentYear }}</h-text>
     </h-flex>
   </h-modal>
 </template>
 
 <style lang="scss" scoped>
+// Sans l'espace de fin que laisse la mise en forme du code sous le soulignement
+.charter-link {
+  display: inline-block;
+}
+
 .version {
   font-size: 14px;
 }

@@ -11,7 +11,7 @@ Dans l'ordre de préférence :
 Et :
 
 - Valeurs du design (espacements, rayons, flous) : les variables de `assets/variables.scss`, avec `@use "@/assets/variables";` puis `variables.$sn-main-padding`. Une valeur qui revient devient une variable.
-- Couleurs : les variables CSS de `assets/colors.scss`, choisies par leur rôle (`var(--color-action)`, `var(--color-text-soft)`) et non par leur valeur. Elles changent seules avec le thème. Les thèmes de Naive UI (`assets/themes/`) reprennent les mêmes valeurs en dur, parce que Naive en calcule des teintes : une couleur modifiée d'un côté l'est aussi de l'autre.
+- Couleurs : les variables CSS de `assets/colors.scss`, choisies par leur rôle (`var(--color-action)`, `var(--color-text-soft)`) et non par leur valeur. Elles changent seules avec le thème. Les thèmes de Naive UI (`assets/themes/`) reprennent les mêmes valeurs en dur, parce que Naive en calcule des teintes : une couleur modifiée d'un côté l'est aussi de l'autre. La page `/charte` montre ces couleurs, ces boutons et ces champs tels que le site les utilise : elle suit le code, mais ses textes se relisent quand une règle change.
 - Verre : `class="glass glass--thin|medium|thick|dense"` (`assets/glass.scss`). Plus il y a de texte à lire dessus, plus il est couvrant.
 - `scoped` toujours. Les classes partagées par plusieurs composants (`.glass--thick`, `.on-slide`) vivent dans `assets/`.
 - Un `<style>` non scoped dans un composant ne sert qu'à cibler du contenu téléporté hors du composant (menu déroulant, modale), avec un commentaire qui le dit.
