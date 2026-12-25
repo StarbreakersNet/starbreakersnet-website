@@ -4,6 +4,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import HButton from "@/components/c/hButton.vue";
 import HDropdown from "@/components/c/hDropdown.vue";
 import HPopconfirm from "@/components/c/hPopconfirm.vue";
+import HThemeProvider from "@/components/c/hThemeProvider.vue";
 import BurohWallpaper from "@/components/widgets/BurohWallpaper.vue";
 import WallpaperModal from "@/components/widgets/WallpaperModal.vue";
 import WidgetFrame from "@/components/widgets/WidgetFrame.vue";
@@ -11,9 +12,11 @@ import WidgetGallery from "@/components/widgets/WidgetGallery.vue";
 import WidgetGrid from "@/components/widgets/WidgetGrid.vue";
 import WidgetSettingsModal from "@/components/widgets/WidgetSettingsModal.vue";
 import { WIDGET_COMPONENTS } from "@/components/widgets/registry";
+import { MEDIA_WIDGET_COLORS, WIDGET_COLORS } from "@/models/WidgetColors";
 import { GRID_COLUMNS, MOBILE_COLUMNS, WIDGET_SIZES } from "@/models/WidgetSize";
 import { mobileLayout } from "@/utils/widgetGrid";
 import { WIDGET_DEFINITIONS } from "@/models/WidgetDefinition";
+import { useUserStore } from "@/stores/user";
 import { useWidgetsStore } from "@/stores/widgets";
 import type { WallpaperAppearance } from "@/types/Wallpaper";
 import type { GridItem, GridPosition, NewWidget } from "@/types/Widget";
@@ -33,6 +36,7 @@ const TOOLBAR_IDLE_DELAY = 1500;
 const ACTIVITY_EVENTS = ["pointermove", "pointerdown", "keydown", "wheel"] as const;
 
 const store = useWidgetsStore();
+const user = useUserStore();
 
 const editing = ref(false);
 const configuredId = ref<string | null>(null);
@@ -108,6 +112,12 @@ const burohStyle = computed(() => {
   const backdrop = appearance.value.backdrop;
 
   return backdrop ? { "--wallpaper-backdrop": `url("${backdrop}")` } : {};
+});
+
+const widgetColors = computed(() => {
+  const colors = appearance.value.kind === "gradient" ? WIDGET_COLORS : MEDIA_WIDGET_COLORS;
+
+  return colors[user.settings.theme];
 });
 
 // --- Barre d'outils discrète : elle s'efface quand on ne fait rien, et revient au moindre
@@ -201,36 +211,37 @@ onBeforeUnmount(() => {
 <template>
   <main
     :class="{ editing, 'has-backdrop': !!appearance.backdrop }"
-    :data-wallpaper="appearance.kind"
     :style="burohStyle"
     class="buroh"
     @contextmenu="handleContextMenu($event)">
     <buroh-wallpaper @appearance="appearance = $event" />
-    <widget-grid
-      :key="isMobile ? 'mobile' : 'desktop'"
-      :class="{ mobile: isMobile }"
-      :columns="isMobile ? MOBILE_COLUMNS : GRID_COLUMNS"
-      :list="isMobile"
-      :editable="editing"
-      :gap="isMobile ? MOBILE_GAP : GAP"
-      :items="gridItems"
-      class="grid"
-      @moved="handleMoved($event)">
-      <template #item="{ id }">
-        <widget-frame
-          v-if="widgetsById.get(id)"
-          :editing="editing"
-          :label="WIDGET_DEFINITIONS[widgetsById.get(id)!.type].label"
-          @configure="configuredId = id"
-          @remove="store.remove(id)">
-          <component
-            :is="WIDGET_COMPONENTS[widgetsById.get(id)!.type].view"
-            :settings="widgetsById.get(id)!.settings"
-            :size="widgetsById.get(id)!.size"
-            @fit="store.growIfCramped(id, $event)" />
-        </widget-frame>
-      </template>
-    </widget-grid>
+    <h-theme-provider :colors="widgetColors" :theme="user.settings.theme" class="widgets">
+      <widget-grid
+        :key="isMobile ? 'mobile' : 'desktop'"
+        :class="{ mobile: isMobile }"
+        :columns="isMobile ? MOBILE_COLUMNS : GRID_COLUMNS"
+        :list="isMobile"
+        :editable="editing"
+        :gap="isMobile ? MOBILE_GAP : GAP"
+        :items="gridItems"
+        class="grid"
+        @moved="handleMoved($event)">
+        <template #item="{ id }">
+          <widget-frame
+            v-if="widgetsById.get(id)"
+            :editing="editing"
+            :label="WIDGET_DEFINITIONS[widgetsById.get(id)!.type].label"
+            @configure="configuredId = id"
+            @remove="store.remove(id)">
+            <component
+              :is="WIDGET_COMPONENTS[widgetsById.get(id)!.type].view"
+              :settings="widgetsById.get(id)!.settings"
+              :size="widgetsById.get(id)!.size"
+              @fit="store.growIfCramped(id, $event)" />
+          </widget-frame>
+        </template>
+      </widget-grid>
+    </h-theme-provider>
     <div class="dock">
       <transition name="slide-up">
         <widget-gallery v-if="galleryOpen" @add="addWidget($event)" />
@@ -313,10 +324,10 @@ onBeforeUnmount(() => {
   margin: 0 auto;
 }
 
-// Verre sur une photo ou une vidéo : plus couvrant, pour que le texte reste lisible
-.buroh[data-wallpaper="image"],
-.buroh[data-wallpaper="video"] {
-  --glass-bg: var(--glass-medium);
+.widgets {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 
 // Photo : verre dépoli, avec la miniature floue du fond derrière chaque widget, alignée sur le
@@ -327,8 +338,12 @@ onBeforeUnmount(() => {
 
   :deep(.widget.liquid-glass) {
     background:
-      linear-gradient(var(--glass-bg), var(--glass-bg)),
+      linear-gradient(var(--card-color), var(--card-color)),
       var(--wallpaper-backdrop) center / cover fixed;
+
+    @media (prefers-reduced-transparency: reduce) {
+      background: var(--popover-color);
+    }
   }
 }
 

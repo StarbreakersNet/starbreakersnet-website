@@ -32,7 +32,7 @@ const slideRows = [
     .filter(slide => !slide.brand)
     .map(({ id, title, color }) => ({ id, title, color })),
   ...catalog.apps.map(({ id, name, color }) => ({ id, title: name, color: getPanelColor(color) })),
-].map(row => ({ ...row, action: getSlideColors(row.color)["--slide-action"] }));
+].map(row => ({ ...row, action: getSlideColors(row.color).primaryColor }));
 
 const contrastRows = TEXT_COLORS.map(text => ({
   ...text,
@@ -67,7 +67,7 @@ const contrastRows = TEXT_COLORS.map(text => ({
         <div
           v-for="color in BRAND_COLORS"
           :key="color.variable"
-          :class="{ light: color.variable === '--sb-accent' }"
+          :class="{ light: color.variable === '--brand-accent-color' }"
           :style="{ background: `var(${color.variable})` }"
           class="color">
           <div>
@@ -91,20 +91,20 @@ const contrastRows = TEXT_COLORS.map(text => ({
           Quand le thème change, le rôle reste et la couleur suit. L'action principale est jaune sur
           le sombre, bordeaux sur le clair : elle se voit dans les deux cas.
         </p>
-        <p>Dans le code, chaque rôle est une variable CSS.</p>
+        <p>Dans le code, chaque rôle est une variable du thème de Naive UI.</p>
       </template>
       <charter-table :columns="['Rôle', 'Thème sombre', 'Thème clair', 'Où', 'Variable']">
         <tr v-for="role in COLOR_ROLES" :key="role.variable">
           <td>{{ role.name }}</td>
           <td>
-            <span class="theme-dark role">
+            <h-theme-provider class="role" tag="span" theme="dark">
               <charter-swatch :color="`var(${role.variable})`" />
-            </span>
+            </h-theme-provider>
           </td>
           <td>
-            <span class="theme-light role">
+            <h-theme-provider class="role" tag="span" theme="light">
               <charter-swatch :color="`var(${role.variable})`" />
-            </span>
+            </h-theme-provider>
           </td>
           <td class="soft">{{ role.description }}</td>
           <td>
@@ -137,7 +137,7 @@ const contrastRows = TEXT_COLORS.map(text => ({
           <strong>{{ row.title }}</strong>
           <span class="value">{{ row.color.toUpperCase() }}</span>
           <span :style="{ background: row.action }" class="value action">
-            {{ row.action.toUpperCase() }}
+            {{ row.action?.toUpperCase() }}
           </span>
         </li>
       </ul>
@@ -207,12 +207,12 @@ const contrastRows = TEXT_COLORS.map(text => ({
 <style lang="scss" scoped>
 .charter-colors {
   .soft {
-    font-size: 16px;
-    color: var(--color-text-soft);
+    font-size: 1rem;
+    color: var(--text-color-3);
   }
 
   code {
-    font-size: 14px;
+    font-size: 0.875rem;
     white-space: nowrap;
   }
 
@@ -229,17 +229,17 @@ const contrastRows = TEXT_COLORS.map(text => ({
     gap: 48px;
     min-height: 300px;
     padding: 28px 30px;
-    border-radius: var(--radius-card);
+    border-radius: var(--border-radius-large);
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
     color: #fff;
     line-height: 1.4;
 
     &.light {
-      color: var(--sb-primary-deep);
+      color: var(--brand-deep-color);
     }
 
     .name {
-      font-size: 34px;
+      font-size: 2.125rem;
       line-height: 1.2;
       letter-spacing: -0.025em;
     }
@@ -249,7 +249,7 @@ const contrastRows = TEXT_COLORS.map(text => ({
     display: grid;
     grid-template-columns: 62px 1fr;
     gap: 3px 0;
-    font-size: 16px;
+    font-size: 1rem;
     font-variant-numeric: tabular-nums;
 
     dt {
@@ -261,6 +261,7 @@ const contrastRows = TEXT_COLORS.map(text => ({
     display: inline-block;
     padding: 8px 16px 8px 8px;
     border-radius: 17px;
+    background: var(--body-color);
   }
 
   .slides {
@@ -281,7 +282,7 @@ const contrastRows = TEXT_COLORS.map(text => ({
   }
 
   .value {
-    font-size: 16px;
+    font-size: 1rem;
     font-variant-numeric: tabular-nums;
 
     &.action {
@@ -302,7 +303,8 @@ const contrastRows = TEXT_COLORS.map(text => ({
     flex-direction: column;
     gap: 14px;
     padding: 26px;
-    border-radius: var(--radius-card);
+    border-radius: var(--border-radius-large);
+    background: var(--body-color);
   }
 
   .contrast {
@@ -318,18 +320,18 @@ const contrastRows = TEXT_COLORS.map(text => ({
     height: 74px;
     padding: 10px 14px;
     border-radius: 16px;
-    box-shadow: inset 0 0 0 1px var(--color-separator);
-    font-size: 15px;
+    box-shadow: inset 0 0 0 1px var(--divider-color);
+    font-size: 0.9375rem;
     line-height: 1.3;
 
     &.unreadable {
       justify-content: center;
-      color: var(--color-text-soft);
+      color: var(--text-color-3);
     }
   }
 
   .letters {
-    font-size: 26px;
+    font-size: 1.625rem;
     font-weight: 700;
   }
 }

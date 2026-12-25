@@ -29,7 +29,7 @@ const { title, description = "" } = defineProps<{
     height: var(--figure-height, 220px);
     overflow: hidden;
     border-radius: 28px;
-    background: var(--color-surface);
+    background: var(--card-color);
   }
 
   .caption {
@@ -45,9 +45,9 @@ const { title, description = "" } = defineProps<{
   }
 
   .description {
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.45;
-    color: var(--color-text-soft);
+    color: var(--text-color-3);
   }
 }
 </style>

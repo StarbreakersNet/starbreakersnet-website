@@ -91,7 +91,7 @@ function shapeStyle(size: WidgetSize) {
 
 .title {
   margin-bottom: 14px;
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -100,7 +100,7 @@ function shapeStyle(size: WidgetSize) {
   height: 100%;
   padding: 12px;
   border-radius: 24px;
-  background: var(--color-control);
+  background: var(--button-color-2);
 }
 
 .icon {
@@ -125,8 +125,8 @@ function shapeStyle(size: WidgetSize) {
   }
 
   .description {
-    font-size: 14px;
-    color: var(--color-text-soft);
+    font-size: 0.875rem;
+    color: var(--text-color-3);
   }
 }
 
@@ -140,11 +140,11 @@ function shapeStyle(size: WidgetSize) {
 
   .shape {
     border-radius: 3px;
-    background: var(--color-text-soft);
+    background: var(--text-color-3);
   }
 
   &.selected .shape {
-    background: var(--color-text);
+    background: var(--text-color-1);
   }
 }
 </style>

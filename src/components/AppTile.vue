@@ -41,7 +41,7 @@ const link = computed(() =>
       </span>
       <span class="reflection" />
     </span>
-    <span aria-hidden="true" class="name-below">{{ app.name }}</span>
+    <span class="name-below">{{ app.name }}</span>
   </component>
 </template>
 
@@ -54,7 +54,7 @@ const link = computed(() =>
   flex: none;
   width: var(--tile-width);
   height: var(--tile-height);
-  border-radius: var(--radius-tile);
+  border-radius: 20px;
   color: #fff;
   perspective: 760px;
   outline: none;
@@ -71,8 +71,8 @@ const link = computed(() =>
     transform: translate3d(calc(var(--x) * 7px), calc(var(--y) * 6px), 0)
       rotateX(calc(var(--y) * -9deg)) rotateY(calc(var(--x) * 11deg));
     transition:
-      scale 0.4s var(--ease-settle),
-      box-shadow 0.4s var(--ease-settle);
+      scale 0.4s var(--cubic-bezier-ease-out),
+      box-shadow 0.4s var(--cubic-bezier-ease-out);
 
     > * {
       position: absolute;
@@ -103,7 +103,7 @@ const link = computed(() =>
     align-items: center;
     justify-content: center;
     gap: calc(var(--tile-width) * 0.012);
-    font-size: max(14px, calc(var(--tile-width) * 0.078));
+    font-size: max(0.875rem, calc(var(--tile-width) * 0.078));
     font-weight: 800;
     line-height: 1.2;
     letter-spacing: -0.01em;
@@ -126,8 +126,8 @@ const link = computed(() =>
         calc(var(--y) * var(--depth) * var(--tile-width) * 0.019)
       );
       transition:
-        scale 0.4s var(--ease-settle),
-        filter 0.4s var(--ease-settle);
+        scale 0.4s var(--cubic-bezier-ease-out),
+        filter 0.4s var(--cubic-bezier-ease-out);
       filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.28));
     }
 
@@ -223,7 +223,7 @@ const link = computed(() =>
 
     .icon {
       margin: 0;
-      font-size: 40px;
+      font-size: 2.5rem;
     }
 
     .name-below {
@@ -232,7 +232,7 @@ const link = computed(() =>
       right: 0;
       left: 0;
       display: block;
-      font-size: 14px;
+      font-size: 0.875rem;
       font-weight: 600;
       line-height: 1.3;
       text-align: center;

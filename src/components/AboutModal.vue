@@ -46,6 +46,6 @@ const currentYear = new Date().getFullYear();
 }
 
 .version {
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 </style>

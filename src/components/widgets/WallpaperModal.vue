@@ -660,7 +660,7 @@ watch(
     display: grid;
     place-items: center;
     aspect-ratio: 16 / 10;
-    border-radius: var(--radius-tile);
+    border-radius: 20px;
     background: rgb(0 0 0);
     outline: 3px solid transparent;
     outline-offset: 3px;
@@ -684,22 +684,22 @@ watch(
 
   // Nom toujours de la couleur du texte : la vignette choisie se repère à son contour
   .label {
-    font-size: 15px;
+    font-size: 0.9375rem;
     font-weight: 600;
     text-align: center;
     color: var(--n-text-color);
   }
 
   &:hover .preview {
-    outline-color: var(--color-separator);
+    outline-color: var(--divider-color);
   }
 
   &.selected .preview {
-    outline-color: var(--color-text);
+    outline-color: var(--text-color-1);
   }
 
   &:focus-visible {
-    border-radius: var(--radius-tile);
+    border-radius: 20px;
   }
 }
 

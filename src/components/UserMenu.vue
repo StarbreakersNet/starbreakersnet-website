@@ -111,7 +111,7 @@ function handleSelect(key: string) {
       placement="bottom-end"
       trigger="click"
       @select="handleSelect($event)">
-      <h-button aria-label="Menu du profil" class="capsule trigger">
+      <h-button class="capsule trigger">
         <time-clock />
         <span class="avatar">
           <transition mode="out-in" name="scale">
@@ -137,7 +137,7 @@ function handleSelect(key: string) {
     margin-left: 12px;
     border-radius: 50%;
     background: rgb(255 255 255 / 0.24);
-    font-size: 16px;
+    font-size: 1rem;
   }
 }
 </style>
@@ -157,14 +157,14 @@ function handleSelect(key: string) {
     }
 
     .tag {
-      color: var(--color-text-soft);
+      color: var(--text-color-3);
     }
   }
 
   .app-version {
     padding: 8px 16px;
-    color: var(--color-text-soft);
-    font-size: 14px;
+    color: var(--text-color-3);
+    font-size: 0.875rem;
   }
 }
 </style>

@@ -17,8 +17,8 @@ const colors = computed(() => getSlideColors(getPanelColor(app.color)));
 
 <template>
   <slide-panel
+    :colors
     :description="app.description"
-    :style="colors"
     :title="app.name"
     class="app-slide"
     layout="left">

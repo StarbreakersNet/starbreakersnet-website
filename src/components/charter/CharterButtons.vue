@@ -7,6 +7,7 @@ import {
   IconPhoto,
   IconShoppingCart,
 } from "@tabler/icons-vue";
+import { DANGER_BUTTON } from "@/assets/themes/naive.common";
 import CharterChapter from "@/components/charter/CharterChapter.vue";
 import CharterSwatch from "@/components/charter/CharterSwatch.vue";
 import CharterTable from "@/components/charter/CharterTable.vue";
@@ -14,16 +15,40 @@ import CharterTopic from "@/components/charter/CharterTopic.vue";
 import HButton from "@/components/c/hButton.vue";
 import HFlex from "@/components/c/hFlex.vue";
 import HThemeProvider from "@/components/c/hThemeProvider.vue";
+import type { ThemeType } from "@/types/User";
 import { getPanelColor, getSlideColors } from "@/utils/slideColors";
 
-const BUTTON_STATES = [
-  { name: "Principal, thème sombre", theme: "theme-dark", variable: "--color-action" },
-  { name: "Principal, thème clair", theme: "theme-light", variable: "--color-action" },
-  { name: "Secondaire, thème sombre", theme: "theme-dark", variable: "--color-control" },
-  { name: "Secondaire, thème clair", theme: "theme-light", variable: "--color-control" },
-  { name: "Danger, confirmation", theme: "theme-light", variable: "--sb-danger" },
+interface StateRow {
+  name: string;
+  theme: ThemeType;
+  /** Au repos, au survol, appuyé */
+  colors: string[];
+}
+
+const PRIMARY = [
+  "var(--primary-color)",
+  "var(--primary-color-hover)",
+  "var(--primary-color-pressed)",
+];
+const SECONDARY = [
+  "var(--button-color-2)",
+  "var(--button-color-2-hover)",
+  "var(--button-color-2-pressed)",
 ];
 
+const STATE_ROWS: StateRow[] = [
+  { name: "Principal, thème sombre", theme: "dark", colors: PRIMARY },
+  { name: "Principal, thème clair", theme: "light", colors: PRIMARY },
+  { name: "Secondaire, thème sombre", theme: "dark", colors: SECONDARY },
+  { name: "Secondaire, thème clair", theme: "light", colors: SECONDARY },
+  {
+    name: "Danger, confirmation",
+    theme: "light",
+    colors: [DANGER_BUTTON.color, DANGER_BUTTON.hover, DANGER_BUTTON.pressed],
+  },
+];
+
+const BRAND_COLORS = { bodyColor: "#4c0404" };
 const GAME_COLORS = getSlideColors("#4a3929");
 const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
 </script>
@@ -96,7 +121,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
         </p>
       </template>
       <ul class="contexts">
-        <li class="context on-slide" style="--slide-color: var(--sb-primary-deep)">
+        <h-theme-provider :colors="BRAND_COLORS" class="context" tag="li" theme="dark">
           <span>
             <strong>Diapo Starbreakers, 404</strong>
             Accent, texte bordeaux
@@ -108,8 +133,8 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
             </h-button>
             <h-button>En savoir plus</h-button>
           </h-flex>
-        </li>
-        <li :style="GAME_COLORS" class="context on-slide">
+        </h-theme-provider>
+        <h-theme-provider :colors="GAME_COLORS" class="context" tag="li" theme="dark">
           <span>
             <strong>Diapo d'un jeu</strong>
             Couleur vive de la diapo, texte blanc
@@ -121,8 +146,8 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
             </h-button>
             <h-button>En savoir plus</h-button>
           </h-flex>
-        </li>
-        <li :style="APP_COLORS" class="context on-slide">
+        </h-theme-provider>
+        <h-theme-provider :colors="APP_COLORS" class="context" tag="li" theme="dark">
           <span>
             <strong>Diapo d'une app</strong>
             Couleur vive de l'app, texte blanc
@@ -131,33 +156,29 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
             <template #icon><icon-external-link /></template>
             Ouvrir Discord
           </h-button>
-        </li>
-        <li>
-          <h-theme-provider class="context" theme="dark">
-            <span>
-              <strong>Page, thème sombre</strong>
-              Accent, texte bordeaux
-            </span>
-            <h-flex :size="12" wrap>
-              <h-button type="primary">Se connecter</h-button>
-              <h-button>Annuler</h-button>
-              <h-button ghost type="error">Supprimer</h-button>
-            </h-flex>
-          </h-theme-provider>
-        </li>
-        <li>
-          <h-theme-provider class="context" theme="light">
-            <span>
-              <strong>Page, thème clair</strong>
-              Primaire, texte blanc
-            </span>
-            <h-flex :size="12" wrap>
-              <h-button type="primary">Se connecter</h-button>
-              <h-button>Annuler</h-button>
-              <h-button ghost type="error">Supprimer</h-button>
-            </h-flex>
-          </h-theme-provider>
-        </li>
+        </h-theme-provider>
+        <h-theme-provider class="context" tag="li" theme="dark">
+          <span>
+            <strong>Page, thème sombre</strong>
+            Accent, texte bordeaux
+          </span>
+          <h-flex :size="12" wrap>
+            <h-button type="primary">Se connecter</h-button>
+            <h-button>Annuler</h-button>
+            <h-button ghost type="error">Supprimer</h-button>
+          </h-flex>
+        </h-theme-provider>
+        <h-theme-provider class="context" tag="li" theme="light">
+          <span>
+            <strong>Page, thème clair</strong>
+            Primaire, texte blanc
+          </span>
+          <h-flex :size="12" wrap>
+            <h-button type="primary">Se connecter</h-button>
+            <h-button>Annuler</h-button>
+            <h-button ghost type="error">Supprimer</h-button>
+          </h-flex>
+        </h-theme-provider>
         <li class="context photo">
           <span>
             <strong>Sur une photo</strong>
@@ -193,12 +214,12 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
         <h-button loading type="primary">Chargement</h-button>
       </h-flex>
       <charter-table :columns="['Bouton', 'Normal', 'Survol', 'Appuyé']">
-        <tr v-for="{ name, theme, variable } in BUTTON_STATES" :key="name">
+        <tr v-for="{ name, theme, colors } in STATE_ROWS" :key="name">
           <td>{{ name }}</td>
-          <td v-for="state in ['', '-hover', '-pressed']" :key="state">
-            <span :class="theme" class="state">
-              <charter-swatch :color="`var(${variable}${state})`" />
-            </span>
+          <td v-for="(color, index) in colors" :key="index">
+            <h-theme-provider :theme class="state" tag="span">
+              <charter-swatch :color />
+            </h-theme-provider>
           </td>
         </tr>
       </charter-table>
@@ -227,7 +248,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
     gap: 20px 32px;
     padding: 26px 30px;
     border-radius: 28px;
-    background: var(--color-surface);
+    background: var(--card-color);
 
     @media (max-width: variables.$sn-phone) {
       grid-template-columns: minmax(0, 1fr);
@@ -241,11 +262,8 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
     justify-content: space-between;
     gap: 16px 28px;
     padding: 20px 20px 20px 28px;
-    border-radius: var(--radius-card);
-
-    &.on-slide {
-      background: var(--slide-color);
-    }
+    border-radius: var(--border-radius-large);
+    background: var(--body-color);
 
     &.photo {
       background: #6f3d2c url("/games/gta/gta_characters.png") center 20% / cover;
@@ -255,7 +273,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
 
     strong {
       display: block;
-      font-size: 18px;
+      font-size: 1.125rem;
     }
   }
 
@@ -263,7 +281,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
     display: flex;
     gap: 6px;
     padding: 7px;
-    border-radius: var(--radius-card);
+    border-radius: var(--border-radius-large);
     text-shadow: none;
 
     .n-button {
@@ -273,7 +291,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
   }
 
   .focused {
-    outline: 3px solid var(--color-focus);
+    outline: 3px solid var(--text-color-base);
     outline-offset: 3px;
   }
 
@@ -281,6 +299,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
     display: inline-block;
     padding: 8px 16px 8px 8px;
     border-radius: 17px;
+    background: var(--body-color);
   }
 }
 </style>

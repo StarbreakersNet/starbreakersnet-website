@@ -50,7 +50,7 @@ function handleHomeClick() {
   }
 
   &:is(.page, .wide, .split):where([data-theme="light"] *) {
-    --capsule-background: var(--sb-primary);
+    --capsule-background: var(--brand-primary-color);
     --capsule-background-hover: #7a0a0a;
   }
 

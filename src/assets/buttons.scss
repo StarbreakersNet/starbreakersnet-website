@@ -1,6 +1,6 @@
 .n-button {
   &:focus-visible {
-    outline: 3px solid var(--color-focus);
+    outline: 3px solid var(--text-color-base);
     outline-offset: 3px;
   }
 
@@ -19,7 +19,7 @@
   text-underline-offset: 4px;
 
   &:focus-visible {
-    outline: 3px solid var(--color-focus);
+    outline: 3px solid var(--text-color-base);
     outline-offset: 3px;
   }
 }
@@ -41,33 +41,8 @@
   --n-text-color-focus: #fff;
   --n-text-color-pressed: #fff;
   --n-height: 48px;
-  --n-font-size: 18px;
+  --n-font-size: 1.125rem;
   --n-font-weight: 600;
 
   backdrop-filter: blur(14px) saturate(1.3);
-}
-
-// Boutons posés sur un aplat de couleur (diapo, page de la marque) : ils prennent la couleur de l'aplat,
-// pas celle du thème. Sans --slide-action, c'est l'accent de Starbreakers.
-.on-slide {
-  --color-control: rgb(255 255 255 / 0.18);
-  --color-control-hover: rgb(255 255 255 / 0.3);
-  --color-control-pressed: rgb(255 255 255 / 0.12);
-  --color-text: #fff;
-  --color-focus: #fff;
-
-  color: #fff;
-
-  .n-button--primary-type {
-    --n-color: var(--slide-action, var(--sb-accent));
-    --n-color-hover: var(--slide-action-hover, #fff780);
-    --n-color-focus: var(--slide-action-hover, #fff780);
-    --n-color-pressed: var(--slide-action-pressed, #dccf00);
-    --n-color-disabled: var(--slide-action, var(--sb-accent));
-    --n-text-color: var(--slide-on-action, var(--sb-primary-deep));
-    --n-text-color-hover: var(--slide-on-action, var(--sb-primary-deep));
-    --n-text-color-focus: var(--slide-on-action, var(--sb-primary-deep));
-    --n-text-color-pressed: var(--slide-on-action, var(--sb-primary-deep));
-    --n-text-color-disabled: var(--slide-on-action, var(--sb-primary-deep));
-  }
 }

@@ -183,7 +183,7 @@ onBeforeUnmount(() => {
   }
 
   :deep(.grid-stack-placeholder > .placeholder-content) {
-    border-radius: var(--radius-widget);
+    border-radius: var(--border-radius-large);
     background: none;
     box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.4);
   }

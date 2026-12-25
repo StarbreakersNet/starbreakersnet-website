@@ -61,7 +61,7 @@ onMounted(() => {
         <p class="edition">Starbreakers, version 1.0, décembre 2026</p>
       </div>
       <img alt="Logo des Starbreakers" class="logo" src="/logo/logo-jaune.svg" />
-      <nav aria-label="Chapitres" class="chapters">
+      <nav class="chapters">
         <a v-for="{ id, title } in CHAPTERS" :key="id" :href="`#${id}`" class="chapter">
           {{ title }}
         </a>
@@ -100,13 +100,13 @@ onMounted(() => {
     gap: 40px;
     min-height: 100dvh;
     padding: 112px var(--page-margin) 40px;
-    background: var(--sb-primary-deep);
+    background: var(--brand-deep-color);
     color: #fff;
   }
 
   .title {
     max-width: 6em;
-    font-size: clamp(56px, 9vw, 140px);
+    font-size: clamp(3.5rem, 9vw, 8.75rem);
     font-weight: 700;
     line-height: 0.94;
     letter-spacing: -0.04em;
@@ -115,7 +115,7 @@ onMounted(() => {
   .lead {
     max-width: 24em;
     margin-top: 32px;
-    font-size: clamp(19px, 1.7vw, 26px);
+    font-size: clamp(1.1875rem, 1.7vw, 1.625rem);
     line-height: 1.4;
   }
 
@@ -141,8 +141,8 @@ onMounted(() => {
     font-weight: 700;
 
     &:is(:hover, :focus-visible) {
-      border-color: var(--sb-accent);
-      color: var(--sb-accent);
+      border-color: var(--brand-accent-color);
+      color: var(--brand-accent-color);
     }
   }
 
@@ -157,7 +157,7 @@ onMounted(() => {
   .principle {
     display: block;
     margin-bottom: 6px;
-    font-size: 22px;
+    font-size: 1.375rem;
     line-height: 1.25;
     letter-spacing: -0.02em;
     text-wrap: balance;

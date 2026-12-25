@@ -50,8 +50,8 @@ const emit = defineEmits<{
   width: 100%;
   height: 100%;
   transition:
-    scale 0.4s var(--ease-glide),
-    box-shadow 0.4s var(--ease-glide);
+    scale 0.4s var(--cubic-bezier-ease-in-out),
+    box-shadow 0.4s var(--cubic-bezier-ease-in-out);
 
   // Conteneur de référence des tailles en cqh des widgets (le contenu suit la taille du cadre)
   .content {
@@ -97,10 +97,10 @@ const emit = defineEmits<{
   --n-color-hover: #f1e6e3;
   --n-color-focus: #f1e6e3;
   --n-color-pressed: #e0d2ce;
-  --n-text-color: var(--sb-ink);
-  --n-text-color-hover: var(--sb-ink);
-  --n-text-color-focus: var(--sb-ink);
-  --n-text-color-pressed: var(--sb-ink);
+  --n-text-color: var(--brand-ink-color);
+  --n-text-color-hover: var(--brand-ink-color);
+  --n-text-color-focus: var(--brand-ink-color);
+  --n-text-color-pressed: var(--brand-ink-color);
   --n-width: 34px;
   --n-height: 34px;
 
@@ -109,7 +109,7 @@ const emit = defineEmits<{
   left: -10px;
   z-index: 1;
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.35);
-  font-size: 16px;
+  font-size: 1rem;
 
   // Surface de clic de 46 px
   &::after {

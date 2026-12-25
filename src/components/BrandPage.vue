@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import AppRing from "@/components/AppRing.vue";
 import HFlex from "@/components/c/hFlex.vue";
+import HThemeProvider from "@/components/c/hThemeProvider.vue";
 
 // Page entière aux couleurs de Starbreakers, la même dans les deux thèmes : un grand anneau et un message
 const { loading = false } = defineProps<{
@@ -11,7 +12,7 @@ const { loading = false } = defineProps<{
 </script>
 
 <template>
-  <main class="brand-page on-slide">
+  <h-theme-provider class="brand-page" tag="main" theme="dark">
     <app-ring :loading class="ring">
       <slot name="ring" />
     </app-ring>
@@ -22,7 +23,7 @@ const { loading = false } = defineProps<{
         <slot name="actions" />
       </h-flex>
     </div>
-  </main>
+  </h-theme-provider>
 </template>
 
 <style lang="scss" scoped>
@@ -33,7 +34,7 @@ const { loading = false } = defineProps<{
   height: 100dvh;
   min-height: 560px;
   overflow: hidden;
-  background: var(--sb-primary-deep);
+  background: var(--brand-deep-color);
 
   .ring {
     --ring-size: min(66dvh, 44vw);
@@ -42,7 +43,7 @@ const { loading = false } = defineProps<{
     top: 39dvh;
     left: 73vw;
     translate: -50% -50%;
-    color: var(--sb-accent);
+    color: var(--brand-accent-color);
     font-weight: 800;
     letter-spacing: -0.03em;
   }
@@ -67,7 +68,7 @@ const { loading = false } = defineProps<{
 
   .description {
     max-width: 30em;
-    font-size: 19px;
+    font-size: 1.1875rem;
     line-height: 1.45;
     text-wrap: pretty;
   }
@@ -100,7 +101,7 @@ const { loading = false } = defineProps<{
     }
 
     .description {
-      font-size: 17px;
+      font-size: 1.0625rem;
     }
   }
 }

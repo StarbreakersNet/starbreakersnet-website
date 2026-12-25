@@ -65,6 +65,7 @@ const SIZES = [
         <p>Neuf tailles, chacune a son usage. On n'en invente pas entre deux.</p>
         <p>Les titres sont serrés (-0,025 em) et jamais en capitales.</p>
         <p>Rien sous 14 px. Un paragraphe ne dépasse pas 75 caractères par ligne.</p>
+        <p>Dans le code, elles s'écrivent en rem : 16 px font 1 rem.</p>
       </template>
       <charter-table :columns="['Usage', 'Exemple', 'Ordinateur', 'Téléphone', 'Graisse']">
         <tr v-for="{ usage, example, size, phone, weight } in SIZES" :key="usage">
@@ -72,7 +73,7 @@ const SIZES = [
           <td>
             <span
               :class="{ title: size > 25 }"
-              :style="{ fontSize: `${size}px`, fontWeight: weight }"
+              :style="{ fontSize: `${size / 16}rem`, fontWeight: weight }"
               class="example">
               {{ example }}
             </span>
@@ -90,14 +91,14 @@ const SIZES = [
 .charter-typography {
   .specimen {
     padding: clamp(24px, 4vw, 56px);
-    border-radius: var(--radius-card);
-    background: var(--sb-accent);
-    color: var(--sb-primary-deep);
+    border-radius: var(--border-radius-large);
+    background: var(--brand-accent-color);
+    color: var(--brand-deep-color);
     overflow: hidden;
   }
 
   .name {
-    font-size: clamp(80px, 15vw, 230px);
+    font-size: clamp(5rem, 15vw, 14.375rem);
     font-weight: 700;
     line-height: 0.9;
     letter-spacing: -0.05em;
@@ -105,7 +106,7 @@ const SIZES = [
 
   .letters {
     margin: 40px 0;
-    font-size: clamp(18px, 2.7vw, 38px);
+    font-size: clamp(1.125rem, 2.7vw, 2.375rem);
     font-weight: 600;
     line-height: 1.3;
     letter-spacing: -0.01em;
@@ -126,7 +127,7 @@ const SIZES = [
   }
 
   .weight {
-    font-size: 24px;
+    font-size: 1.5rem;
   }
 
   .example {

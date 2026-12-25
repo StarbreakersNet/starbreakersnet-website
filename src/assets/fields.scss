@@ -1,16 +1,16 @@
 .n-input {
   transition:
-    scale 0.3s var(--ease-settle),
+    scale 0.3s var(--cubic-bezier-ease-out),
     background-color 0.2s,
     box-shadow 0.3s;
 
   // Champ actif : fond blanc dans les deux thèmes, donc texte à l'encre dans les deux thèmes
   &.n-input--focus {
-    --n-text-color: var(--sb-ink);
-    --n-caret-color: var(--sb-ink);
+    --n-text-color: var(--brand-ink-color);
+    --n-caret-color: var(--brand-ink-color);
     --n-placeholder-color: rgb(42 10 11 / 0.62);
     --n-icon-color: #6b4546;
-    --n-icon-color-hover: var(--sb-ink);
+    --n-icon-color-hover: var(--brand-ink-color);
     --n-suffix-text-color: #6b4546;
 
     z-index: 1;
@@ -19,25 +19,23 @@
 }
 
 .n-switch.n-switch--active .n-switch__button {
-  background-color: var(--color-on-action);
+  background-color: var(--base-color);
 }
 
 // Choix parmi quelques options : la charte les réunit dans une gélule, sans bordure entre elles
 .n-radio-group {
-  --n-height: 42px;
-
   display: inline-flex;
   flex-wrap: wrap;
   gap: 2px;
   padding: 4px;
   border-radius: 25px;
-  background: var(--color-control);
+  background: var(--button-color-2);
 
   .n-radio-button.n-radio-button {
     height: var(--n-height);
     padding: 0 18px;
     border: none;
-    border-radius: 21px;
+    border-radius: var(--n-button-border-radius);
     line-height: var(--n-height);
     font-weight: 600;
 
@@ -46,7 +44,7 @@
     }
 
     &:has(:focus-visible) {
-      outline: 3px solid var(--color-focus);
+      outline: 3px solid var(--text-color-base);
       outline-offset: 2px;
     }
   }
@@ -54,5 +52,5 @@
 
 // Bouton accolé à un champ : même hauteur que lui
 .n-input-group .n-button {
-  --n-height: 54px;
+  --n-height: var(--height-medium);
 }

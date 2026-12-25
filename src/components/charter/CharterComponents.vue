@@ -169,14 +169,10 @@ const catalog = useCatalogStore();
           <strong>{{ theme.name }}</strong>
           <div class="fields">
             <h-form-item label="Au repos" label-placement="top">
-              <h-input :aria-label="`Au repos, ${theme.name}`" default-value="Camille" />
+              <h-input default-value="Camille" />
             </h-form-item>
             <h-form-item label="Désactivé" label-placement="top">
-              <h-input
-                :aria-label="`Désactivé, ${theme.name}`"
-                default-value="Camille"
-                disabled
-                placeholder="" />
+              <h-input default-value="Camille" disabled placeholder="" />
             </h-form-item>
             <h-form-item
               class="wide"
@@ -184,7 +180,7 @@ const catalog = useCatalogStore();
               label="En erreur"
               label-placement="top"
               validation-status="error">
-              <h-input :aria-label="`En erreur, ${theme.name}`" default-value="camille@exemple" />
+              <h-input default-value="camille@exemple" />
             </h-form-item>
           </div>
           <h-alert title="Votre adresse n'est pas encore confirmée" type="warning">
@@ -274,10 +270,7 @@ const catalog = useCatalogStore();
           viennent de Tabler. En contour dans l'interface, avec un trait de 2 px. Pleines dans les
           grandes illustrations.
         </p>
-        <p>
-          Une icône mesure 1,35 fois son texte, soit 23 px dans un bouton. Seule, elle a un nom pour
-          les lecteurs d'écran.
-        </p>
+        <p>Une icône mesure 1,35 fois son texte, soit 23 px dans un bouton.</p>
         <p>
           <strong>Les images</strong>
           sont les visuels officiels des jeux, sans texte ni logo incrusté. Elles gardent leurs
@@ -311,7 +304,8 @@ const catalog = useCatalogStore();
 
   .theme-panel {
     padding: 28px;
-    border-radius: var(--radius-card);
+    border-radius: var(--border-radius-large);
+    background: var(--body-color);
   }
 
   .fields {
@@ -339,16 +333,16 @@ const catalog = useCatalogStore();
     }
 
     dd {
-      font-size: 16px;
+      font-size: 1rem;
       line-height: 1.45;
-      color: var(--color-text-soft);
+      color: var(--text-color-3);
     }
   }
 
   .menu {
     padding: clamp(16px, 3vw, 36px);
-    border-radius: var(--radius-card);
-    background: linear-gradient(155deg, var(--sb-primary), var(--sb-primary-deep) 60%);
+    border-radius: var(--border-radius-large);
+    background: linear-gradient(155deg, var(--brand-primary-color), var(--brand-deep-color) 60%);
     overflow-x: auto;
   }
 
@@ -376,7 +370,7 @@ const catalog = useCatalogStore();
   }
 
   .split-icon {
-    font-size: 104px;
+    font-size: 6.5rem;
 
     &.far :deep(.level:not(.level-1)),
     &.middle :deep(.level:not(.level-2)),
@@ -394,7 +388,7 @@ const catalog = useCatalogStore();
     grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
     gap: 16px;
     padding: 28px;
-    border-radius: var(--radius-card);
+    border-radius: var(--border-radius-large);
     background: #6f3d2c url("/games/gta/gta_characters.png") center / cover;
   }
 
@@ -412,15 +406,15 @@ const catalog = useCatalogStore();
     }
 
     &.glass--medium {
-      color: var(--glass-text);
+      color: var(--text-color-1);
     }
 
     strong {
-      font-size: 20px;
+      font-size: 1.25rem;
     }
 
     span {
-      font-size: 16px;
+      font-size: 1rem;
       line-height: 1.4;
     }
   }
@@ -435,9 +429,9 @@ const catalog = useCatalogStore();
     display: grid;
     place-items: center;
     height: 68px;
-    border-radius: var(--radius-tile);
-    background: var(--color-surface);
-    font-size: 23px;
+    border-radius: 20px;
+    background: var(--card-color);
+    font-size: 1.4375rem;
   }
 }
 </style>
