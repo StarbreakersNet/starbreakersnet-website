@@ -18,6 +18,11 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - Le menu d'apps de l'accueil a maintenant de grandes tuiles qui suivent la souris, et de petites icônes sur téléphone
 - Le carrousel de l'accueil est redessiné : les jeux occupent tout l'écran, chacun avec sa couleur, et viser une app dans le menu montre à quoi elle sert. Il se met en pause et se parcourt au clavier, au doigt ou avec ses points
 
+### Corrections
+
+- Après une déconnexion, votre Buroh ne reste plus dans le navigateur et ne passe plus au compte suivant créé dessus. Il revient quand vous vous reconnectez
+- Quand un compte est supprimé depuis un autre appareil, les autres sont bien déconnectés, avec un message
+
 ## [4.1.0] - 2026-12-24
 
 ### Nouveautés

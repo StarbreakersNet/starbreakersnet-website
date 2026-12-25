@@ -365,7 +365,7 @@ async function saveFile(file: File, kind: MediaKind) {
   const addedAt = new Date().toISOString();
 
   try {
-    await saving.run(() => saveWallpaperFile(file, addedAt));
+    await saving.run(() => saveWallpaperFile(file, addedAt, store.ownerId));
 
     store.setWallpaper({ source: "file", kind, name: file.name, addedAt });
   } catch {

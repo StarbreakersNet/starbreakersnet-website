@@ -18,6 +18,11 @@ What changes on the site from one version to the next, starting with the one aft
 - The app menu on the home page now has large tiles that follow the mouse, and small icons on phones
 - The home carousel is redrawn: games now fill the whole screen, each with its own colour, and aiming at an app in the menu shows what it does. It can be paused, and moved with the arrow keys, a finger or its dots
 
+### Fixed
+
+- After logging out, your Buroh no longer stays in the browser, nor passes to the next account created on it. It comes back when you log in again
+- When an account is deleted from another device, the other devices are properly logged out, with a message
+
 ## [4.1.0] - 2026-12-24
 
 ### Added

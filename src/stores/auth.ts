@@ -27,6 +27,10 @@ const CONFIRMATION_DURATION = 10000;
 const PASSWORD_RESET_TEXT =
   "Si un compte existe avec cette adresse, un email contenant un lien de réinitialisation vient d'être envoyé";
 
+// Code de PostgREST quand la ligne demandée n'existe pas
+const NO_ROW_CODE = "PGRST116";
+const LOST_SESSION_TEXT = "Votre session a pris fin, reconnectez-vous pour continuer";
+
 export const useAuthStore = defineStore("auth", () => {
   const user = useUserStore();
   const settings = useSettingsStore();
@@ -57,6 +61,21 @@ export const useAuthStore = defineStore("auth", () => {
     widgets.unload();
   }
 
+  // Le jeton d'un compte supprimé depuis un autre appareil reste accepté par la base jusqu'à son
+  // expiration, une heure au plus : seul GoTrue sait que le compte n'existe plus
+  async function isAccountGone() {
+    const { data, error } = await supabase.auth.getUser();
+
+    return !data.user && !!error && !isAuthRetryableFetchError(error);
+  }
+
+  async function endLostSession() {
+    await supabase.auth.signOut({ scope: "local" });
+    await widgets.deleteLocalFile();
+    clearUser();
+    message.warning(LOST_SESSION_TEXT);
+  }
+
   async function fetchUser(authUser: User) {
     const [{ data: profile, error }] = await Promise.all([
       supabase.from("profiles").select("*").eq("id", authUser.id).single(),
@@ -64,11 +83,13 @@ export const useAuthStore = defineStore("auth", () => {
       widgets.load(authUser.id),
     ]);
 
-    user.infos.connected = true;
-
-    if (error) {
+    if (error?.code === NO_ROW_CODE && (await isAccountGone())) {
+      await endLostSession();
+    } else if (error) {
+      user.infos.connected = true;
       message.error("Impossible de récupérer les informations du compte");
     } else {
+      user.infos.connected = true;
       user.infos.me = toUser(authUser, profile);
     }
   }
@@ -254,6 +275,11 @@ export const useAuthStore = defineStore("auth", () => {
       .select()
       .single();
 
+    if (error?.code === NO_ROW_CODE && (await isAccountGone())) {
+      await endLostSession();
+      return false;
+    }
+
     if (error) {
       message.error("Impossible de mettre à jour le profil");
       return false;
@@ -335,6 +361,7 @@ export const useAuthStore = defineStore("auth", () => {
 
     // Le compte n'existe plus côté serveur : on efface seulement la session locale
     await supabase.auth.signOut({ scope: "local" });
+    await widgets.deleteLocalFile();
     clearUser();
     message.success("Votre compte a été supprimé");
     return true;

@@ -107,7 +107,7 @@ function showFile(file: Blob | null, name: string) {
 
 // Fichier de l'ordinateur, relu depuis le navigateur à chaque nouveau fichier choisi
 async function readFile(current: FileWallpaper) {
-  const file = await loadWallpaperFile(current.addedAt, current.name);
+  const file = await loadWallpaperFile(current.addedAt, current.name, store.ownerId);
 
   // Sinon, un autre fond a été choisi pendant la lecture
   if (wallpaper.value.source === "file" && wallpaper.value.addedAt === current.addedAt) {
