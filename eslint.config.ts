@@ -252,6 +252,15 @@ export default defineConfigWithVueTs(
     },
   },
 
+  // Aucun composant n'est global : un wrapper sans import n'afficherait rien, sans erreur au build
+  {
+    name: "app/naive-imports",
+    files: ["src/components/c/**/*.vue", "src/App.vue"],
+    rules: {
+      "vue/no-undef-components": ["error", { ignorePatterns: ["^font-awesome-icon$"] }],
+    },
+  },
+
   // AppLayout est sous les providers de messages et de notifications : il transmet leur API aux composables
   {
     name: "app/feedback-providers",

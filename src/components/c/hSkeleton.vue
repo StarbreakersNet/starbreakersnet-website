@@ -2,7 +2,7 @@
 import HFlex from "@/components/c/hFlex.vue";
 import HThing from "@/components/c/hThing.vue";
 import HTransition from "@/components/c/hTransition.vue";
-import { useThemeVars } from "naive-ui";
+import { NSkeleton, useThemeVars } from "naive-ui";
 import { computed, onBeforeUnmount, ref, useSlots, useTemplateRef, watch } from "vue";
 
 const {
@@ -196,7 +196,7 @@ interface Props {
               :animated="loading"
               :circle="circle"
               :height="height"
-              :repeat="repeat"
+              :repeat="Number(repeat)"
               :round="round"
               :sharp="sharp"
               :size="size"
