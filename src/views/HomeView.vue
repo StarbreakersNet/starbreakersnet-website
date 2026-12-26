@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useThemeVars } from "naive-ui";
 import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
 import AppDrawer from "@/components/AppDrawer.vue";
 import HomeCarousel from "@/components/HomeCarousel.vue";
@@ -10,7 +9,6 @@ import { useWheelSteps } from "@/composables/useWheelSteps";
 import { useCatalogStore } from "@/stores/catalog";
 import { DOCK_SIZE, moveBetweenTiles } from "@/utils/appTiles";
 
-const themeVars = useThemeVars();
 const catalog = useCatalogStore();
 
 const isMenuHidden = ref(false);
@@ -210,7 +208,6 @@ onBeforeUnmount(() => {
   height: var(--full-height);
   // Pas hidden : le navigateur ferait défiler le contenu du bloc pour montrer un bouton qui dépasse
   overflow: clip;
-  background: v-bind("themeVars.brandDeepColor");
 
   // Le carrousel gère lui-même les glissements sur le côté
   touch-action: pan-y pinch-zoom;
