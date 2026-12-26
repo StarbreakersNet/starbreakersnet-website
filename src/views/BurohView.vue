@@ -353,7 +353,6 @@ onBeforeUnmount(() => {
   gap: 0.375rem;
   padding: 0.4375rem;
   transition:
-    background-color 1.2s,
     opacity 0.25s ease,
     transform 0.25s ease;
 

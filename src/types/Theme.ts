@@ -5,10 +5,6 @@ export interface GlassTheme {
   color: string;
   /** Flou, et luminosité ramenée du côté du thème */
   filter: string;
-  /** `max` quand le fond rend le texte difficile à lire */
-  opacity: { normal: number; max: number };
-  /** Luminosité du fond, de 0 à 1 : à partir de `easy` l'opacité monte, à `hard` elle est au maximum */
-  luminance: { easy: number; hard: number };
 }
 
 // Ce que la charte ajoute aux variables communes de Naive UI, seulement quand il n'en a pas
