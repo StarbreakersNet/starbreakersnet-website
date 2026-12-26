@@ -43,8 +43,6 @@ const catalog = useCatalogStore();
   position: relative;
   // Au-dessus de l'en-tête
   z-index: 101;
-  // lvh : remplit encore l'écran quand la barre de Safari se replie
-  min-height: 100lvh;
   padding: 1.75rem v-bind("themeVars.pageMargin") 2rem;
 
   .header {
