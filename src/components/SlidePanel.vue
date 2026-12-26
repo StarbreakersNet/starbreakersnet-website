@@ -80,8 +80,9 @@ $side: (100 0, 100 16, 90 26, 62 38, 28 50, 8 60, 0 68);
 $bottom: (100 0, 86 10, 46 24, 12 38, 0 48);
 $bottom-banner: (100 0, 96 16, 84 30, 48 42, 14 54, 0 64);
 $bottom-center: (100 0, 98 26, 90 38, 62 50, 24 64, 0 78);
-$bottom-portrait: (100 0, 100 38, 88 44, 46 54, 10 66, 0 72);
-$bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
+$bottom-portrait: (88 0, 82 26, 72 38, 34 50, 0 64);
+$bottom-phone: (88 0, 84 30, 74 58, 46 69, 0 82);
+$bottom-short: (88 0, 84 40, 74 68, 46 80, 0 94);
 
 .slide-panel {
   position: absolute;
@@ -245,6 +246,10 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
 
   @media (max-width: variables.$sn-phone) {
     &:is(.left, .right, .center, .banner) {
+      .bottom-shade {
+        background: shade(0deg, $bottom-phone);
+      }
+
       .text {
         right: var(--slide-margin);
         bottom: var(--slide-bottom);
