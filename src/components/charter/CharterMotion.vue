@@ -16,7 +16,7 @@ const EASINGS = [
   },
   {
     name: "Pose",
-    description: "Tuiles, tiroir, panneaux : réagit tout de suite",
+    description: "Tuiles, panneaux : réagit tout de suite",
     points: [0.25, 0.8, 0.25, 1],
   },
   {
@@ -41,9 +41,9 @@ const ANIMATIONS = [
   },
   {
     name: "Tiroir",
-    how: "Le menu monte, le carrousel devient flou derrière",
-    duration: "0,7 s",
-    easing: "Pose",
+    how: "Il monte avec le défilement de la page, le carrousel devient flou derrière",
+    duration: "Suit le geste",
+    easing: "Navigateur",
   },
   {
     name: "Tuile visée",

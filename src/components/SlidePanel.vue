@@ -117,7 +117,7 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
   }
 
   .title {
-    font-size: min(5.2vw, 8.8dvh);
+    font-size: min(5.2vw, 8.8svh);
     line-height: 1;
   }
 
@@ -186,7 +186,7 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
     }
 
     .title {
-      font-size: min(3.4vw, 5.6dvh);
+      font-size: min(3.4vw, 5.6svh);
       line-height: 1.08;
     }
 
@@ -220,7 +220,7 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
     }
 
     .title {
-      font-size: min(5vw, 8.2dvh);
+      font-size: min(5vw, 8.2svh);
       line-height: 1.04;
     }
 
@@ -255,7 +255,7 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
       }
 
       .title {
-        font-size: min(11vw, 8dvh);
+        font-size: min(11vw, 8svh);
       }
 
       .description {
@@ -274,7 +274,7 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
       }
 
       .title {
-        font-size: min(9.4vw, 7dvh);
+        font-size: min(9.4vw, 7svh);
       }
     }
   }

@@ -50,6 +50,19 @@ watch(
     }
   }
 );
+
+// La page grossit et rétrécit autour du milieu de l'écran, et pas du sien : elle est souvent plus haute
+function centerScale(page: Element) {
+  const middle = window.scrollY + window.innerHeight / 2;
+
+  (page as HTMLElement).style.transformOrigin = `50% ${middle}px`;
+}
+
+// L'ancienne page a disparu : remonter plus tôt la ferait sauter pendant qu'elle part
+function handlePageEnter(page: Element) {
+  window.scrollTo(0, 0);
+  centerScale(page);
+}
 </script>
 
 <template>
@@ -63,7 +76,11 @@ watch(
         <app-header v-if="route.name" />
       </transition>
       <router-view #default="{ Component, route: shownRoute }">
-        <transition mode="out-in" name="scale">
+        <transition
+          mode="out-in"
+          name="scale"
+          @before-enter="handlePageEnter($event)"
+          @before-leave="centerScale($event)">
           <!-- Dans la transition : la page qui part garde sa mise en page jusqu'au bout -->
           <div
             v-if="Component"

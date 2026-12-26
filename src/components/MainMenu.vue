@@ -1,19 +1,16 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
-import { computed } from "vue";
+import { computed, useTemplateRef } from "vue";
 import GlassPanel from "@/components/GlassPanel.vue";
 import AppTile from "@/components/AppTile.vue";
 import SButton from "@/components/c/sButton.vue";
-import SDrawer from "@/components/c/sDrawer.vue";
-import SDrawerContent from "@/components/c/sDrawerContent.vue";
-import SGrid from "@/components/c/sGrid.vue";
-import SGridItem from "@/components/c/sGridItem.vue";
 import type { AimedApp } from "@/composables/useAimedApp";
 import type { AppItem } from "@/models/AppItem";
 import { useCatalogStore } from "@/stores/catalog";
-import type { HomeLevel } from "@/types/HomeLevel";
+import { DOCK_SIZE } from "@/utils/appTiles";
 
-const level = defineModel<HomeLevel>("level", { required: true });
+/** Menu caché, pour laisser voir l'image */
+const hidden = defineModel<boolean>("hidden", { required: true });
 
 const { aimedApp } = defineProps<{
   aimedApp?: AppItem;
@@ -22,41 +19,21 @@ const { aimedApp } = defineProps<{
 const emit = defineEmits<{
   aimed: [aimed: AimedApp];
   released: [];
+  drawerOpened: [];
 }>();
 
 const themeVars = useThemeVars();
 
-// Au-delà, les apps vont dans le tiroir
-const DOCK_SIZE = 5;
-
-const ARROW_STEPS: Record<string, number> = {
-  ArrowRight: 1,
-  ArrowLeft: -1,
-  ArrowDown: DOCK_SIZE,
-  ArrowUp: -DOCK_SIZE,
-};
+const openButtonRef = useTemplateRef<InstanceType<typeof SButton>>("openButtonRef");
 
 const catalog = useCatalogStore();
 
 const dockApps = computed(() => catalog.apps.slice(0, DOCK_SIZE));
 const nextApps = computed(() => catalog.apps.slice(DOCK_SIZE, DOCK_SIZE * 2));
 
-const isDrawerOpen = computed({
-  get: () => level.value === "drawer",
-  set: isOpen => {
-    level.value = isOpen ? "drawer" : "menu";
-  },
-});
-
-function handleDockFocus() {
-  if (level.value === "image") {
-    level.value = "menu";
-  }
-}
-
 // Le doigt ne vise pas : il ouvre l'app directement
 function handlePointerEnter(event: PointerEvent, app: AppItem) {
-  if (event.pointerType === "mouse" && level.value === "menu") {
+  if (event.pointerType === "mouse" && !hidden.value) {
     emit("aimed", { app, source: "pointer" });
   }
 }
@@ -67,36 +44,22 @@ function handleTileFocus(event: FocusEvent, app: AppItem) {
   }
 }
 
-// Flèches du clavier d'une tuile à l'autre, comme sur une télécommande
-function handleArrow(event: KeyboardEvent) {
-  const menu = event.currentTarget as HTMLElement;
-  const tiles = [...menu.querySelectorAll<HTMLElement>(".app-tile")];
-  const step = ARROW_STEPS[event.key];
-  const current = tiles.indexOf(event.target as HTMLElement);
-
-  if (step && current >= 0) {
-    event.preventDefault();
-    tiles[current + step]?.focus();
-  }
+/** Le tiroir refermé, le clavier reprend là d'où il s'ouvre */
+function focus() {
+  openButtonRef.value?.$el.focus({ preventScroll: true });
 }
 
-function handleDockArrow(event: KeyboardEvent) {
-  handleArrow(event);
-
-  if (event.key === "ArrowDown" && nextApps.value.length) {
-    isDrawerOpen.value = true;
-  }
-}
+defineExpose({ focus });
 </script>
 
 <template>
-  <div :class="{ hidden: level === 'image' }" class="main-menu">
-    <nav class="dock" @focusin="handleDockFocus()" @keydown="handleDockArrow($event)">
+  <div :class="{ hidden }" class="main-menu">
+    <nav class="dock" @focusin="hidden = false">
       <glass-panel class="glass" thickness="thin" />
       <app-tile
         v-for="app in dockApps"
         :key="app.id"
-        :aimed="level === 'menu' && app.id === aimedApp?.id"
+        :aimed="!hidden && app.id === aimedApp?.id"
         :app="app"
         @blur="emit('released')"
         @focus="handleTileFocus($event, app)"
@@ -107,21 +70,10 @@ function handleDockArrow(event: KeyboardEvent) {
       <div class="row" inert>
         <app-tile v-for="app in nextApps" :key="app.id" :app="app" />
       </div>
-      <s-button class="open" text @click="isDrawerOpen = true">
+      <s-button ref="openButtonRef" class="open" text @click="emit('drawerOpened')">
         <span class="tw:sr-only">Toutes les applications</span>
       </s-button>
     </div>
-    <s-drawer v-model:show="isDrawerOpen" height="100%" placement="bottom">
-      <s-drawer-content closable title="Applications">
-        <nav @keydown="handleArrow($event)">
-          <s-grid :cols="DOCK_SIZE" class="apps" responsive="self" x-gap="0 640:20" y-gap="18">
-            <s-grid-item v-for="app in catalog.apps" :key="app.id">
-              <app-tile :app="app" />
-            </s-grid-item>
-          </s-grid>
-        </nav>
-      </s-drawer-content>
-    </s-drawer>
   </div>
 </template>
 
@@ -134,11 +86,11 @@ function handleDockArrow(event: KeyboardEvent) {
   z-index: 30;
   padding-top: 1.875rem;
   pointer-events: none;
-  transform: translateY(calc(100dvh - var(--dock-height) - 4.625rem));
+  transform: translateY(calc(100svh - var(--dock-height) - 4.625rem));
   transition: transform 0.7s v-bind("themeVars.cubicBezierEaseOut");
 
   &.hidden {
-    transform: translateY(calc(100dvh + 1.25rem));
+    transform: translateY(calc(100svh + 1.25rem));
   }
 
   .dock,
@@ -191,7 +143,7 @@ function handleDockArrow(event: KeyboardEvent) {
   }
 
   @media (max-width: variables.$sn-phone) {
-    transform: translateY(calc(100dvh - 10.375rem));
+    transform: translateY(calc(100svh - 10.375rem));
 
     .dock,
     .row {
@@ -213,10 +165,5 @@ function handleDockArrow(event: KeyboardEvent) {
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
-}
-
-.apps {
-  max-width: 80rem;
-  margin: 0 auto;
 }
 </style>

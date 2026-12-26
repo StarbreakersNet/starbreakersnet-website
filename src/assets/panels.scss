@@ -5,8 +5,7 @@
   backdrop-filter: blur(22px) saturate(1.15);
 }
 
-.n-modal:is(.n-dialog, .n-card),
-.n-drawer {
+.n-modal:is(.n-dialog, .n-card) {
   backdrop-filter: blur(30px) saturate(1.4);
 }
 
@@ -16,7 +15,6 @@
 }
 
 .n-modal:is(.n-dialog, .n-card),
-.n-drawer,
 .n-popover:not(.n-tooltip) {
   @media (prefers-reduced-transparency: reduce) {
     background: rgb(from var(--n-color-modal, var(--n-color)) r g b / 1);
