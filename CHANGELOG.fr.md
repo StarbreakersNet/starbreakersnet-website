@@ -35,7 +35,7 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - Buroh : le fond derrière les widgets est maintenant un flou doux, sans blocs visibles, sur une vidéo ou un fond animé comme sur une photo
 - Buroh : sur un GIF animé, les widgets ne gardent plus les couleurs de sa première image. Avec "Réduire les animations", le GIF reste fixe
 - Buroh : quand les widgets dépassent de l'écran, la barre d'outils reste en bas pendant le défilement, au lieu de remonter par-dessus
-- Safari sur iPhone : les bandes au-dessus et en dessous du site prennent la couleur de la diapo, du tiroir d'apps ou du fond de Buroh, et l'accueil ne se décale plus à l'ouverture du tiroir
+- Safari sur iPhone : l'accueil ne se décale plus à l'ouverture du tiroir d'apps
 
 ## [4.1.0] - 2026-12-24
 

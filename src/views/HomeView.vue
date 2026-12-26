@@ -1,23 +1,18 @@
 <script setup lang="ts">
 import { useThemeVars } from "naive-ui";
-import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
+import { onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
 import HomeCarousel from "@/components/HomeCarousel.vue";
 import MainMenu from "@/components/MainMenu.vue";
-import ScreenEdges from "@/components/ScreenEdges.vue";
 import { useAimedApp } from "@/composables/useAimedApp";
 import { useSwipe, type SwipeDirection } from "@/composables/useSwipe";
 import { useTilt } from "@/composables/useTilt";
-import { useCatalogStore } from "@/stores/catalog";
 import type { HomeLevel } from "@/types/HomeLevel";
-import { getPanelColor } from "@/utils/slideColors";
 
 const themeVars = useThemeVars();
-const catalog = useCatalogStore();
 
 const LEVELS: HomeLevel[] = ["image", "menu", "drawer"];
 
 const level = ref<HomeLevel>("menu");
-const currentSlide = ref(0);
 
 const homeRef = useTemplateRef<HTMLElement>("homeRef");
 const carouselRef = useTemplateRef<InstanceType<typeof HomeCarousel>>("carouselRef");
@@ -25,18 +20,6 @@ const carouselRef = useTemplateRef<InstanceType<typeof HomeCarousel>>("carouselR
 const { aimedApp, aim, release, hold } = useAimedApp();
 const { tilt } = useTilt(homeRef, "parallax");
 const { handleWheel, handleTouchStart, handleTouchEnd } = useSwipe(handleSwipe);
-
-const edgeColor = computed(() => {
-  let color = catalog.slides[currentSlide.value]?.color ?? themeVars.value.brandDeepColor;
-
-  if (level.value === "drawer") {
-    color = themeVars.value.modalColor;
-  } else if (aimedApp.value) {
-    color = getPanelColor(aimedApp.value.color);
-  }
-
-  return color;
-});
 
 function handleSwipe(direction: SwipeDirection) {
   const step = direction === "up" ? 1 : -1;
@@ -78,10 +61,8 @@ onBeforeUnmount(() => document.removeEventListener("keydown", handleKeydown));
     @touchend.passive="handleTouchEnd($event)"
     @touchstart.passive="handleTouchStart($event)"
     @wheel.passive="handleWheel($event)">
-    <screen-edges :bottom="edgeColor" :top="edgeColor" />
     <home-carousel
       ref="carouselRef"
-      v-model:current="currentSlide"
       :aimed-app="aimedApp"
       :paused="level === 'drawer'"
       @text-entered="hold()"

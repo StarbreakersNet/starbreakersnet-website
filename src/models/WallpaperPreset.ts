@@ -1,5 +1,4 @@
 import { BRAND } from "@/assets/themes/naive.common";
-import type { ScreenEdgeColors } from "@/types/ScreenEdgeColors";
 import type { Wallpaper } from "@/types/Wallpaper";
 
 export type WallpaperMotion = "aurora" | "stars" | "waves";
@@ -9,8 +8,6 @@ export interface WallpaperPreset {
   id: string;
   label: string;
   gradient: { dark: string; light?: string };
-  /** Couleurs moyennes du dégradé en haut et en bas d'un téléphone */
-  edges: { dark: ScreenEdgeColors; light?: ScreenEdgeColors };
   motion?: WallpaperMotion;
 }
 
@@ -18,22 +15,16 @@ export const WALLPAPER_PRESETS: WallpaperPreset[] = [
   {
     id: "vert-buroh",
     label: "Vert Buroh",
-    edges: { dark: { top: "#116a56", bottom: "#083f34" } },
     gradient: { dark: "linear-gradient(155deg, #12705b, #0b4f41 55%, #073a30)" },
   },
   {
     id: "bordeaux",
     label: "Bordeaux",
-    edges: { dark: { top: "#720b0e", bottom: BRAND.brandDeepColor } },
     gradient: { dark: `linear-gradient(155deg, #7a0c10, ${BRAND.brandDeepColor} 60%)` },
   },
   {
     id: "starbreakers",
     label: "Starbreakers",
-    edges: {
-      dark: { top: "#400611", bottom: "#48121a" },
-      light: { top: "#f8e0e7", bottom: "#f1e1df" },
-    },
     gradient: {
       dark:
         "radial-gradient(60% 50% at 15% 20%, rgb(190 30 45 / 0.85), transparent 70%)," +
@@ -52,10 +43,6 @@ export const WALLPAPER_PRESETS: WallpaperPreset[] = [
   {
     id: "ocean",
     label: "Océan",
-    edges: {
-      dark: { top: "#032553", bottom: "#14214c" },
-      light: { top: "#cfe6fd", bottom: "#dae4fc" },
-    },
     gradient: {
       dark:
         "radial-gradient(60% 55% at 20% 15%, rgb(0 122 255 / 0.8), transparent 70%)," +
@@ -72,10 +59,6 @@ export const WALLPAPER_PRESETS: WallpaperPreset[] = [
   {
     id: "foret",
     label: "Forêt",
-    edges: {
-      dark: { top: "#0b2e1a", bottom: "#1f341d" },
-      light: { top: "#e2f4e0", bottom: "#eaf0d8" },
-    },
     gradient: {
       dark:
         "radial-gradient(60% 55% at 80% 20%, rgb(52 199 89 / 0.6), transparent 70%)," +
@@ -92,10 +75,6 @@ export const WALLPAPER_PRESETS: WallpaperPreset[] = [
   {
     id: "crepuscule",
     label: "Crépuscule",
-    edges: {
-      dark: { top: "#be4635", bottom: "#451e5a" },
-      light: { top: "#fec5a4", bottom: "#f1d9f8" },
-    },
     gradient: {
       dark:
         "linear-gradient(160deg, rgb(255 94 58 / 0.85), transparent 55%)," +
@@ -110,10 +89,6 @@ export const WALLPAPER_PRESETS: WallpaperPreset[] = [
   {
     id: "graphite",
     label: "Graphite",
-    edges: {
-      dark: { top: "#2d2d33", bottom: "#16161a" },
-      light: { top: "#e8e8ec", bottom: "#dcdce2" },
-    },
     gradient: {
       dark: "radial-gradient(80% 70% at 30% 20%, rgb(90 90 100), transparent 70%), rgb(22 22 26)",
       light:
@@ -124,10 +99,6 @@ export const WALLPAPER_PRESETS: WallpaperPreset[] = [
     id: "aurore",
     label: "Aurore",
     motion: "aurora",
-    edges: {
-      dark: { top: "#050818", bottom: "#0d193b" },
-      light: { top: "#ecf0fa", bottom: "#f6f8fd" },
-    },
     gradient: {
       dark: "radial-gradient(90% 70% at 50% 110%, rgb(20 40 90), transparent 70%), rgb(5 8 24)",
       light:
@@ -138,10 +109,6 @@ export const WALLPAPER_PRESETS: WallpaperPreset[] = [
     id: "nuit-etoilee",
     label: "Nuit étoilée",
     motion: "stars",
-    edges: {
-      dark: { top: "#180b2c", bottom: "#2b0d29" },
-      light: { top: "#d3d1f8", bottom: "#f8dae6" },
-    },
     gradient: {
       dark:
         "radial-gradient(70% 60% at 80% 10%, rgb(120 40 160 / 0.45), transparent 70%)," +
@@ -157,10 +124,6 @@ export const WALLPAPER_PRESETS: WallpaperPreset[] = [
     id: "vagues",
     label: "Vagues",
     motion: "waves",
-    edges: {
-      dark: { top: "#081230", bottom: "#00465a" },
-      light: { top: "#ecf6ff", bottom: "#aadcf0" },
-    },
     gradient: {
       dark: "linear-gradient(180deg, rgb(8 18 48), rgb(4 40 70) 70%, rgb(0 70 90))",
       light: "linear-gradient(180deg, rgb(236 246 255), rgb(200 230 250) 70%, rgb(170 220 240))",

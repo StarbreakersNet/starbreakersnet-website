@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
 import AppRing from "@/components/AppRing.vue";
-import ScreenEdges from "@/components/ScreenEdges.vue";
 import SFlex from "@/components/c/sFlex.vue";
 import SThemeProvider from "@/components/c/sThemeProvider.vue";
 import SP from "@/components/c/sP.vue";
@@ -19,7 +18,6 @@ const themeVars = useThemeVars();
 
 <template>
   <s-theme-provider class="brand-page" tag="main" theme="dark">
-    <screen-edges :bottom="themeVars.brandDeepColor" :top="themeVars.brandDeepColor" />
     <app-ring :loading class="ring">
       <slot name="ring" />
     </app-ring>
