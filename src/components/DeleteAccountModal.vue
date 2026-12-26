@@ -72,7 +72,7 @@ watch(show, () => {
               show-password-on="click"
               type="password" />
           </h-form-item>
-          <h-flex class="choices" justify="end">
+          <h-flex class="choices" justify="end" wrap>
             <h-button secondary @click="close()">Annuler</h-button>
             <h-button :bordered="false" :loading="deleting.loading" attr-type="submit" type="error">
               Supprimer définitivement

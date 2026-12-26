@@ -4,6 +4,7 @@ import AppIcon from "@/components/AppIcon.vue";
 import AppRing from "@/components/AppRing.vue";
 import CharterChapter from "@/components/charter/CharterChapter.vue";
 import CharterFigure from "@/components/charter/CharterFigure.vue";
+import HCard from "@/components/c/hCard.vue";
 import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
 import HButton from "@/components/c/hButton.vue";
@@ -252,18 +253,18 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
         </p>
       </template>
       <div class="rules">
-        <div class="spelling">
+        <h-card>
           <strong class="word">Starbreakers</strong>
           <span class="soft">La communauté et le logo</span>
-        </div>
-        <div class="spelling">
+        </h-card>
+        <h-card>
           <s class="word">StarBreakers</s>
           <span class="soft">Pas de majuscule au milieu</span>
-        </div>
-        <div class="spelling">
+        </h-card>
+        <h-card>
           <s class="word">STARBREAKERS</s>
           <span class="soft">Pas tout en capitales</span>
-        </div>
+        </h-card>
       </div>
       <charter-table :columns="['On écrit', 'Plutôt que', 'Pourquoi']">
         <tr v-for="{ good, bad, reason } in WORDINGS" :key="good">
@@ -460,20 +461,14 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
     gap: 24px 20px;
   }
 
-  .spelling {
-    padding: 24px 26px;
-    border-radius: 28px;
-    background: var(--card-color);
+  .word {
+    font-size: 1.875rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
 
-    .word {
-      font-size: 1.875rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-    }
-
-    s {
-      text-decoration: line-through 3px var(--error-color);
-    }
+  s {
+    text-decoration: line-through 3px var(--error-color);
   }
 }
 </style>

@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import CharterChapter from "@/components/charter/CharterChapter.vue";
+import HCard from "@/components/c/hCard.vue";
 import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
 
@@ -76,7 +77,7 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
         </p>
       </template>
       <div class="easings">
-        <div v-for="easing in EASINGS" :key="easing.name" class="easing">
+        <h-card v-for="easing in EASINGS" :key="easing.name">
           <svg class="graph" viewBox="-6 -10 132 140">
             <path class="axes" d="M0 120H120M0 120V0" />
             <path :d="getCurve(easing.points)" class="curve" />
@@ -89,7 +90,7 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
           <strong>{{ easing.name }}</strong>
           <p class="soft">{{ easing.description }}</p>
           <code>{{ easing.points.join(", ") }}</code>
-        </div>
+        </h-card>
       </div>
       <charter-table :columns="['Quoi', 'Comment', 'Durée', 'Courbe']">
         <tr v-for="{ name, how, duration, easing } in ANIMATIONS" :key="name">
@@ -119,12 +120,6 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
     gap: 20px;
-  }
-
-  .easing {
-    padding: 24px 26px;
-    border-radius: 28px;
-    background: var(--card-color);
   }
 
   .graph {

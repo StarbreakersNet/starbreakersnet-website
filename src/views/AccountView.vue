@@ -6,6 +6,8 @@ import HForm from "@/components/c/hForm.vue";
 import HInput from "@/components/c/hInput.vue";
 import HAlert from "@/components/c/hAlert.vue";
 import HGrid from "@/components/c/hGrid.vue";
+import HCard from "@/components/c/hCard.vue";
+import HFlex from "@/components/c/hFlex.vue";
 import HFormItemGi from "@/components/c/hFormItemGi.vue";
 import HButton from "@/components/c/hButton.vue";
 import type { FormRules } from "naive-ui";
@@ -30,6 +32,8 @@ const EMAIL_CHANGE_TEXT =
   "Un lien de confirmation a été envoyé à votre adresse actuelle et à la nouvelle. " +
   "Le changement sera effectif une fois les deux liens validés.";
 const EMAIL_CHANGE_DURATION = 10000;
+// La place des messages d'erreur, sous la dernière ligne de champs, sert déjà de marge
+const FORM_CARD_STYLE = "padding-bottom: 8px";
 
 const user = useUserStore();
 const auth = useAuthStore();
@@ -207,98 +211,104 @@ onMounted(() => {
       </h-alert>
       <section>
         <h2 class="group-title">Informations</h2>
-        <h-form ref="accountFormRef" :model="account" :rules="accountRules" class="panel">
-          <h-grid :x-gap="20" :y-gap="4" cols="1 520:2">
-            <h-form-item-gi label="Pseudo" path="username">
-              <h-input
-                v-model:value="account.username"
-                :input-props="{ autocomplete: 'username' }"
-                :maxlength="USERNAME_MAX_LENGTH"
-                placeholder="">
-                <template v-if="userTag" #suffix>
-                  <span title="Numéro qui vous distingue des membres ayant le même pseudo">
-                    {{ userTag }}
-                  </span>
-                </template>
-              </h-input>
-            </h-form-item-gi>
-            <h-form-item-gi label="Email" path="email">
-              <h-input
-                v-model:value="account.email"
-                :input-props="{ type: 'email', autocomplete: 'email' }"
-                placeholder="" />
-            </h-form-item-gi>
-            <h-form-item-gi label="Prénom" path="firstName">
-              <h-input
-                v-model:value="account.firstName"
-                :input-props="{ autocomplete: 'given-name' }"
-                placeholder="" />
-            </h-form-item-gi>
-            <h-form-item-gi label="Nom" path="lastName">
-              <h-input
-                v-model:value="account.lastName"
-                :input-props="{ autocomplete: 'family-name' }"
-                placeholder="" />
-            </h-form-item-gi>
-          </h-grid>
-        </h-form>
+        <h-card :content-style="FORM_CARD_STYLE">
+          <h-form ref="accountFormRef" :model="account" :rules="accountRules">
+            <h-grid :x-gap="20" :y-gap="4" cols="1 520:2">
+              <h-form-item-gi label="Pseudo" path="username">
+                <h-input
+                  v-model:value="account.username"
+                  :input-props="{ autocomplete: 'username' }"
+                  :maxlength="USERNAME_MAX_LENGTH"
+                  placeholder="">
+                  <template v-if="userTag" #suffix>
+                    <span title="Numéro qui vous distingue des membres ayant le même pseudo">
+                      {{ userTag }}
+                    </span>
+                  </template>
+                </h-input>
+              </h-form-item-gi>
+              <h-form-item-gi label="Email" path="email">
+                <h-input
+                  v-model:value="account.email"
+                  :input-props="{ type: 'email', autocomplete: 'email' }"
+                  placeholder="" />
+              </h-form-item-gi>
+              <h-form-item-gi label="Prénom" path="firstName">
+                <h-input
+                  v-model:value="account.firstName"
+                  :input-props="{ autocomplete: 'given-name' }"
+                  placeholder="" />
+              </h-form-item-gi>
+              <h-form-item-gi label="Nom" path="lastName">
+                <h-input
+                  v-model:value="account.lastName"
+                  :input-props="{ autocomplete: 'family-name' }"
+                  placeholder="" />
+              </h-form-item-gi>
+            </h-grid>
+          </h-form>
+        </h-card>
       </section>
       <section>
         <h2 class="group-title">Sécurité</h2>
-        <h-form ref="passwordFormRef" :model="passwords" :rules="passwordRules" class="panel">
-          <h-grid :x-gap="20" :y-gap="4" cols="1 520:2">
-            <h-form-item-gi :span="2" label="Mot de passe actuel" path="password">
-              <h-input
-                v-model:value="passwords.password"
-                :input-props="{ autocomplete: 'current-password' }"
-                show-password-on="click"
-                type="password"
-                placeholder="" />
-            </h-form-item-gi>
-            <h-form-item-gi label="Nouveau mot de passe" path="newPassword">
-              <h-input
-                v-model:value="passwords.newPassword"
-                :input-props="{ autocomplete: 'new-password' }"
-                show-password-on="click"
-                type="password"
-                :disabled="!passwords.password"
-                placeholder="" />
-            </h-form-item-gi>
-            <h-form-item-gi
-              label="Confirmer le nouveau mot de passe"
-              path="newPasswordConfirmation">
-              <h-input
-                v-model:value="passwords.newPasswordConfirmation"
-                :input-props="{ autocomplete: 'new-password' }"
-                show-password-on="click"
-                type="password"
-                :disabled="!passwords.password"
-                placeholder="" />
-            </h-form-item-gi>
-          </h-grid>
-        </h-form>
+        <h-card :content-style="FORM_CARD_STYLE">
+          <h-form ref="passwordFormRef" :model="passwords" :rules="passwordRules">
+            <h-grid :x-gap="20" :y-gap="4" cols="1 520:2">
+              <h-form-item-gi :span="2" label="Mot de passe actuel" path="password">
+                <h-input
+                  v-model:value="passwords.password"
+                  :input-props="{ autocomplete: 'current-password' }"
+                  show-password-on="click"
+                  type="password"
+                  placeholder="" />
+              </h-form-item-gi>
+              <h-form-item-gi label="Nouveau mot de passe" path="newPassword">
+                <h-input
+                  v-model:value="passwords.newPassword"
+                  :input-props="{ autocomplete: 'new-password' }"
+                  show-password-on="click"
+                  type="password"
+                  :disabled="!passwords.password"
+                  placeholder="" />
+              </h-form-item-gi>
+              <h-form-item-gi
+                label="Confirmer le nouveau mot de passe"
+                path="newPasswordConfirmation">
+                <h-input
+                  v-model:value="passwords.newPasswordConfirmation"
+                  :input-props="{ autocomplete: 'new-password' }"
+                  show-password-on="click"
+                  type="password"
+                  :disabled="!passwords.password"
+                  placeholder="" />
+              </h-form-item-gi>
+            </h-grid>
+          </h-form>
+        </h-card>
       </section>
       <section>
         <h2 class="group-title">Supprimer mon compte</h2>
-        <div class="panel deletion">
-          <p>Votre compte, votre profil et vos paramètres sont supprimés définitivement.</p>
-          <h-button ghost type="error" @click="showDeleteModal = true">
-            <template #icon>
-              <icon-trash />
-            </template>
-            Supprimer mon compte
-          </h-button>
-        </div>
+        <h-card>
+          <h-flex :size="[24, 18]" class="deletion" justify="space-between" wrap>
+            <p>Votre compte, votre profil et vos paramètres sont supprimés définitivement.</p>
+            <h-button ghost type="error" @click="showDeleteModal = true">
+              <template #icon>
+                <icon-trash />
+              </template>
+              Supprimer mon compte
+            </h-button>
+          </h-flex>
+        </h-card>
       </section>
     </div>
     <transition name="save-bar">
-      <div v-if="hasChanges" class="save-bar glass glass--thick" role="status">
+      <h-flex v-if="hasChanges" class="save-bar glass glass--thick" role="status">
         <span class="state">Modifications non enregistrées</span>
         <h-button :disabled="saving.loading" secondary @click="handleCancel()">Annuler</h-button>
         <h-button :loading="saving.loading" type="primary" @click="handleSubmit()">
           Enregistrer
         </h-button>
-      </div>
+      </h-flex>
     </transition>
     <delete-account-modal v-model:show="showDeleteModal" />
   </main>
@@ -376,19 +386,7 @@ onMounted(() => {
     letter-spacing: -0.02em;
   }
 
-  .panel {
-    padding: 26px 28px 12px;
-    border-radius: var(--border-radius-large);
-    background: var(--card-color);
-  }
-
   .deletion {
-    display: flex;
-    gap: 24px;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 26px;
-
     p {
       max-width: 26em;
       margin: 0;
@@ -407,15 +405,10 @@ onMounted(() => {
     right: var(--page-margin);
     bottom: 24px;
     z-index: 30;
-    display: flex;
-    gap: 10px;
-    align-items: center;
     padding: 8px 8px 8px 26px;
     border-radius: 34px;
     font-weight: 600;
-    box-shadow:
-      variables.$sn-glass-rim,
-      0 24px 50px -16px rgb(0 0 0 / 0.55);
+    box-shadow: var(--box-shadow-2);
   }
 
   .state {
@@ -491,18 +484,6 @@ onMounted(() => {
     .group-title {
       padding: 0 8px;
       font-size: 1.5rem;
-    }
-
-    .panel {
-      padding: 20px 18px 8px;
-      border-radius: 28px;
-    }
-
-    .deletion {
-      flex-direction: column;
-      gap: 18px;
-      align-items: flex-start;
-      padding-bottom: 24px;
     }
 
     .save-bar {
