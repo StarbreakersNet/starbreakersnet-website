@@ -2,7 +2,8 @@
 import { useThemeVars } from "naive-ui";
 import type { GlassThickness } from "@/types/GlassThickness";
 
-// Le verre de la charte : plus il y a de texte à lire dessus, plus il est couvrant
+// Le verre de la charte : plus il y a de texte à lire dessus, plus il est couvrant.
+// "thin" et "medium" posent un voile neutre, sans la couleur du thème.
 const { thickness, tag = "div" } = defineProps<{
   thickness: GlassThickness;
   tag?: string;
@@ -19,26 +20,31 @@ const themeVars = useThemeVars();
 
 <style lang="scss" scoped>
 .glass-panel {
+  color: v-bind("themeVars.textColor1");
   box-shadow: v-bind("themeVars.boxShadowGlass");
 
   &.thin {
-    background: light-dark(rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.1));
-    backdrop-filter: blur(6px) saturate(1.15);
+    background: v-bind("themeVars.glass.color");
+    box-shadow:
+      v-bind("themeVars.boxShadowGlass"),
+      0 2px 10px light-dark(rgb(0 0 0 / 0.1), transparent);
+    backdrop-filter: v-bind("themeVars.glass.filter");
   }
 
+  // "medium" n'a pas de backdrop-filter : avec une dizaine de widgets à l'écran, chaque élément flouté
+  // coûterait une passe de rendu à chaque image
   &.medium {
-    background: light-dark(rgb(255 252 250 / 0.86), rgb(14 11 13 / 0.6));
-    backdrop-filter: blur(20px) saturate(1.3);
+    --glass-veil: v-bind("themeVars.glass.colorWithoutBlur");
+
+    background: var(--glass-veil);
   }
 
   &.thick {
-    color: v-bind("themeVars.textColor1");
     background: v-bind("themeVars.modalColor");
     backdrop-filter: blur(30px) saturate(1.4);
   }
 
   &.dense {
-    color: v-bind("themeVars.textColor1");
     background: color-mix(
       in srgb,
       v-bind("themeVars.modalColor") 60%,
@@ -46,14 +52,12 @@ const themeVars = useThemeVars();
     );
   }
 
-  &:not(.thin) {
-    @media (prefers-reduced-transparency: reduce) {
-      background: v-bind("themeVars.popoverColor");
-    }
+  @media (prefers-reduced-transparency: reduce) {
+    background: v-bind("themeVars.popoverColor");
+  }
 
-    @media (prefers-contrast: more) {
-      outline: 1.5px solid v-bind("themeVars.borderColor");
-    }
+  @media (prefers-contrast: more) {
+    outline: 1.5px solid v-bind("themeVars.borderColor");
   }
 }
 </style>

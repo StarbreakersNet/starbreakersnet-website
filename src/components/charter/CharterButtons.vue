@@ -192,7 +192,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
             <strong>Sur une photo</strong>
             Toujours dans une barre de verre
           </span>
-          <glass-panel class="bar" thickness="thick">
+          <glass-panel class="bar" thickness="thin">
             <s-button quaternary>
               <template #icon><icon-photo /></template>
               Fond d'écran

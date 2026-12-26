@@ -33,7 +33,7 @@ export const BRAND_COLORS: BrandColor[] = [
 export interface ColorRole {
   name: string;
   /** Clé du thème de Naive UI */
-  key: keyof ThemeColors;
+  key: Exclude<keyof ThemeColors, "glass">;
   description: string;
 }
 

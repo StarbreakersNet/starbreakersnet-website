@@ -1,5 +1,14 @@
 import "naive-ui";
 
+export interface GlassTheme {
+  /** Voile neutre : blanc en clair, noir en sombre */
+  color: string;
+  /** Le même voile, plus couvrant là où le verre n'a pas de flou */
+  colorWithoutBlur: string;
+  /** Flou, et luminosité ramenée du côté du thème */
+  filter: string;
+}
+
 // Ce que la charte ajoute aux variables communes de Naive UI, seulement quand il n'en a pas
 // l'équivalent
 declare module "naive-ui" {
@@ -11,6 +20,7 @@ declare module "naive-ui" {
     brandInkColor: string;
     /** Cartes et grandes surfaces */
     borderRadiusLarge: string;
+    glass: GlassTheme;
     /** Bord d'un verre éclairé par le haut */
     boxShadowGlass: string;
     /** Entre le bord de l'écran et le contenu */

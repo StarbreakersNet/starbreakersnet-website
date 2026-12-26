@@ -25,7 +25,8 @@ export type ThemeColors = Partial<ThemeCommonVars & CustomThemeCommonVars> &
     | "textColor3"
     | "warningColor"
     | "warningColorSuppl"
-  >;
+  > &
+  Pick<CustomThemeCommonVars, "glass">;
 
 const GLASS_RIM = [
   "inset 0 2px 1px -0.5px light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.36))",

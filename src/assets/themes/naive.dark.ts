@@ -47,4 +47,9 @@ export const DARK_COLORS: ThemeColors = {
   tableColor: "rgba(255, 255, 255, 0.08)",
   modalColor: "rgba(30, 14, 16, 0.72)",
   popoverColor: "#4a1717",
+  glass: {
+    color: "rgb(0 0 0 / 0.1)",
+    colorWithoutBlur: "rgb(0 0 0 / 0.65)",
+    filter: "blur(16px) contrast(0.8) brightness(0.52) saturate(1.7)",
+  },
 };
