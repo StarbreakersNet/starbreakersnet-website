@@ -17,7 +17,7 @@ What changes on the site from one version to the next, starting with the one aft
 - New Starbreakers logo, on the home page, in the browser tab and on the home screen of phones
 - New header and profile menu, and new pages for a missing address and for maintenance
 - The app menu on the home page now has large tiles that follow the mouse, and small icons on phones
-- The home carousel is redrawn: games now fill the whole screen, each with its own colour, and aiming at an app in the menu shows what it does. It can be paused, and moved with the arrow keys, a finger or its dots
+- The home carousel is redrawn: games now fill the whole screen, each with its own colour, and aiming at an app in the menu shows what it does. It can be paused, and moved by dragging it with the mouse or a finger, with the arrow keys or with its dots
 - Logging in, signing up and forgotten passwords now open full screen, with clear steps, instead of stacked windows
 - The account page is redrawn, and a bar offers to save or cancel as soon as something changes
 - Buroh has a new look: clear glass widgets, yellow accents, links as large tiles, and a green background by default. If you already chose a background, it stays
