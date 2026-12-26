@@ -4,6 +4,7 @@ import HButton from "@/components/c/hButton.vue";
 import HForm from "@/components/c/hForm.vue";
 import HFormItem from "@/components/c/hFormItem.vue";
 import HInput from "@/components/c/hInput.vue";
+import HP from "@/components/c/hP.vue";
 import { useLoader } from "@/composables/useLoader";
 import type { HFormInst } from "@/types/components/c/hForm";
 import { emailRule } from "@/utils/validation";
@@ -50,7 +51,7 @@ defineExpose({ loading });
 
 <template>
   <h-form ref="formRef" :model="form" :rules="rules" @submit="handleSubmit()">
-    <p class="description">{{ description }}</p>
+    <h-p class="description">{{ description }}</h-p>
     <h-form-item label="Email" path="email">
       <h-input
         v-model:value="form.email"
@@ -67,13 +68,13 @@ defineExpose({ loading });
         type="primary">
         {{ submitLabel }}
       </h-button>
-      <p><h-button link @click="emit('loginAsked')">Retour à la connexion</h-button></p>
+      <h-p><h-button link @click="emit('loginAsked')">Retour à la connexion</h-button></h-p>
     </div>
   </h-form>
 </template>
 
 <style lang="scss" scoped>
 .description {
-  margin-bottom: 20px !important;
+  margin-bottom: 20px;
 }
 </style>

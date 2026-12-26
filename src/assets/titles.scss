@@ -1,0 +1,8 @@
+// Naive UI n'a pas de variable pour resserrer ses titres
+.n-h,
+.n-dialog__title,
+.n-card-header__main {
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}

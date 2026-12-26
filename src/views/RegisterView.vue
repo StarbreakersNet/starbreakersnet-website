@@ -6,6 +6,7 @@ import HForm from "@/components/c/hForm.vue";
 import HFormItem from "@/components/c/hFormItem.vue";
 import HInput from "@/components/c/hInput.vue";
 import HText from "@/components/c/hText.vue";
+import HP from "@/components/c/hP.vue";
 import { useLoader } from "@/composables/useLoader";
 import { useAuthStore } from "@/stores/auth";
 import type { HFormInst } from "@/types/components/c/hForm";
@@ -95,10 +96,10 @@ defineExpose({ loading });
         En créant un compte, vous acceptez le traitement de vos données décrit dans les
         <h-a href="/mentions-legales" target="_blank">mentions légales et de confidentialité</h-a>
       </h-text>
-      <p>
+      <h-p>
         Vous avez déjà un compte ?
         <h-button link @click="emit('loginAsked')">Se connecter</h-button>
-      </p>
+      </h-p>
     </div>
   </h-form>
 </template>

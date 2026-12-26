@@ -16,6 +16,7 @@ import HButton from "@/components/c/hButton.vue";
 import HCard from "@/components/c/hCard.vue";
 import HFlex from "@/components/c/hFlex.vue";
 import HThemeProvider from "@/components/c/hThemeProvider.vue";
+import HP from "@/components/c/hP.vue";
 import type { ThemeType } from "@/types/User";
 import { getThemeColors } from "@/utils/naiveTheme";
 import { getPanelColor, getSlideColors } from "@/utils/slideColors";
@@ -60,13 +61,13 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
   <charter-chapter class="charter-buttons" title="Boutons">
     <charter-topic title="Les quatre familles">
       <template #intro>
-        <p>On choisit un bouton par ce qu'il fait, pas par sa couleur.</p>
-        <p>
+        <h-p>On choisit un bouton par ce qu'il fait, pas par sa couleur.</h-p>
+        <h-p>
           <strong>Un seul bouton principal par écran.</strong>
           S'il y en a deux, c'est qu'il faut en rétrograder un.
-        </p>
-        <p>Un bouton commence par un verbe : Rejoindre, Enregistrer, Ouvrir Discord.</p>
-        <p>Hauteur : 50 px, 44 px au minimum. Coins entièrement ronds.</p>
+        </h-p>
+        <h-p>Un bouton commence par un verbe : Rejoindre, Enregistrer, Ouvrir Discord.</h-p>
+        <h-p>Hauteur : 50 px, 44 px au minimum. Coins entièrement ronds.</h-p>
       </template>
       <ul class="families">
         <h-card class="family" tag="li">
@@ -76,7 +77,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
           </h-button>
           <div>
             <strong>Principal</strong>
-            <p>Ce que la personne est venue faire.</p>
+            <h-p>Ce que la personne est venue faire.</h-p>
           </div>
         </h-card>
         <h-card class="family" tag="li">
@@ -86,27 +87,27 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
           </h-button>
           <div>
             <strong>Secondaire</strong>
-            <p>
+            <h-p>
               Une autre possibilité, ou un retour en arrière. Translucide : il prend la couleur de
               ce qu'il y a derrière.
-            </p>
+            </h-p>
           </div>
         </h-card>
         <h-card class="family" tag="li">
           <h-button link>Mot de passe oublié ?</h-button>
           <div>
             <strong>Discret</strong>
-            <p>Une action rare, dans un texte ou sous un formulaire.</p>
+            <h-p>Une action rare, dans un texte ou sous un formulaire.</h-p>
           </div>
         </h-card>
         <h-card class="family" tag="li">
           <h-button :bordered="false" type="error">Supprimer définitivement</h-button>
           <div>
             <strong>Danger</strong>
-            <p>
+            <h-p>
               Ce qui ne se rattrape pas. Rouge plein dans la confirmation, contour rouge dans la
               page.
-            </p>
+            </h-p>
           </div>
         </h-card>
       </ul>
@@ -114,14 +115,14 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
 
     <charter-topic title="Le bouton selon le contexte">
       <template #intro>
-        <p>
+        <h-p>
           Le contexte, c'est ce qu'il y a derrière le bouton. Il décide de la couleur du bouton
           principal.
-        </p>
-        <p>
+        </h-p>
+        <h-p>
           Le secondaire reste translucide. Le danger est un contour rouge dans la page, et devient
           plein dans la confirmation.
-        </p>
+        </h-p>
       </template>
       <ul class="contexts">
         <h-theme-provider :colors="BRAND_COLORS" class="context" tag="li" theme="dark">
@@ -203,12 +204,12 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
 
     <charter-topic title="Les états d'un bouton">
       <template #intro>
-        <p>
+        <h-p>
           Ce sont ceux de Naive UI. Seule la couleur change : plus claire au survol, plus sombre
           quand on appuie, et une onde part du bouton principal au clic.
-        </p>
-        <p>Au clavier, le focus reprend la couleur du survol.</p>
-        <p>Pendant un chargement, le texte reste et le bouton ne réagit plus.</p>
+        </h-p>
+        <h-p>Au clavier, le focus reprend la couleur du survol.</h-p>
+        <h-p>Pendant un chargement, le texte reste et le bouton ne réagit plus.</h-p>
       </template>
       <h-flex :size="16" wrap>
         <h-button type="primary">Normal</h-button>

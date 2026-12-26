@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import CharterChapter from "@/components/charter/CharterChapter.vue";
 import HCard from "@/components/c/hCard.vue";
+import HP from "@/components/c/hP.vue";
 import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
 
@@ -66,15 +67,17 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
   <charter-chapter class="charter-motion" title="Mouvement">
     <charter-topic title="Les animations">
       <template #intro>
-        <p>
+        <h-p>
           Le mouvement dit d'où l'on vient. Vers la suite, tout arrive par la droite. En arrière,
           par la gauche.
-        </p>
-        <p>L'élément le plus lourd part d'abord, le texte suit, les boutons ferment la marche.</p>
-        <p>
+        </h-p>
+        <h-p>
+          L'élément le plus lourd part d'abord, le texte suit, les boutons ferment la marche.
+        </h-p>
+        <h-p>
           <strong>Si la personne a demandé moins d'animations,</strong>
           tout s'affiche d'un coup, le carrousel ne défile plus seul et l'anneau ne tourne pas.
-        </p>
+        </h-p>
       </template>
       <div class="easings">
         <h-card v-for="easing in EASINGS" :key="easing.name">
@@ -88,7 +91,7 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
               class="runner" />
           </span>
           <strong>{{ easing.name }}</strong>
-          <p class="soft">{{ easing.description }}</p>
+          <h-p depth="3">{{ easing.description }}</h-p>
           <code>{{ easing.points.join(", ") }}</code>
         </h-card>
       </div>
@@ -106,12 +109,6 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
 
 <style lang="scss" scoped>
 .charter-motion {
-  .soft {
-    font-size: 1rem;
-    line-height: 1.45;
-    color: var(--text-color-3);
-  }
-
   code {
     font-size: 0.875rem;
   }

@@ -29,6 +29,7 @@ import HButton from "@/components/c/hButton.vue";
 import HFormItem from "@/components/c/hFormItem.vue";
 import HInput from "@/components/c/hInput.vue";
 import HThemeProvider from "@/components/c/hThemeProvider.vue";
+import HP from "@/components/c/hP.vue";
 import { useCatalogStore } from "@/stores/catalog";
 
 const THEMES = [
@@ -149,16 +150,16 @@ const catalog = useCatalogStore();
   <charter-chapter class="charter-components" title="Composants">
     <charter-topic title="Champs et messages">
       <template #intro>
-        <p>
+        <h-p>
           Le libellé est au-dessus du champ, toujours visible. Pas de texte gris à l'intérieur à la
           place du libellé.
-        </p>
-        <p>
+        </h-p>
+        <h-p>
           <strong>Le champ actif se soulève</strong>
           : il grossit un peu, avec une ombre et un halo de la couleur principale.
-        </p>
-        <p>L'aide tient en une ligne sous le champ. Une erreur dit comment la corriger.</p>
-        <p>Un message dit ce qui se passe, puis propose la suite dans le même cadre.</p>
+        </h-p>
+        <h-p>L'aide tient en une ligne sous le champ. Une erreur dit comment la corriger.</h-p>
+        <h-p>Un message dit ce qui se passe, puis propose la suite dans le même cadre.</h-p>
       </template>
       <div class="themes">
         <h-theme-provider
@@ -184,7 +185,7 @@ const catalog = useCatalogStore();
             </h-form-item>
           </div>
           <h-alert title="Votre adresse n'est pas encore confirmée" type="warning">
-            <p class="alert-text">Lien perdu ou expiré ?</p>
+            <h-p class="alert-text">Lien perdu ou expiré ?</h-p>
             <h-button secondary size="small">Renvoyer le mail</h-button>
           </h-alert>
         </h-theme-provider>
@@ -199,15 +200,15 @@ const catalog = useCatalogStore();
 
     <charter-topic title="Tuiles et menu">
       <template #intro>
-        <p>
+        <h-p>
           Une tuile, c'est une app : sa couleur, son icône et son nom. Au fond, la même icône en
           aplat, très grande et presque effacée.
           <strong>Les icônes montrées ici sont provisoires.</strong>
-        </p>
-        <p>
+        </h-p>
+        <h-p>
           Devant, l'icône est découpée en trois morceaux. Quand on vise la tuile, chacun se décale
           selon sa profondeur : c'est ce qui crée la perspective.
-        </p>
+        </h-p>
       </template>
       <div class="menu">
         <div class="tiles glass glass--thin">
@@ -233,14 +234,14 @@ const catalog = useCatalogStore();
 
     <charter-topic title="Le verre">
       <template #intro>
-        <p>
+        <h-p>
           Le verre laisse deviner l'image. Son épaisseur dépend de ce qu'on doit lire dessus.
           <strong>Plus il y a de texte, plus il est couvrant.</strong>
-        </p>
-        <p>
+        </h-p>
+        <h-p>
           Le bord est éclairé par le haut. Pas de contour gris, pas d'ombre portée sous un verre du
           menu.
-        </p>
+        </h-p>
       </template>
       <div class="glasses">
         <div
@@ -265,17 +266,17 @@ const catalog = useCatalogStore();
 
     <charter-topic title="Icônes et images">
       <template #intro>
-        <p>
+        <h-p>
           <strong>Les icônes</strong>
           viennent de Tabler. En contour dans l'interface, avec un trait de 2 px. Pleines dans les
           grandes illustrations.
-        </p>
-        <p>Une icône mesure 1,35 fois son texte, soit 23 px dans un bouton.</p>
-        <p>
+        </h-p>
+        <h-p>Une icône mesure 1,35 fois son texte, soit 23 px dans un bouton.</h-p>
+        <h-p>
           <strong>Les images</strong>
           sont les visuels officiels des jeux, sans texte ni logo incrusté. Elles gardent leurs
           couleurs : pas de filtre, pas de voile sur toute l'image.
-        </p>
+        </h-p>
       </template>
       <div class="icons">
         <span v-for="(icon, index) in ICONS" :key="index" class="icon">

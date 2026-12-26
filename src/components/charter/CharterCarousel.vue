@@ -2,6 +2,7 @@
 import CharterChapter from "@/components/charter/CharterChapter.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
 import type { SlideLayout } from "@/types/SlideLayout";
+import HP from "@/components/c/hP.vue";
 
 interface LayoutExample {
   id: string;
@@ -53,14 +54,14 @@ const LAYOUTS: LayoutExample[] = [
   <charter-chapter class="charter-carousel" title="Carrousel">
     <charter-topic title="Les types de diapo">
       <template #intro>
-        <p>Quatre types, à choisir selon l'image : on place le texte là où elle est vide.</p>
-        <p>L'image se fond dans l'aplat du côté du texte. Elle n'est jamais coupée net.</p>
-        <p>
+        <h-p>Quatre types, à choisir selon l'image : on place le texte là où elle est vide.</h-p>
+        <h-p>L'image se fond dans l'aplat du côté du texte. Elle n'est jamais coupée net.</h-p>
+        <h-p>
           <strong>Le sujet</strong>
           est facultatif, image ou vidéo. Il existe sur Gauche et Droite, et il arrive en même temps
           que le texte.
-        </p>
-        <p>Sur téléphone, l'image et le sujet passent en haut, le texte en dessous.</p>
+        </h-p>
+        <h-p>Sur téléphone, l'image et le sujet passent en haut, le texte en dessous.</h-p>
       </template>
       <ul class="layouts">
         <li v-for="example in LAYOUTS" :key="example.id">
@@ -80,7 +81,7 @@ const LAYOUTS: LayoutExample[] = [
             <span class="dock" />
           </div>
           <strong>{{ example.title }}</strong>
-          <p class="soft">{{ example.description }}</p>
+          <h-p depth="3">{{ example.description }}</h-p>
         </li>
       </ul>
     </charter-topic>
@@ -89,12 +90,6 @@ const LAYOUTS: LayoutExample[] = [
 
 <style lang="scss" scoped>
 .charter-carousel {
-  .soft {
-    font-size: 1rem;
-    line-height: 1.45;
-    color: var(--text-color-3);
-  }
-
   .layouts {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));

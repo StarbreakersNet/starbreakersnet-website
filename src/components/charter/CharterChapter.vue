@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import HH2 from "@/components/c/hH2.vue";
 const { title } = defineProps<{
   title: string;
 }>();
@@ -6,7 +7,7 @@ const { title } = defineProps<{
 
 <template>
   <section class="charter-chapter">
-    <h2 class="title">{{ title }}</h2>
+    <h-h2 class="title">{{ title }}</h-h2>
     <slot />
   </section>
 </template>
@@ -20,9 +21,7 @@ const { title } = defineProps<{
 
   .title {
     font-size: clamp(2.75rem, 6vw, 5.5rem);
-    font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.035em;
   }
 
   @media (max-width: variables.$sn-phone) {

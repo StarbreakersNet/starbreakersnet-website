@@ -15,6 +15,8 @@ import HSelect from "@/components/c/hSelect.vue";
 import HTabPane from "@/components/c/hTabPane.vue";
 import HTabs from "@/components/c/hTabs.vue";
 import HText from "@/components/c/hText.vue";
+import HA from "@/components/c/hA.vue";
+import HP from "@/components/c/hP.vue";
 import { checkUnsplashKey, fetchRandomPhoto, fetchTopics, withReferral } from "@/utils/unsplash";
 import { saveWallpaperFile } from "@/utils/wallpaperFile";
 import { DEFAULT_WALLPAPER, WALLPAPER_PRESETS } from "@/models/WallpaperPreset";
@@ -510,23 +512,23 @@ watch(
               </h-input-group>
             </h-form-item>
           </h-form>
-          <h-text class="key-help" depth="3" tag="p">
+          <h-p class="key-help" depth="3">
             Les photos Unsplash demandent votre clé d'accès, gratuite sur
-            <a href="https://unsplash.com/developers" rel="noopener" target="_blank">
+            <h-a href="https://unsplash.com/developers" rel="noopener" target="_blank">
               unsplash.com/developers
-            </a>
+            </h-a>
             ("Access Key", jamais la "Secret Key"). Elle est enregistrée avec votre Buroh. Vous
             choisissez ensuite un thème d'Unsplash ou l'une de ses collections.
-          </h-text>
+          </h-p>
           <h-flex justify="space-between">
             <h-text v-if="photoCredit" depth="3">
               Photo :
-              <a
+              <h-a
                 :href="withReferral(photoCredit.authorUrl ?? photoCredit.photoUrl)"
                 rel="noopener"
                 target="_blank">
                 {{ photoCredit.author }}
-              </a>
+              </h-a>
             </h-text>
             <span v-else />
             <h-button v-if="!unsplash" :disabled="!hasKey" type="primary" @click="useUnsplash()">

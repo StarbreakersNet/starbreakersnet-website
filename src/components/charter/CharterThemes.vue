@@ -9,6 +9,7 @@ import HFlex from "@/components/c/hFlex.vue";
 import HFormItem from "@/components/c/hFormItem.vue";
 import HInput from "@/components/c/hInput.vue";
 import HThemeProvider from "@/components/c/hThemeProvider.vue";
+import HP from "@/components/c/hP.vue";
 
 const THEMES = [
   { id: "dark", name: "Thème sombre" },
@@ -20,11 +21,13 @@ const THEMES = [
   <charter-chapter class="charter-themes" title="Thèmes">
     <charter-topic title="Sombre et clair">
       <template #intro>
-        <p>Le clair n'est pas le négatif du sombre : il éclaire ce qui se lit, pas la marque.</p>
-        <p>
+        <h-p>
+          Le clair n'est pas le négatif du sombre : il éclaire ce qui se lit, pas la marque.
+        </h-p>
+        <h-p>
           À la première visite, le site suit le réglage de l'appareil. Ensuite, on choisit dans le
           menu du profil.
-        </p>
+        </h-p>
       </template>
       <div class="themes">
         <h-theme-provider v-for="theme in THEMES" :key="theme.id" :theme="theme.id" class="screen">
@@ -39,7 +42,7 @@ const THEMES = [
                 <h-input default-value="Camille" />
               </h-form-item>
             </h-card>
-            <p class="soft">Visible par les autres membres.</p>
+            <h-p depth="3">Visible par les autres membres.</h-p>
             <h-flex :size="10" wrap>
               <h-button secondary size="small">Annuler</h-button>
               <h-button size="small" type="primary">Enregistrer</h-button>
@@ -50,17 +53,17 @@ const THEMES = [
       <div class="rules">
         <div>
           <strong>Ce qui ne change jamais</strong>
-          <p class="soft">
+          <h-p depth="3">
             Le carrousel et ses textes blancs, les tuiles, la colonne bordeaux du compte et de la
             connexion, la page 404, le logo.
-          </p>
+          </h-p>
         </div>
         <div>
           <strong>Ce qui change</strong>
-          <p class="soft">
+          <h-p depth="3">
             Le fond des pages, les surfaces, le verre et leurs textes. Le bouton principal passe de
             l'accent au primaire.
-          </p>
+          </h-p>
         </div>
       </div>
     </charter-topic>
@@ -71,12 +74,6 @@ const THEMES = [
 @use "@/assets/variables";
 
 .charter-themes {
-  .soft {
-    font-size: 1rem;
-    line-height: 1.45;
-    color: var(--text-color-3);
-  }
-
   .themes {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));

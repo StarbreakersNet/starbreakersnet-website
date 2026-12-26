@@ -1,6 +1,9 @@
 <script lang="ts" setup>
-import { nextTick, useTemplateRef, watch } from "vue";
+import { nextTick, useTemplateRef, watch, type ComponentPublicInstance } from "vue";
 import AppRing from "@/components/AppRing.vue";
+import HP from "@/components/c/hP.vue";
+import HH1 from "@/components/c/hH1.vue";
+import HThemeProvider from "@/components/c/hThemeProvider.vue";
 
 // Écran de connexion en deux colonnes : l'anneau et son message à gauche, le formulaire à droite
 const {
@@ -18,21 +21,21 @@ const {
   loading?: boolean;
 }>();
 
-const headingRef = useTemplateRef<HTMLElement>("headingRef");
+const headingRef = useTemplateRef<ComponentPublicInstance>("headingRef");
 
 // Le bouton qui avait le focus vient de disparaître : sans cela, le clavier repartirait du début
 watch(
   () => step,
   async () => {
     await nextTick();
-    headingRef.value?.focus({ preventScroll: true });
+    headingRef.value?.$el.focus({ preventScroll: true });
   }
 );
 </script>
 
 <template>
   <div :class="{ backward }" class="auth-panel">
-    <section class="welcome">
+    <h-theme-provider class="welcome" tag="section" theme="dark">
       <div class="halo" />
       <app-ring :loading="loading" :subject="step" class="ring">
         <span :key="step" class="ring-subject">
@@ -40,13 +43,13 @@ watch(
         </span>
       </app-ring>
       <div :key="step" class="message">
-        <p class="greeting">{{ greeting }}</p>
-        <p class="subtitle">{{ subtitle }}</p>
+        <h-p class="greeting">{{ greeting }}</h-p>
+        <h-p class="subtitle">{{ subtitle }}</h-p>
       </div>
-    </section>
+    </h-theme-provider>
     <section class="form-side glass--dense">
       <div :key="step" class="form-column">
-        <h1 ref="headingRef" class="heading" tabindex="-1">{{ heading }}</h1>
+        <h-h1 ref="headingRef" class="heading" tabindex="-1">{{ heading }}</h-h1>
         <slot />
       </div>
     </section>
@@ -73,7 +76,6 @@ watch(
     position: relative;
     overflow: hidden;
     background: var(--brand-deep-color);
-    color: #fff;
   }
 
   .halo {
@@ -117,7 +119,6 @@ watch(
     text-align: center;
 
     > * {
-      margin: 0;
       animation: step-in 0.7s var(--cubic-bezier-ease-in-out) backwards;
     }
   }
@@ -169,11 +170,6 @@ watch(
       animation-delay: 0.15s;
     }
 
-    :deep(p) {
-      margin: 0;
-      line-height: 1.5;
-    }
-
     :deep(.footer) {
       display: flex;
       flex-direction: column;
@@ -187,12 +183,7 @@ watch(
   }
 
   .heading {
-    margin: 0 0 26px;
-    font-size: 2.75rem;
-    font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
+    margin-bottom: 26px;
     outline: none;
   }
 
@@ -237,7 +228,6 @@ watch(
 
     .heading {
       margin-bottom: 20px;
-      font-size: 2rem;
     }
   }
 

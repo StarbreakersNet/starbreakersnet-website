@@ -9,6 +9,7 @@ import HForm from "@/components/c/hForm.vue";
 import HFormItem from "@/components/c/hFormItem.vue";
 import HInput from "@/components/c/hInput.vue";
 import HButton from "@/components/c/hButton.vue";
+import HP from "@/components/c/hP.vue";
 import { useAuthStore } from "@/stores/auth";
 import { useAppMessage } from "@/composables/useAppMessage";
 import { passwordConfirmationRule, passwordRule } from "@/utils/validation";
@@ -103,15 +104,15 @@ async function handleSubmit() {
       </div>
     </h-form>
     <div v-else>
-      <p>
+      <h-p>
         Ce lien de réinitialisation est invalide, a expiré ou a déjà été utilisé. Demandez-en un
         nouveau, il arrive par mail.
-      </p>
+      </h-p>
       <div class="footer">
         <h-button class="submit" size="large" type="primary" @click="openAuth('forgot')">
           Recevoir un nouveau lien
         </h-button>
-        <p><h-button link @click="openAuth('1')">Retour à la connexion</h-button></p>
+        <h-p><h-button link @click="openAuth('1')">Retour à la connexion</h-button></h-p>
       </div>
     </div>
   </auth-panel>

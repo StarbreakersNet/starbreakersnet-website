@@ -2,6 +2,8 @@
 import AppRing from "@/components/AppRing.vue";
 import HFlex from "@/components/c/hFlex.vue";
 import HThemeProvider from "@/components/c/hThemeProvider.vue";
+import HP from "@/components/c/hP.vue";
+import HH1 from "@/components/c/hH1.vue";
 
 // Page entière aux couleurs de Starbreakers, la même dans les deux thèmes : un grand anneau et un message
 const { loading = false } = defineProps<{
@@ -17,8 +19,8 @@ const { loading = false } = defineProps<{
       <slot name="ring" />
     </app-ring>
     <div class="message">
-      <h1 class="title">{{ title }}</h1>
-      <p class="description">{{ description }}</p>
+      <h-h1 class="title">{{ title }}</h-h1>
+      <h-p class="description">{{ description }}</h-p>
       <h-flex v-if="$slots.actions" :size="12" class="actions" wrap>
         <slot name="actions" />
       </h-flex>
@@ -60,10 +62,7 @@ const { loading = false } = defineProps<{
 
   .title {
     font-size: min(5.2vw, 8.8vh);
-    font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
   }
 
   .description {

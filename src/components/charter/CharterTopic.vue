@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import HFlex from "@/components/c/hFlex.vue";
+import HH3 from "@/components/c/hH3.vue";
 const { title } = defineProps<{
   title: string;
 }>();
@@ -6,10 +8,10 @@ const { title } = defineProps<{
 
 <template>
   <article class="charter-topic">
-    <div class="intro">
-      <h3 class="title">{{ title }}</h3>
+    <h-flex :size="14" class="intro" vertical>
+      <h-h3 class="title">{{ title }}</h-h3>
       <slot name="intro" />
-    </div>
+    </h-flex>
     <div class="content">
       <slot />
     </div>
@@ -28,20 +30,12 @@ const { title } = defineProps<{
   border-top: 1px solid var(--divider-color);
 
   .title {
-    margin-bottom: 18px;
+    margin-bottom: 4px;
     font-size: 2.125rem;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
   }
 
   .intro {
     text-wrap: pretty;
-
-    :deep(p + p) {
-      margin-top: 14px;
-    }
   }
 
   .content {

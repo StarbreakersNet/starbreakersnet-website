@@ -238,8 +238,14 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
     },
     Typography: {
       aTextColor: colors.textColor2,
-      headerFontWeight1: "700",
-      headerFontWeight4: "700",
+      pMargin: "0",
+      headerFontWeight: "700",
+      headerFontSize1: "clamp(2rem, 4vw, 2.75rem)",
+      headerFontSize2: "clamp(1.5rem, 2.5vw, 1.625rem)",
+      headerFontSize3: "1.25rem",
+      headerMargin1: "0",
+      headerMargin2: "0",
+      headerMargin3: "0",
     },
   };
 }

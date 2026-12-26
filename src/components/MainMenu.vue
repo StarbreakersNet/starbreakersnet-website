@@ -2,6 +2,7 @@
 import { computed, useTemplateRef } from "vue";
 import AppTile from "@/components/AppTile.vue";
 import HButton from "@/components/c/hButton.vue";
+import HH2 from "@/components/c/hH2.vue";
 import type { AimedApp } from "@/composables/useAimedApp";
 import type { AppItem } from "@/models/AppItem";
 import { useCatalogStore } from "@/stores/catalog";
@@ -89,7 +90,7 @@ defineExpose({ isScrolled });
 <template>
   <div :class="level" class="main-menu">
     <div class="shade" @click="level = 'menu'" />
-    <h2 class="title">Applications</h2>
+    <h-h2 class="title">Applications</h-h2>
     <nav ref="trayRef" class="tray" @keydown="handleArrow($event)">
       <div class="dock" @focusin="handleDockFocus()">
         <app-tile
