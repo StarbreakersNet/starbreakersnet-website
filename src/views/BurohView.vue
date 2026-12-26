@@ -336,7 +336,7 @@ onBeforeUnmount(() => {
   // Un widget réduit décalerait la miniature : le navigateur ignore "fixed" sur un élément transformé
   --editing-scale: none;
 
-  :deep(.widget.liquid-glass) {
+  :deep(.widget .liquid-glass) {
     background:
       linear-gradient(var(--card-color), var(--card-color)),
       var(--wallpaper-backdrop) center / cover fixed;

@@ -12,11 +12,15 @@ import {
   IconStrikethrough,
   IconUnlink,
 } from "@tabler/icons-vue";
+import { useThemeVars, type CardProps } from "naive-ui";
 import { computed, nextTick, onBeforeUnmount, ref, useTemplateRef } from "vue";
 import { EditorContent, useEditor, type Editor } from "@tiptap/vue-3";
 import HButton from "@/components/c/hButton.vue";
 import HFlex from "@/components/c/hFlex.vue";
 import HInput from "@/components/c/hInput.vue";
+import HCard from "@/components/c/hCard.vue";
+import HScrollbar from "@/components/c/hScrollbar.vue";
+import HText from "@/components/c/hText.vue";
 import { markdownExtensions } from "@/utils/markdown";
 import { normalizeUrl } from "@/utils/url";
 
@@ -33,6 +37,22 @@ const { maxLength } = defineProps<{
 const length = ref(markdown.value.length);
 
 const tooLong = computed(() => length.value > maxLength);
+
+const themeVars = useThemeVars();
+
+// Le cadre suit l'éditeur comme celui d'un champ : bordure principale au focus, rouge en erreur
+const frame = computed((): CardProps["themeOverrides"] => {
+  const { borderColor, borderRadius, errorColor, inputColor, primaryColor } = themeVars.value;
+  const activeColor = editor.value?.isFocused ? primaryColor : borderColor;
+
+  return {
+    borderRadius,
+    borderColor: tooLong.value ? errorColor : activeColor,
+    color: inputColor,
+    colorModal: inputColor,
+    paddingSmall: "6px 14px 10px",
+  };
+});
 
 const editor = useEditor({
   content: markdown.value,
@@ -167,110 +187,110 @@ function cancelLink() {
   editor.value?.commands.focus();
 }
 
+function handleLinkKeydown(event: KeyboardEvent) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    applyLink();
+  }
+
+  if (event.key === "Escape") {
+    event.preventDefault();
+    event.stopPropagation();
+    cancelLink();
+  }
+}
+
 onBeforeUnmount(() => editor.value?.destroy());
 </script>
 
 <template>
-  <div :class="{ invalid: tooLong }" class="note-editor">
-    <h-flex v-if="editor" :size="2" aria-label="Mise en forme" class="toolbar" role="toolbar">
-      <h-button
-        v-for="action in ACTIONS"
-        :key="action.label"
-        :aria-label="action.label"
-        :aria-pressed="action.active(editor)"
-        :tooltip="action.label"
-        :type="action.active(editor) ? 'primary' : 'default'"
-        quaternary
-        size="small"
-        @click="action.run(editor)">
-        <component :is="action.icon" />
-      </h-button>
-      <h-button
-        :aria-label="linkLabel"
-        :aria-pressed="onLink"
-        :tooltip="linkLabel"
-        :type="onLink || linkOpen ? 'primary' : 'default'"
-        quaternary
-        size="small"
-        @click="toggleLink()">
-        <component :is="onLink ? IconUnlink : IconLink" />
-      </h-button>
-    </h-flex>
-    <h-flex v-if="linkOpen" :size="6" :wrap="false" class="link-row">
-      <h-input
-        ref="linkInputRef"
-        v-model:value="linkUrl"
-        :status="linkInvalid ? 'error' : undefined"
-        placeholder="https://exemple.fr"
-        size="small"
-        @keydown.enter.prevent="applyLink()"
-        @keydown.esc.prevent.stop="cancelLink()" />
-      <h-button :disabled="!linkHref" size="small" type="primary" @click="applyLink()">
-        Ajouter
-      </h-button>
-      <h-button quaternary size="small" @click="cancelLink()">Annuler</h-button>
-    </h-flex>
-    <editor-content :editor="editor" class="content" />
-    <p :class="{ error: tooLong }" class="count">
-      <template v-if="tooLong">Texte trop long : il n'est plus enregistré.</template>
-      {{ length }} / {{ maxLength }}
-    </p>
-  </div>
+  <h-card
+    :segmented="{ content: true }"
+    :theme-overrides="frame"
+    class="note-editor"
+    header-style="padding: 0.375rem"
+    size="small">
+    <template #header>
+      <h-flex v-if="editor" :size="2" aria-label="Mise en forme" role="toolbar" wrap>
+        <h-button
+          v-for="action in ACTIONS"
+          :key="action.label"
+          :aria-label="action.label"
+          :aria-pressed="action.active(editor)"
+          :tooltip="action.label"
+          :type="action.active(editor) ? 'primary' : 'default'"
+          quaternary
+          size="small"
+          @click="action.run(editor)">
+          <component :is="action.icon" />
+        </h-button>
+        <h-button
+          :aria-label="linkLabel"
+          :aria-pressed="onLink"
+          :tooltip="linkLabel"
+          :type="onLink || linkOpen ? 'primary' : 'default'"
+          quaternary
+          size="small"
+          @click="toggleLink()">
+          <component :is="onLink ? IconUnlink : IconLink" />
+        </h-button>
+      </h-flex>
+      <h-flex v-if="linkOpen" :size="6" class="link-row">
+        <h-input
+          ref="linkInputRef"
+          v-model:value="linkUrl"
+          :status="linkInvalid ? 'error' : undefined"
+          placeholder="https://exemple.fr"
+          size="small"
+          @keydown="handleLinkKeydown($event)" />
+        <h-button :disabled="!linkHref" size="small" type="primary" @click="applyLink()">
+          Ajouter
+        </h-button>
+        <h-button quaternary size="small" @click="cancelLink()">Annuler</h-button>
+      </h-flex>
+    </template>
+    <h-scrollbar style="max-height: 22rem">
+      <editor-content :editor="editor" class="content" />
+    </h-scrollbar>
+    <template #footer>
+      <h-text
+        :depth="tooLong ? undefined : 3"
+        :type="tooLong ? 'error' : undefined"
+        class="count"
+        tag="p">
+        <template v-if="tooLong">Texte trop long : il n'est plus enregistré.</template>
+        {{ length }} / {{ maxLength }}
+      </h-text>
+    </template>
+  </h-card>
 </template>
 
 <style lang="scss" scoped>
 @use "@/assets/markdown";
 
 .note-editor {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--divider-color);
-  border-radius: var(--border-radius);
-  background: var(--button-color-2);
-  transition: border-color 0.2s ease;
-
-  &:focus-within {
-    border-color: var(--text-color-base);
+  .link-row {
+    margin-top: 6px;
   }
 
-  &.invalid {
-    border-color: var(--error-color);
-  }
-}
+  .content {
+    padding-top: 12px;
+    font-weight: 400;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    cursor: text;
 
-.toolbar,
-.link-row {
-  padding: 6px;
-  border-bottom: 1px solid var(--divider-color);
-}
+    :deep(.ProseMirror) {
+      min-height: 9rem;
+      outline: none;
+    }
 
-.content {
-  min-height: 11rem;
-  max-height: 22rem;
-  padding: 12px 14px;
-  overflow-y: auto;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-  cursor: text;
-
-  :deep(.ProseMirror) {
-    min-height: 9rem;
-    outline: none;
+    @include markdown.content;
   }
 
-  @include markdown.content;
-}
-
-.count {
-  margin: 0;
-  padding: 0 10px 6px;
-  font-size: 0.75rem;
-  text-align: right;
-  opacity: 0.6;
-
-  &.error {
-    color: var(--error-color);
-    opacity: 1;
+  .count {
+    font-size: 0.75rem;
+    text-align: right;
   }
 }
 </style>
