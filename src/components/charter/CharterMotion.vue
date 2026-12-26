@@ -24,7 +24,7 @@ const EASINGS = [
 const ANIMATIONS = [
   {
     name: "Diapo du carrousel",
-    how: "Le panneau entier glisse, l'ancienne diapo recule de 30 %. Sujet, titre, phrase et boutons arrivent du même côté, flous puis nets",
+    how: "Le panneau entier glisse et pousse l'ancien, ou suit la souris et le doigt. Sujet, titre, phrase et boutons arrivent du même côté, flous puis nets",
     duration: "1 s, 0,1 s d'écart",
     easing: "Glisse",
   },
