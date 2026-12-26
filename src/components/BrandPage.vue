@@ -64,7 +64,7 @@ usePageColor(() => themeVars.value.brandDeepColor);
   }
 
   .title {
-    font-size: min(5.2vw, 8.8vh);
+    font-size: min(5.2vw, 8.8dvh);
     line-height: 1;
   }
 
@@ -99,7 +99,7 @@ usePageColor(() => themeVars.value.brandDeepColor);
     }
 
     .title {
-      font-size: min(11vw, 8vh);
+      font-size: min(11vw, 8dvh);
     }
 
     .description {

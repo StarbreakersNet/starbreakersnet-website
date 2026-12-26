@@ -347,17 +347,17 @@ onMounted(() => {
   }
 
   .ring {
-    --ring-size: min(28vw, 50dvh);
+    --ring-size: min(28vw, 50svh);
 
     position: absolute;
-    top: 41dvh;
+    top: 41svh;
     left: 50%;
     translate: -50% -50%;
   }
 
   .who {
     position: absolute;
-    top: calc(41dvh + min(14vw, 25dvh) + 1.875rem);
+    top: calc(41svh + min(14vw, 25svh) + 1.875rem);
     right: 0;
     left: 0;
     padding: 0 1.75rem;
