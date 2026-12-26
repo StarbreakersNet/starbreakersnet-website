@@ -1,9 +1,7 @@
 <script lang="ts" setup>
-import { useThemeVars } from "naive-ui";
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import AnimatedWallpaper from "@/components/widgets/AnimatedWallpaper.vue";
 import { createStill, isAnimatedImage } from "@/utils/animatedImage";
-import { getMediaColor } from "@/utils/mediaColor";
 import { fetchRandomPhoto, withReferral } from "@/utils/unsplash";
 import { loadWallpaperFile } from "@/utils/wallpaperFile";
 import { isStale, pickVideo, presetById, videoById } from "@/utils/wallpaper";
@@ -27,7 +25,6 @@ import SP from "@/components/c/sP.vue";
 const store = useWidgetsStore();
 const user = useUserStore();
 const message = useAppMessage();
-const themeVars = useThemeVars();
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -35,17 +32,18 @@ const wallpaper = computed(() => store.wallpaper);
 
 // --- Dégradé (préréglage choisi, ou celui par défaut sous les médias)
 
-const preset = computed(() => {
+const gradient = computed(() => {
   const current = wallpaper.value;
-  const { gradient, color } =
-    current.source === "preset" ? presetById(current.preset) : WALLPAPER_PRESETS[0]!;
-  const isLight = user.settings.theme === "light";
+  const preset = current.source === "preset" ? presetById(current.preset) : WALLPAPER_PRESETS[0]!;
+  const { dark, light } = preset.gradient;
 
-  return {
-    gradient: (isLight && gradient.light) || gradient.dark,
-    color: (isLight && color.light) || color.dark,
-  };
+  return user.settings.theme === "light" ? (light ?? dark) : dark;
 });
+
+// Autour du fond d'écran, derrière les barres de Safari sur iPhone
+const edgeColor = computed(() => (user.settings.theme === "light" ? "#fff" : "#000"));
+
+usePageColor(edgeColor);
 
 const motion = computed(() => {
   const current = wallpaper.value;
@@ -60,7 +58,6 @@ const fileUrl = ref<string | null>(null);
 const still = ref<string | null>(null);
 const loaded = ref(false);
 const failed = ref(false);
-const mediaColor = ref<string | null>(null);
 
 const media = computed<{ kind: MediaKind; src: string } | null>(() => {
   const current = wallpaper.value;
@@ -86,14 +83,6 @@ const media = computed<{ kind: MediaKind; src: string } | null>(() => {
 
   return result;
 });
-
-const color = computed(() => {
-  const mediaShown = media.value && loaded.value && !failed.value;
-
-  return mediaShown ? (mediaColor.value ?? themeVars.value.bodyColor) : preset.value.color;
-});
-
-usePageColor(color);
 
 const credit = computed(() => {
   const current = wallpaper.value;
@@ -146,28 +135,14 @@ function handleMediaChange() {
   loaded.value = false;
   failed.value = false;
   still.value = null;
-  mediaColor.value = null;
 }
 
-async function readMediaColor(element: HTMLImageElement | HTMLVideoElement) {
-  const { src } = media.value!;
-  const average = await getMediaColor(element);
-
-  // Sinon, un autre fond a été choisi pendant la lecture
-  if (media.value?.src === src) {
-    mediaColor.value = average;
-  }
-}
-
-function handleVideoLoaded(event: Event) {
+function handleVideoLoaded() {
   loaded.value = true;
-  readMediaColor(event.target as HTMLVideoElement);
 }
 
-async function handleImageLoaded(event: Event) {
+async function handleImageLoaded() {
   const { src } = media.value!;
-
-  readMediaColor(event.target as HTMLImageElement);
 
   // Avec "Réduire les animations", rien ne bouge avant de savoir si l'image est animée
   if (reducedMotion && !still.value) {
@@ -283,7 +258,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div aria-hidden="true" class="wallpaper" :style="{ background: preset.gradient }">
+  <div aria-hidden="true" class="wallpaper" :style="{ background: gradient }">
     <animated-wallpaper v-if="motion" :light="user.settings.theme === 'light'" :motion="motion" />
     <template v-if="media && !failed">
       <img
@@ -295,7 +270,7 @@ onBeforeUnmount(() => {
         class="media"
         decoding="async"
         @error="handleError()"
-        @load="handleImageLoaded($event)" />
+        @load="handleImageLoaded()" />
       <video
         v-else
         :key="media.src"
@@ -309,7 +284,7 @@ onBeforeUnmount(() => {
         playsinline
         preload="auto"
         @error="handleError()"
-        @loadeddata="handleVideoLoaded($event)"
+        @loadeddata="handleVideoLoaded()"
         @loadedmetadata="handleVideoMetadata($event)" />
     </template>
   </div>
@@ -336,15 +311,15 @@ onBeforeUnmount(() => {
   // la page : le fond d'écran s'y fond au lieu de s'arrêter net
   @supports (-webkit-touch-callout: none) {
     &::after {
-      --fade: 5rem;
+      --fade: 0.625rem;
 
       content: "";
       position: absolute;
       inset: 0;
       background: linear-gradient(
-        v-bind(color),
+        v-bind(edgeColor),
         transparent var(--fade) calc(100% - var(--fade)),
-        v-bind(color)
+        v-bind(edgeColor)
       );
     }
   }
