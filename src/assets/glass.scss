@@ -13,11 +13,7 @@
 // "Augmenter le contraste" (bord marqué).
 
 .liquid-glass {
-  position: relative;
   isolation: isolate;
-  color: var(--text-color-1);
-  border-radius: var(--border-radius-large);
-  background: var(--card-color);
   box-shadow: var(--box-shadow-glass);
 }
 

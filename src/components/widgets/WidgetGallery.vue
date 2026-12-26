@@ -6,6 +6,10 @@ import HFlex from "@/components/c/hFlex.vue";
 import HGrid from "@/components/c/hGrid.vue";
 import HGridItem from "@/components/c/hGridItem.vue";
 import HH2 from "@/components/c/hH2.vue";
+import HCard from "@/components/c/hCard.vue";
+import HRadioButton from "@/components/c/hRadioButton.vue";
+import HRadioGroup from "@/components/c/hRadioGroup.vue";
+import HTooltip from "@/components/c/hTooltip.vue";
 import { WIDGET_DEFINITIONS, WIDGET_TYPES } from "@/models/WidgetDefinition";
 import { WIDGET_SIZES } from "@/models/WidgetSize";
 import type { NewWidget, WidgetSize, WidgetType } from "@/types/Widget";
@@ -32,49 +36,48 @@ function shapeStyle(size: WidgetSize) {
 </script>
 
 <template>
-  <section aria-label="Ajouter un widget" class="gallery glass glass--thick">
+  <section class="gallery glass glass--thick">
     <h-h2 class="title">Ajouter un widget</h-h2>
     <h-grid :cols="COLUMNS" :x-gap="12" :y-gap="12" responsive="self" role="list">
       <h-grid-item v-for="type in WIDGET_TYPES" :key="type" role="listitem">
-        <h-flex :size="10" class="item" justify="space-between" vertical>
-          <h-flex :size="12" :wrap="false">
-            <div class="icon">
-              <component :is="WIDGET_DEFINITIONS[type].icon" />
-            </div>
-            <div class="text">
-              <span class="label">{{ WIDGET_DEFINITIONS[type].label }}</span>
-              <span class="description">{{ WIDGET_DEFINITIONS[type].description }}</span>
-            </div>
-          </h-flex>
-          <h-flex justify="space-between">
-            <h-flex :size="6" aria-label="Taille" role="radiogroup">
+        <h-card class="item" embedded size="small">
+          <h-flex :size="10" class="tw:h-full" justify="space-between" vertical>
+            <h-flex :size="12" :wrap="false">
+              <div class="icon">
+                <component :is="WIDGET_DEFINITIONS[type].icon" />
+              </div>
+              <div class="text">
+                <span class="label">{{ WIDGET_DEFINITIONS[type].label }}</span>
+                <span class="description">{{ WIDGET_DEFINITIONS[type].description }}</span>
+              </div>
+            </h-flex>
+            <h-flex justify="space-between">
+              <h-radio-group v-model:value="selectedSizes[type]">
+                <h-radio-button
+                  v-for="size in WIDGET_DEFINITIONS[type].sizes"
+                  :key="size"
+                  :value="size">
+                  <h-tooltip>
+                    <template #trigger>
+                      <span :style="shapeStyle(size)" class="shape" />
+                    </template>
+                    {{ WIDGET_SIZES[size].label }}
+                  </h-tooltip>
+                  <span class="tw:sr-only">{{ WIDGET_SIZES[size].label }}</span>
+                </h-radio-button>
+              </h-radio-group>
               <h-button
-                v-for="size in WIDGET_DEFINITIONS[type].sizes"
-                :key="size"
-                :aria-checked="selectedSizes[type] === size"
-                :aria-label="WIDGET_SIZES[size].label"
-                :class="{ selected: selectedSizes[type] === size }"
-                :quaternary="selectedSizes[type] !== size"
-                :secondary="selectedSizes[type] === size"
-                :title="WIDGET_SIZES[size].label"
-                class="size"
-                role="radio"
+                secondary
                 size="small"
-                @click="selectedSizes[type] = size">
-                <span :style="shapeStyle(size)" class="shape" />
+                @click="emit('add', { type, size: selectedSizes[type] })">
+                <template #icon>
+                  <icon-plus />
+                </template>
+                Ajouter
               </h-button>
             </h-flex>
-            <h-button
-              secondary
-              size="small"
-              @click="emit('add', { type, size: selectedSizes[type] })">
-              <template #icon>
-                <icon-plus />
-              </template>
-              Ajouter
-            </h-button>
           </h-flex>
-        </h-flex>
+        </h-card>
       </h-grid-item>
     </h-grid>
   </section>
@@ -101,9 +104,6 @@ function shapeStyle(size: WidgetSize) {
 
 .item {
   height: 100%;
-  padding: 12px;
-  border-radius: 24px;
-  background: var(--button-color-2);
 }
 
 .icon {
@@ -133,19 +133,10 @@ function shapeStyle(size: WidgetSize) {
   }
 }
 
-// Taille choisie : bouton rempli ; les autres, transparents (quaternary)
-.size {
-  width: 44px;
-  padding: 0;
-  border-radius: 14px;
-
-  .shape {
-    border-radius: 3px;
-    background: var(--text-color-3);
-  }
-
-  &.selected .shape {
-    background: var(--text-color-1);
-  }
+.shape {
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 3px;
+  background: currentcolor;
 }
 </style>

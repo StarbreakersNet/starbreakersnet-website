@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { computed, reactive, useTemplateRef } from "vue";
 import HFlex from "@/components/c/hFlex.vue";
+import HTooltip from "@/components/c/hTooltip.vue";
 import { type FitState, useFitContent } from "@/composables/useFitContent";
 import type { LinksSettings } from "@/types/Widget";
 
@@ -56,22 +57,27 @@ const { overflowing } = useFitContent(rootRef, [links], {
     </h-flex>
     <ul v-else class="list">
       <li v-for="link in links" :key="link.id">
-        <a :href="link.url" :rel="rel" :target="target" :title="link.url" class="link">
-          <span class="icon">
-            <img
-              v-if="!failedIcons.has(link.id)"
-              class="site-icon"
-              :src="link.icon"
-              alt=""
-              loading="lazy"
-              referrerpolicy="no-referrer"
-              @error="failedIcons.add(link.id)" />
-            <span v-else :style="{ '--hue': link.hue }" class="initial">
-              {{ link.initial }}
-            </span>
-          </span>
-          <span class="title">{{ link.title }}</span>
-        </a>
+        <h-tooltip>
+          <template #trigger>
+            <a :href="link.url" :rel="rel" :target="target" class="link">
+              <span class="icon">
+                <img
+                  v-if="!failedIcons.has(link.id)"
+                  class="site-icon"
+                  :src="link.icon"
+                  alt=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  @error="failedIcons.add(link.id)" />
+                <span v-else :style="{ '--hue': link.hue }" class="initial">
+                  {{ link.initial }}
+                </span>
+              </span>
+              <span class="title">{{ link.title }}</span>
+            </a>
+          </template>
+          {{ link.url }}
+        </h-tooltip>
       </li>
     </ul>
   </div>

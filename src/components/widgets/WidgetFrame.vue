@@ -2,6 +2,7 @@
 import { IconAdjustmentsHorizontal, IconMinus } from "@tabler/icons-vue";
 import { useThemeVars } from "naive-ui";
 import HButton from "@/components/c/hButton.vue";
+import HCard from "@/components/c/hCard.vue";
 import { GLASS_BUTTON } from "@/models/GlassButton";
 
 // Cadre commun des widgets : verre Liquid Glass et, en mode édition, boutons Supprimer et Réglages.
@@ -20,10 +21,14 @@ const themeVars = useThemeVars();
 </script>
 
 <template>
-  <article :aria-label="label" :class="{ editing: editing }" class="widget liquid-glass">
-    <div class="content">
+  <article :aria-label="label" :class="{ editing: editing }" class="widget">
+    <h-card
+      :bordered="false"
+      class="liquid-glass"
+      content-class="content"
+      content-style="padding: 0">
       <slot />
-    </div>
+    </h-card>
     <transition name="pop">
       <h-button
         v-if="editing"
@@ -54,6 +59,7 @@ const themeVars = useThemeVars();
 
 <style lang="scss" scoped>
 .widget {
+  position: relative;
   width: 100%;
   height: 100%;
   transition:
@@ -61,12 +67,14 @@ const themeVars = useThemeVars();
     box-shadow 0.4s var(--cubic-bezier-ease-in-out);
 
   // Conteneur de référence des tailles en cqh des widgets (le contenu suit la taille du cadre)
-  .content {
-    width: 100%;
-    height: 100%;
+  :deep(.content) {
     overflow: hidden;
     border-radius: inherit;
     container-type: size;
+  }
+
+  .liquid-glass {
+    height: 100%;
   }
 
   &.editing {
@@ -74,7 +82,7 @@ const themeVars = useThemeVars();
     cursor: grab;
 
     // Contenu inerte pendant l'édition : un clic déplace le widget au lieu d'ouvrir un lien
-    .content {
+    :deep(.content) {
       pointer-events: none;
       user-select: none;
     }

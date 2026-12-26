@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { IconPlayerPlayFilled, IconRefresh, IconUpload } from "@tabler/icons-vue";
-import { computed, reactive, ref, useTemplateRef, watch } from "vue";
+import type { UploadFileInfo } from "naive-ui";
+import { computed, reactive, ref, watch } from "vue";
 import AnimatedWallpaper from "@/components/widgets/AnimatedWallpaper.vue";
 import HButton from "@/components/c/hButton.vue";
 import HFlex from "@/components/c/hFlex.vue";
@@ -17,6 +18,9 @@ import HTabs from "@/components/c/hTabs.vue";
 import HText from "@/components/c/hText.vue";
 import HA from "@/components/c/hA.vue";
 import HP from "@/components/c/hP.vue";
+import HCard from "@/components/c/hCard.vue";
+import HRadio from "@/components/c/hRadio.vue";
+import HUpload from "@/components/c/hUpload.vue";
 import { checkUnsplashKey, fetchRandomPhoto, fetchTopics, withReferral } from "@/utils/unsplash";
 import { saveWallpaperFile } from "@/utils/wallpaperFile";
 import { DEFAULT_WALLPAPER, WALLPAPER_PRESETS } from "@/models/WallpaperPreset";
@@ -102,9 +106,9 @@ function presetPreview(id: string) {
   return user.settings.theme === "light" ? (light ?? dark) : dark;
 }
 
-function isPresetSelected(id: string) {
-  return wallpaper.value.source === "preset" && wallpaper.value.preset === id;
-}
+const selectedPreset = computed(() =>
+  wallpaper.value.source === "preset" ? wallpaper.value.preset : null
+);
 
 function choosePreset(id: string) {
   store.setWallpaper({ source: "preset", preset: id });
@@ -289,10 +293,6 @@ const currentVideo = computed(() => {
   return WALLPAPER_VIDEOS.find(video => video.id === id);
 });
 
-function isVideoSelected(id: string) {
-  return videos.value?.video?.id === id;
-}
-
 function chooseVideo(id: string) {
   store.setWallpaper({
     source: "videos",
@@ -326,7 +326,6 @@ const customForm = reactive({
 
 const urlError = ref("");
 const saving = useLoader();
-const fileInputRef = useTemplateRef<HTMLInputElement>("fileInputRef");
 
 const fileName = computed(() => (wallpaper.value.source === "file" ? wallpaper.value.name : ""));
 
@@ -375,12 +374,9 @@ async function saveFile(file: File, kind: MediaKind) {
   }
 }
 
-function handleFileChosen(event: Event) {
-  const input = event.target as HTMLInputElement;
-  const file = input.files?.[0];
+/** Le fichier reste dans le navigateur : `false` pour que n-upload ne l'envoie nulle part */
+function handleFileChosen({ file: { file } }: { file: UploadFileInfo }) {
   const kind = file ? fileKind(file) : null;
-
-  input.value = "";
 
   if (file && !kind) {
     message.error("Choisissez une image ou une vidéo");
@@ -393,6 +389,8 @@ function handleFileChosen(event: Event) {
   if (file && kind && file.size <= WALLPAPER_FILE_MAX_SIZE) {
     saveFile(file, kind);
   }
+
+  return false;
 }
 
 watch(show, handleOpen);
@@ -422,24 +420,28 @@ watch(
       <h-tab-pane name="presets" tab="Fonds maison">
         <section v-for="group in PRESET_GROUPS" :key="group.label" class="preset-group">
           <h-text class="group-title" depth="3" strong tag="h3">{{ group.label }}</h-text>
-          <div class="previews" role="list">
-            <div v-for="preset in group.presets" :key="preset.id" role="listitem">
-              <h-button
-                :aria-pressed="isPresetSelected(preset.id)"
-                :class="{ selected: isPresetSelected(preset.id) }"
-                class="preset"
-                text
-                @click="choosePreset(preset.id)">
-                <span :style="{ background: presetPreview(preset.id) }" class="preview">
+          <h-radio-group
+            :value="selectedPreset"
+            class="previews"
+            @update:value="choosePreset($event)">
+            <h-card
+              v-for="preset in group.presets"
+              :key="preset.id"
+              content-style="padding: 0.625rem"
+              embedded
+              hoverable
+              @click="choosePreset(preset.id)">
+              <template #cover>
+                <div :style="{ background: presetPreview(preset.id) }" class="preview">
                   <animated-wallpaper
                     v-if="preset.motion"
                     :light="user.settings.theme === 'light'"
                     :motion="preset.motion" />
-                </span>
-                <span class="label">{{ preset.label }}</span>
-              </h-button>
-            </div>
-          </div>
+                </div>
+              </template>
+              <h-radio :value="preset.id">{{ preset.label }}</h-radio>
+            </h-card>
+          </h-radio-group>
         </section>
       </h-tab-pane>
       <h-tab-pane name="rotation" tab="Photos et vidéos">
@@ -548,22 +550,26 @@ watch(
           </h-flex>
         </template>
         <template v-else>
-          <div class="previews" role="list">
-            <div v-for="video in WALLPAPER_VIDEOS" :key="video.id" role="listitem">
-              <h-button
-                :aria-pressed="isVideoSelected(video.id)"
-                :class="{ selected: isVideoSelected(video.id) }"
-                class="preset"
-                text
-                @click="chooseVideo(video.id)">
-                <span class="preview">
+          <h-radio-group
+            :value="currentVideo?.id"
+            class="previews"
+            @update:value="chooseVideo($event)">
+            <h-card
+              v-for="video in WALLPAPER_VIDEOS"
+              :key="video.id"
+              content-style="padding: 0.625rem"
+              embedded
+              hoverable
+              @click="chooseVideo(video.id)">
+              <template #cover>
+                <div class="preview">
                   <video :src="`${video.src}#t=8`" muted playsinline preload="metadata" />
                   <icon-player-play-filled class="play" />
-                </span>
-                <span class="label">{{ video.label }}</span>
-              </h-button>
-            </div>
-          </div>
+                </div>
+              </template>
+              <h-radio :value="video.id">{{ video.label }}</h-radio>
+            </h-card>
+          </h-radio-group>
           <h-form :model="videoForm" class="rotation-form" label-placement="top">
             <h-form-item label="Nouvelle vidéo">
               <h-select
@@ -608,21 +614,20 @@ watch(
             </h-input-group>
           </h-form-item>
           <h-form-item label="Depuis votre ordinateur">
-            <h-flex>
-              <h-button :loading="saving.loading" secondary @click="fileInputRef?.click()">
-                <template #icon>
-                  <icon-upload />
-                </template>
-                Choisir une image ou une vidéo
-              </h-button>
+            <h-flex vertical>
+              <h-upload
+                :show-file-list="false"
+                accept="image/*,video/*"
+                @before-upload="handleFileChosen($event)">
+                <h-button :loading="saving.loading" secondary>
+                  <template #icon>
+                    <icon-upload />
+                  </template>
+                  Choisir une image ou une vidéo
+                </h-button>
+              </h-upload>
               <h-text v-if="fileName" depth="3">{{ fileName }}</h-text>
             </h-flex>
-            <input
-              ref="fileInputRef"
-              accept="image/*,video/*"
-              class="file-input"
-              type="file"
-              @change="handleFileChosen($event)" />
           </h-form-item>
         </h-form>
         <h-text depth="3">
@@ -641,66 +646,29 @@ watch(
 // d'une grille à deux colonnes et la fenêtre grandissait le temps de la transition
 .previews {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(max(96px, (100% - 48px) / 4), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(7.5rem, (100% - 48px) / 4), 1fr));
   gap: 16px;
 }
 
-// Vignette : bouton texte de Naive (sans fond), aperçu au-dessus du nom
-.preset {
-  display: flex;
-  width: 100%;
-  height: auto;
-  white-space: normal;
+.preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  background: rgb(0 0 0);
 
-  :deep(.n-button__content) {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
+  video {
+    position: absolute;
+    inset: 0;
     width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
-  .preview {
+  .play {
     position: relative;
-    display: grid;
-    place-items: center;
-    aspect-ratio: 16 / 10;
-    border-radius: 20px;
-    background: rgb(0 0 0);
-    outline: 3px solid transparent;
-    outline-offset: 3px;
-    overflow: hidden;
-    transition: outline-color 0.2s ease;
-
-    video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .play {
-      position: relative;
-      color: white;
-      filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.6));
-    }
-  }
-
-  // Nom toujours de la couleur du texte : la vignette choisie se repère à son contour
-  .label {
-    font-size: 0.9375rem;
-    font-weight: 600;
-    text-align: center;
-    color: var(--n-text-color);
-  }
-
-  &:hover .preview {
-    outline-color: var(--divider-color);
-  }
-
-  &.selected .preview {
-    outline-color: var(--text-color-1);
+    color: white;
+    filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.6));
   }
 }
 
@@ -713,12 +681,6 @@ watch(
   word-break: normal;
   text-align: center;
   line-height: 1.25;
-}
-
-// Marge pour le contour de la vignette choisie, que le conteneur animé des onglets rognait
-.tabs :deep(.n-tabs-pane-wrapper) {
-  margin-inline: -6px;
-  padding-inline: 6px;
 }
 
 .preset-group + .preset-group {
@@ -746,10 +708,6 @@ watch(
 .kind-select {
   flex: none;
   width: 7.5rem;
-}
-
-.file-input {
-  display: none;
 }
 </style>
 

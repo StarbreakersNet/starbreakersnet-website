@@ -126,13 +126,12 @@ onBeforeUnmount(() => searchLater.cancel());
           :loading="locating.loading"
           :secondary="settings.mode !== 'device'"
           :type="settings.mode === 'device' ? 'primary' : 'default'"
-          aria-label="Ma position"
-          title="Ma position"
+          tooltip="Ma position"
           @click="locate()">
           <template #icon>
             <icon-current-location />
           </template>
-          <span class="locate-label">Ma position</span>
+          <span class="tw:max-[480px]:sr-only">Ma position</span>
         </h-button>
       </h-input-group>
     </h-form-item>
@@ -147,11 +146,3 @@ onBeforeUnmount(() => searchLater.cancel());
     </h-text>
   </h-form>
 </template>
-
-<style lang="scss" scoped>
-@media (max-width: 480px) {
-  .locate-label {
-    display: none;
-  }
-}
-</style>

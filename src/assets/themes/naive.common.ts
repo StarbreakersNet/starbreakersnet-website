@@ -195,6 +195,7 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
       peers: { Card: { borderRadius: "40px", boxShadow: COMMON.boxShadow3 } },
     },
     Notification: {
+      width: "min(35rem, calc(100vw - 2rem))",
       borderRadius: "22px",
     },
     Popover: {

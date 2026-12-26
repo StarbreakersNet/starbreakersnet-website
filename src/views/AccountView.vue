@@ -14,6 +14,7 @@ import HH1 from "@/components/c/hH1.vue";
 import HH2 from "@/components/c/hH2.vue";
 import HP from "@/components/c/hP.vue";
 import HThemeProvider from "@/components/c/hThemeProvider.vue";
+import HTooltip from "@/components/c/hTooltip.vue";
 import type { FormRules } from "naive-ui";
 import { computed, onMounted, reactive, ref, useTemplateRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -225,9 +226,12 @@ onMounted(() => {
                   :maxlength="USERNAME_MAX_LENGTH"
                   placeholder="">
                   <template v-if="userTag" #suffix>
-                    <span title="Numéro qui vous distingue des membres ayant le même pseudo">
-                      {{ userTag }}
-                    </span>
+                    <h-tooltip>
+                      <template #trigger>
+                        <span>{{ userTag }}</span>
+                      </template>
+                      Numéro qui vous distingue des membres ayant le même pseudo
+                    </h-tooltip>
                   </template>
                 </h-input>
               </h-form-item-gi>

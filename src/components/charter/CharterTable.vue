@@ -8,7 +8,7 @@ const { columns } = defineProps<{
 </script>
 
 <template>
-  <h-scrollbar :y-scrollable="false" x-scrollable>
+  <h-scrollbar x-scrollable>
     <h-table :bordered="false" class="charter-table">
       <thead>
         <tr>
