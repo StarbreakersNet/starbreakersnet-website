@@ -245,11 +245,11 @@ $bottom-short: (88 0, 84 40, 74 68, 46 80, 0 94);
   }
 
   @media (max-width: variables.$sn-phone) {
-    &:is(.left, .right, .center, .banner) {
-      .bottom-shade {
-        background: shade(0deg, $bottom-phone);
-      }
+    &:is(.left, .right, .banner) .bottom-shade {
+      background: shade(0deg, $bottom-phone);
+    }
 
+    &:is(.left, .right, .center, .banner) {
       .text {
         right: var(--slide-margin);
         bottom: var(--slide-bottom);
@@ -285,7 +285,7 @@ $bottom-short: (88 0, 84 40, 74 68, 46 80, 0 94);
   }
 
   @media (max-width: variables.$sn-phone) and (max-height: 700px) {
-    &:is(.left, .right, .center, .banner) .bottom-shade {
+    &:is(.left, .right, .banner) .bottom-shade {
       background: shade(0deg, $bottom-short);
     }
   }
