@@ -155,7 +155,7 @@ watch(
           </div>
         </div>
       </auth-panel>
-      <h-button circle class="close" v-bind="GLASS_BUTTON.thick" @click="close()">
+      <h-button circle class="close" v-bind="GLASS_BUTTON" @click="close()">
         <template #icon>
           <icon-x />
         </template>
