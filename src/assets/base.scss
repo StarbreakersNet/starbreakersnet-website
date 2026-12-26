@@ -27,7 +27,9 @@
 }
 
 body {
-  min-height: 100vh;
+  // Avec 100vh, plus haut que l'écran tant que la barre de Safari est déployée, une page pleine comme
+  // l'accueil défilerait et se décalerait
+  min-height: 100dvh;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

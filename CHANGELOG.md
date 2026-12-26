@@ -34,6 +34,8 @@ What changes on the site from one version to the next, starting with the one aft
 - Changing your username and your email at the same time now changes both
 - Buroh: the background behind the widgets is now a smooth blur, without visible blocks, on videos and animated wallpapers as well as on photos
 - Buroh: on an animated GIF, the widgets no longer keep the colours of its first image. With "Reduce motion", the GIF stays still
+- Buroh: when the widgets are taller than the screen, the toolbar now stays at the bottom while scrolling, instead of moving up over them
+- Safari on iPhone: the home page no longer shifts when opening the app drawer
 
 ## [4.1.0] - 2026-12-24
 
