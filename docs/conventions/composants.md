@@ -220,7 +220,7 @@ async function handleDelete() {
 ## Template
 
 - Balises en kebab-case : `<h-button>`, `<user-menu>`, `<register-view>`. **`lint`**
-- **Jamais de composant Naive UI (`n-*`) hors de `components/c/`** **`lint`**. On utilise le wrapper `h-*`. S'il n'existe pas, on le crée ([voir wrappers.md](wrappers.md)) : ça prépare le terrain pour un comportement maison. Seule exception : les providers de `App.vue`.
+- **Jamais de composant Naive UI (`n-*`) hors de `components/c/`** **`lint`**. On utilise le wrapper `h-*`. S'il n'existe pas, on le crée ([voir wrappers.md](wrappers.md)) : ça prépare le terrain pour un comportement maison. Seule exception : les providers (`n-config-provider`, `n-message-provider`…), utilisés directement.
 - Attributs en kebab-case (`:mask-closable`) **`lint`**. Booléen vrai en raccourci (`ghost`, pas `:ghost="true"`) **`lint`**. Le raccourci de même nom est permis : `:maintenance-mode` pour `:maintenance-mode="maintenanceMode"`.
 - Expressions courtes : au-delà d'une comparaison ou d'un ternaire, on passe par un `computed` ou une fonction. Un ternaire imbriqué est refusé. **`lint`**
 - Événements :
