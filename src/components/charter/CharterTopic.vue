@@ -1,9 +1,12 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import HFlex from "@/components/c/hFlex.vue";
 import HH3 from "@/components/c/hH3.vue";
+
 const { title } = defineProps<{
   title: string;
 }>();
+const themeVars = useThemeVars();
 </script>
 
 <template>
@@ -27,7 +30,7 @@ const { title } = defineProps<{
   gap: 32px 72px;
   margin-top: 56px;
   padding-top: 40px;
-  border-top: 1px solid var(--divider-color);
+  border-top: 1px solid v-bind("themeVars.dividerColor");
 
   .title {
     margin-bottom: 4px;

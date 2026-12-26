@@ -13,6 +13,7 @@ import type { DropdownOption } from "naive-ui";
 import { computed, h, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { version } from "@/../package.json";
+import HText from "@/components/c/hText.vue";
 import AboutModal from "@/components/AboutModal.vue";
 import HButton from "@/components/c/hButton.vue";
 import HDropdown from "@/components/c/hDropdown.vue";
@@ -69,12 +70,12 @@ function renderIdentity() {
 
   return h("div", { class: "user-identity" }, [
     h("span", { class: "username" }, me?.username ?? undefined),
-    me && h("span", { class: "tag" }, formatUserTag(me.tag)),
+    me && h(HText, { depth: 3 }, () => formatUserTag(me.tag)),
   ]);
 }
 
 function renderVersion() {
-  return h("div", { class: "app-version" }, `Version ${version}`);
+  return h(HText, { class: "app-version", depth: 3, tag: "div" }, () => `Version ${version}`);
 }
 
 // Voir AuthGate.vue
@@ -136,15 +137,10 @@ function handleSelect(key: string) {
     .username {
       font-weight: 700;
     }
-
-    .tag {
-      color: var(--text-color-3);
-    }
   }
 
   .app-version {
     padding: 8px 16px;
-    color: var(--text-color-3);
     font-size: 0.875rem;
   }
 }

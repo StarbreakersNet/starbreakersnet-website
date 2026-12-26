@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { computed, onBeforeUnmount, ref } from "vue";
 import { DateTime } from "luxon";
 import type { TableProps } from "naive-ui";
@@ -10,22 +11,24 @@ const { settings, size } = defineProps<{
   size: WidgetSize;
 }>();
 
+const themeVars = useThemeVars();
+
 const WEEKDAYS = ["L", "M", "M", "J", "V", "S", "D"];
 
 // Tableau sans fond ni bordure, posé sur le verre du widget ; tailles en cqh dans le style
-const TABLE_THEME: TableProps["themeOverrides"] = {
+const tableTheme = computed((): TableProps["themeOverrides"] => ({
   borderColor: "transparent",
   borderColorModal: "transparent",
   thColor: "transparent",
   thColorModal: "transparent",
   tdColor: "transparent",
   tdColorModal: "transparent",
-  thTextColor: "var(--text-color-3)",
+  thTextColor: themeVars.value.textColor3,
   tdTextColor: "inherit",
   thFontWeight: "600",
   thPaddingMedium: "0",
   tdPaddingMedium: "0",
-};
+}));
 
 interface CalendarDay {
   key: string;
@@ -110,7 +113,7 @@ onBeforeUnmount(() => clearInterval(timer));
         :aria-label="monthAndYear"
         :bordered="false"
         :bottom-bordered="false"
-        :theme-overrides="TABLE_THEME"
+        :theme-overrides="tableTheme"
         class="grid"
         single-column>
         <thead>
@@ -156,7 +159,7 @@ onBeforeUnmount(() => clearInterval(timer));
   .weekday {
     font-size: 8.5cqh;
     font-weight: 700;
-    color: var(--primary-color);
+    color: v-bind("themeVars.primaryColor");
     text-transform: capitalize;
   }
 
@@ -171,7 +174,7 @@ onBeforeUnmount(() => clearInterval(timer));
   .month-year {
     margin-top: auto;
     font-size: 8cqh;
-    color: var(--text-color-3);
+    color: v-bind("themeVars.textColor3");
     text-transform: capitalize;
   }
 }
@@ -187,7 +190,7 @@ onBeforeUnmount(() => clearInterval(timer));
   margin-bottom: 3cqh;
   font-size: 8.5cqh;
   font-weight: 700;
-  color: var(--primary-color);
+  color: v-bind("themeVars.primaryColor");
 
   &::first-letter {
     text-transform: uppercase;
@@ -214,14 +217,14 @@ onBeforeUnmount(() => clearInterval(timer));
   }
 
   .weekend {
-    color: var(--text-color-3);
+    color: v-bind("themeVars.textColor3");
   }
 
   .week {
     width: 1.6em;
     font-size: 0.8em;
     font-weight: 500;
-    color: var(--text-color-3);
+    color: v-bind("themeVars.textColor3");
   }
 
   .day {
@@ -234,8 +237,8 @@ onBeforeUnmount(() => clearInterval(timer));
 
   .today .day {
     font-weight: 800;
-    color: var(--brand-deep-color);
-    background: var(--brand-accent-color);
+    color: v-bind("themeVars.brandDeepColor");
+    background: v-bind("themeVars.brandAccentColor");
   }
 }
 </style>

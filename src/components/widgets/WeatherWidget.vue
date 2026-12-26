@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { IconCurrentLocation } from "@tabler/icons-vue";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { DateTime } from "luxon";
@@ -9,6 +10,8 @@ const { settings, size } = defineProps<{
   settings: WeatherSettings;
   size: WidgetSize;
 }>();
+
+const themeVars = useThemeVars();
 
 const REFRESH_INTERVAL = 15 * 60 * 1000;
 
@@ -179,7 +182,7 @@ onBeforeUnmount(() => clearInterval(timer));
   }
 
   .range {
-    color: var(--text-color-3);
+    color: v-bind("themeVars.textColor3");
     font-weight: 500;
   }
 }
@@ -187,7 +190,7 @@ onBeforeUnmount(() => clearInterval(timer));
 .status {
   margin-top: auto;
   font-size: 8cqh;
-  color: var(--text-color-3);
+  color: v-bind("themeVars.textColor3");
 }
 
 .days {
@@ -196,7 +199,7 @@ onBeforeUnmount(() => clearInterval(timer));
   justify-content: space-between;
   min-width: 0;
   padding: 0 0 0 6cqh;
-  border-left: 1px solid var(--divider-color);
+  border-left: 1px solid v-bind("themeVars.dividerColor");
   list-style: none;
 }
 
@@ -209,7 +212,7 @@ onBeforeUnmount(() => clearInterval(timer));
   font-weight: 600;
 
   .day-label {
-    color: var(--text-color-3);
+    color: v-bind("themeVars.textColor3");
     text-transform: capitalize;
   }
 
@@ -218,7 +221,7 @@ onBeforeUnmount(() => clearInterval(timer));
   }
 
   .day-min {
-    color: var(--text-color-3);
+    color: v-bind("themeVars.textColor3");
     font-weight: 500;
   }
 }

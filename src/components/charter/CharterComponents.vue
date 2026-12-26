@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import {
   IconCheck,
   IconDownload,
@@ -18,6 +19,7 @@ import {
   IconTrash,
   IconUser,
 } from "@tabler/icons-vue";
+import GlassPanel from "@/components/GlassPanel.vue";
 import AppIcon from "@/components/AppIcon.vue";
 import AppTile from "@/components/AppTile.vue";
 import CharterChapter from "@/components/charter/CharterChapter.vue";
@@ -28,9 +30,11 @@ import HAlert from "@/components/c/hAlert.vue";
 import HButton from "@/components/c/hButton.vue";
 import HFormItem from "@/components/c/hFormItem.vue";
 import HInput from "@/components/c/hInput.vue";
-import HThemeProvider from "@/components/c/hThemeProvider.vue";
+import CharterPanel from "@/components/charter/CharterPanel.vue";
 import HP from "@/components/c/hP.vue";
 import { useCatalogStore } from "@/stores/catalog";
+
+const themeVars = useThemeVars();
 
 const THEMES = [
   { id: "dark", name: "Thème sombre" },
@@ -106,7 +110,7 @@ const GLASSES = [
     light: "Blanc à 90 %",
     blur: "Écran flouté derrière",
   },
-];
+] as const;
 
 const ICONS = [
   IconUser,
@@ -162,7 +166,7 @@ const catalog = useCatalogStore();
         <h-p>Un message dit ce qui se passe, puis propose la suite dans le même cadre.</h-p>
       </template>
       <div class="themes">
-        <h-theme-provider
+        <charter-panel
           v-for="theme in THEMES"
           :key="theme.id"
           :theme="theme.id"
@@ -188,7 +192,7 @@ const catalog = useCatalogStore();
             <h-p class="alert-text">Lien perdu ou expiré ?</h-p>
             <h-button secondary size="small">Renvoyer le mail</h-button>
           </h-alert>
-        </h-theme-provider>
+        </charter-panel>
       </div>
       <dl class="rules">
         <div v-for="{ name, rule } in SHAPES" :key="name">
@@ -211,9 +215,9 @@ const catalog = useCatalogStore();
         </h-p>
       </template>
       <div class="menu">
-        <div class="tiles glass glass--thin">
+        <glass-panel class="tiles" thickness="thin">
           <app-tile v-for="app in catalog.apps.slice(0, 5)" :key="app.id" :app />
-        </div>
+        </glass-panel>
       </div>
       <div class="figures">
         <charter-figure
@@ -244,14 +248,10 @@ const catalog = useCatalogStore();
         </h-p>
       </template>
       <div class="glasses">
-        <div
-          v-for="{ id, name, usage } in GLASSES"
-          :key="id"
-          :class="`glass--${id}`"
-          class="pane glass">
+        <glass-panel v-for="{ id, name, usage } in GLASSES" :key="id" :thickness="id" class="pane">
           <strong>{{ name }}</strong>
           <span>{{ usage }}</span>
-        </div>
+        </glass-panel>
       </div>
       <charter-table :columns="['Verre', 'Sert à', 'Sombre', 'Clair', 'Flou']">
         <tr v-for="{ id, name, usage, dark, light, blur } in GLASSES" :key="id">
@@ -305,8 +305,6 @@ const catalog = useCatalogStore();
 
   .theme-panel {
     padding: 28px;
-    border-radius: var(--border-radius-large);
-    background: var(--body-color);
   }
 
   .fields {
@@ -336,14 +334,18 @@ const catalog = useCatalogStore();
     dd {
       font-size: 1rem;
       line-height: 1.45;
-      color: var(--text-color-3);
+      color: v-bind("themeVars.textColor3");
     }
   }
 
   .menu {
     padding: clamp(16px, 3vw, 36px);
-    border-radius: var(--border-radius-large);
-    background: linear-gradient(155deg, var(--brand-primary-color), var(--brand-deep-color) 60%);
+    border-radius: v-bind("themeVars.borderRadiusLarge");
+    background: linear-gradient(
+      155deg,
+      v-bind("themeVars.brandPrimaryColor"),
+      v-bind("themeVars.brandDeepColor") 60%
+    );
     overflow-x: auto;
   }
 
@@ -392,7 +394,7 @@ const catalog = useCatalogStore();
     grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
     gap: 16px;
     padding: 28px;
-    border-radius: var(--border-radius-large);
+    border-radius: v-bind("themeVars.borderRadiusLarge");
     background: #6f3d2c url("/games/gta/gta_characters.png") center / cover;
   }
 
@@ -404,13 +406,13 @@ const catalog = useCatalogStore();
     padding: 20px 24px;
     border-radius: 28px;
 
-    &.glass--thin {
+    &.thin {
       color: #fff;
       text-shadow: 0 1px 6px rgb(0 0 0 / 0.7);
     }
 
-    &.glass--medium {
-      color: var(--text-color-1);
+    &.medium {
+      color: v-bind("themeVars.textColor1");
     }
 
     strong {
@@ -434,7 +436,7 @@ const catalog = useCatalogStore();
     place-items: center;
     height: 68px;
     border-radius: 20px;
-    background: var(--card-color);
+    background: v-bind("themeVars.cardColor");
     font-size: 1.4375rem;
   }
 }

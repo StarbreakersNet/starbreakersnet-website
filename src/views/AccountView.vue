@@ -1,5 +1,7 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { IconTrash, IconUserFilled } from "@tabler/icons-vue";
+import GlassPanel from "@/components/GlassPanel.vue";
 import AppRing from "@/components/AppRing.vue";
 import DeleteAccountModal from "@/components/DeleteAccountModal.vue";
 import HForm from "@/components/c/hForm.vue";
@@ -32,6 +34,8 @@ import {
   usernameRule,
 } from "@/utils/validation";
 import { formatUserTag } from "@/utils/userTag";
+
+const themeVars = useThemeVars();
 
 const EMAIL_CHANGE_TEXT =
   "Un lien de confirmation a été envoyé à votre adresse actuelle et à la nouvelle. " +
@@ -312,13 +316,15 @@ onMounted(() => {
       </section>
     </div>
     <transition name="save-bar">
-      <h-flex v-if="hasChanges" class="save-bar glass glass--thick" role="status">
-        <span class="state">Modifications non enregistrées</span>
-        <h-button :disabled="saving.loading" secondary @click="handleCancel()">Annuler</h-button>
-        <h-button :loading="saving.loading" type="primary" @click="handleSubmit()">
-          Enregistrer
-        </h-button>
-      </h-flex>
+      <glass-panel v-if="hasChanges" class="save-bar" role="status" thickness="thick">
+        <h-flex>
+          <span class="state">Modifications non enregistrées</span>
+          <h-button :disabled="saving.loading" secondary @click="handleCancel()">Annuler</h-button>
+          <h-button :loading="saving.loading" type="primary" @click="handleSubmit()">
+            Enregistrer
+          </h-button>
+        </h-flex>
+      </glass-panel>
     </transition>
     <delete-account-modal v-model:show="showDeleteModal" />
   </main>
@@ -337,7 +343,7 @@ onMounted(() => {
     top: 0;
     height: 100dvh;
     overflow: hidden;
-    background: var(--brand-deep-color);
+    background: v-bind("themeVars.brandDeepColor");
   }
 
   .ring {
@@ -380,7 +386,7 @@ onMounted(() => {
     width: 100%;
     max-width: 980px;
     // Le bas laisse la place à la barre d'enregistrement
-    padding: 112px var(--page-margin);
+    padding: 112px v-bind("themeVars.pageMargin");
   }
 
   .group-title {
@@ -397,13 +403,13 @@ onMounted(() => {
 
   .save-bar {
     position: fixed;
-    right: var(--page-margin);
+    right: v-bind("themeVars.pageMargin");
     bottom: 24px;
     z-index: 30;
     padding: 8px 8px 8px 26px;
     border-radius: 34px;
     font-weight: 600;
-    box-shadow: var(--box-shadow-2);
+    box-shadow: v-bind("themeVars.boxShadow2");
   }
 
   .state {
@@ -413,8 +419,8 @@ onMounted(() => {
   .save-bar-enter-active,
   .save-bar-leave-active {
     transition:
-      opacity 0.4s var(--cubic-bezier-ease-out),
-      translate 0.5s var(--cubic-bezier-ease-out);
+      opacity 0.4s v-bind("themeVars.cubicBezierEaseOut"),
+      translate 0.5s v-bind("themeVars.cubicBezierEaseOut");
   }
 
   .save-bar-enter-from,

@@ -33,6 +33,14 @@ const GLASS_RIM = [
   "inset -1.5px 0 1px -0.5px light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.12))",
 ].join(", ");
 
+/** Couleurs de la marque, les mêmes dans les deux thèmes */
+export const BRAND = {
+  brandPrimaryColor: "#610505",
+  brandDeepColor: "#4c0404",
+  brandAccentColor: "#fcee00",
+  brandInkColor: "#2a0a0b",
+};
+
 const COMMON = {
   fontFamily: '"Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif',
   fontWeightStrong: "600",
@@ -56,10 +64,7 @@ const COMMON = {
   boxShadow2: `${GLASS_RIM}, 0 24px 50px -18px rgb(0 0 0 / 0.55)`,
   boxShadow3: `${GLASS_RIM}, 0 40px 90px -20px rgb(0 0 0 / 0.55)`,
   pageMargin: "max(22px, 4.45vw)",
-  brandPrimaryColor: "#610505",
-  brandDeepColor: "#4c0404",
-  brandAccentColor: "#fcee00",
-  brandInkColor: "#2a0a0b",
+  ...BRAND,
 } satisfies GlobalThemeOverrides["common"];
 
 /** Rouge d'un bouton plein, plus soutenu que celui d'un texte (`errorColor`) */

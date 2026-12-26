@@ -63,8 +63,8 @@ const themeVars = useThemeVars();
   width: 100%;
   height: 100%;
   transition:
-    scale 0.4s var(--cubic-bezier-ease-in-out),
-    box-shadow 0.4s var(--cubic-bezier-ease-in-out);
+    scale 0.4s v-bind("themeVars.cubicBezierEaseInOut"),
+    box-shadow 0.4s v-bind("themeVars.cubicBezierEaseInOut");
 
   // Conteneur de référence des tailles en cqh des widgets (le contenu suit la taille du cadre)
   :deep(.content) {
@@ -73,8 +73,20 @@ const themeVars = useThemeVars();
     container-type: size;
   }
 
+  // Pas de backdrop-filter ici : chaque élément flouté coûte une passe de rendu à chaque image, et le fond
+  // est un dégradé que le flou ne changerait presque pas
   .liquid-glass {
     height: 100%;
+    isolation: isolate;
+    box-shadow: v-bind("themeVars.boxShadowGlass");
+
+    @media (prefers-reduced-transparency: reduce) {
+      background: v-bind("themeVars.popoverColor");
+    }
+
+    @media (prefers-contrast: more) {
+      outline: 1.5px solid v-bind("themeVars.borderColor");
+    }
   }
 
   &.editing {
