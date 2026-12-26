@@ -84,6 +84,10 @@ watch(
 
   --layout-margin: v-bind("themeVars.pageMargin");
 
+  &:is(.page, .wide, .split) {
+    background: v-bind("themeVars.pageColor");
+  }
+
   .content {
     display: flex;
     flex: 1;

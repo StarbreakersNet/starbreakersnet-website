@@ -23,14 +23,15 @@ const themeVars = useThemeVars();
   z-index: 1000;
   display: grid;
   place-items: center;
+  background: v-bind("themeVars.bodyColor");
 
   .ring {
-    --ring-color: v-bind("themeVars.primaryColor");
+    --ring-color: v-bind("themeVars.brandAccentColor");
   }
 
   .star {
     width: 1.6em;
-    fill: v-bind("themeVars.primaryColor");
+    fill: v-bind("themeVars.brandAccentColor");
   }
 }
 </style>
