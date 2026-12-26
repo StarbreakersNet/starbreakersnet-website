@@ -12,6 +12,8 @@ interface Props extends /* @vue-ignore */ ButtonProps {
   href?: string;
   /** Cible du lien (`_blank`…) */
   target?: string;
+  /** Rond, pour une icône seule : son texte éventuel est réservé aux lecteurs d'écran */
+  circle?: boolean;
   disabled?: boolean;
 }
 
@@ -23,6 +25,7 @@ const {
   tooltipPosition = "top",
   href,
   target,
+  circle = undefined,
   disabled = undefined,
 } = defineProps<Props>();
 
@@ -44,7 +47,8 @@ function handleClick(event: MouseEvent) {
   <s-tooltip v-if="tooltip" :placement="tooltipPosition">
     <template #trigger>
       <n-button
-        :class="{ 's-button--link': link }"
+        :circle="circle"
+        :class="{ 's-button--link': link, 's-button--circle': circle }"
         :disabled="disabled"
         :href="disabled ? undefined : href"
         :tag="href ? 'a' : undefined"
@@ -61,7 +65,8 @@ function handleClick(event: MouseEvent) {
   </s-tooltip>
   <n-button
     v-else
-    :class="{ 's-button--link': link }"
+    :circle="circle"
+    :class="{ 's-button--link': link, 's-button--circle': circle }"
     :disabled="disabled"
     :href="disabled ? undefined : href"
     :tag="href ? 'a' : undefined"

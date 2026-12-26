@@ -126,6 +126,7 @@ onBeforeUnmount(() => searchLater.cancel());
           :loading="locating.loading"
           :secondary="settings.mode !== 'device'"
           :type="settings.mode === 'device' ? 'primary' : 'default'"
+          class="tw:max-[480px]:[--n-icon-margin:0]!"
           tooltip="Ma position"
           @click="locate()">
           <template #icon>
