@@ -81,18 +81,18 @@ const GLASSES = [
   {
     id: "thin",
     name: "Fin",
-    usage: "Plaque du menu, sous les tuiles",
-    dark: "Blanc à 10 %",
-    light: "Blanc à 32 %",
-    blur: "6 px",
+    usage: "En-tête, menu de l'accueil, barre de Buroh",
+    dark: "Noir, de 10 à 25 %",
+    light: "Blanc, de 10 à 35 %",
+    blur: "16 px",
   },
   {
     id: "medium",
     name: "Moyen",
     usage: "Widgets de Buroh",
-    dark: "Noir à 60 % sur une photo, 36 % sur une couleur",
-    light: "Blanc à 86 %",
-    blur: "20 px",
+    dark: "Noir, de 25 à 65 %",
+    light: "Blanc, de 35 à 70 %",
+    blur: "Aucun",
   },
   {
     id: "thick",
@@ -243,11 +243,14 @@ const catalog = useCatalogStore();
           <strong>Plus il y a de texte, plus il est couvrant.</strong>
         </s-p>
         <s-p>
-          Le bord est éclairé par le haut. Pas de contour gris, pas d'ombre portée sous un verre du
-          menu.
+          Les deux premiers sont neutres : ils éclaircissent l'image en thème clair, ils
+          l'assombrissent en thème sombre, sans lui donner de couleur.
+          <strong>Leur opacité monte un peu quand le fond rend le texte difficile à lire.</strong>
         </s-p>
+        <s-p>Le bord est éclairé par le haut. Pas de contour gris.</s-p>
       </template>
       <div class="glasses">
+        <img alt="" class="picture" src="/games/gta/gta_characters.png" />
         <glass-panel v-for="{ id, name, usage } in GLASSES" :key="id" :thickness="id" class="pane">
           <strong>{{ name }}</strong>
           <span>{{ usage }}</span>
@@ -390,30 +393,32 @@ const catalog = useCatalogStore();
   }
 
   .glasses {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(11.25rem, 100%), 1fr));
     gap: 1rem;
     padding: 1.75rem;
     border-radius: v-bind("themeVars.borderRadiusLarge");
-    background: #6f3d2c url("/games/gta/gta_characters.png") center / cover;
+    background: #6f3d2c;
+  }
+
+  .picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
   }
 
   .pane {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     min-height: 9.375rem;
     padding: 1.25rem 1.5rem;
     border-radius: 1.75rem;
-
-    &.thin {
-      color: #fff;
-      text-shadow: 0 1px 6px rgb(0 0 0 / 0.7);
-    }
-
-    &.medium {
-      color: v-bind("themeVars.textColor1");
-    }
 
     strong {
       font-size: 1.25rem;

@@ -237,7 +237,7 @@ const link = computed(() =>
       left: 0;
       display: block;
       font-size: 0.875rem;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.3;
       text-align: center;
     }

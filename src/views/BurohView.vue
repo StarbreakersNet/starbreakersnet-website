@@ -14,12 +14,11 @@ import WidgetGallery from "@/components/widgets/WidgetGallery.vue";
 import WidgetGrid from "@/components/widgets/WidgetGrid.vue";
 import WidgetSettingsModal from "@/components/widgets/WidgetSettingsModal.vue";
 import { WIDGET_COMPONENTS } from "@/components/widgets/registry";
-import { MEDIA_WIDGET_COLORS, WIDGET_COLORS } from "@/models/WidgetColors";
+import { WIDGET_COLORS } from "@/models/WidgetColors";
 import { GRID_COLUMNS, MOBILE_COLUMNS, WIDGET_SIZES } from "@/models/WidgetSize";
 import { mobileLayout } from "@/utils/widgetGrid";
 import { useUserStore } from "@/stores/user";
 import { useWidgetsStore } from "@/stores/widgets";
-import type { WallpaperAppearance } from "@/types/Wallpaper";
 import type { GridItem, GridPosition, NewWidget } from "@/types/Widget";
 
 const themeVars = useThemeVars();
@@ -108,20 +107,15 @@ function toggleEditing() {
 // --- Fond d'écran
 
 const showWallpaper = ref(false);
-const appearance = ref<WallpaperAppearance>({ kind: "gradient", backdrop: null });
 
 // Miniature floue du fond pour le verre des widgets (voir utils/backdrop.ts)
-const burohStyle = computed(() => {
-  const backdrop = appearance.value.backdrop;
+const backdrop = ref<string | null>(null);
 
-  return backdrop ? { "--wallpaper-backdrop": `url("${backdrop}")` } : {};
-});
+const burohStyle = computed(() =>
+  backdrop.value ? { "--wallpaper-backdrop": `url("${backdrop.value}")` } : {}
+);
 
-const widgetColors = computed(() => {
-  const colors = appearance.value.kind === "gradient" ? WIDGET_COLORS : MEDIA_WIDGET_COLORS;
-
-  return colors[user.settings.theme];
-});
+const widgetColors = computed(() => WIDGET_COLORS[user.settings.theme]);
 
 // --- Barre d'outils discrète : elle s'efface quand on ne fait rien, et revient au moindre
 // mouvement de souris, appui sur une touche ou toucher. Toujours visible en mode édition.
@@ -213,11 +207,11 @@ onBeforeUnmount(() => {
 
 <template>
   <main
-    :class="{ editing, 'has-backdrop': !!appearance.backdrop }"
+    :class="{ editing, 'has-backdrop': !!backdrop }"
     :style="burohStyle"
     class="buroh"
     @contextmenu="handleContextMenu($event)">
-    <buroh-wallpaper @appearance="appearance = $event" />
+    <buroh-wallpaper @backdrop-changed="backdrop = $event" />
     <s-theme-provider :colors="widgetColors" :theme="user.settings.theme" class="widgets">
       <widget-grid
         :key="isMobile ? 'mobile' : 'desktop'"
@@ -251,7 +245,7 @@ onBeforeUnmount(() => {
       <glass-panel
         :class="{ hidden: !toolbarVisible }"
         class="toolbar"
-        thickness="thick"
+        thickness="thin"
         @focusin="handleToolbarFocusIn($event)"
         @focusout="toolbarFocused = false"
         @pointerenter="toolbarHovered = true"
@@ -339,9 +333,9 @@ onBeforeUnmount(() => {
   // Un widget réduit décalerait la miniature : le navigateur ignore "fixed" sur un élément transformé
   --editing-scale: none;
 
-  :deep(.widget .liquid-glass) {
+  :deep(.widget .glass) {
     background:
-      linear-gradient(var(--n-color), var(--n-color)),
+      linear-gradient(var(--glass-veil), var(--glass-veil)),
       var(--wallpaper-backdrop) center / cover fixed;
 
     @media (prefers-reduced-transparency: reduce) {
@@ -390,6 +384,7 @@ onBeforeUnmount(() => {
   gap: 0.375rem;
   padding: 0.4375rem;
   transition:
+    background-color 1.2s,
     opacity 0.25s ease,
     transform 0.25s ease;
 

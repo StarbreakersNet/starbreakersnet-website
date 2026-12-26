@@ -15,7 +15,6 @@ import type {
   MediaKind,
   UnsplashWallpaper,
   VideosWallpaper,
-  WallpaperAppearance,
 } from "@/types/Wallpaper";
 import SA from "@/components/c/sA.vue";
 
@@ -23,7 +22,8 @@ import SA from "@/components/c/sA.vue";
 // pendant le chargement d'une photo ou d'une vidéo, et en cas d'échec.
 
 const emit = defineEmits<{
-  appearance: [appearance: WallpaperAppearance];
+  /** Miniature floue pour le verre des widgets : photos fixes seulement (voir utils/backdrop.ts) */
+  backdropChanged: [backdrop: string | null];
 }>();
 
 const store = useWidgetsStore();
@@ -31,8 +31,6 @@ const user = useUserStore();
 const message = useAppMessage();
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-const GRADIENT_APPEARANCE: WallpaperAppearance = { kind: "gradient", backdrop: null };
 
 const wallpaper = computed(() => store.wallpaper);
 
@@ -101,7 +99,7 @@ function showFile(file: Blob | null, name: string) {
   if (file) {
     fileUrl.value = URL.createObjectURL(file);
   } else {
-    emit("appearance", GRADIENT_APPEARANCE);
+    emit("backdropChanged", null);
     message.info(
       `Le fond d'écran "${name}" a été choisi sur un autre navigateur : choisissez à nouveau le fichier dans Fond d'écran pour l'afficher ici`,
       { duration: 8000 }
@@ -137,12 +135,11 @@ function handleMediaChange() {
   loaded.value = false;
   failed.value = false;
   still.value = null;
-  emit("appearance", GRADIENT_APPEARANCE);
+  emit("backdropChanged", null);
 }
 
 function handleVideoLoaded() {
   loaded.value = true;
-  emit("appearance", { kind: "video", backdrop: null });
 }
 
 async function handleImageLoaded() {
@@ -164,14 +161,14 @@ async function handleImageLoaded() {
     // L'image fixe vient de remplacer le GIF : elle repasse ici une fois chargée
     if (!firstFrame) {
       loaded.value = true;
-      emit("appearance", { kind: "image", backdrop });
+      emit("backdropChanged", backdrop);
     }
   }
 }
 
 function handleError() {
   failed.value = true;
-  emit("appearance", GRADIENT_APPEARANCE);
+  emit("backdropChanged", null);
   message.error("Impossible d'afficher ce fond d'écran : retour au dégradé");
 }
 

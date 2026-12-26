@@ -72,10 +72,3 @@ export type Wallpaper =
 
 // "preset" | "unsplash" | "videos" | "url" | "file"
 export type WallpaperSource = Wallpaper["source"];
-
-// Apparence du fond, transmise au verre des widgets
-export interface WallpaperAppearance {
-  kind: "gradient" | MediaKind;
-  // Miniature floue pour le verre (photos fixes uniquement, voir utils/backdrop.ts)
-  backdrop: string | null;
-}
