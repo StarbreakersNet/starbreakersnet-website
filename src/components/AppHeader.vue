@@ -3,7 +3,9 @@ import { IconArrowLeft } from "@tabler/icons-vue";
 import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import HeaderCapsule from "@/components/HeaderCapsule.vue";
+import TimeClock from "@/components/TimeClock.vue";
 import UserMenu from "@/components/UserMenu.vue";
+import HButton from "@/components/c/hButton.vue";
 
 const route = useRoute();
 const router = useRouter();
@@ -18,14 +20,19 @@ function handleHomeClick() {
 <template>
   <header class="app-header">
     <transition name="fade-y">
-      <header-capsule v-if="layout !== 'home'" @click="handleHomeClick()">
-        <template #icon>
-          <icon-arrow-left />
-        </template>
-        Accueil
+      <header-capsule v-if="layout !== 'home'">
+        <h-button quaternary size="small" @click="handleHomeClick()">
+          <template #icon>
+            <icon-arrow-left />
+          </template>
+          Accueil
+        </h-button>
       </header-capsule>
     </transition>
-    <user-menu class="profile" />
+    <header-capsule class="profile">
+      <time-clock class="time" />
+      <user-menu />
+    </header-capsule>
   </header>
 </template>
 
@@ -48,6 +55,10 @@ function handleHomeClick() {
 
   .profile {
     margin-left: auto;
+  }
+
+  .time {
+    padding: 0 8px 0 17px;
   }
 
   @media (max-width: variables.$sn-phone) {

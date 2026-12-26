@@ -9,13 +9,12 @@ import {
   IconUser,
   IconUserCircle,
 } from "@tabler/icons-vue";
-import type { ButtonProps, DropdownOption } from "naive-ui";
+import type { DropdownOption } from "naive-ui";
 import { computed, h, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { version } from "@/../package.json";
 import AboutModal from "@/components/AboutModal.vue";
-import HeaderCapsule from "@/components/HeaderCapsule.vue";
-import TimeClock from "@/components/TimeClock.vue";
+import HButton from "@/components/c/hButton.vue";
 import HDropdown from "@/components/c/hDropdown.vue";
 import { useAuthStore } from "@/stores/auth";
 import { useSettingsStore } from "@/stores/settings";
@@ -28,9 +27,6 @@ const user = useUserStore();
 const settings = useSettingsStore();
 const route = useRoute();
 const router = useRouter();
-
-// L'avatar rond touche presque le bord du bouton
-const TRIGGER_THEME: ButtonProps["themeOverrides"] = { paddingMedium: "0 7px 0 20px" };
 
 const LOGIN_OPTION: DropdownOption = {
   label: "Se connecter",
@@ -114,32 +110,18 @@ function handleSelect(key: string) {
       placement="bottom-end"
       trigger="click"
       @select="handleSelect($event)">
-      <header-capsule :theme-overrides="TRIGGER_THEME">
-        <time-clock />
-        <span class="avatar">
+      <h-button circle secondary size="small">
+        <template #icon>
           <transition mode="out-in" name="scale">
             <icon-user-circle v-if="user.infos.connected" key="member" />
             <icon-user v-else key="visitor" />
           </transition>
-        </span>
-      </header-capsule>
+        </template>
+      </h-button>
     </h-dropdown>
     <about-modal v-model:show="showAbout" />
   </div>
 </template>
-
-<style lang="scss" scoped>
-.avatar {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  margin-left: 12px;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.24);
-  font-size: 1rem;
-}
-</style>
 
 <style lang="scss">
 // Non scoped : le menu est rendu hors du composant (téléporté dans body)
