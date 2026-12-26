@@ -1,23 +1,18 @@
 <script setup lang="ts">
 import { useThemeVars } from "naive-ui";
-import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
+import { onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
 import HomeCarousel from "@/components/HomeCarousel.vue";
 import MainMenu from "@/components/MainMenu.vue";
 import { useAimedApp } from "@/composables/useAimedApp";
-import { usePageColor } from "@/composables/usePageColor";
 import { useSwipe, type SwipeDirection } from "@/composables/useSwipe";
 import { useTilt } from "@/composables/useTilt";
-import { useCatalogStore } from "@/stores/catalog";
 import type { HomeLevel } from "@/types/HomeLevel";
-import { getPanelColor } from "@/utils/slideColors";
 
 const themeVars = useThemeVars();
-const catalog = useCatalogStore();
 
 const LEVELS: HomeLevel[] = ["image", "menu", "drawer"];
 
 const level = ref<HomeLevel>("menu");
-const currentSlide = ref(0);
 
 const homeRef = useTemplateRef<HTMLElement>("homeRef");
 const carouselRef = useTemplateRef<InstanceType<typeof HomeCarousel>>("carouselRef");
@@ -25,21 +20,6 @@ const carouselRef = useTemplateRef<InstanceType<typeof HomeCarousel>>("carouselR
 const { aimedApp, aim, release, hold } = useAimedApp();
 const { tilt, releaseSoftly } = useTilt(homeRef, "parallax");
 const { handleWheel, handleTouchStart, handleTouchEnd } = useSwipe(handleSwipe);
-
-const pageColor = computed(() => {
-  let color = catalog.slides[currentSlide.value]?.color ?? themeVars.value.brandDeepColor;
-
-  if (level.value === "drawer") {
-    // Celle du thème est translucide, et la page doit rester opaque
-    color = `rgb(from ${themeVars.value.modalColor} r g b / 1)`;
-  } else if (aimedApp.value) {
-    color = getPanelColor(aimedApp.value.color);
-  }
-
-  return color;
-});
-
-usePageColor(pageColor);
 
 function handleSwipe(direction: SwipeDirection) {
   const step = direction === "up" ? 1 : -1;
@@ -90,7 +70,6 @@ onBeforeUnmount(() => {
     @wheel.passive="handleWheel($event)">
     <home-carousel
       ref="carouselRef"
-      v-model:current="currentSlide"
       :aimed-app="aimedApp"
       :paused="level === 'drawer'"
       @text-entered="hold()"
