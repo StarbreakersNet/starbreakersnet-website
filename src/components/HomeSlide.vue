@@ -80,10 +80,10 @@ const colors = computed(() =>
 
   .sky-map,
   .logo {
-    --map-size: 124vmin;
+    --map-size: 124svmin;
 
     position: absolute;
-    top: 28dvh;
+    top: 28svh;
     left: 50vw;
     max-width: none;
   }
@@ -116,7 +116,7 @@ const colors = computed(() =>
     bottom: 0;
     width: 54vw;
     max-width: none;
-    height: 88dvh;
+    height: 88svh;
     object-fit: contain;
     object-position: 50% 100%;
     transform: translate(
@@ -131,43 +131,35 @@ const colors = computed(() =>
   }
 
   @media (max-aspect-ratio: 1 / 1) {
-    .video {
-      height: 62dvh;
-    }
-
     .sky-map,
     .logo {
-      --map-size: min(300vw, 150dvh);
+      --map-size: min(300vw, 150svh);
 
-      top: 32dvh;
+      top: 32svh;
     }
 
     .subject,
     &.right .subject {
       right: auto;
-      bottom: 36dvh;
+      bottom: calc(36svh + var(--bar-height));
       left: -6vw;
       width: 112vw;
-      height: 52dvh;
+      height: 52svh;
     }
   }
 
   @media (max-width: variables.$sn-phone) and (max-height: 700px) {
-    .video {
-      height: 50dvh;
-    }
-
     .sky-map,
     .logo {
-      --map-size: 150vmin;
+      --map-size: 150svmin;
 
-      top: 26dvh;
+      top: 26svh;
     }
 
     .subject,
     &.right .subject {
-      bottom: 46dvh;
-      height: 44dvh;
+      bottom: calc(46svh + var(--bar-height));
+      height: 44svh;
     }
   }
 

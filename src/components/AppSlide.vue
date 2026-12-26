@@ -53,11 +53,11 @@ const colors = computed(() => getSlideColors(getPanelColor(app.color)));
 <style lang="scss" scoped>
 .app-slide {
   .ring {
-    --ring-size: min(66dvh, 44vw);
+    --ring-size: min(66svh, 44vw);
     --ring-color: #fff;
 
     position: absolute;
-    top: 39dvh;
+    top: 39svh;
     left: 73vw;
     margin: calc(var(--ring-size) / -2) 0 0 calc(var(--ring-size) / -2);
     transform: translate(
@@ -75,9 +75,9 @@ const colors = computed(() => getSlideColors(getPanelColor(app.color)));
 
   @media (max-aspect-ratio: 1 / 1) {
     .ring {
-      --ring-size: min(76vw, 46dvh);
+      --ring-size: min(76vw, 46svh);
 
-      top: 32dvh;
+      top: 32svh;
       left: 50vw;
     }
   }
