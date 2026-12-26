@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { NRadioButton, type RadioButtonProps } from "naive-ui";
 
-defineOptions({ inheritAttrs: false });
+// name : n-radio-group ne reconnaît ses boutons qu'à ce nom, sinon il les affiche plus petits et mal joints
+defineOptions({ name: "RadioButton", inheritAttrs: false });
 
 defineProps</* @vue-ignore */ RadioButtonProps>();
 </script>

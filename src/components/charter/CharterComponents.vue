@@ -37,7 +37,7 @@ const THEMES = [
 ] as const;
 
 const SHAPES = [
-  { name: "Champ", rule: "54 px de haut, coins de 18 px, bordure de 1,5 px" },
+  { name: "Champ", rule: "50 px de haut, coins de 18 px" },
   {
     name: "Groupe de champs",
     rule: "Coins de 32 px, 28 px de marge, 22 px entre les lignes",
@@ -154,8 +154,8 @@ const catalog = useCatalogStore();
           place du libellé.
         </p>
         <p>
-          <strong>Le champ actif devient blanc</strong>
-          et grossit un peu : on sait où l'on écrit, même de loin.
+          <strong>Le champ actif se soulève</strong>
+          : il grossit un peu, avec une ombre et un halo de la couleur principale.
         </p>
         <p>L'aide tient en une ligne sous le champ. Une erreur dit comment la corriger.</p>
         <p>Un message dit ce qui se passe, puis propose la suite dans le même cadre.</p>
