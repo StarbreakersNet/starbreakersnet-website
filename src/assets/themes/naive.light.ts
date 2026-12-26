@@ -48,9 +48,7 @@ export const LIGHT_COLORS: ThemeColors = {
   popoverColor: "#fff",
   actionColor: "#fbf4f1",
   glass: {
-    color: "#fff",
+    color: "rgb(255 255 255 / 0.35)",
     filter: "blur(16px) contrast(0.6) brightness(1.35) saturate(1.7)",
-    opacity: { normal: 0.1, max: 0.35 },
-    luminance: { easy: 0.3, hard: 0 },
   },
 };
