@@ -3,11 +3,13 @@ import { useThemeVars } from "naive-ui";
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import AnimatedWallpaper from "@/components/widgets/AnimatedWallpaper.vue";
 import { createStill, isAnimatedImage } from "@/utils/animatedImage";
+import { getMediaColor } from "@/utils/mediaColor";
 import { fetchRandomPhoto, withReferral } from "@/utils/unsplash";
 import { loadWallpaperFile } from "@/utils/wallpaperFile";
 import { isStale, pickVideo, presetById, videoById } from "@/utils/wallpaper";
 import { WALLPAPER_PRESETS } from "@/models/WallpaperPreset";
 import { useAppMessage } from "@/composables/useAppMessage";
+import { usePageColor } from "@/composables/usePageColor";
 import { useUserStore } from "@/stores/user";
 import { useWidgetsStore } from "@/stores/widgets";
 import type {
@@ -33,12 +35,16 @@ const wallpaper = computed(() => store.wallpaper);
 
 // --- Dégradé (préréglage choisi, ou celui par défaut sous les médias)
 
-const gradient = computed(() => {
+const preset = computed(() => {
   const current = wallpaper.value;
-  const preset = current.source === "preset" ? presetById(current.preset) : WALLPAPER_PRESETS[0]!;
-  const { dark, light } = preset.gradient;
+  const { gradient, color } =
+    current.source === "preset" ? presetById(current.preset) : WALLPAPER_PRESETS[0]!;
+  const isLight = user.settings.theme === "light";
 
-  return user.settings.theme === "light" ? (light ?? dark) : dark;
+  return {
+    gradient: (isLight && gradient.light) || gradient.dark,
+    color: (isLight && color.light) || color.dark,
+  };
 });
 
 const motion = computed(() => {
@@ -54,6 +60,7 @@ const fileUrl = ref<string | null>(null);
 const still = ref<string | null>(null);
 const loaded = ref(false);
 const failed = ref(false);
+const mediaColor = ref<string | null>(null);
 
 const media = computed<{ kind: MediaKind; src: string } | null>(() => {
   const current = wallpaper.value;
@@ -79,6 +86,14 @@ const media = computed<{ kind: MediaKind; src: string } | null>(() => {
 
   return result;
 });
+
+const color = computed(() => {
+  const mediaShown = media.value && loaded.value && !failed.value;
+
+  return mediaShown ? (mediaColor.value ?? themeVars.value.bodyColor) : preset.value.color;
+});
+
+usePageColor(color);
 
 const credit = computed(() => {
   const current = wallpaper.value;
@@ -131,14 +146,28 @@ function handleMediaChange() {
   loaded.value = false;
   failed.value = false;
   still.value = null;
+  mediaColor.value = null;
 }
 
-function handleVideoLoaded() {
-  loaded.value = true;
-}
-
-async function handleImageLoaded() {
+async function readMediaColor(element: HTMLImageElement | HTMLVideoElement) {
   const { src } = media.value!;
+  const average = await getMediaColor(element);
+
+  // Sinon, un autre fond a été choisi pendant la lecture
+  if (media.value?.src === src) {
+    mediaColor.value = average;
+  }
+}
+
+function handleVideoLoaded(event: Event) {
+  loaded.value = true;
+  readMediaColor(event.target as HTMLVideoElement);
+}
+
+async function handleImageLoaded(event: Event) {
+  const { src } = media.value!;
+
+  readMediaColor(event.target as HTMLImageElement);
 
   // Avec "Réduire les animations", rien ne bouge avant de savoir si l'image est animée
   if (reducedMotion && !still.value) {
@@ -254,7 +283,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div aria-hidden="true" class="wallpaper" :style="{ background: gradient }">
+  <div aria-hidden="true" class="wallpaper" :style="{ background: preset.gradient }">
     <animated-wallpaper v-if="motion" :light="user.settings.theme === 'light'" :motion="motion" />
     <template v-if="media && !failed">
       <img
@@ -266,7 +295,7 @@ onBeforeUnmount(() => {
         class="media"
         decoding="async"
         @error="handleError()"
-        @load="handleImageLoaded()" />
+        @load="handleImageLoaded($event)" />
       <video
         v-else
         :key="media.src"
@@ -280,7 +309,7 @@ onBeforeUnmount(() => {
         playsinline
         preload="auto"
         @error="handleError()"
-        @loadeddata="handleVideoLoaded()"
+        @loadeddata="handleVideoLoaded($event)"
         @loadedmetadata="handleVideoMetadata($event)" />
     </template>
   </div>
@@ -313,9 +342,9 @@ onBeforeUnmount(() => {
       position: absolute;
       inset: 0;
       background: linear-gradient(
-        v-bind("themeVars.bodyColor"),
+        v-bind(color),
         transparent var(--fade) calc(100% - var(--fade)),
-        v-bind("themeVars.bodyColor")
+        v-bind(color)
       );
     }
   }
@@ -343,12 +372,6 @@ onBeforeUnmount(() => {
   font-size: 0.75rem;
   color: rgb(255 255 255 / 0.8);
   text-shadow: 0 1px 3px rgb(0 0 0 / 0.6);
-
-  // Posé sur le dégradé
-  @supports (-webkit-touch-callout: none) {
-    color: v-bind("themeVars.textColor2");
-    text-shadow: none;
-  }
 
   .n-a {
     color: inherit;
