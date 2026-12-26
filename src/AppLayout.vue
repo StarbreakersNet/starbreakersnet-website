@@ -62,16 +62,9 @@ watch(
       <transition name="shrink">
         <app-header v-if="route.name" />
       </transition>
-      <router-view #default="{ Component, route: shownRoute }">
+      <router-view #default="{ Component }">
         <transition mode="out-in" name="scale">
-          <!-- Dans la transition : la page qui part garde sa mise en page jusqu'au bout -->
-          <div
-            v-if="Component"
-            :key="shownRoute.name"
-            :class="shownRoute.meta.layout ?? 'page'"
-            class="content">
-            <component :is="Component" />
-          </div>
+          <component :is="Component" />
         </transition>
       </router-view>
       <auth-gate />
@@ -80,8 +73,6 @@ watch(
 </template>
 
 <style lang="scss" scoped>
-@use "@/assets/variables";
-
 .app-layout {
   display: flex;
   flex-direction: column;
@@ -89,44 +80,6 @@ watch(
 
   &:is(.page, .wide, .split) {
     background: v-bind("themeVars.pageColor");
-  }
-}
-
-.app-layout,
-.content {
-  --layout-margin: v-bind("themeVars.pageMargin");
-
-  // En-tête aligné sur les colonnes de widgets
-  &.wallpaper {
-    --layout-margin: max(1.75rem, (100vw - 82.5rem) / 2);
-
-    @media (max-width: variables.$sn-tablet) {
-      --layout-margin: max(1.375rem, (100vw - 35rem) / 2);
-    }
-  }
-}
-
-.content {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-
-  &:is(.page, .wallpaper) {
-    padding: 6.5rem var(--layout-margin) 2.5rem;
-
-    @media (max-width: variables.$sn-phone) {
-      padding: 5rem 0.875rem 1.5rem;
-    }
-
-    > :deep(*) {
-      width: 100%;
-      margin-inline: auto;
-    }
-  }
-
-  // Un parent transformé décalerait le fond d'écran, qui est fixe : simple fondu
-  &.wallpaper:is(.scale-enter-from, .scale-leave-to) {
-    transform: none;
   }
 }
 </style>
