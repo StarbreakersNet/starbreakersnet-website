@@ -41,14 +41,19 @@ export const AUTH_STEPS: Record<AuthStep, AuthStepContent> = {
     greeting: "Trop tard pour ce lien",
     subtitle: "Un nouveau, et c'est reparti.",
   },
-  registered: { heading: "Merci de votre inscription !", ...MAIL },
+  registered: {
+    ...MAIL,
+    heading: "Merci de votre inscription !",
+    subtitle: "Première inscription ? Un clic sur le lien, et c'est parti.",
+  },
   confirmationSent: { heading: "Email envoyé", ...MAIL },
   resetSent: { heading: "Email envoyé", ...MAIL },
 };
 
 // Textes identiques que le compte existe ou non, pour ne pas révéler quels emails sont inscrits
 export const AUTH_NOTICES: Partial<Record<AuthStep, string>> = {
-  registered: "Consultez vos emails et cliquez sur le lien de confirmation pour vous connecter.",
+  registered:
+    "Si cette adresse n'a pas encore de compte, un lien de confirmation vient de lui être envoyé. Si elle en a déjà un, vous ne recevrez peut-être rien : connectez-vous, ou choisissez un nouveau mot de passe.",
   confirmationSent:
     "Si cette adresse attend encore sa confirmation, un nouveau lien vient de lui être envoyé.",
   resetSent:

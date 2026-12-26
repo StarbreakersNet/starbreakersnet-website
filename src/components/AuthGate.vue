@@ -146,6 +146,9 @@ watch(
         <div v-else>
           <p>{{ notice }}</p>
           <div class="footer">
+            <p v-if="step === 'registered'">
+              <h-button link @click="goTo('forgot')">Mot de passe oublié ?</h-button>
+            </p>
             <p><h-button link @click="goTo('login')">Retour à la connexion</h-button></p>
           </div>
         </div>

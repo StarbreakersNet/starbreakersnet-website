@@ -29,6 +29,7 @@ What changes on the site from one version to the next, starting with the one aft
 - After logging out, your Buroh no longer stays in the browser, nor passes to the next account created on it. It comes back when you log in again
 - When an account is deleted from another device, the other devices are properly logged out, with a message
 - A confirmation link that has expired or was already used now says so, and offers a new one
+- After signing up, the message now says what to do when the address already has an account, instead of only announcing a confirmation email
 - Changing your username and your email at the same time now changes both
 - Buroh: on a photo, the background behind the widgets is now a smooth blur, without visible blocks
 - Buroh: on an animated GIF, the widgets no longer keep the colours of its first image. With "Reduce motion", the GIF stays still
