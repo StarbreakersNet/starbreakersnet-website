@@ -1,15 +1,15 @@
 <script lang="ts" setup>
 import { computed, reactive, useTemplateRef, watch } from "vue";
-import HA from "@/components/c/hA.vue";
-import HButton from "@/components/c/hButton.vue";
-import HForm from "@/components/c/hForm.vue";
-import HFormItem from "@/components/c/hFormItem.vue";
-import HInput from "@/components/c/hInput.vue";
-import HText from "@/components/c/hText.vue";
-import HP from "@/components/c/hP.vue";
+import SA from "@/components/c/sA.vue";
+import SButton from "@/components/c/sButton.vue";
+import SForm from "@/components/c/sForm.vue";
+import SFormItem from "@/components/c/sFormItem.vue";
+import SInput from "@/components/c/sInput.vue";
+import SText from "@/components/c/sText.vue";
+import SP from "@/components/c/sP.vue";
 import { useLoader } from "@/composables/useLoader";
 import { useAuthStore } from "@/stores/auth";
-import type { HFormInst } from "@/types/components/c/hForm";
+import type { SFormInst } from "@/types/components/c/sForm";
 import {
   emailRule,
   PASSWORD_HINT,
@@ -28,7 +28,7 @@ const emit = defineEmits<{
 
 const auth = useAuthStore();
 
-const formRef = useTemplateRef<HFormInst>("formRef");
+const formRef = useTemplateRef<SFormInst>("formRef");
 const registering = useLoader();
 const form = reactive({ username: username.value, email: email.value, password: "" });
 const rules = {
@@ -60,30 +60,30 @@ defineExpose({ loading });
 </script>
 
 <template>
-  <h-form ref="formRef" :model="form" :rules="rules" @submit="handleSubmit()">
-    <h-form-item label="Pseudo" path="username">
-      <h-input
+  <s-form ref="formRef" :model="form" :rules="rules" @submit="handleSubmit()">
+    <s-form-item label="Pseudo" path="username">
+      <s-input
         v-model:value="form.username"
         :input-props="{ autocomplete: 'username', name: 'username' }"
         :maxlength="USERNAME_MAX_LENGTH"
         placeholder="" />
-    </h-form-item>
-    <h-form-item label="Email" path="email">
-      <h-input
+    </s-form-item>
+    <s-form-item label="Email" path="email">
+      <s-input
         v-model:value="form.email"
         :input-props="{ type: 'email', autocomplete: 'email', name: 'email' }"
         placeholder="" />
-    </h-form-item>
-    <h-form-item :feedback="passwordFeedback" label="Mot de passe" path="password">
-      <h-input
+    </s-form-item>
+    <s-form-item :feedback="passwordFeedback" label="Mot de passe" path="password">
+      <s-input
         v-model:value="form.password"
         :input-props="{ autocomplete: 'new-password', name: 'new-password' }"
         placeholder=""
         show-password-on="click"
         type="password" />
-    </h-form-item>
+    </s-form-item>
     <div class="footer">
-      <h-button
+      <s-button
         :disabled="!formRef?.isValid"
         :loading="registering.loading"
         attr-type="submit"
@@ -91,15 +91,15 @@ defineExpose({ loading });
         size="large"
         type="primary">
         S'inscrire
-      </h-button>
-      <h-text depth="3">
+      </s-button>
+      <s-text depth="3">
         En créant un compte, vous acceptez le traitement de vos données décrit dans les
-        <h-a href="/mentions-legales" target="_blank">mentions légales et de confidentialité</h-a>
-      </h-text>
-      <h-p>
+        <s-a href="/mentions-legales" target="_blank">mentions légales et de confidentialité</s-a>
+      </s-text>
+      <s-p>
         Vous avez déjà un compte ?
-        <h-button link @click="emit('loginAsked')">Se connecter</h-button>
-      </h-p>
+        <s-button link @click="emit('loginAsked')">Se connecter</s-button>
+      </s-p>
     </div>
-  </h-form>
+  </s-form>
 </template>

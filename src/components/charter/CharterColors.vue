@@ -4,10 +4,10 @@ import CharterChapter from "@/components/charter/CharterChapter.vue";
 import CharterSwatch from "@/components/charter/CharterSwatch.vue";
 import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
-import HAlert from "@/components/c/hAlert.vue";
+import SAlert from "@/components/c/sAlert.vue";
 import CharterPanel from "@/components/charter/CharterPanel.vue";
-import HText from "@/components/c/hText.vue";
-import HP from "@/components/c/hP.vue";
+import SText from "@/components/c/sText.vue";
+import SP from "@/components/c/sP.vue";
 import { BACKGROUND_COLORS, BRAND_COLORS, COLOR_ROLES, TEXT_COLORS } from "@/models/CharterColor";
 import { useCatalogStore } from "@/stores/catalog";
 import { getColorNotations, getContrast } from "@/utils/colorFormat";
@@ -58,15 +58,15 @@ const contrastRows = TEXT_COLORS.map(text => ({
   <charter-chapter class="charter-colors" title="Couleurs">
     <charter-topic title="Primaire et accent">
       <template #intro>
-        <h-p>
+        <s-p>
           <strong>La couleur primaire est le bordeaux du logo.</strong>
           C'est la couleur de Starbreakers : elle remplit, elle porte les textes blancs.
-        </h-p>
-        <h-p>
+        </s-p>
+        <s-p>
           <strong>La couleur d'accent est le jaune.</strong>
           Il montre l'action principale et l'anneau, sur fond sombre uniquement.
-        </h-p>
-        <h-p>Les valeurs CMJN sont un point de départ : un imprimeur doit les caler.</h-p>
+        </s-p>
+        <s-p>Les valeurs CMJN sont un point de départ : un imprimeur doit les caler.</s-p>
       </template>
       <div class="palette">
         <div
@@ -77,7 +77,7 @@ const contrastRows = TEXT_COLORS.map(text => ({
           class="color">
           <div>
             <strong class="name">{{ color.name }}</strong>
-            <h-p>{{ color.description }}</h-p>
+            <s-p>{{ color.description }}</s-p>
           </div>
           <dl class="notations">
             <template
@@ -93,12 +93,12 @@ const contrastRows = TEXT_COLORS.map(text => ({
 
     <charter-topic title="Le rôle de chaque couleur">
       <template #intro>
-        <h-p>On choisit une couleur par son rôle, jamais par son code.</h-p>
-        <h-p>
+        <s-p>On choisit une couleur par son rôle, jamais par son code.</s-p>
+        <s-p>
           Quand le thème change, le rôle reste et la couleur suit. L'action principale est jaune sur
           le sombre, bordeaux sur le clair : elle se voit dans les deux cas.
-        </h-p>
-        <h-p>Dans le code, chaque rôle est une clé du thème de Naive UI.</h-p>
+        </s-p>
+        <s-p>Dans le code, chaque rôle est une clé du thème de Naive UI.</s-p>
       </template>
       <charter-table :columns="['Rôle', 'Thème sombre', 'Thème clair', 'Où', 'Clé du thème']">
         <tr v-for="role in COLOR_ROLES" :key="role.key">
@@ -107,7 +107,7 @@ const contrastRows = TEXT_COLORS.map(text => ({
             <charter-swatch :color="getThemeColors(id)[role.key] ?? ''" :theme="id" />
           </td>
           <td>
-            <h-text depth="3">{{ role.description }}</h-text>
+            <s-text depth="3">{{ role.description }}</s-text>
           </td>
           <td>
             <code>{{ role.key }}</code>
@@ -118,21 +118,21 @@ const contrastRows = TEXT_COLORS.map(text => ({
 
     <charter-topic title="Les couleurs du carrousel">
       <template #intro>
-        <h-p>Chaque diapo apporte sa couleur. Le site en calcule le reste.</h-p>
-        <h-p>
+        <s-p>Chaque diapo apporte sa couleur. Le site en calcule le reste.</s-p>
+        <s-p>
           <strong>L'aplat</strong>
           prend la teinte dominante de l'image, ou la couleur de l'app, assombrie jusqu'à ce que le
           blanc y soit à 11:1.
-        </h-p>
-        <h-p>
+        </s-p>
+        <s-p>
           <strong>Le bouton principal</strong>
           garde cette teinte, plus vive, avec un texte blanc à 5,8:1. Il s'éclaircit au survol et
           s'assombrit quand on appuie, sans jamais passer sous 4,6:1.
-        </h-p>
-        <h-p>
+        </s-p>
+        <s-p>
           <strong>Exception :</strong>
           la diapo Starbreakers garde l'accent jaune et son texte bordeaux.
-        </h-p>
+        </s-p>
       </template>
       <ul class="slides">
         <li v-for="row in slideRows" :key="row.id" :style="{ background: row.color }" class="slide">
@@ -147,14 +147,14 @@ const contrastRows = TEXT_COLORS.map(text => ({
 
     <charter-topic title="Les états">
       <template #intro>
-        <h-p>Quatre couleurs pour dire où l'on en est. Elles ne servent à rien d'autre.</h-p>
-        <h-p>
+        <s-p>Quatre couleurs pour dire où l'on en est. Elles ne servent à rien d'autre.</s-p>
+        <s-p>
           Une icône les accompagne toujours : la couleur seule ne suffit pas à tout le monde.
-        </h-p>
-        <h-p>
+        </s-p>
+        <s-p>
           <strong>L'alerte est orange,</strong>
           pour ne pas se confondre avec l'accent jaune.
-        </h-p>
+        </s-p>
       </template>
       <div class="themes">
         <charter-panel
@@ -163,27 +163,27 @@ const contrastRows = TEXT_COLORS.map(text => ({
           :theme="theme.id"
           class="theme-panel">
           <strong>{{ theme.name }}</strong>
-          <h-alert
+          <s-alert
             v-for="state in STATES"
             :key="state.type"
             :title="state.title"
             :type="state.type">
             {{ state.text }}
-          </h-alert>
+          </s-alert>
         </charter-panel>
       </div>
     </charter-topic>
 
     <charter-topic title="Les contrastes">
       <template #intro>
-        <h-p>
+        <s-p>
           Un texte se lit à partir de 4,5:1. C'est le niveau AA des règles d'accessibilité WCAG, et
           le minimum chez nous.
-        </h-p>
-        <h-p>Les couples marqués Non ne servent jamais pour un texte.</h-p>
-        <h-p>
+        </s-p>
+        <s-p>Les couples marqués Non ne servent jamais pour un texte.</s-p>
+        <s-p>
           Le blanc sur l'accent est illisible : un texte posé sur le jaune est toujours bordeaux.
-        </h-p>
+        </s-p>
       </template>
       <charter-table :columns="['Texte', ...BACKGROUND_COLORS.map(({ name }) => name)]">
         <tr v-for="row in contrastRows" :key="row.hex">

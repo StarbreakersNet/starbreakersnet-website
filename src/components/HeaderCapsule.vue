@@ -7,7 +7,7 @@ import { useUserStore } from "@/stores/user";
 
 const themeVars = useThemeVars();
 
-// Conteneur de l'en-tête : des h-button `size="small"`, `quaternary` ou `secondary`, et du texte.
+// Conteneur de l'en-tête : des s-button `size="small"`, `quaternary` ou `secondary`, et du texte.
 // Il flotte sur n'importe quel fond : verre sombre, ou bordeaux sur les pages claires.
 const IMAGE_LAYOUTS = ["home", "wallpaper", "brand"];
 

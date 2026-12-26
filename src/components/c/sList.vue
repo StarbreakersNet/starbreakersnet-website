@@ -2,8 +2,8 @@
 import { IconSearch } from "@tabler/icons-vue";
 import { NList, type ListProps } from "naive-ui";
 import { computed, type VNode } from "vue";
-import HAlert from "@/components/c/hAlert.vue";
-import HListItem from "@/components/c/hListItem.vue";
+import SAlert from "@/components/c/sAlert.vue";
+import SListItem from "@/components/c/sListItem.vue";
 import { slotsExcept } from "@/utils/slots";
 
 interface Props extends /* @vue-ignore */ ListProps {
@@ -69,17 +69,17 @@ function handleItemClick(item: T) {
     <template #default>
       <template v-if="items">
         <slot v-if="items.length <= 0" name="empty">
-          <h-list-item>
-            <h-alert :show-icon="false" type="info">
+          <s-list-item>
+            <s-alert :show-icon="false" type="info">
               <div class="hm-list hm-subtitle">
                 <icon-search />
                 <span>Aucun élément disponible</span>
               </div>
-            </h-alert>
-          </h-list-item>
+            </s-alert>
+          </s-list-item>
         </slot>
         <template v-else>
-          <h-list-item
+          <s-list-item
             v-for="(item, index) in items"
             :key="getItemKey(item, index)"
             :href="getItemHref(item)"
@@ -92,7 +92,7 @@ function handleItemClick(item: T) {
             <template v-if="$slots.suffix" #suffix>
               <slot :index="index" :item="item" name="suffix" />
             </template>
-          </h-list-item>
+          </s-list-item>
         </template>
       </template>
       <slot v-else-if="$slots.default" name="default" />

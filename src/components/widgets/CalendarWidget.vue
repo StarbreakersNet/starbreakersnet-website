@@ -3,7 +3,7 @@ import { useThemeVars } from "naive-ui";
 import { computed, onBeforeUnmount, ref } from "vue";
 import { DateTime } from "luxon";
 import type { TableProps } from "naive-ui";
-import HTable from "@/components/c/hTable.vue";
+import STable from "@/components/c/sTable.vue";
 import type { CalendarSettings, WidgetSize } from "@/types/Widget";
 
 const { settings, size } = defineProps<{
@@ -109,7 +109,7 @@ onBeforeUnmount(() => clearInterval(timer));
     </section>
     <section class="month">
       <header class="month-name">{{ monthName }}</header>
-      <h-table
+      <s-table
         :aria-label="monthAndYear"
         :bordered="false"
         :bottom-bordered="false"
@@ -134,7 +134,7 @@ onBeforeUnmount(() => clearInterval(timer));
             </td>
           </tr>
         </tbody>
-      </h-table>
+      </s-table>
     </section>
   </div>
 </template>

@@ -1,11 +1,11 @@
 <script lang="ts" setup>
 import { computed } from "vue";
-import HButton from "@/components/c/hButton.vue";
-import HFlex from "@/components/c/hFlex.vue";
-import HFormItem from "@/components/c/hFormItem.vue";
-import HModal from "@/components/c/hModal.vue";
-import HRadioButton from "@/components/c/hRadioButton.vue";
-import HRadioGroup from "@/components/c/hRadioGroup.vue";
+import SButton from "@/components/c/sButton.vue";
+import SFlex from "@/components/c/sFlex.vue";
+import SFormItem from "@/components/c/sFormItem.vue";
+import SModal from "@/components/c/sModal.vue";
+import SRadioButton from "@/components/c/sRadioButton.vue";
+import SRadioGroup from "@/components/c/sRadioGroup.vue";
 import { WIDGET_DEFINITIONS } from "@/models/WidgetDefinition";
 import { WIDGET_SIZES } from "@/models/WidgetSize";
 import { WIDGET_COMPONENTS } from "@/components/widgets/registry";
@@ -61,33 +61,33 @@ function handleUpdateShow(show: boolean) {
 </script>
 
 <template>
-  <h-modal
+  <s-modal
     :show="!!widget"
     class="widget-settings"
     preset="card"
     @update:show="handleUpdateShow($event)">
     <template #header>
-      <h-flex size="small">
+      <s-flex size="small">
         <component v-if="definition" :is="definition.icon" />
         {{ definition?.label }}
-      </h-flex>
+      </s-flex>
     </template>
     <template v-if="widget && form" #default>
-      <h-form-item v-if="sizeOptions.length > 1" label="Taille" label-placement="top">
-        <h-radio-group :value="widget.size" @update:value="updateSize($event)">
-          <h-radio-button v-for="option in sizeOptions" :key="option.value" :value="option.value">
+      <s-form-item v-if="sizeOptions.length > 1" label="Taille" label-placement="top">
+        <s-radio-group :value="widget.size" @update:value="updateSize($event)">
+          <s-radio-button v-for="option in sizeOptions" :key="option.value" :value="option.value">
             {{ option.label }}
-          </h-radio-button>
-        </h-radio-group>
-      </h-form-item>
+          </s-radio-button>
+        </s-radio-group>
+      </s-form-item>
       <component :is="form" :settings="widget.settings" @update:settings="updateSettings($event)" />
     </template>
     <template #footer>
-      <h-flex justify="end">
-        <h-button type="primary" @click="emit('close')">Terminé</h-button>
-      </h-flex>
+      <s-flex justify="end">
+        <s-button type="primary" @click="emit('close')">Terminé</s-button>
+      </s-flex>
     </template>
-  </h-modal>
+  </s-modal>
 </template>
 
 <style lang="scss">

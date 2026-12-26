@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-import HForm from "@/components/c/hForm.vue";
-import HFormItem from "@/components/c/hFormItem.vue";
-import HSwitch from "@/components/c/hSwitch.vue";
+import SForm from "@/components/c/sForm.vue";
+import SFormItem from "@/components/c/sFormItem.vue";
+import SSwitch from "@/components/c/sSwitch.vue";
 import type { CalendarSettings } from "@/types/Widget";
 
 const settings = defineModel<CalendarSettings>("settings", { required: true });
@@ -12,9 +12,9 @@ function updateWeekNumbers(weekNumbers: boolean) {
 </script>
 
 <template>
-  <h-form :model="settings" label-placement="top">
-    <h-form-item label="Numéros de semaine">
-      <h-switch :value="settings.weekNumbers" @update:value="updateWeekNumbers($event)" />
-    </h-form-item>
-  </h-form>
+  <s-form :model="settings" label-placement="top">
+    <s-form-item label="Numéros de semaine">
+      <s-switch :value="settings.weekNumbers" @update:value="updateWeekNumbers($event)" />
+    </s-form-item>
+  </s-form>
 </template>

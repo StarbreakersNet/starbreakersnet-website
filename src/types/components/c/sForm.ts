@@ -1,7 +1,7 @@
 import type { FormInst, FormValidationError } from "naive-ui";
 import type { Ref } from "vue";
 
-export interface HFormInst extends FormInst {
+export interface SFormInst extends FormInst {
   /** Indique si le formulaire est valide (sans déclencher la validation UI) */
   isValid: Ref<boolean>;
 

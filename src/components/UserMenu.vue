@@ -13,10 +13,10 @@ import type { DropdownOption } from "naive-ui";
 import { computed, h, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { version } from "@/../package.json";
-import HText from "@/components/c/hText.vue";
+import SText from "@/components/c/sText.vue";
 import AboutModal from "@/components/AboutModal.vue";
-import HButton from "@/components/c/hButton.vue";
-import HDropdown from "@/components/c/hDropdown.vue";
+import SButton from "@/components/c/sButton.vue";
+import SDropdown from "@/components/c/sDropdown.vue";
 import { useAuthStore } from "@/stores/auth";
 import { useSettingsStore } from "@/stores/settings";
 import { useUserStore } from "@/stores/user";
@@ -70,12 +70,12 @@ function renderIdentity() {
 
   return h("div", { class: "user-identity" }, [
     h("span", { class: "username" }, me?.username ?? undefined),
-    me && h(HText, { depth: 3 }, () => formatUserTag(me.tag)),
+    me && h(SText, { depth: 3 }, () => formatUserTag(me.tag)),
   ]);
 }
 
 function renderVersion() {
-  return h(HText, { class: "app-version", depth: 3, tag: "div" }, () => `Version ${version}`);
+  return h(SText, { class: "app-version", depth: 3, tag: "div" }, () => `Version ${version}`);
 }
 
 // Voir AuthGate.vue
@@ -105,21 +105,21 @@ function handleSelect(key: string) {
 
 <template>
   <div class="user-menu">
-    <h-dropdown
+    <s-dropdown
       :options="options"
       class="user-dropdown"
       placement="bottom-end"
       trigger="click"
       @select="handleSelect($event)">
-      <h-button circle secondary size="small">
+      <s-button circle secondary size="small">
         <template #icon>
           <transition mode="out-in" name="scale">
             <icon-user-circle v-if="user.infos.connected" key="member" />
             <icon-user v-else key="visitor" />
           </transition>
         </template>
-      </h-button>
-    </h-dropdown>
+      </s-button>
+    </s-dropdown>
     <about-modal v-model:show="showAbout" />
   </div>
 </template>

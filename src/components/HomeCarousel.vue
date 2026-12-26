@@ -3,9 +3,9 @@ import { useThemeVars } from "naive-ui";
 import { computed, ref, useTemplateRef } from "vue";
 import { IconPlayerPauseFilled, IconPlayerPlayFilled } from "@tabler/icons-vue";
 import AppSlide from "@/components/AppSlide.vue";
-import HButton from "@/components/c/hButton.vue";
-import HCarousel from "@/components/c/hCarousel.vue";
-import HThemeProvider from "@/components/c/hThemeProvider.vue";
+import SButton from "@/components/c/sButton.vue";
+import SCarousel from "@/components/c/sCarousel.vue";
+import SThemeProvider from "@/components/c/sThemeProvider.vue";
 import HomeSlide from "@/components/HomeSlide.vue";
 import type { AppItem } from "@/models/AppItem";
 import { useCatalogStore } from "@/stores/catalog";
@@ -32,7 +32,7 @@ const catalog = useCatalogStore();
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const carouselRef = useTemplateRef<InstanceType<typeof HCarousel>>("carouselRef");
+const carouselRef = useTemplateRef<InstanceType<typeof SCarousel>>("carouselRef");
 
 const current = ref(0);
 const playing = ref(!reducedMotion);
@@ -69,7 +69,7 @@ defineExpose({ move });
 <template>
   <div class="home-carousel">
     <!-- transitionend.stop : Naive UI prendrait la fin d'une transition du contenu pour celle du panneau -->
-    <h-carousel
+    <s-carousel
       ref="carouselRef"
       v-model:current-index="current"
       :autoplay="isRunning"
@@ -83,8 +83,8 @@ defineExpose({ move });
         :slide="slide"
         @transitionend.stop />
       <template #dots="{ to }">
-        <h-theme-provider :class="{ running: isRunning }" class="pages" theme="dark">
-          <h-button
+        <s-theme-provider :class="{ running: isRunning }" class="pages" theme="dark">
+          <s-button
             v-for="(slide, index) in catalog.slides"
             :key="slide.id"
             :class="{ current: index === current }"
@@ -94,14 +94,14 @@ defineExpose({ move });
             <span class="dot">
               <span v-if="index === current" class="progress" />
             </span>
-          </h-button>
-          <h-button class="toggle" text @click="togglePlaying()">
+          </s-button>
+          <s-button class="toggle" text @click="togglePlaying()">
             <icon-player-pause-filled v-if="playing" />
             <icon-player-play-filled v-else />
-          </h-button>
-        </h-theme-provider>
+          </s-button>
+        </s-theme-provider>
       </template>
-    </h-carousel>
+    </s-carousel>
     <transition :name="aimedApp ? 'cover' : 'fade'">
       <app-slide
         v-if="aimedApp"

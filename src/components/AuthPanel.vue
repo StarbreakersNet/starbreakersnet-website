@@ -3,9 +3,9 @@ import { useThemeVars } from "naive-ui";
 import { nextTick, useTemplateRef, watch, type ComponentPublicInstance } from "vue";
 import GlassPanel from "@/components/GlassPanel.vue";
 import AppRing from "@/components/AppRing.vue";
-import HP from "@/components/c/hP.vue";
-import HH1 from "@/components/c/hH1.vue";
-import HThemeProvider from "@/components/c/hThemeProvider.vue";
+import SP from "@/components/c/sP.vue";
+import SH1 from "@/components/c/sH1.vue";
+import SThemeProvider from "@/components/c/sThemeProvider.vue";
 
 // Écran de connexion en deux colonnes : l'anneau et son message à gauche, le formulaire à droite
 const {
@@ -39,7 +39,7 @@ watch(
 
 <template>
   <div :class="{ backward }" class="auth-panel">
-    <h-theme-provider class="welcome" tag="section" theme="dark">
+    <s-theme-provider class="welcome" tag="section" theme="dark">
       <div class="halo" />
       <app-ring :loading="loading" :subject="step" class="ring">
         <span :key="step" class="ring-subject">
@@ -47,13 +47,13 @@ watch(
         </span>
       </app-ring>
       <div :key="step" class="message">
-        <h-p class="greeting">{{ greeting }}</h-p>
-        <h-p class="subtitle">{{ subtitle }}</h-p>
+        <s-p class="greeting">{{ greeting }}</s-p>
+        <s-p class="subtitle">{{ subtitle }}</s-p>
       </div>
-    </h-theme-provider>
+    </s-theme-provider>
     <glass-panel class="form-side" tag="section" thickness="dense">
       <div :key="step" class="form-column">
-        <h-h1 ref="headingRef" class="heading" tabindex="-1">{{ heading }}</h-h1>
+        <s-h1 ref="headingRef" class="heading" tabindex="-1">{{ heading }}</s-h1>
         <slot />
       </div>
     </glass-panel>

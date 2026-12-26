@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { computed, ref } from "vue";
-import HButton from "@/components/c/hButton.vue";
+import SButton from "@/components/c/sButton.vue";
 import SlidePanel from "@/components/SlidePanel.vue";
 import type { SlideItem } from "@/models/SlideItem";
 import { getSlideColors } from "@/utils/slideColors";
@@ -48,7 +48,7 @@ const colors = computed(() =>
       <img :src="slide.subjectSrc" alt="" class="subject moving" @error="subjectFailed = true" />
     </template>
     <template #actions>
-      <h-button
+      <s-button
         v-for="action in slide.actions"
         :key="action.label"
         :href="action.externalLink"
@@ -61,7 +61,7 @@ const colors = computed(() =>
           <component :is="action.icon" />
         </template>
         {{ action.label }}
-      </h-button>
+      </s-button>
     </template>
   </slide-panel>
 </template>

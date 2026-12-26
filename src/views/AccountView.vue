@@ -4,19 +4,19 @@ import { IconTrash, IconUserFilled } from "@tabler/icons-vue";
 import GlassPanel from "@/components/GlassPanel.vue";
 import AppRing from "@/components/AppRing.vue";
 import DeleteAccountModal from "@/components/DeleteAccountModal.vue";
-import HForm from "@/components/c/hForm.vue";
-import HInput from "@/components/c/hInput.vue";
-import HAlert from "@/components/c/hAlert.vue";
-import HGrid from "@/components/c/hGrid.vue";
-import HCard from "@/components/c/hCard.vue";
-import HFlex from "@/components/c/hFlex.vue";
-import HFormItemGi from "@/components/c/hFormItemGi.vue";
-import HButton from "@/components/c/hButton.vue";
-import HH1 from "@/components/c/hH1.vue";
-import HH2 from "@/components/c/hH2.vue";
-import HP from "@/components/c/hP.vue";
-import HThemeProvider from "@/components/c/hThemeProvider.vue";
-import HTooltip from "@/components/c/hTooltip.vue";
+import SForm from "@/components/c/sForm.vue";
+import SInput from "@/components/c/sInput.vue";
+import SAlert from "@/components/c/sAlert.vue";
+import SGrid from "@/components/c/sGrid.vue";
+import SCard from "@/components/c/sCard.vue";
+import SFlex from "@/components/c/sFlex.vue";
+import SFormItemGi from "@/components/c/sFormItemGi.vue";
+import SButton from "@/components/c/sButton.vue";
+import SH1 from "@/components/c/sH1.vue";
+import SH2 from "@/components/c/sH2.vue";
+import SP from "@/components/c/sP.vue";
+import SThemeProvider from "@/components/c/sThemeProvider.vue";
+import STooltip from "@/components/c/sTooltip.vue";
 import type { FormRules } from "naive-ui";
 import { computed, onMounted, reactive, ref, useTemplateRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -24,7 +24,7 @@ import { useLoader } from "@/composables/useLoader";
 import { useAppMessage } from "@/composables/useAppMessage";
 import { useUserStore } from "@/stores/user";
 import { useAuthStore } from "@/stores/auth";
-import type { HFormInst } from "@/types/components/c/hForm";
+import type { SFormInst } from "@/types/components/c/sForm";
 import {
   currentPasswordRule,
   emailRule,
@@ -50,8 +50,8 @@ const message = useAppMessage();
 const route = useRoute();
 const router = useRouter();
 
-const accountFormRef = useTemplateRef<HFormInst>("accountFormRef");
-const passwordFormRef = useTemplateRef<HFormInst>("passwordFormRef");
+const accountFormRef = useTemplateRef<SFormInst>("accountFormRef");
+const passwordFormRef = useTemplateRef<SFormInst>("passwordFormRef");
 
 const saving = useLoader();
 const account = reactive({
@@ -114,7 +114,7 @@ function isProfileChanged() {
   );
 }
 
-async function isValid(form: HFormInst | null) {
+async function isValid(form: SFormInst | null) {
   try {
     await form?.validate();
     return true;
@@ -197,133 +197,133 @@ onMounted(() => {
 
 <template>
   <main class="account-view">
-    <h-theme-provider class="identity" tag="section" theme="dark">
+    <s-theme-provider class="identity" tag="section" theme="dark">
       <app-ring :loading="saving.loading" class="ring">
         <icon-user-filled />
       </app-ring>
       <div class="who">
-        <h-h1 class="username">
+        <s-h1 class="username">
           {{ user.infos.me?.username }}
           <span class="tag">{{ userTag }}</span>
-        </h-h1>
-        <h-p class="page-name">Mon compte</h-p>
+        </s-h1>
+        <s-p class="page-name">Mon compte</s-p>
       </div>
-    </h-theme-provider>
+    </s-theme-provider>
     <div class="groups">
-      <h-alert v-if="pendingEmail" type="warning">
+      <s-alert v-if="pendingEmail" type="warning">
         <template #header>Changement d'adresse email en attente</template>
         <template #default>
           <strong class="pending-email">{{ pendingEmail }}</strong>
           deviendra votre adresse une fois validés les liens de confirmation envoyés à votre adresse
           actuelle et à la nouvelle.
         </template>
-      </h-alert>
+      </s-alert>
       <section>
-        <h-h2 class="group-title">Informations</h-h2>
-        <h-card :content-style="FORM_CARD_STYLE">
-          <h-form ref="accountFormRef" :model="account" :rules="accountRules">
-            <h-grid :x-gap="20" :y-gap="4" cols="1 520:2">
-              <h-form-item-gi label="Pseudo" path="username">
-                <h-input
+        <s-h2 class="group-title">Informations</s-h2>
+        <s-card :content-style="FORM_CARD_STYLE">
+          <s-form ref="accountFormRef" :model="account" :rules="accountRules">
+            <s-grid :x-gap="20" :y-gap="4" cols="1 520:2">
+              <s-form-item-gi label="Pseudo" path="username">
+                <s-input
                   v-model:value="account.username"
                   :input-props="{ autocomplete: 'username' }"
                   :maxlength="USERNAME_MAX_LENGTH"
                   placeholder="">
                   <template v-if="userTag" #suffix>
-                    <h-tooltip>
+                    <s-tooltip>
                       <template #trigger>
                         <span>{{ userTag }}</span>
                       </template>
                       Numéro qui vous distingue des membres ayant le même pseudo
-                    </h-tooltip>
+                    </s-tooltip>
                   </template>
-                </h-input>
-              </h-form-item-gi>
-              <h-form-item-gi label="Email" path="email">
-                <h-input
+                </s-input>
+              </s-form-item-gi>
+              <s-form-item-gi label="Email" path="email">
+                <s-input
                   v-model:value="account.email"
                   :input-props="{ type: 'email', autocomplete: 'email' }"
                   placeholder="" />
-              </h-form-item-gi>
-              <h-form-item-gi label="Prénom" path="firstName">
-                <h-input
+              </s-form-item-gi>
+              <s-form-item-gi label="Prénom" path="firstName">
+                <s-input
                   v-model:value="account.firstName"
                   :input-props="{ autocomplete: 'given-name' }"
                   placeholder="" />
-              </h-form-item-gi>
-              <h-form-item-gi label="Nom" path="lastName">
-                <h-input
+              </s-form-item-gi>
+              <s-form-item-gi label="Nom" path="lastName">
+                <s-input
                   v-model:value="account.lastName"
                   :input-props="{ autocomplete: 'family-name' }"
                   placeholder="" />
-              </h-form-item-gi>
-            </h-grid>
-          </h-form>
-        </h-card>
+              </s-form-item-gi>
+            </s-grid>
+          </s-form>
+        </s-card>
       </section>
       <section>
-        <h-h2 class="group-title">Sécurité</h-h2>
-        <h-card :content-style="FORM_CARD_STYLE">
-          <h-form ref="passwordFormRef" :model="passwords" :rules="passwordRules">
-            <h-grid :x-gap="20" :y-gap="4" cols="1 520:2">
-              <h-form-item-gi :span="2" label="Mot de passe actuel" path="password">
-                <h-input
+        <s-h2 class="group-title">Sécurité</s-h2>
+        <s-card :content-style="FORM_CARD_STYLE">
+          <s-form ref="passwordFormRef" :model="passwords" :rules="passwordRules">
+            <s-grid :x-gap="20" :y-gap="4" cols="1 520:2">
+              <s-form-item-gi :span="2" label="Mot de passe actuel" path="password">
+                <s-input
                   v-model:value="passwords.password"
                   :input-props="{ autocomplete: 'current-password' }"
                   show-password-on="click"
                   type="password"
                   placeholder="" />
-              </h-form-item-gi>
-              <h-form-item-gi label="Nouveau mot de passe" path="newPassword">
-                <h-input
+              </s-form-item-gi>
+              <s-form-item-gi label="Nouveau mot de passe" path="newPassword">
+                <s-input
                   v-model:value="passwords.newPassword"
                   :input-props="{ autocomplete: 'new-password' }"
                   show-password-on="click"
                   type="password"
                   :disabled="!passwords.password"
                   placeholder="" />
-              </h-form-item-gi>
-              <h-form-item-gi
+              </s-form-item-gi>
+              <s-form-item-gi
                 label="Confirmer le nouveau mot de passe"
                 path="newPasswordConfirmation">
-                <h-input
+                <s-input
                   v-model:value="passwords.newPasswordConfirmation"
                   :input-props="{ autocomplete: 'new-password' }"
                   show-password-on="click"
                   type="password"
                   :disabled="!passwords.password"
                   placeholder="" />
-              </h-form-item-gi>
-            </h-grid>
-          </h-form>
-        </h-card>
+              </s-form-item-gi>
+            </s-grid>
+          </s-form>
+        </s-card>
       </section>
       <section>
-        <h-h2 class="group-title">Supprimer mon compte</h-h2>
-        <h-card>
-          <h-flex :size="[24, 18]" justify="space-between" wrap>
-            <h-p class="consequences" depth="3">
+        <s-h2 class="group-title">Supprimer mon compte</s-h2>
+        <s-card>
+          <s-flex :size="[24, 18]" justify="space-between" wrap>
+            <s-p class="consequences" depth="3">
               Votre compte, votre profil et vos paramètres sont supprimés définitivement.
-            </h-p>
-            <h-button ghost type="error" @click="showDeleteModal = true">
+            </s-p>
+            <s-button ghost type="error" @click="showDeleteModal = true">
               <template #icon>
                 <icon-trash />
               </template>
               Supprimer mon compte
-            </h-button>
-          </h-flex>
-        </h-card>
+            </s-button>
+          </s-flex>
+        </s-card>
       </section>
     </div>
     <transition name="save-bar">
       <glass-panel v-if="hasChanges" class="save-bar" role="status" thickness="thick">
-        <h-flex>
+        <s-flex>
           <span class="state">Modifications non enregistrées</span>
-          <h-button :disabled="saving.loading" secondary @click="handleCancel()">Annuler</h-button>
-          <h-button :loading="saving.loading" type="primary" @click="handleSubmit()">
+          <s-button :disabled="saving.loading" secondary @click="handleCancel()">Annuler</s-button>
+          <s-button :loading="saving.loading" type="primary" @click="handleSubmit()">
             Enregistrer
-          </h-button>
-        </h-flex>
+          </s-button>
+        </s-flex>
       </glass-panel>
     </transition>
     <delete-account-modal v-model:show="showDeleteModal" />

@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
 import AppRing from "@/components/AppRing.vue";
-import HFlex from "@/components/c/hFlex.vue";
-import HThemeProvider from "@/components/c/hThemeProvider.vue";
-import HP from "@/components/c/hP.vue";
-import HH1 from "@/components/c/hH1.vue";
+import SFlex from "@/components/c/sFlex.vue";
+import SThemeProvider from "@/components/c/sThemeProvider.vue";
+import SP from "@/components/c/sP.vue";
+import SH1 from "@/components/c/sH1.vue";
 
 // Page entière aux couleurs de Starbreakers, la même dans les deux thèmes : un grand anneau et un message
 const { loading = false } = defineProps<{
@@ -17,18 +17,18 @@ const themeVars = useThemeVars();
 </script>
 
 <template>
-  <h-theme-provider class="brand-page" tag="main" theme="dark">
+  <s-theme-provider class="brand-page" tag="main" theme="dark">
     <app-ring :loading class="ring">
       <slot name="ring" />
     </app-ring>
     <div class="message">
-      <h-h1 class="title">{{ title }}</h-h1>
-      <h-p class="description">{{ description }}</h-p>
-      <h-flex v-if="$slots.actions" :size="12" class="actions" wrap>
+      <s-h1 class="title">{{ title }}</s-h1>
+      <s-p class="description">{{ description }}</s-p>
+      <s-flex v-if="$slots.actions" :size="12" class="actions" wrap>
         <slot name="actions" />
-      </h-flex>
+      </s-flex>
     </div>
-  </h-theme-provider>
+  </s-theme-provider>
 </template>
 
 <style lang="scss" scoped>

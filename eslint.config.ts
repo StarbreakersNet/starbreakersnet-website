@@ -24,7 +24,7 @@ const NAIVE_COMPONENT_IMPORTS = {
   group: ["naive-ui"],
   importNamePattern: "^N[A-Z](?!.*Provider$)",
   allowTypeImports: true,
-  message: `Utiliser le wrapper h-* de components/c/, à créer s'il n'existe pas, sauf pour un provider (voir docs/conventions/wrappers.md)`,
+  message: `Utiliser le wrapper s-* de components/c/, à créer s'il n'existe pas, sauf pour un provider (voir docs/conventions/wrappers.md)`,
 };
 
 const NAIVE_FEEDBACK_IMPORTS = {

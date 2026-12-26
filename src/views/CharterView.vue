@@ -2,11 +2,11 @@
 import { useThemeVars } from "naive-ui";
 import { onMounted } from "vue";
 import { useRoute } from "vue-router";
-import HAnchor from "@/components/c/hAnchor.vue";
-import HAnchorLink from "@/components/c/hAnchorLink.vue";
-import HThemeProvider from "@/components/c/hThemeProvider.vue";
-import HP from "@/components/c/hP.vue";
-import HH1 from "@/components/c/hH1.vue";
+import SAnchor from "@/components/c/sAnchor.vue";
+import SAnchorLink from "@/components/c/sAnchorLink.vue";
+import SThemeProvider from "@/components/c/sThemeProvider.vue";
+import SP from "@/components/c/sP.vue";
+import SH1 from "@/components/c/sH1.vue";
 import CharterButtons from "@/components/charter/CharterButtons.vue";
 import CharterCarousel from "@/components/charter/CharterCarousel.vue";
 import CharterColors from "@/components/charter/CharterColors.vue";
@@ -60,23 +60,23 @@ onMounted(() => {
 
 <template>
   <main class="charter-view">
-    <h-theme-provider class="cover" tag="header" theme="dark">
+    <s-theme-provider class="cover" tag="header" theme="dark">
       <div>
-        <h-h1 class="title">Charte graphique</h-h1>
-        <h-p class="lead">
+        <s-h1 class="title">Charte graphique</s-h1>
+        <s-p class="lead">
           Une grande image, un menu d'apps comme sur une télé, et peu de choses autour.
-        </h-p>
-        <h-p class="edition">Starbreakers, version 1.0, décembre 2026</h-p>
+        </s-p>
+        <s-p class="edition">Starbreakers, version 1.0, décembre 2026</s-p>
       </div>
       <img alt="Logo des Starbreakers" class="logo" src="/logo/logo-jaune.svg" />
-      <h-anchor :show-background="false" :show-rail="false" class="chapters">
-        <h-anchor-link
+      <s-anchor :show-background="false" :show-rail="false" class="chapters">
+        <s-anchor-link
           v-for="{ id, title } in CHAPTERS"
           :key="id"
           :href="`#${id}`"
           :title="title" />
-      </h-anchor>
-    </h-theme-provider>
+      </s-anchor>
+    </s-theme-provider>
     <ul class="principles">
       <li v-for="{ title, text } in PRINCIPLES" :key="title">
         <strong class="principle">{{ title }}</strong>

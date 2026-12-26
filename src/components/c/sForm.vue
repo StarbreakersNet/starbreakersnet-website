@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { HFormInst } from "@/types/components/c/hForm";
+import type { SFormInst } from "@/types/components/c/sForm";
 import _ from "lodash";
 import { NForm, type FormItemRule, type FormRules, type FormValidationError } from "naive-ui";
 import { onMounted, provide, ref, useTemplateRef, watch } from "vue";
@@ -17,7 +17,7 @@ const emit = defineEmits<{
   validate: [errors: Array<FormValidationError> | undefined];
 }>();
 
-const naiveFormRef = useTemplateRef<HFormInst>("naiveFormRef");
+const naiveFormRef = useTemplateRef<SFormInst>("naiveFormRef");
 
 const isValid = ref(false);
 const initialValues = ref<Record<string, unknown>>({});

@@ -9,9 +9,9 @@ Un composant complet, conforme à toutes les règles qui suivent :
 ```vue
 <script setup lang="ts">
 import { computed } from "vue";
-import HButton from "@/components/c/hButton.vue";
-import HCard from "@/components/c/hCard.vue";
-import HFlex from "@/components/c/hFlex.vue";
+import SButton from "@/components/c/sButton.vue";
+import SCard from "@/components/c/sCard.vue";
+import SFlex from "@/components/c/sFlex.vue";
 import { useLoader } from "@/composables/useLoader";
 import { formatUserTag } from "@/utils/userTag";
 import { useMembersStore } from "@/stores/members";
@@ -43,23 +43,23 @@ async function handleRemove() {
 </script>
 
 <template>
-  <h-card class="member-card" size="small">
-    <h-flex justify="space-between">
+  <s-card class="member-card" size="small">
+    <s-flex justify="space-between">
       <span>{{ member.username }}{{ formatUserTag(member.tag) }}</span>
-      <h-flex>
-        <h-button quaternary size="small" @click="expanded = !expanded">Détails</h-button>
-        <h-button
+      <s-flex>
+        <s-button quaternary size="small" @click="expanded = !expanded">Détails</s-button>
+        <s-button
           v-if="removable"
           :loading="removing.loading"
           size="small"
           type="error"
           @click="handleRemove()">
           Retirer
-        </h-button>
-      </h-flex>
-    </h-flex>
+        </s-button>
+      </s-flex>
+    </s-flex>
     <p v-if="expanded && fullName" class="tw:mt-2">{{ fullName }}</p>
-  </h-card>
+  </s-card>
 </template>
 
 <style lang="scss" scoped>
@@ -142,7 +142,7 @@ const emit = defineEmits<{
 ### État et réactivité
 
 - `reactive` pour une **collection** de valeurs liées :
-  - un objet qui les regroupe : modèle de formulaire passé à `<h-form :model>`, filtres, options d'affichage ;
+  - un objet qui les regroupe : modèle de formulaire passé à `<s-form :model>`, filtres, options d'affichage ;
   - une liste qu'on modifie sur place, avec `push` ou `splice`.
 - `ref` pour une valeur seule (booléen, texte, nombre, élément sélectionné), et pour une liste qu'on remplace d'un bloc (`items.value = await …`).
 - Un `reactive` se modifie **champ par champ, et seulement comme ça** : ni `Object.assign` **`lint`**, ni déstructuration, ni `toRefs` **`lint`**. Si on a besoin de le remplacer d'un bloc (valeurs rechargées depuis le serveur, remise à zéro) ou d'en extraire des morceaux, c'est qu'il fallait un `ref` d'objet : `const filters = ref({ … })`, puis `filters.value = { … }`.
@@ -206,7 +206,7 @@ async function handleDelete() {
 ```
 
 ```vue
-<h-button :loading="deleting.loading" type="error" @click="handleDelete()">Supprimer</h-button>
+<s-button :loading="deleting.loading" type="error" @click="handleDelete()">Supprimer</s-button>
 ```
 
 - **`run()` par défaut** : le loader reste actif le temps de la tâche et s'arrête même si elle lève une exception. `run()` renvoie le résultat de la tâche, typé. On écrit toujours `await` devant. **`lint`**
@@ -219,8 +219,8 @@ async function handleDelete() {
 
 ## Template
 
-- Balises en kebab-case : `<h-button>`, `<user-menu>`, `<register-view>`. **`lint`**
-- **Jamais de composant Naive UI (`n-*`) hors de `components/c/`** **`lint`**. On utilise le wrapper `h-*`. S'il n'existe pas, on le crée ([voir wrappers.md](wrappers.md)) : ça prépare le terrain pour un comportement maison. Seule exception : les providers (`n-config-provider`, `n-message-provider`…), utilisés directement.
+- Balises en kebab-case : `<s-button>`, `<user-menu>`, `<register-view>`. **`lint`**
+- **Jamais de composant Naive UI (`n-*`) hors de `components/c/`** **`lint`**. On utilise le wrapper `s-*`. S'il n'existe pas, on le crée ([voir wrappers.md](wrappers.md)) : ça prépare le terrain pour un comportement maison. Seule exception : les providers (`n-config-provider`, `n-message-provider`…), utilisés directement.
 - Attributs en kebab-case (`:mask-closable`) **`lint`**. Booléen vrai en raccourci (`ghost`, pas `:ghost="true"`) **`lint`**. Le raccourci de même nom est permis : `:maintenance-mode` pour `:maintenance-mode="maintenanceMode"`.
 - Expressions courtes : au-delà d'une comparaison ou d'un ternaire, on passe par un `computed` ou une fonction. Un ternaire imbriqué est refusé. **`lint`**
 - Événements :

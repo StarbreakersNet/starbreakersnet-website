@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-import HFlex from "@/components/c/hFlex.vue";
-import HThing from "@/components/c/hThing.vue";
-import HTransition from "@/components/c/hTransition.vue";
+import SFlex from "@/components/c/sFlex.vue";
+import SThing from "@/components/c/sThing.vue";
+import STransition from "@/components/c/sTransition.vue";
 import { NSkeleton, useThemeVars } from "naive-ui";
 import { computed, onBeforeUnmount, ref, useSlots, useTemplateRef, watch } from "vue";
 
@@ -124,8 +124,8 @@ interface Props {
 
 <template>
   <div ref="skeletonRef" class="app-skeleton">
-    <h-transition name="fade">
-      <h-flex
+    <s-transition name="fade">
+      <s-flex
         v-if="shouldShowSkeleton"
         :class="[
           skeletonClass,
@@ -135,7 +135,7 @@ interface Props {
         ]"
         :style="columns ? { '--skeleton-columns': columns } : undefined"
         :vertical="!inline">
-        <h-thing
+        <s-thing
           v-for="block in blockCount"
           :key="block"
           :class="{
@@ -179,7 +179,7 @@ interface Props {
               :text="text" />
           </template>
           <template v-if="description" #description>
-            <h-flex>
+            <s-flex>
               <n-skeleton
                 :animated="loading"
                 :circle="circle"
@@ -189,7 +189,7 @@ interface Props {
                 :sharp="sharp"
                 :size="size"
                 :text="text" />
-            </h-flex>
+            </s-flex>
           </template>
           <template #default>
             <n-skeleton
@@ -214,7 +214,7 @@ interface Props {
               :text="text" />
           </template>
           <template v-if="action" #action>
-            <h-flex>
+            <s-flex>
               <n-skeleton
                 :animated="loading"
                 :circle="circle"
@@ -224,14 +224,14 @@ interface Props {
                 :sharp="sharp"
                 :size="size"
                 :text="text" />
-            </h-flex>
+            </s-flex>
           </template>
-        </h-thing>
-      </h-flex>
+        </s-thing>
+      </s-flex>
       <div v-else>
         <slot name="default" />
       </div>
-    </h-transition>
+    </s-transition>
   </div>
 </template>
 
