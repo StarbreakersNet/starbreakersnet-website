@@ -24,10 +24,8 @@ function handleSwipe(direction: SwipeDirection) {
 
   if (direction === "up") {
     level.value = LEVELS[current + 1] ?? level.value;
-  } else if (direction === "down" && !menuRef.value?.isScrolled()) {
+  } else if (!menuRef.value?.isScrolled()) {
     level.value = LEVELS[current - 1] ?? level.value;
-  } else if (level.value !== "drawer" && (direction === "left" || direction === "right")) {
-    carouselRef.value?.move(direction === "left" ? 1 : -1);
   }
 }
 

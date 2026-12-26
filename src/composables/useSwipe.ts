@@ -1,11 +1,11 @@
-export type SwipeDirection = "up" | "down" | "left" | "right";
+export type SwipeDirection = "up" | "down";
 
 const MIN_WHEEL = 12;
 // Un seul geste de molette envoie des dizaines d'événements : les suivants sont ignorés pendant ce délai
 const WHEEL_PAUSE = 700;
 const MIN_TOUCH = 50;
 
-/** Gestes de la page d'accueil : molette (haut et bas) et doigt (les quatre directions) */
+/** Gestes de la page d'accueil : molette et doigt, vers le haut ou le bas */
 export function useSwipe(handleSwipe: (direction: SwipeDirection) => void) {
   let lastWheel = 0;
   let start = { x: 0, y: 0 };
@@ -35,8 +35,6 @@ export function useSwipe(handleSwipe: (direction: SwipeDirection) => void) {
 
     if (Math.abs(y) > MIN_TOUCH && Math.abs(y) > Math.abs(x)) {
       handleSwipe(y < 0 ? "up" : "down");
-    } else if (Math.abs(x) > MIN_TOUCH) {
-      handleSwipe(x < 0 ? "left" : "right");
     }
   }
 

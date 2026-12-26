@@ -1,8 +1,9 @@
 <script lang="ts" setup>
-import { computed, ref } from "vue";
+import { computed, ref, useTemplateRef } from "vue";
 import { IconPlayerPauseFilled, IconPlayerPlayFilled } from "@tabler/icons-vue";
 import AppSlide from "@/components/AppSlide.vue";
 import HButton from "@/components/c/hButton.vue";
+import HCarousel from "@/components/c/hCarousel.vue";
 import HThemeProvider from "@/components/c/hThemeProvider.vue";
 import HomeSlide from "@/components/HomeSlide.vue";
 import type { AppItem } from "@/models/AppItem";
@@ -20,32 +21,39 @@ const emit = defineEmits<{
   textLeft: [];
 }>();
 
-// Le texte arrive en décalé après le panneau : sans durée donnée, Vue couperait sa fin
-const SLIDE_DURATION = { enter: 1300, leave: 1000 };
+// Celle du panneau ; le texte arrive en même temps, avec un léger décalage
+const SLIDE_DURATION = "1000ms";
+const SLIDE_INTERVAL = 15000;
 
 const catalog = useCatalogStore();
 
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const carouselRef = useTemplateRef<InstanceType<typeof HCarousel>>("carouselRef");
+
 const current = ref(0);
-const direction = ref<"forward" | "backward">("forward");
-const playing = ref(true);
+const playing = ref(!reducedMotion);
 
-const isRunning = computed(() => playing.value && !paused);
+const isRunning = computed(() => playing.value && !paused && !aimedApp);
 
-function show(index: number, towards: "forward" | "backward") {
-  direction.value = towards;
-  current.value = index;
+// Naive UI double la première et la dernière diapo pour boucler : un état porté par la diapo elle-même
+// vaut aussi pour son double, contrairement aux classes "prev" et "next" de Naive UI
+function getSide(index: number) {
+  const count = catalog.slides.length;
+  const distance = (index - current.value + count) % count;
+
+  if (distance === 0) {
+    return "current";
+  }
+  return distance > count / 2 ? "before" : "after";
 }
 
 function move(step: 1 | -1) {
-  const count = catalog.slides.length;
-
-  if (!aimedApp) {
-    show((current.value + step + count) % count, step > 0 ? "forward" : "backward");
+  if (!aimedApp && step > 0) {
+    carouselRef.value?.next();
+  } else if (!aimedApp) {
+    carouselRef.value?.prev();
   }
-}
-
-function pick(index: number) {
-  show(index, index > current.value ? "forward" : "backward");
 }
 
 function togglePlaying() {
@@ -57,40 +65,48 @@ defineExpose({ move });
 
 <template>
   <div class="home-carousel">
-    <transition
-      v-for="(slide, index) in catalog.slides"
-      :key="slide.id"
-      :duration="SLIDE_DURATION"
-      :name="direction">
-      <home-slide v-show="index === current" :slide="slide" class="slide" />
-    </transition>
+    <!-- transitionend.stop : Naive UI prendrait la fin d'une transition du contenu pour celle du panneau -->
+    <h-carousel
+      ref="carouselRef"
+      v-model:current-index="current"
+      :autoplay="isRunning"
+      :interval="SLIDE_INTERVAL"
+      :transition-style="{ transitionDuration: reducedMotion ? '0ms' : SLIDE_DURATION }"
+      draggable>
+      <home-slide
+        v-for="(slide, index) in catalog.slides"
+        :key="slide.id"
+        :class="getSide(index)"
+        :slide="slide"
+        @transitionend.stop />
+      <template #dots="{ to }">
+        <h-theme-provider :class="{ running: isRunning }" class="pages" theme="dark">
+          <h-button
+            v-for="(slide, index) in catalog.slides"
+            :key="slide.id"
+            :class="{ current: index === current }"
+            class="page"
+            text
+            @click="to(index)">
+            <span class="dot">
+              <span v-if="index === current" class="progress" />
+            </span>
+          </h-button>
+          <h-button class="toggle" text @click="togglePlaying()">
+            <icon-player-pause-filled v-if="playing" />
+            <icon-player-play-filled v-else />
+          </h-button>
+        </h-theme-provider>
+      </template>
+    </h-carousel>
     <transition :name="aimedApp ? 'cover' : 'fade'">
       <app-slide
         v-if="aimedApp"
         :key="aimedApp.id"
         :app="aimedApp"
-        class="slide"
         @text-entered="emit('textEntered')"
         @text-left="emit('textLeft')" />
     </transition>
-    <h-theme-provider v-if="!aimedApp" :class="{ running: isRunning }" class="pages" theme="dark">
-      <h-button
-        v-for="(slide, index) in catalog.slides"
-        :key="slide.id"
-        :class="{ current: index === current }"
-        class="page"
-        text
-        @click="pick(index)">
-        <span class="dot">
-          <!-- La fin de cette barre fait avancer le carrousel : l'arrêter arrête aussi le défilement -->
-          <span v-if="index === current" class="progress" @animationend="move(1)" />
-        </span>
-      </h-button>
-      <h-button class="toggle" text @click="togglePlaying()">
-        <icon-player-pause-filled v-if="playing" />
-        <icon-player-play-filled v-else />
-      </h-button>
-    </h-theme-provider>
   </div>
 </template>
 
@@ -102,38 +118,16 @@ defineExpose({ move });
   inset: 0;
   overflow: hidden;
 
-  // Le panneau entre par un bord et pousse l'ancien, qui recule de 30 % seulement
-  .forward-enter-active,
-  .backward-enter-active {
-    z-index: 2;
-    animation: panel-in 1s var(--cubic-bezier-ease-in-out);
-
-    :deep(.moving) {
-      animation: text-in 1s var(--cubic-bezier-ease-in-out) var(--moving-delay, 0s) backwards;
-    }
+  // Le texte arrive du côté d'où vient sa diapo, et repart par celui où elle va
+  .home-slide :deep(.moving) {
+    transition:
+      translate 1s var(--cubic-bezier-ease-in-out) var(--moving-delay, 0s),
+      opacity 1s var(--cubic-bezier-ease-in-out) var(--moving-delay, 0s),
+      filter 1s var(--cubic-bezier-ease-in-out) var(--moving-delay, 0s),
+      visibility 1s;
   }
 
-  .forward-leave-active,
-  .backward-leave-active {
-    z-index: 1;
-    animation: panel-out 1s var(--cubic-bezier-ease-in-out) both;
-
-    :deep(.moving) {
-      animation: text-out 1s var(--cubic-bezier-ease-in-out) both;
-    }
-  }
-
-  .forward-enter-active,
-  .forward-leave-active {
-    --side: 1;
-  }
-
-  .backward-enter-active,
-  .backward-leave-active {
-    --side: -1;
-  }
-
-  .slide {
+  .current {
     :deep(.title) {
       --moving-delay: 0.1s;
     }
@@ -145,6 +139,21 @@ defineExpose({ move });
     :deep(.actions) {
       --moving-delay: 0.3s;
     }
+  }
+
+  // "visibility" retire du parcours au clavier les boutons des diapos hors de l'écran
+  :is(.before, .after) :deep(.moving) {
+    visibility: hidden;
+    opacity: 0;
+    filter: blur(10px);
+  }
+
+  .before :deep(.moving) {
+    translate: -40vw 0;
+  }
+
+  .after :deep(.moving) {
+    translate: 40vw 0;
   }
 
   .app-slide {
@@ -224,47 +233,21 @@ defineExpose({ move });
     height: 100%;
     border-radius: 4px;
     background: #fff;
-    animation: progress 15s linear both paused;
   }
 
+  // La barre suit le défilement automatique, que Naive UI arrête sous la souris et relance de zéro
   .running .progress {
-    animation-play-state: running;
+    animation: progress 15s linear;
+  }
+
+  .n-carousel:hover .progress {
+    animation: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .progress,
-    .slide,
-    .slide :deep(.moving) {
-      animation: none !important;
+    .home-slide :deep(.moving) {
+      transition: none;
     }
-  }
-}
-
-@keyframes panel-in {
-  from {
-    transform: translateX(calc(var(--side) * 100%));
-  }
-}
-
-@keyframes panel-out {
-  to {
-    transform: translateX(calc(var(--side) * -30%));
-  }
-}
-
-@keyframes text-in {
-  from {
-    opacity: 0;
-    filter: blur(10px);
-    translate: calc(var(--side) * 40vw) 0;
-  }
-}
-
-@keyframes text-out {
-  to {
-    opacity: 0;
-    filter: blur(10px);
-    translate: calc(var(--side) * -40vw) 0;
   }
 }
 
