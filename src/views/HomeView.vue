@@ -13,20 +13,15 @@ const level = ref<HomeLevel>("menu");
 
 const homeRef = useTemplateRef<HTMLElement>("homeRef");
 const carouselRef = useTemplateRef<InstanceType<typeof HomeCarousel>>("carouselRef");
-const menuRef = useTemplateRef<InstanceType<typeof MainMenu>>("menuRef");
 
 const { aimedApp, aim, release, hold } = useAimedApp();
 const { tilt } = useTilt(homeRef, "parallax");
 const { handleWheel, handleTouchStart, handleTouchEnd } = useSwipe(handleSwipe);
 
 function handleSwipe(direction: SwipeDirection) {
-  const current = LEVELS.indexOf(level.value);
+  const step = direction === "up" ? 1 : -1;
 
-  if (direction === "up") {
-    level.value = LEVELS[current + 1] ?? level.value;
-  } else if (!menuRef.value?.isScrolled()) {
-    level.value = LEVELS[current - 1] ?? level.value;
-  }
+  level.value = LEVELS[LEVELS.indexOf(level.value) + step] ?? level.value;
 }
 
 function moveWithArrow(key: string) {
@@ -67,11 +62,9 @@ onBeforeUnmount(() => document.removeEventListener("keydown", handleKeydown));
       ref="carouselRef"
       :aimed-app="aimedApp"
       :paused="level === 'drawer'"
-      class="scene"
       @text-entered="hold()"
       @text-left="release()" />
     <main-menu
-      ref="menuRef"
       v-model:level="level"
       :aimed-app="aimedApp"
       @aimed="aim($event)"
@@ -99,17 +92,6 @@ onBeforeUnmount(() => document.removeEventListener("keydown", handleKeydown));
   // Le menu et le carrousel gèrent eux-mêmes les glissements du doigt
   touch-action: pinch-zoom;
 
-  .scene {
-    transition:
-      transform 0.7s var(--cubic-bezier-ease-out),
-      filter 0.7s var(--cubic-bezier-ease-out);
-  }
-
-  &.drawer .scene {
-    transform: scale(1.1);
-    filter: blur(26px) saturate(1.2);
-  }
-
   &.image {
     --slide-bottom: 64px;
     --dots-bottom: 14px;
@@ -125,12 +107,6 @@ onBeforeUnmount(() => document.removeEventListener("keydown", handleKeydown));
     &.image {
       --slide-bottom: 84px;
       --dots-bottom: 26px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .scene {
-      transition: none;
     }
   }
 }

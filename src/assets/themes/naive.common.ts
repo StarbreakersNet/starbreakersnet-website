@@ -157,6 +157,17 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
       closeBorderRadius: "22px",
       closeMargin: "24px 24px 0 0",
     },
+    Drawer: {
+      borderRadius: "0",
+      headerPadding: `28px ${COMMON.pageMargin} 16px`,
+      headerBorderBottom: NO_BORDER,
+      bodyPadding: `16px ${COMMON.pageMargin} 32px`,
+      titleFontSize: "clamp(1.875rem, 4vw, 2.125rem)",
+      titleFontWeight: "700",
+      closeSize: "44px",
+      closeIconSize: "24px",
+      closeBorderRadius: "22px",
+    },
     Dropdown: {
       color: colors.modalColor,
       borderRadius: "28px",

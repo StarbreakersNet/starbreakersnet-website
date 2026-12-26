@@ -348,15 +348,18 @@ const catalog = useCatalogStore();
   }
 
   .tiles {
-    --tile-width: 150px;
-    --tile-height: 90px;
-
     display: flex;
     justify-content: space-between;
     gap: 14px;
     min-width: max-content;
     padding: 16px;
     border-radius: 34px;
+    color: #fff;
+
+    .app-tile {
+      flex: none;
+      width: 150px;
+    }
   }
 
   .figures {

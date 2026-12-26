@@ -5,7 +5,8 @@
   backdrop-filter: blur(22px) saturate(1.15);
 }
 
-.n-modal:is(.n-dialog, .n-card) {
+.n-modal:is(.n-dialog, .n-card),
+.n-drawer {
   backdrop-filter: blur(30px) saturate(1.4);
 }
 
