@@ -1,23 +1,23 @@
 <script lang="ts" setup>
 import type { FormRules } from "naive-ui";
 import { reactive, useTemplateRef, watch } from "vue";
-import HButton from "@/components/c/hButton.vue";
-import HFlex from "@/components/c/hFlex.vue";
-import HForm from "@/components/c/hForm.vue";
-import HFormItem from "@/components/c/hFormItem.vue";
-import HInput from "@/components/c/hInput.vue";
-import HModal from "@/components/c/hModal.vue";
-import HText from "@/components/c/hText.vue";
+import SButton from "@/components/c/sButton.vue";
+import SFlex from "@/components/c/sFlex.vue";
+import SForm from "@/components/c/sForm.vue";
+import SFormItem from "@/components/c/sFormItem.vue";
+import SInput from "@/components/c/sInput.vue";
+import SModal from "@/components/c/sModal.vue";
+import SText from "@/components/c/sText.vue";
 import { useLoader } from "@/composables/useLoader";
 import { useAuthStore } from "@/stores/auth";
-import type { HFormInst } from "@/types/components/c/hForm";
+import type { SFormInst } from "@/types/components/c/sForm";
 import { currentPasswordRule } from "@/utils/validation";
 
 const show = defineModel<boolean>("show", { required: true });
 
 const auth = useAuthStore();
 
-const formRef = useTemplateRef<HFormInst>("formRef");
+const formRef = useTemplateRef<SFormInst>("formRef");
 const deleting = useLoader();
 const form = reactive({ password: "" });
 const rules: FormRules = { password: currentPasswordRule };
@@ -50,38 +50,38 @@ watch(show, () => {
 </script>
 
 <template>
-  <h-modal
+  <s-modal
     v-model:show="show"
     preset="dialog"
     title="Supprimer mon compte"
     transform-origin="center"
     type="error">
     <template #default>
-      <h-form ref="formRef" :model="form" :rules="rules" @submit="handleDelete()">
-        <h-flex vertical>
-          <h-text>
+      <s-form ref="formRef" :model="form" :rules="rules" @submit="handleDelete()">
+        <s-flex vertical>
+          <s-text>
             Cette action est définitive : votre compte, votre profil et vos paramètres seront
             supprimés et ne pourront pas être récupérés. Saisissez votre mot de passe pour
             confirmer.
-          </h-text>
-          <h-form-item label="Mot de passe" path="password">
-            <h-input
+          </s-text>
+          <s-form-item label="Mot de passe" path="password">
+            <s-input
               v-model:value="form.password"
               :input-props="{ autocomplete: 'current-password' }"
               placeholder=""
               show-password-on="click"
               type="password" />
-          </h-form-item>
-          <h-flex class="choices" justify="end" wrap>
-            <h-button secondary @click="close()">Annuler</h-button>
-            <h-button :bordered="false" :loading="deleting.loading" attr-type="submit" type="error">
+          </s-form-item>
+          <s-flex class="choices" justify="end" wrap>
+            <s-button secondary @click="close()">Annuler</s-button>
+            <s-button :bordered="false" :loading="deleting.loading" attr-type="submit" type="error">
               Supprimer définitivement
-            </h-button>
-          </h-flex>
-        </h-flex>
-      </h-form>
+            </s-button>
+          </s-flex>
+        </s-flex>
+      </s-form>
     </template>
-  </h-modal>
+  </s-modal>
 </template>
 
 <style lang="scss" scoped>

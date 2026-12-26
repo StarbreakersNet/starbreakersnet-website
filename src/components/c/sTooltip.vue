@@ -25,7 +25,7 @@ defineSlots<TooltipSlots>();
 const tooltipRef = useTemplateRef<TooltipInst>("tooltipRef");
 
 const mergedContentClass = computed(() =>
-  [!keepAliveOnHover && "h-tooltip-prevent-pointer-events", contentClass].filter(Boolean).join(" ")
+  [!keepAliveOnHover && "s-tooltip-prevent-pointer-events", contentClass].filter(Boolean).join(" ")
 );
 
 function setShow(show: boolean) {
@@ -55,7 +55,7 @@ defineExpose({ setShow, syncPosition });
 </template>
 
 <style lang="scss">
-.n-popover:has(.h-tooltip-prevent-pointer-events) {
+.n-popover:has(.s-tooltip-prevent-pointer-events) {
   pointer-events: none;
 }
 </style>

@@ -1,12 +1,12 @@
 <script lang="ts" setup>
 import { computed, reactive, useTemplateRef, watch } from "vue";
-import HButton from "@/components/c/hButton.vue";
-import HForm from "@/components/c/hForm.vue";
-import HFormItem from "@/components/c/hFormItem.vue";
-import HInput from "@/components/c/hInput.vue";
-import HP from "@/components/c/hP.vue";
+import SButton from "@/components/c/sButton.vue";
+import SForm from "@/components/c/sForm.vue";
+import SFormItem from "@/components/c/sFormItem.vue";
+import SInput from "@/components/c/sInput.vue";
+import SP from "@/components/c/sP.vue";
 import { useLoader } from "@/composables/useLoader";
-import type { HFormInst } from "@/types/components/c/hForm";
+import type { SFormInst } from "@/types/components/c/sForm";
 import { emailRule } from "@/utils/validation";
 
 // Formulaire réduit à une adresse, pour recevoir un lien par mail
@@ -24,7 +24,7 @@ const emit = defineEmits<{
   loginAsked: [];
 }>();
 
-const formRef = useTemplateRef<HFormInst>("formRef");
+const formRef = useTemplateRef<SFormInst>("formRef");
 const sending = useLoader();
 const form = reactive({ email: email.value });
 const rules = { email: emailRule };
@@ -50,16 +50,16 @@ defineExpose({ loading });
 </script>
 
 <template>
-  <h-form ref="formRef" :model="form" :rules="rules" @submit="handleSubmit()">
-    <h-p class="description">{{ description }}</h-p>
-    <h-form-item label="Email" path="email">
-      <h-input
+  <s-form ref="formRef" :model="form" :rules="rules" @submit="handleSubmit()">
+    <s-p class="description">{{ description }}</s-p>
+    <s-form-item label="Email" path="email">
+      <s-input
         v-model:value="form.email"
         :input-props="{ type: 'email', autocomplete: 'email', name: 'email' }"
         placeholder="" />
-    </h-form-item>
+    </s-form-item>
     <div class="footer">
-      <h-button
+      <s-button
         :disabled="!formRef?.isValid"
         :loading="sending.loading"
         attr-type="submit"
@@ -67,10 +67,10 @@ defineExpose({ loading });
         size="large"
         type="primary">
         {{ submitLabel }}
-      </h-button>
-      <h-p><h-button link @click="emit('loginAsked')">Retour à la connexion</h-button></h-p>
+      </s-button>
+      <s-p><s-button link @click="emit('loginAsked')">Retour à la connexion</s-button></s-p>
     </div>
-  </h-form>
+  </s-form>
 </template>
 
 <style lang="scss" scoped>

@@ -62,7 +62,7 @@ onMounted(async () => {
     inline-theme-disabled>
     <n-global-style />
     <n-message-provider placement="bottom">
-      <n-notification-provider container-class="h-notification" placement="bottom-right">
+      <n-notification-provider placement="bottom-right">
         <n-modal-provider>
           <app-layout :maintenance-mode />
         </n-modal-provider>

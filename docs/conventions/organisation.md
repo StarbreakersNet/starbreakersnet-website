@@ -6,13 +6,13 @@ Les règles marquées **`lint`** sont vérifiées par `yarn lint`.
 
 | Dossier | Contenu | Nommage |
 |---|---|---|
-| `components/c/` | Wrappers des composants Naive UI, réduits au minimum : seulement ce qu'ils ajoutent ou modifient ([voir wrappers.md](wrappers.md)). Aucune logique métier | `hXxx.vue`, importé `HXxx`, utilisé `<h-xxx>` |
+| `components/c/` | Wrappers des composants Naive UI, réduits au minimum : seulement ce qu'ils ajoutent ou modifient ([voir wrappers.md](wrappers.md)). Aucune logique métier | `sXxx.vue`, importé `SXxx`, utilisé `<s-xxx>` |
 | `components/` | Composants de l'application | PascalCase, au moins deux mots : `UserMenu.vue`, `TimeClock.vue` |
 | `views/` | Pages routées et contenus de fenêtre (`LoginView` dans la connexion en plein écran) | `XxxView.vue` |
 | `stores/` | Stores Pinia, seuls à parler à Supabase | `auth.ts` → `useAuthStore()`, id `"auth"` |
 | `composables/` | Fonctions `useXxx()` liées à l'application en cours : état, service (messages, notifications), réactivité ou cycle de vie de Vue | `useXxx.ts` |
 | `utils/` | Fonctions et constantes TypeScript indépendantes de l'application en cours (calculs, formats, constantes), clients (Supabase). Un fichier par sujet | camelCase, au nom du sujet : `userTag.ts`, jamais `utils.ts` ni `helpers.ts` |
-| `types/` | Types partagés ; `types/components/` pour les types publics des composants (`HFormInst`) | PascalCase : `User.ts` |
+| `types/` | Types partagés ; `types/components/` pour les types publics des composants (`SFormInst`) | PascalCase : `User.ts` |
 | `models/` | Données statiques et leur type (menus, carrousel, fonds d'écran, définitions des widgets). Pas de fonction : elles vont dans `utils/` **`lint`** | PascalCase, au nom du type : `MenuItem.ts`. Constantes en UPPER_SNAKE_CASE : `MENU_ITEMS` **`lint`** |
 | `assets/` | Styles globaux (`variables.scss`, `main.scss`), thèmes Naive UI | |
 | `router/` | Routes et garde de navigation. `meta.layout` choisit la mise en page (`types/Router.ts`) : accueil, page, fond d'écran, pleine largeur, deux colonnes, ou plein écran aux couleurs de Starbreakers | |

@@ -3,9 +3,9 @@ import { computed, ref, useTemplateRef, watch } from "vue";
 import { IconX } from "@tabler/icons-vue";
 import { useRoute, useRouter } from "vue-router";
 import AuthPanel from "@/components/AuthPanel.vue";
-import HButton from "@/components/c/hButton.vue";
-import HModal from "@/components/c/hModal.vue";
-import HP from "@/components/c/hP.vue";
+import SButton from "@/components/c/sButton.vue";
+import SModal from "@/components/c/sModal.vue";
+import SP from "@/components/c/sP.vue";
 import EmailLinkForm from "@/components/EmailLinkForm.vue";
 import { AUTH_NOTICES, AUTH_STEPS } from "@/models/AuthStep";
 import { GLASS_BUTTON } from "@/models/GlassButton";
@@ -94,7 +94,7 @@ watch(
 </script>
 
 <template>
-  <h-modal
+  <s-modal
     :mask-closable="false"
     :show="Boolean(linkedStep) && !user.infos.connected"
     transform-origin="center"
@@ -146,22 +146,22 @@ watch(
           @login-asked="goTo('login')"
           @sent="goTo('confirmationSent')" />
         <div v-else>
-          <h-p>{{ notice }}</h-p>
+          <s-p>{{ notice }}</s-p>
           <div class="footer">
-            <h-p v-if="step === 'registered'">
-              <h-button link @click="goTo('forgot')">Mot de passe oublié ?</h-button>
-            </h-p>
-            <h-p><h-button link @click="goTo('login')">Retour à la connexion</h-button></h-p>
+            <s-p v-if="step === 'registered'">
+              <s-button link @click="goTo('forgot')">Mot de passe oublié ?</s-button>
+            </s-p>
+            <s-p><s-button link @click="goTo('login')">Retour à la connexion</s-button></s-p>
           </div>
         </div>
       </auth-panel>
-      <h-button circle class="close" v-bind="GLASS_BUTTON" @click="close()">
+      <s-button circle class="close" v-bind="GLASS_BUTTON" @click="close()">
         <template #icon>
           <icon-x />
         </template>
-      </h-button>
+      </s-button>
     </div>
-  </h-modal>
+  </s-modal>
 </template>
 
 <style lang="scss" scoped>

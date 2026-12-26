@@ -25,8 +25,8 @@ const RULES = [
   {
     dir: "components/c",
     ext: ".vue",
-    pattern: /^h[A-Z][A-Za-z0-9]*$/,
-    expected: "hXxx : hButton.vue",
+    pattern: /^s[A-Z][A-Za-z0-9]*$/,
+    expected: "sXxx : sButton.vue",
   },
   {
     dir: "composables",
@@ -63,8 +63,8 @@ const RULES = [
   {
     dir: "types/components/c",
     ext: ".ts",
-    pattern: /^h[A-Z][A-Za-z0-9]*$/,
-    expected: "au nom du wrapper : hForm.ts",
+    pattern: /^s[A-Z][A-Za-z0-9]*$/,
+    expected: "au nom du wrapper : sForm.ts",
   },
 ];
 

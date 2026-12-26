@@ -3,15 +3,15 @@ import { useThemeVars } from "naive-ui";
 import { IconPlus } from "@tabler/icons-vue";
 import { reactive } from "vue";
 import GlassPanel from "@/components/GlassPanel.vue";
-import HButton from "@/components/c/hButton.vue";
-import HFlex from "@/components/c/hFlex.vue";
-import HGrid from "@/components/c/hGrid.vue";
-import HGridItem from "@/components/c/hGridItem.vue";
-import HH2 from "@/components/c/hH2.vue";
-import HCard from "@/components/c/hCard.vue";
-import HRadioButton from "@/components/c/hRadioButton.vue";
-import HRadioGroup from "@/components/c/hRadioGroup.vue";
-import HTooltip from "@/components/c/hTooltip.vue";
+import SButton from "@/components/c/sButton.vue";
+import SFlex from "@/components/c/sFlex.vue";
+import SGrid from "@/components/c/sGrid.vue";
+import SGridItem from "@/components/c/sGridItem.vue";
+import SH2 from "@/components/c/sH2.vue";
+import SCard from "@/components/c/sCard.vue";
+import SRadioButton from "@/components/c/sRadioButton.vue";
+import SRadioGroup from "@/components/c/sRadioGroup.vue";
+import STooltip from "@/components/c/sTooltip.vue";
 import { WIDGET_DEFINITIONS, WIDGET_TYPES } from "@/models/WidgetDefinition";
 import { WIDGET_SIZES } from "@/models/WidgetSize";
 import type { NewWidget, WidgetSize, WidgetType } from "@/types/Widget";
@@ -41,12 +41,12 @@ function shapeStyle(size: WidgetSize) {
 
 <template>
   <glass-panel class="gallery" tag="section" thickness="thick">
-    <h-h2 class="title">Ajouter un widget</h-h2>
-    <h-grid :cols="COLUMNS" :x-gap="12" :y-gap="12" responsive="self" role="list">
-      <h-grid-item v-for="type in WIDGET_TYPES" :key="type" role="listitem">
-        <h-card class="item" embedded size="small">
-          <h-flex :size="10" class="tw:h-full" justify="space-between" vertical>
-            <h-flex :size="12" :wrap="false">
+    <s-h2 class="title">Ajouter un widget</s-h2>
+    <s-grid :cols="COLUMNS" :x-gap="12" :y-gap="12" responsive="self" role="list">
+      <s-grid-item v-for="type in WIDGET_TYPES" :key="type" role="listitem">
+        <s-card class="item" embedded size="small">
+          <s-flex :size="10" class="tw:h-full" justify="space-between" vertical>
+            <s-flex :size="12" :wrap="false">
               <div class="icon">
                 <component :is="WIDGET_DEFINITIONS[type].icon" />
               </div>
@@ -54,23 +54,23 @@ function shapeStyle(size: WidgetSize) {
                 <span class="label">{{ WIDGET_DEFINITIONS[type].label }}</span>
                 <span class="description">{{ WIDGET_DEFINITIONS[type].description }}</span>
               </div>
-            </h-flex>
-            <h-flex justify="space-between">
-              <h-radio-group v-model:value="selectedSizes[type]">
-                <h-radio-button
+            </s-flex>
+            <s-flex justify="space-between">
+              <s-radio-group v-model:value="selectedSizes[type]">
+                <s-radio-button
                   v-for="size in WIDGET_DEFINITIONS[type].sizes"
                   :key="size"
                   :value="size">
-                  <h-tooltip>
+                  <s-tooltip>
                     <template #trigger>
                       <span :style="shapeStyle(size)" class="shape" />
                     </template>
                     {{ WIDGET_SIZES[size].label }}
-                  </h-tooltip>
+                  </s-tooltip>
                   <span class="tw:sr-only">{{ WIDGET_SIZES[size].label }}</span>
-                </h-radio-button>
-              </h-radio-group>
-              <h-button
+                </s-radio-button>
+              </s-radio-group>
+              <s-button
                 secondary
                 size="small"
                 @click="emit('add', { type, size: selectedSizes[type] })">
@@ -78,12 +78,12 @@ function shapeStyle(size: WidgetSize) {
                   <icon-plus />
                 </template>
                 Ajouter
-              </h-button>
-            </h-flex>
-          </h-flex>
-        </h-card>
-      </h-grid-item>
-    </h-grid>
+              </s-button>
+            </s-flex>
+          </s-flex>
+        </s-card>
+      </s-grid-item>
+    </s-grid>
   </glass-panel>
 </template>
 

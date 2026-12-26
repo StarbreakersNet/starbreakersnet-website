@@ -2,7 +2,7 @@
 
 Consignes communes à tous les agents de code (Claude, Codex, Copilot, Gemini…), et règles valables partout dans le front. `CLAUDE.md` et `GEMINI.md` importent ce fichier.
 
-Site des Starbreakers : front Vue 3 + Vite (TypeScript, Pinia, Naive UI via les wrappers `h-*`, Tailwind préfixé `tw:`) et backend Supabase self-hosted. Installation, déploiement et organisation du dépôt : [`README.md`](README.md).
+Site des Starbreakers : front Vue 3 + Vite (TypeScript, Pinia, Naive UI via les wrappers `s-*`, Tailwind préfixé `tw:`) et backend Supabase self-hosted. Installation, déploiement et organisation du dépôt : [`README.md`](README.md).
 
 ## Avant de modifier le front
 
@@ -28,14 +28,14 @@ Lire d'abord le fichier de [`docs/conventions/`](docs/conventions/README.md) qui
 |---|---|---|
 | Composant | PascalCase, au moins deux mots | `UserMenu.vue`, `TimeClock.vue` |
 | Vue | suffixe `View` | `AccountView.vue` |
-| Wrapper | `hXxx.vue`, importé `HXxx`, balise `<h-xxx>` | `hButton.vue` |
+| Wrapper | `sXxx.vue`, importé `SXxx`, balise `<s-xxx>` | `sButton.vue` |
 | Variable, fonction | camelCase, en anglais | `pendingEmail`, `resetAccountForm` |
 | Constante de module | UPPER_SNAKE_CASE | `EMAIL_CHANGE_DURATION` |
 | Booléen | `isXxx`, `hasXxx`, `canXxx`, `showXxx` | `isReady`, `showDeleteModal` |
 | Loader (`useLoader`) | L'action en cours, en *-ing* | `saving`, `deleting` |
 | Gestionnaire d'événement | `handleXxx`, ou le verbe de son action ; jamais `onXxx` | `handleSubmit`, `addLink` |
 | Ref de template | suffixe `Ref` | `formRef` |
-| Type, interface | PascalCase ; `interface` pour un objet, `type` pour une union | `HFormInst`, `ThemeType` |
+| Type, interface | PascalCase ; `interface` pour un objet, `type` pour une union | `SFormInst`, `ThemeType` |
 | Store | `useXxxStore`, fichier et id identiques | `stores/auth.ts`, `useAuthStore`, `"auth"` |
 | Événement émis | camelCase, au participe passé | `registered`, `itemClick` |
 | Classe CSS | kebab-case | `.app-container`, `.icon-wrapper` |
@@ -64,11 +64,11 @@ Lire d'abord le fichier de [`docs/conventions/`](docs/conventions/README.md) qui
 | `props.size` | `size`, déstructuré |
 | `defineEmits(["connected"])` | `defineEmits<{ connected: [] }>()` |
 | Prop `value` + émission `update:value` à la main | `defineModel` |
-| `<n-button>` dans une vue ou un composant | `<h-button>`, ou un nouveau wrapper |
+| `<n-button>` dans une vue ou un composant | `<s-button>`, ou un nouveau wrapper |
 | Wrapper qui recopie chaque prop Naive | `extends /* @vue-ignore */ XxxProps` |
 | Booléen Naive redéclaré sans défaut (`const { disabled } = …`) | `disabled = undefined` |
 | `useAttrs()` lu dans un `computed` | `v-bind="$attrs"` dans le template |
-| `class="tw:flex tw:flex-col tw:gap-2"` | `<h-flex vertical>` |
+| `class="tw:flex tw:flex-col tw:gap-2"` | `<s-flex vertical>` |
 | Plus de 5 classes `tw:` sur un élément | Une classe nommée en SCSS scoped |
 | `const formRef = ref()` pour une ref de template | `useTemplateRef("formRef")` |
 | `const handleSubmit = () => {}` | `function handleSubmit() {}` |

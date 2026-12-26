@@ -26,12 +26,12 @@ import CharterChapter from "@/components/charter/CharterChapter.vue";
 import CharterFigure from "@/components/charter/CharterFigure.vue";
 import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
-import HAlert from "@/components/c/hAlert.vue";
-import HButton from "@/components/c/hButton.vue";
-import HFormItem from "@/components/c/hFormItem.vue";
-import HInput from "@/components/c/hInput.vue";
+import SAlert from "@/components/c/sAlert.vue";
+import SButton from "@/components/c/sButton.vue";
+import SFormItem from "@/components/c/sFormItem.vue";
+import SInput from "@/components/c/sInput.vue";
 import CharterPanel from "@/components/charter/CharterPanel.vue";
-import HP from "@/components/c/hP.vue";
+import SP from "@/components/c/sP.vue";
 import { useCatalogStore } from "@/stores/catalog";
 
 const themeVars = useThemeVars();
@@ -154,16 +154,16 @@ const catalog = useCatalogStore();
   <charter-chapter class="charter-components" title="Composants">
     <charter-topic title="Champs et messages">
       <template #intro>
-        <h-p>
+        <s-p>
           Le libellé est au-dessus du champ, toujours visible. Pas de texte gris à l'intérieur à la
           place du libellé.
-        </h-p>
-        <h-p>
+        </s-p>
+        <s-p>
           <strong>Le champ actif se soulève</strong>
           : il grossit un peu, avec une ombre et un halo de la couleur principale.
-        </h-p>
-        <h-p>L'aide tient en une ligne sous le champ. Une erreur dit comment la corriger.</h-p>
-        <h-p>Un message dit ce qui se passe, puis propose la suite dans le même cadre.</h-p>
+        </s-p>
+        <s-p>L'aide tient en une ligne sous le champ. Une erreur dit comment la corriger.</s-p>
+        <s-p>Un message dit ce qui se passe, puis propose la suite dans le même cadre.</s-p>
       </template>
       <div class="themes">
         <charter-panel
@@ -173,25 +173,25 @@ const catalog = useCatalogStore();
           class="theme-panel">
           <strong>{{ theme.name }}</strong>
           <div class="fields">
-            <h-form-item label="Au repos" label-placement="top">
-              <h-input default-value="Camille" />
-            </h-form-item>
-            <h-form-item label="Désactivé" label-placement="top">
-              <h-input default-value="Camille" disabled placeholder="" />
-            </h-form-item>
-            <h-form-item
+            <s-form-item label="Au repos" label-placement="top">
+              <s-input default-value="Camille" />
+            </s-form-item>
+            <s-form-item label="Désactivé" label-placement="top">
+              <s-input default-value="Camille" disabled placeholder="" />
+            </s-form-item>
+            <s-form-item
               class="wide"
               feedback="Il manque la fin de l'adresse"
               label="En erreur"
               label-placement="top"
               validation-status="error">
-              <h-input default-value="camille@exemple" />
-            </h-form-item>
+              <s-input default-value="camille@exemple" />
+            </s-form-item>
           </div>
-          <h-alert title="Votre adresse n'est pas encore confirmée" type="warning">
-            <h-p class="alert-text">Lien perdu ou expiré ?</h-p>
-            <h-button secondary size="small">Renvoyer le mail</h-button>
-          </h-alert>
+          <s-alert title="Votre adresse n'est pas encore confirmée" type="warning">
+            <s-p class="alert-text">Lien perdu ou expiré ?</s-p>
+            <s-button secondary size="small">Renvoyer le mail</s-button>
+          </s-alert>
         </charter-panel>
       </div>
       <dl class="rules">
@@ -204,15 +204,15 @@ const catalog = useCatalogStore();
 
     <charter-topic title="Tuiles et menu">
       <template #intro>
-        <h-p>
+        <s-p>
           Une tuile, c'est une app : sa couleur, son icône et son nom. Au fond, la même icône en
           aplat, très grande et presque effacée.
           <strong>Les icônes montrées ici sont provisoires.</strong>
-        </h-p>
-        <h-p>
+        </s-p>
+        <s-p>
           Devant, l'icône est découpée en trois morceaux. Quand on vise la tuile, chacun se décale
           selon sa profondeur : c'est ce qui crée la perspective.
-        </h-p>
+        </s-p>
       </template>
       <div class="menu">
         <glass-panel class="tiles" thickness="thin">
@@ -238,14 +238,14 @@ const catalog = useCatalogStore();
 
     <charter-topic title="Le verre">
       <template #intro>
-        <h-p>
+        <s-p>
           Le verre laisse deviner l'image. Son épaisseur dépend de ce qu'on doit lire dessus.
           <strong>Plus il y a de texte, plus il est couvrant.</strong>
-        </h-p>
-        <h-p>
+        </s-p>
+        <s-p>
           Le bord est éclairé par le haut. Pas de contour gris, pas d'ombre portée sous un verre du
           menu.
-        </h-p>
+        </s-p>
       </template>
       <div class="glasses">
         <glass-panel v-for="{ id, name, usage } in GLASSES" :key="id" :thickness="id" class="pane">
@@ -266,17 +266,17 @@ const catalog = useCatalogStore();
 
     <charter-topic title="Icônes et images">
       <template #intro>
-        <h-p>
+        <s-p>
           <strong>Les icônes</strong>
           viennent de Tabler. En contour dans l'interface, avec un trait de 2 px. Pleines dans les
           grandes illustrations.
-        </h-p>
-        <h-p>Une icône mesure 1,35 fois son texte, soit 23 px dans un bouton.</h-p>
-        <h-p>
+        </s-p>
+        <s-p>Une icône mesure 1,35 fois son texte, soit 23 px dans un bouton.</s-p>
+        <s-p>
           <strong>Les images</strong>
           sont les visuels officiels des jeux, sans texte ni logo incrusté. Elles gardent leurs
           couleurs : pas de filtre, pas de voile sur toute l'image.
-        </h-p>
+        </s-p>
       </template>
       <div class="icons">
         <span v-for="(icon, index) in ICONS" :key="index" class="icon">

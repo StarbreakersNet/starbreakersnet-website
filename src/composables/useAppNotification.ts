@@ -1,5 +1,5 @@
-import HButton from "@/components/c/hButton.vue";
-import HFlex from "@/components/c/hFlex.vue";
+import SButton from "@/components/c/sButton.vue";
+import SFlex from "@/components/c/sFlex.vue";
 import { renderIcon } from "@/utils/icons";
 import { CONTACT_EMAIL } from "@/utils/contact";
 import type { NotificationOptions } from "@/types/components/AppNotification";
@@ -45,11 +45,11 @@ export function useAppNotification() {
     }
 
     function getPreparedContent() {
-      return h(HFlex, { justify: "space-between" }, () => [
-        h(HFlex, { vertical: true }, getMinimalContent),
+      return h(SFlex, { justify: "space-between" }, () => [
+        h(SFlex, { vertical: true }, getMinimalContent),
         options.onClick &&
           h(
-            HButton,
+            SButton,
             {
               circle: true,
               secondary: true,
@@ -133,7 +133,7 @@ export function useAppNotification() {
     return custom({
       title,
       content: () =>
-        h(HFlex, { vertical: true }, () => [
+        h(SFlex, { vertical: true }, () => [
           h("div", { class: "tw:font-medium" }, "De : " + from),
           h("div", {}, "Objet : " + content),
         ]),

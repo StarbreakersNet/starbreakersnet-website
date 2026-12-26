@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
-import HThemeProvider from "@/components/c/hThemeProvider.vue";
-import HP from "@/components/c/hP.vue";
-import HH1 from "@/components/c/hH1.vue";
-import HH2 from "@/components/c/hH2.vue";
+import SThemeProvider from "@/components/c/sThemeProvider.vue";
+import SP from "@/components/c/sP.vue";
+import SH1 from "@/components/c/sH1.vue";
+import SH2 from "@/components/c/sH2.vue";
 import type { ThemeColors } from "@/assets/themes/naive.common";
 import type { SlideLayout } from "@/types/SlideLayout";
 
@@ -31,11 +31,11 @@ const emit = defineEmits<{
 
 const themeVars = useThemeVars();
 
-const HEADINGS = { h1: HH1, h2: HH2 };
+const HEADINGS = { h1: SH1, h2: SH2 };
 </script>
 
 <template>
-  <h-theme-provider
+  <s-theme-provider
     :class="[layout, { narrow }]"
     :colors
     class="slide-panel"
@@ -48,13 +48,13 @@ const HEADINGS = { h1: HH1, h2: HH2 };
     <div class="text" @pointerenter="emit('textEntered')" @pointerleave="emit('textLeft')">
       <div class="words">
         <component :is="HEADINGS[heading]" class="title moving">{{ title }}</component>
-        <h-p class="description moving">{{ description }}</h-p>
+        <s-p class="description moving">{{ description }}</s-p>
       </div>
       <div class="actions moving">
         <slot name="actions" />
       </div>
     </div>
-  </h-theme-provider>
+  </s-theme-provider>
 </template>
 
 <style lang="scss" scoped>

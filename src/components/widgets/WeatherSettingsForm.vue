@@ -3,14 +3,14 @@ import { IconCurrentLocation } from "@tabler/icons-vue";
 import { computed, onBeforeUnmount, ref } from "vue";
 import { useLoader } from "@/composables/useLoader";
 import _ from "lodash";
-import HButton from "@/components/c/hButton.vue";
-import HForm from "@/components/c/hForm.vue";
-import HFormItem from "@/components/c/hFormItem.vue";
-import HInputGroup from "@/components/c/hInputGroup.vue";
-import HRadioButton from "@/components/c/hRadioButton.vue";
-import HRadioGroup from "@/components/c/hRadioGroup.vue";
-import HSelect from "@/components/c/hSelect.vue";
-import HText from "@/components/c/hText.vue";
+import SButton from "@/components/c/sButton.vue";
+import SForm from "@/components/c/sForm.vue";
+import SFormItem from "@/components/c/sFormItem.vue";
+import SInputGroup from "@/components/c/sInputGroup.vue";
+import SRadioButton from "@/components/c/sRadioButton.vue";
+import SRadioGroup from "@/components/c/sRadioGroup.vue";
+import SSelect from "@/components/c/sSelect.vue";
+import SText from "@/components/c/sText.vue";
 import { locateDevice, searchCities } from "@/utils/weather";
 import type { WeatherLocation, WeatherSettings } from "@/types/Widget";
 
@@ -107,13 +107,13 @@ onBeforeUnmount(() => searchLater.cancel());
 </script>
 
 <template>
-  <h-form :model="settings" label-placement="top">
-    <h-form-item
+  <s-form :model="settings" label-placement="top">
+    <s-form-item
       :feedback="feedback"
       :validation-status="failed || locateError ? 'error' : undefined"
       label="Ville">
-      <h-input-group>
-        <h-select
+      <s-input-group>
+        <s-select
           :loading="searching.loading"
           :options="options"
           :value="CURRENT"
@@ -122,7 +122,7 @@ onBeforeUnmount(() => searchLater.cancel());
           remote
           @search="search($event)"
           @update:value="select($event)" />
-        <h-button
+        <s-button
           :loading="locating.loading"
           :secondary="settings.mode !== 'device'"
           :type="settings.mode === 'device' ? 'primary' : 'default'"
@@ -132,17 +132,17 @@ onBeforeUnmount(() => searchLater.cancel());
             <icon-current-location />
           </template>
           <span class="tw:max-[480px]:sr-only">Ma position</span>
-        </h-button>
-      </h-input-group>
-    </h-form-item>
-    <h-form-item label="Unité">
-      <h-radio-group :value="settings.unit" @update:value="updateUnit($event)">
-        <h-radio-button value="celsius">°C</h-radio-button>
-        <h-radio-button value="fahrenheit">°F</h-radio-button>
-      </h-radio-group>
-    </h-form-item>
-    <h-text depth="3">
+        </s-button>
+      </s-input-group>
+    </s-form-item>
+    <s-form-item label="Unité">
+      <s-radio-group :value="settings.unit" @update:value="updateUnit($event)">
+        <s-radio-button value="celsius">°C</s-radio-button>
+        <s-radio-button value="fahrenheit">°F</s-radio-button>
+      </s-radio-group>
+    </s-form-item>
+    <s-text depth="3">
       Prévisions fournies par Open-Meteo. Ma position est arrondie à environ 1&nbsp;km.
-    </h-text>
-  </h-form>
+    </s-text>
+  </s-form>
 </template>

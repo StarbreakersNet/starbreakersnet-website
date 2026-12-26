@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { IconAdjustmentsHorizontal, IconMinus } from "@tabler/icons-vue";
 import { useThemeVars } from "naive-ui";
-import HButton from "@/components/c/hButton.vue";
-import HCard from "@/components/c/hCard.vue";
+import SButton from "@/components/c/sButton.vue";
+import SCard from "@/components/c/sCard.vue";
 import { GLASS_BUTTON } from "@/models/GlassButton";
 
 // Cadre commun des widgets : verre Liquid Glass et, en mode édition, boutons Supprimer et Réglages.
@@ -22,15 +22,15 @@ const themeVars = useThemeVars();
 
 <template>
   <article :aria-label="label" :class="{ editing: editing }" class="widget">
-    <h-card
+    <s-card
       :bordered="false"
       class="liquid-glass"
       content-class="content"
       content-style="padding: 0">
       <slot />
-    </h-card>
+    </s-card>
     <transition name="pop">
-      <h-button
+      <s-button
         v-if="editing"
         :aria-label="`Supprimer le widget ${label}`"
         :text-color="themeVars.brandInkColor"
@@ -40,10 +40,10 @@ const themeVars = useThemeVars();
         size="tiny"
         @click="emit('remove')">
         <icon-minus />
-      </h-button>
+      </s-button>
     </transition>
     <transition name="pop">
-      <h-button
+      <s-button
         v-if="editing"
         :aria-label="`Régler le widget ${label}`"
         circle
@@ -52,7 +52,7 @@ const themeVars = useThemeVars();
         v-bind="GLASS_BUTTON"
         @click="emit('configure')">
         <icon-adjustments-horizontal />
-      </h-button>
+      </s-button>
     </transition>
   </article>
 </template>

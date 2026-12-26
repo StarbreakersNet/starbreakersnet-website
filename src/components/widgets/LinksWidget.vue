@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
 import { computed, reactive, useTemplateRef } from "vue";
-import HFlex from "@/components/c/hFlex.vue";
-import HTooltip from "@/components/c/hTooltip.vue";
+import SFlex from "@/components/c/sFlex.vue";
+import STooltip from "@/components/c/sTooltip.vue";
 import { type FitState, useFitContent } from "@/composables/useFitContent";
 import type { LinksSettings } from "@/types/Widget";
 
@@ -55,12 +55,12 @@ const { overflowing } = useFitContent(rootRef, [links], {
 
 <template>
   <div ref="rootRef" :class="{ clipped: overflowing }" class="links">
-    <h-flex v-if="links.length === 0" class="empty" justify="center">
+    <s-flex v-if="links.length === 0" class="empty" justify="center">
       Aucun lien pour l'instant. Ajoutez-en dans les réglages du widget.
-    </h-flex>
+    </s-flex>
     <ul v-else class="list">
       <li v-for="link in links" :key="link.id">
-        <h-tooltip>
+        <s-tooltip>
           <template #trigger>
             <a :href="link.url" :rel="rel" :target="target" class="link">
               <span class="icon">
@@ -80,7 +80,7 @@ const { overflowing } = useFitContent(rootRef, [links], {
             </a>
           </template>
           {{ link.url }}
-        </h-tooltip>
+        </s-tooltip>
       </li>
     </ul>
   </div>
@@ -101,7 +101,7 @@ const { overflowing } = useFitContent(rootRef, [links], {
   }
 }
 
-// Colonnes calculées en CSS et non par h-grid, qui mesure sa largeur après coup : l'échelle des
+// Colonnes calculées en CSS et non par s-grid, qui mesure sa largeur après coup : l'échelle des
 // icônes serait calculée sur une seule colonne
 .list {
   display: grid;

@@ -1,12 +1,12 @@
 <script lang="ts" setup>
 import { computed } from "vue";
-import HForm from "@/components/c/hForm.vue";
-import HFormItem from "@/components/c/hFormItem.vue";
-import HInput from "@/components/c/hInput.vue";
-import HRadioButton from "@/components/c/hRadioButton.vue";
-import HRadioGroup from "@/components/c/hRadioGroup.vue";
-import HSelect from "@/components/c/hSelect.vue";
-import HSwitch from "@/components/c/hSwitch.vue";
+import SForm from "@/components/c/sForm.vue";
+import SFormItem from "@/components/c/sFormItem.vue";
+import SInput from "@/components/c/sInput.vue";
+import SRadioButton from "@/components/c/sRadioButton.vue";
+import SRadioGroup from "@/components/c/sRadioGroup.vue";
+import SSelect from "@/components/c/sSelect.vue";
+import SSwitch from "@/components/c/sSwitch.vue";
 import { localTimezone, timezoneCity } from "@/utils/timezone";
 import type { ClockSettings } from "@/types/Widget";
 
@@ -42,30 +42,30 @@ function updateTimezone(value: string) {
 </script>
 
 <template>
-  <h-form :model="settings" label-placement="top">
-    <h-form-item label="Style">
-      <h-radio-group :value="settings.style" @update:value="update({ style: $event })">
-        <h-radio-button value="analog">À aiguilles</h-radio-button>
-        <h-radio-button value="digital">En chiffres</h-radio-button>
-      </h-radio-group>
-    </h-form-item>
-    <h-form-item label="Secondes">
-      <h-switch :value="settings.seconds" @update:value="update({ seconds: $event })" />
-    </h-form-item>
-    <h-form-item label="Fuseau horaire">
-      <h-select
+  <s-form :model="settings" label-placement="top">
+    <s-form-item label="Style">
+      <s-radio-group :value="settings.style" @update:value="update({ style: $event })">
+        <s-radio-button value="analog">À aiguilles</s-radio-button>
+        <s-radio-button value="digital">En chiffres</s-radio-button>
+      </s-radio-group>
+    </s-form-item>
+    <s-form-item label="Secondes">
+      <s-switch :value="settings.seconds" @update:value="update({ seconds: $event })" />
+    </s-form-item>
+    <s-form-item label="Fuseau horaire">
+      <s-select
         :options="timezoneOptions"
         :value="settings.timezone ?? DEVICE_TIMEZONE"
         filterable
         @update:value="updateTimezone($event)" />
-    </h-form-item>
-    <h-form-item label="Nom affiché">
-      <h-input
+    </s-form-item>
+    <s-form-item label="Nom affiché">
+      <s-input
         :maxlength="40"
         :placeholder="labelPlaceholder"
         :value="settings.label"
         clearable
         @update:value="update({ label: $event })" />
-    </h-form-item>
-  </h-form>
+    </s-form-item>
+  </s-form>
 </template>

@@ -4,12 +4,12 @@ import { IconKeyFilled } from "@tabler/icons-vue";
 import AuthPanel from "@/components/AuthPanel.vue";
 import { useLoader } from "@/composables/useLoader";
 import { useRouter } from "vue-router";
-import type { HFormInst } from "@/types/components/c/hForm";
-import HForm from "@/components/c/hForm.vue";
-import HFormItem from "@/components/c/hFormItem.vue";
-import HInput from "@/components/c/hInput.vue";
-import HButton from "@/components/c/hButton.vue";
-import HP from "@/components/c/hP.vue";
+import type { SFormInst } from "@/types/components/c/sForm";
+import SForm from "@/components/c/sForm.vue";
+import SFormItem from "@/components/c/sFormItem.vue";
+import SInput from "@/components/c/sInput.vue";
+import SButton from "@/components/c/sButton.vue";
+import SP from "@/components/c/sP.vue";
 import { useAuthStore } from "@/stores/auth";
 import { useAppMessage } from "@/composables/useAppMessage";
 import { passwordConfirmationRule, passwordRule } from "@/utils/validation";
@@ -29,7 +29,7 @@ const auth = useAuthStore();
 const message = useAppMessage();
 const router = useRouter();
 
-const formRef = useTemplateRef<HFormInst>("formRef");
+const formRef = useTemplateRef<SFormInst>("formRef");
 const saving = useLoader();
 const form = reactive({
   password: "",
@@ -69,30 +69,30 @@ async function handleSubmit() {
       <icon-key-filled />
     </template>
     <!-- Le formulaire n'apparaît qu'après l'événement PASSWORD_RECOVERY (lien valide) -->
-    <h-form
+    <s-form
       v-if="auth.passwordRecovery"
       ref="formRef"
       :model="form"
       :rules="rules"
       @submit="handleSubmit()">
-      <h-form-item label="Nouveau mot de passe" path="password">
-        <h-input
+      <s-form-item label="Nouveau mot de passe" path="password">
+        <s-input
           v-model:value="form.password"
           :input-props="{ autocomplete: 'new-password' }"
           placeholder=""
           show-password-on="click"
           type="password" />
-      </h-form-item>
-      <h-form-item label="Confirmer le nouveau mot de passe" path="passwordConfirmation">
-        <h-input
+      </s-form-item>
+      <s-form-item label="Confirmer le nouveau mot de passe" path="passwordConfirmation">
+        <s-input
           v-model:value="form.passwordConfirmation"
           :input-props="{ autocomplete: 'new-password' }"
           placeholder=""
           show-password-on="click"
           type="password" />
-      </h-form-item>
+      </s-form-item>
       <div class="footer">
-        <h-button
+        <s-button
           :disabled="!formRef?.isValid"
           :loading="saving.loading"
           attr-type="submit"
@@ -100,19 +100,19 @@ async function handleSubmit() {
           size="large"
           type="primary">
           Enregistrer le mot de passe
-        </h-button>
+        </s-button>
       </div>
-    </h-form>
+    </s-form>
     <div v-else>
-      <h-p>
+      <s-p>
         Ce lien de réinitialisation est invalide, a expiré ou a déjà été utilisé. Demandez-en un
         nouveau, il arrive par mail.
-      </h-p>
+      </s-p>
       <div class="footer">
-        <h-button class="submit" size="large" type="primary" @click="openAuth('forgot')">
+        <s-button class="submit" size="large" type="primary" @click="openAuth('forgot')">
           Recevoir un nouveau lien
-        </h-button>
-        <h-p><h-button link @click="openAuth('1')">Retour à la connexion</h-button></h-p>
+        </s-button>
+        <s-p><s-button link @click="openAuth('1')">Retour à la connexion</s-button></s-p>
       </div>
     </div>
   </auth-panel>

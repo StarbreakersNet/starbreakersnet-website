@@ -2,7 +2,7 @@
 import { useThemeVars } from "naive-ui";
 import { computed } from "vue";
 import type { ThemeColors } from "@/assets/themes/naive.common";
-import HThemeProvider from "@/components/c/hThemeProvider.vue";
+import SThemeProvider from "@/components/c/sThemeProvider.vue";
 import type { ThemeType } from "@/types/User";
 import { getThemeColors } from "@/utils/naiveTheme";
 
@@ -18,9 +18,9 @@ const background = computed(() => colors?.bodyColor ?? getThemeColors(theme).bod
 </script>
 
 <template>
-  <h-theme-provider :colors :theme class="charter-panel">
+  <s-theme-provider :colors :theme class="charter-panel">
     <slot />
-  </h-theme-provider>
+  </s-theme-provider>
 </template>
 
 <style lang="scss" scoped>

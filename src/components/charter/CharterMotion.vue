@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
 import CharterChapter from "@/components/charter/CharterChapter.vue";
-import HCard from "@/components/c/hCard.vue";
-import HP from "@/components/c/hP.vue";
+import SCard from "@/components/c/sCard.vue";
+import SP from "@/components/c/sP.vue";
 import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
 
@@ -70,20 +70,20 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
   <charter-chapter class="charter-motion" title="Mouvement">
     <charter-topic title="Les animations">
       <template #intro>
-        <h-p>
+        <s-p>
           Le mouvement dit d'où l'on vient. Vers la suite, tout arrive par la droite. En arrière,
           par la gauche.
-        </h-p>
-        <h-p>
+        </s-p>
+        <s-p>
           L'élément le plus lourd part d'abord, le texte suit, les boutons ferment la marche.
-        </h-p>
-        <h-p>
+        </s-p>
+        <s-p>
           <strong>Si la personne a demandé moins d'animations,</strong>
           tout s'affiche d'un coup, le carrousel ne défile plus seul et l'anneau ne tourne pas.
-        </h-p>
+        </s-p>
       </template>
       <div class="easings">
-        <h-card v-for="easing in EASINGS" :key="easing.name">
+        <s-card v-for="easing in EASINGS" :key="easing.name">
           <svg class="graph" viewBox="-6 -10 132 140">
             <path class="axes" d="M0 120H120M0 120V0" />
             <path :d="getCurve(easing.points)" class="curve" />
@@ -94,9 +94,9 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
               class="runner" />
           </span>
           <strong>{{ easing.name }}</strong>
-          <h-p depth="3">{{ easing.description }}</h-p>
+          <s-p depth="3">{{ easing.description }}</s-p>
           <code>{{ easing.points.join(", ") }}</code>
-        </h-card>
+        </s-card>
       </div>
       <charter-table :columns="['Quoi', 'Comment', 'Durée', 'Courbe']">
         <tr v-for="{ name, how, duration, easing } in ANIMATIONS" :key="name">

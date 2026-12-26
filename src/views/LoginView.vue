@@ -1,16 +1,16 @@
 <script lang="ts" setup>
 import type { FormRules } from "naive-ui";
 import { computed, reactive, ref, useTemplateRef, watch } from "vue";
-import HAlert from "@/components/c/hAlert.vue";
-import HButton from "@/components/c/hButton.vue";
-import HFlex from "@/components/c/hFlex.vue";
-import HForm from "@/components/c/hForm.vue";
-import HFormItem from "@/components/c/hFormItem.vue";
-import HInput from "@/components/c/hInput.vue";
-import HP from "@/components/c/hP.vue";
+import SAlert from "@/components/c/sAlert.vue";
+import SButton from "@/components/c/sButton.vue";
+import SFlex from "@/components/c/sFlex.vue";
+import SForm from "@/components/c/sForm.vue";
+import SFormItem from "@/components/c/sFormItem.vue";
+import SInput from "@/components/c/sInput.vue";
+import SP from "@/components/c/sP.vue";
 import { useLoader } from "@/composables/useLoader";
 import { useAuthStore } from "@/stores/auth";
-import type { HFormInst } from "@/types/components/c/hForm";
+import type { SFormInst } from "@/types/components/c/sForm";
 import { emailRule } from "@/utils/validation";
 
 const email = defineModel<string>("email", { required: true });
@@ -23,7 +23,7 @@ const emit = defineEmits<{
 
 const auth = useAuthStore();
 
-const formRef = useTemplateRef<HFormInst>("formRef");
+const formRef = useTemplateRef<SFormInst>("formRef");
 const form = reactive({ email: email.value, password: "" });
 // À la connexion, on vérifie seulement que les champs sont remplis : les règles de complexité du
 // mot de passe s'appliquent à sa création, pas aux comptes existants
@@ -78,45 +78,45 @@ defineExpose({ loading });
 </script>
 
 <template>
-  <h-form ref="formRef" :model="form" :rules="rules" @submit="handleSubmit()">
-    <h-form-item label="Email" path="email">
-      <h-input
+  <s-form ref="formRef" :model="form" :rules="rules" @submit="handleSubmit()">
+    <s-form-item label="Email" path="email">
+      <s-input
         v-model:value="form.email"
         :input-props="{ type: 'email', autocomplete: 'email', name: 'email' }"
         placeholder="" />
-    </h-form-item>
-    <h-form-item label="Mot de passe" path="password">
-      <h-input
+    </s-form-item>
+    <s-form-item label="Mot de passe" path="password">
+      <s-input
         v-model:value="form.password"
         :input-props="{ autocomplete: 'current-password', name: 'password' }"
         placeholder=""
         show-password-on="click"
         type="password" />
-    </h-form-item>
-    <h-flex :size="20" vertical>
-      <h-alert v-if="unconfirmedEmail" type="warning">
-        <h-flex vertical>
+    </s-form-item>
+    <s-flex :size="20" vertical>
+      <s-alert v-if="unconfirmedEmail" type="warning">
+        <s-flex vertical>
           <span>Votre adresse n'est pas encore confirmée. Lien perdu ou expiré ?</span>
-          <h-button :loading="resending.loading" secondary size="small" @click="handleResend()">
+          <s-button :loading="resending.loading" secondary size="small" @click="handleResend()">
             Renvoyer le mail de confirmation
-          </h-button>
-        </h-flex>
-      </h-alert>
-      <h-button
+          </s-button>
+        </s-flex>
+      </s-alert>
+      <s-button
         :loading="loggingIn.loading"
         attr-type="submit"
         class="submit"
         size="large"
         type="primary">
         Se connecter
-      </h-button>
-    </h-flex>
+      </s-button>
+    </s-flex>
     <div class="footer">
-      <h-p><h-button link @click="emit('forgotten')">Mot de passe oublié ?</h-button></h-p>
-      <h-p>
+      <s-p><s-button link @click="emit('forgotten')">Mot de passe oublié ?</s-button></s-p>
+      <s-p>
         Vous n'avez pas de compte ?
-        <h-button link @click="emit('registerAsked')">S'inscrire</h-button>
-      </h-p>
+        <s-button link @click="emit('registerAsked')">S'inscrire</s-button>
+      </s-p>
     </div>
-  </h-form>
+  </s-form>
 </template>

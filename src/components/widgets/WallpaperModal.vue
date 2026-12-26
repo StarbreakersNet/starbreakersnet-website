@@ -3,24 +3,24 @@ import { IconPlayerPlayFilled, IconRefresh, IconUpload } from "@tabler/icons-vue
 import type { UploadFileInfo } from "naive-ui";
 import { computed, reactive, ref, watch } from "vue";
 import AnimatedWallpaper from "@/components/widgets/AnimatedWallpaper.vue";
-import HButton from "@/components/c/hButton.vue";
-import HFlex from "@/components/c/hFlex.vue";
-import HForm from "@/components/c/hForm.vue";
-import HFormItem from "@/components/c/hFormItem.vue";
-import HInput from "@/components/c/hInput.vue";
-import HInputGroup from "@/components/c/hInputGroup.vue";
-import HModal from "@/components/c/hModal.vue";
-import HRadioButton from "@/components/c/hRadioButton.vue";
-import HRadioGroup from "@/components/c/hRadioGroup.vue";
-import HSelect from "@/components/c/hSelect.vue";
-import HTabPane from "@/components/c/hTabPane.vue";
-import HTabs from "@/components/c/hTabs.vue";
-import HText from "@/components/c/hText.vue";
-import HA from "@/components/c/hA.vue";
-import HP from "@/components/c/hP.vue";
-import HCard from "@/components/c/hCard.vue";
-import HRadio from "@/components/c/hRadio.vue";
-import HUpload from "@/components/c/hUpload.vue";
+import SButton from "@/components/c/sButton.vue";
+import SFlex from "@/components/c/sFlex.vue";
+import SForm from "@/components/c/sForm.vue";
+import SFormItem from "@/components/c/sFormItem.vue";
+import SInput from "@/components/c/sInput.vue";
+import SInputGroup from "@/components/c/sInputGroup.vue";
+import SModal from "@/components/c/sModal.vue";
+import SRadioButton from "@/components/c/sRadioButton.vue";
+import SRadioGroup from "@/components/c/sRadioGroup.vue";
+import SSelect from "@/components/c/sSelect.vue";
+import STabPane from "@/components/c/sTabPane.vue";
+import STabs from "@/components/c/sTabs.vue";
+import SText from "@/components/c/sText.vue";
+import SA from "@/components/c/sA.vue";
+import SP from "@/components/c/sP.vue";
+import SCard from "@/components/c/sCard.vue";
+import SRadio from "@/components/c/sRadio.vue";
+import SUpload from "@/components/c/sUpload.vue";
 import { checkUnsplashKey, fetchRandomPhoto, fetchTopics, withReferral } from "@/utils/unsplash";
 import { saveWallpaperFile } from "@/utils/wallpaperFile";
 import { DEFAULT_WALLPAPER, WALLPAPER_PRESETS } from "@/models/WallpaperPreset";
@@ -415,16 +415,16 @@ watch(
 </script>
 
 <template>
-  <h-modal v-model:show="show" class="wallpaper-modal" preset="card" title="Fond d'écran">
-    <h-tabs v-model:value="tab" animated class="tabs" type="segment">
-      <h-tab-pane name="presets" tab="Fonds maison">
+  <s-modal v-model:show="show" class="wallpaper-modal" preset="card" title="Fond d'écran">
+    <s-tabs v-model:value="tab" animated class="tabs" type="segment">
+      <s-tab-pane name="presets" tab="Fonds maison">
         <section v-for="group in PRESET_GROUPS" :key="group.label" class="preset-group">
-          <h-text class="group-title" depth="3" strong tag="h3">{{ group.label }}</h-text>
-          <h-radio-group
+          <s-text class="group-title" depth="3" strong tag="h3">{{ group.label }}</s-text>
+          <s-radio-group
             :value="selectedPreset"
             class="previews"
             @update:value="choosePreset($event)">
-            <h-card
+            <s-card
               v-for="preset in group.presets"
               :key="preset.id"
               content-style="padding: 0.625rem"
@@ -439,104 +439,104 @@ watch(
                     :motion="preset.motion" />
                 </div>
               </template>
-              <h-radio :value="preset.id">{{ preset.label }}</h-radio>
-            </h-card>
-          </h-radio-group>
+              <s-radio :value="preset.id">{{ preset.label }}</s-radio>
+            </s-card>
+          </s-radio-group>
         </section>
-      </h-tab-pane>
-      <h-tab-pane name="rotation" tab="Photos et vidéos">
-        <h-radio-group v-model:value="rotationKind" class="kind">
-          <h-radio-button value="photos">Photos Unsplash</h-radio-button>
-          <h-radio-button value="videos">Vidéos</h-radio-button>
-        </h-radio-group>
+      </s-tab-pane>
+      <s-tab-pane name="rotation" tab="Photos et vidéos">
+        <s-radio-group v-model:value="rotationKind" class="kind">
+          <s-radio-button value="photos">Photos Unsplash</s-radio-button>
+          <s-radio-button value="videos">Vidéos</s-radio-button>
+        </s-radio-group>
         <template v-if="rotationKind === 'photos'">
-          <h-form :model="unsplashForm" label-placement="top">
-            <h-form-item v-if="hasKey" label="Photos">
-              <h-radio-group
+          <s-form :model="unsplashForm" label-placement="top">
+            <s-form-item v-if="hasKey" label="Photos">
+              <s-radio-group
                 :value="unsplashForm.selection"
                 @update:value="chooseSelection($event)">
-                <h-radio-button value="topic">D'un thème Unsplash</h-radio-button>
-                <h-radio-button value="collection">D'une collection</h-radio-button>
-              </h-radio-group>
-            </h-form-item>
-            <h-form-item v-if="hasKey && unsplashForm.selection === 'topic'" label="Thème">
-              <h-select
+                <s-radio-button value="topic">D'un thème Unsplash</s-radio-button>
+                <s-radio-button value="collection">D'une collection</s-radio-button>
+              </s-radio-group>
+            </s-form-item>
+            <s-form-item v-if="hasKey && unsplashForm.selection === 'topic'" label="Thème">
+              <s-select
                 :loading="loadingTopics.loading"
                 :options="topicOptions"
                 :value="topicValue"
                 @update:value="updateTopic($event)" />
-            </h-form-item>
-            <h-form-item
+            </s-form-item>
+            <s-form-item
               v-if="hasKey && unsplashForm.selection === 'collection'"
               :feedback="collectionError"
               :validation-status="collectionError ? 'error' : undefined"
               label="Collection">
-              <h-input-group>
-                <h-input
+              <s-input-group>
+                <s-input
                   v-model:value="unsplashForm.collection"
                   placeholder="https://unsplash.com/collections/…"
                   @keydown.enter.prevent="applyCollection()" />
-                <h-button
+                <s-button
                   :disabled="!unsplash || !unsplashForm.collection.trim()"
                   type="primary"
                   @click="applyCollection()">
                   Appliquer
-                </h-button>
-              </h-input-group>
-            </h-form-item>
-            <h-form-item v-if="hasKey" label="Nouvelle photo">
-              <h-select
+                </s-button>
+              </s-input-group>
+            </s-form-item>
+            <s-form-item v-if="hasKey" label="Nouvelle photo">
+              <s-select
                 :options="FREQUENCY_OPTIONS"
                 :value="unsplashForm.frequency"
                 @update:value="updatePhotoFrequency($event)" />
-            </h-form-item>
-            <h-form-item
+            </s-form-item>
+            <s-form-item
               :feedback="keyError"
               :validation-status="keyError ? 'error' : undefined"
               label="Clé d'accès Unsplash">
-              <h-input-group>
-                <h-input
+              <s-input-group>
+                <s-input
                   v-model:value="keyForm.key"
                   :disabled="hasKey"
                   placeholder="Access Key de votre application Unsplash"
                   show-password-on="click"
                   type="password"
                   @keydown.enter.prevent="saveKey()" />
-                <h-button v-if="hasKey" secondary @click="removeKey()">Retirer</h-button>
-                <h-button
+                <s-button v-if="hasKey" secondary @click="removeKey()">Retirer</s-button>
+                <s-button
                   v-else
                   :disabled="!keyForm.key.trim()"
                   :loading="checkingKey.loading"
                   type="primary"
                   @click="saveKey()">
                   Enregistrer
-                </h-button>
-              </h-input-group>
-            </h-form-item>
-          </h-form>
-          <h-p class="key-help" depth="3">
+                </s-button>
+              </s-input-group>
+            </s-form-item>
+          </s-form>
+          <s-p class="key-help" depth="3">
             Les photos Unsplash demandent votre clé d'accès, gratuite sur
-            <h-a href="https://unsplash.com/developers" rel="noopener" target="_blank">
+            <s-a href="https://unsplash.com/developers" rel="noopener" target="_blank">
               unsplash.com/developers
-            </h-a>
+            </s-a>
             ("Access Key", jamais la "Secret Key"). Elle est enregistrée avec votre Buroh. Vous
             choisissez ensuite un thème d'Unsplash ou l'une de ses collections.
-          </h-p>
-          <h-flex justify="space-between">
-            <h-text v-if="photoCredit" depth="3">
+          </s-p>
+          <s-flex justify="space-between">
+            <s-text v-if="photoCredit" depth="3">
               Photo :
-              <h-a
+              <s-a
                 :href="withReferral(photoCredit.authorUrl ?? photoCredit.photoUrl)"
                 rel="noopener"
                 target="_blank">
                 {{ photoCredit.author }}
-              </h-a>
-            </h-text>
+              </s-a>
+            </s-text>
             <span v-else />
-            <h-button v-if="!unsplash" :disabled="!hasKey" type="primary" @click="useUnsplash()">
+            <s-button v-if="!unsplash" :disabled="!hasKey" type="primary" @click="useUnsplash()">
               Utiliser Unsplash
-            </h-button>
-            <h-button
+            </s-button>
+            <s-button
               v-else
               :disabled="!hasKey"
               :loading="fetching.loading"
@@ -546,15 +546,15 @@ watch(
                 <icon-refresh />
               </template>
               Autre photo
-            </h-button>
-          </h-flex>
+            </s-button>
+          </s-flex>
         </template>
         <template v-else>
-          <h-radio-group
+          <s-radio-group
             :value="currentVideo?.id"
             class="previews"
             @update:value="chooseVideo($event)">
-            <h-card
+            <s-card
               v-for="video in WALLPAPER_VIDEOS"
               :key="video.id"
               content-style="padding: 0.625rem"
@@ -567,82 +567,82 @@ watch(
                   <icon-player-play-filled class="play" />
                 </div>
               </template>
-              <h-radio :value="video.id">{{ video.label }}</h-radio>
-            </h-card>
-          </h-radio-group>
-          <h-form :model="videoForm" class="rotation-form" label-placement="top">
-            <h-form-item label="Nouvelle vidéo">
-              <h-select
+              <s-radio :value="video.id">{{ video.label }}</s-radio>
+            </s-card>
+          </s-radio-group>
+          <s-form :model="videoForm" class="rotation-form" label-placement="top">
+            <s-form-item label="Nouvelle vidéo">
+              <s-select
                 :options="FREQUENCY_OPTIONS"
                 :value="videoForm.frequency"
                 @update:value="updateVideoFrequency($event)" />
-            </h-form-item>
-          </h-form>
-          <h-flex justify="space-between">
-            <h-text v-if="currentVideo" depth="3">Vidéo : {{ currentVideo.credit }}</h-text>
+            </s-form-item>
+          </s-form>
+          <s-flex justify="space-between">
+            <s-text v-if="currentVideo" depth="3">Vidéo : {{ currentVideo.credit }}</s-text>
             <span v-else />
-            <h-button v-if="!videos" type="primary" @click="useVideos()">
+            <s-button v-if="!videos" type="primary" @click="useVideos()">
               Utiliser les vidéos
-            </h-button>
-            <h-button v-else :disabled="WALLPAPER_VIDEOS.length < 2" secondary @click="nextVideo()">
+            </s-button>
+            <s-button v-else :disabled="WALLPAPER_VIDEOS.length < 2" secondary @click="nextVideo()">
               <template #icon>
                 <icon-refresh />
               </template>
               Autre vidéo
-            </h-button>
-          </h-flex>
+            </s-button>
+          </s-flex>
         </template>
-      </h-tab-pane>
-      <h-tab-pane name="custom" tab="Personnalisé">
-        <h-form :model="customForm" label-placement="top" @submit="applyUrl()">
-          <h-form-item
+      </s-tab-pane>
+      <s-tab-pane name="custom" tab="Personnalisé">
+        <s-form :model="customForm" label-placement="top" @submit="applyUrl()">
+          <s-form-item
             :feedback="urlError"
             :validation-status="urlError ? 'error' : undefined"
             label="Image ou vidéo depuis une adresse">
-            <h-input-group>
-              <h-input
+            <s-input-group>
+              <s-input
                 :value="customForm.url"
                 placeholder="https://exemple.fr/fond.jpg"
                 @update:value="updateUrl($event)" />
-              <h-select
+              <s-select
                 v-model:value="customForm.kind"
                 :options="KIND_OPTIONS"
                 class="kind-select" />
-              <h-button :disabled="!customForm.url.trim()" type="primary" @click="applyUrl()">
+              <s-button :disabled="!customForm.url.trim()" type="primary" @click="applyUrl()">
                 Appliquer
-              </h-button>
-            </h-input-group>
-          </h-form-item>
-          <h-form-item label="Depuis votre ordinateur">
-            <h-flex vertical>
-              <h-upload
+              </s-button>
+            </s-input-group>
+          </s-form-item>
+          <s-form-item label="Depuis votre ordinateur">
+            <s-flex vertical>
+              <s-upload
                 :show-file-list="false"
                 accept="image/*,video/*"
                 @before-upload="handleFileChosen($event)">
-                <h-button :loading="saving.loading" secondary>
+                <s-button :loading="saving.loading" secondary>
                   <template #icon>
                     <icon-upload />
                   </template>
                   Choisir une image ou une vidéo
-                </h-button>
-              </h-upload>
-              <h-text v-if="fileName" depth="3">{{ fileName }}</h-text>
-            </h-flex>
-          </h-form-item>
-        </h-form>
-        <h-text depth="3">
+                </s-button>
+              </s-upload>
+              <s-text v-if="fileName" depth="3">{{ fileName }}</s-text>
+            </s-flex>
+          </s-form-item>
+        </s-form>
+        <s-text depth="3">
           Un fichier de l'ordinateur reste dans ce navigateur (100 Mo au maximum) : sur un autre
           appareil, Buroh affiche le fond par défaut et vous invite à choisir le fichier à nouveau.
           Les vidéos sont lues en boucle, sans son.
-        </h-text>
-      </h-tab-pane>
-    </h-tabs>
-  </h-modal>
+        </s-text>
+      </s-tab-pane>
+    </s-tabs>
+  </s-modal>
 </template>
 
 <style lang="scss" scoped>
 // Vignettes : au moins deux par ligne sur mobile, jusqu'à quatre. Colonnes calculées en CSS et non
-// par h-grid, qui mesure sa largeur après coup : l'animation des onglets prenait alors la hauteur
+// par s-grid, qui mesure sa largeur après coup : l'animation des onglets prenait alors la hauteur
 // d'une grille à deux colonnes et la fenêtre grandissait le temps de la transition
 .previews {
   display: grid;

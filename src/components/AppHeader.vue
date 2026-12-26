@@ -5,7 +5,7 @@ import { useRoute, useRouter } from "vue-router";
 import HeaderCapsule from "@/components/HeaderCapsule.vue";
 import TimeClock from "@/components/TimeClock.vue";
 import UserMenu from "@/components/UserMenu.vue";
-import HButton from "@/components/c/hButton.vue";
+import SButton from "@/components/c/sButton.vue";
 
 const route = useRoute();
 const router = useRouter();
@@ -21,12 +21,12 @@ function handleHomeClick() {
   <header class="app-header">
     <transition name="fade-y">
       <header-capsule v-if="layout !== 'home'">
-        <h-button quaternary size="small" @click="handleHomeClick()">
+        <s-button quaternary size="small" @click="handleHomeClick()">
           <template #icon>
             <icon-arrow-left />
           </template>
           Accueil
-        </h-button>
+        </s-button>
       </header-capsule>
     </transition>
     <header-capsule class="profile">

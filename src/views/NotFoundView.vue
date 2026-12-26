@@ -2,7 +2,7 @@
 import { IconHome } from "@tabler/icons-vue";
 import { useRouter } from "vue-router";
 import BrandPage from "@/components/BrandPage.vue";
-import HButton from "@/components/c/hButton.vue";
+import SButton from "@/components/c/sButton.vue";
 
 const router = useRouter();
 
@@ -15,12 +15,12 @@ function handleHomeClick() {
   <brand-page description="Cette page n'existe pas ou a été déplacée." title="Page introuvable">
     <template #ring>404</template>
     <template #actions>
-      <h-button type="primary" @click="handleHomeClick()">
+      <s-button type="primary" @click="handleHomeClick()">
         <template #icon>
           <icon-home />
         </template>
         Retour à l'accueil
-      </h-button>
+      </s-button>
     </template>
   </brand-page>
 </template>

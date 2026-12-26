@@ -185,7 +185,7 @@ docker run --rm -p 127.0.0.1:8080:80 starbreakersnet-front
 
 ## Conventions de code
 
-Les conventions du front (structure d'un composant, syntaxes à préférer, wrappers `h-*`, styles…) sont dans [`docs/conventions/`](docs/conventions/README.md). Les agents de code (Claude, Codex, Copilot, Gemini…) y arrivent par [`AGENTS.md`](AGENTS.md), qui contient les règles communes et dit quel fichier lire selon ce qu'on modifie. `yarn lint` vérifie toutes les règles qui peuvent l'être. Avant d'ouvrir une PR :
+Les conventions du front (structure d'un composant, syntaxes à préférer, wrappers `s-*`, styles…) sont dans [`docs/conventions/`](docs/conventions/README.md). Les agents de code (Claude, Codex, Copilot, Gemini…) y arrivent par [`AGENTS.md`](AGENTS.md), qui contient les règles communes et dit quel fichier lire selon ce qu'on modifie. `yarn lint` vérifie toutes les règles qui peuvent l'être. Avant d'ouvrir une PR :
 
 ```bash
 yarn format && yarn lint && yarn type-check

@@ -15,12 +15,12 @@ import {
 import { useThemeVars, type CardProps } from "naive-ui";
 import { computed, nextTick, onBeforeUnmount, ref, useTemplateRef } from "vue";
 import { EditorContent, useEditor, type Editor } from "@tiptap/vue-3";
-import HButton from "@/components/c/hButton.vue";
-import HFlex from "@/components/c/hFlex.vue";
-import HInput from "@/components/c/hInput.vue";
-import HCard from "@/components/c/hCard.vue";
-import HScrollbar from "@/components/c/hScrollbar.vue";
-import HText from "@/components/c/hText.vue";
+import SButton from "@/components/c/sButton.vue";
+import SFlex from "@/components/c/sFlex.vue";
+import SInput from "@/components/c/sInput.vue";
+import SCard from "@/components/c/sCard.vue";
+import SScrollbar from "@/components/c/sScrollbar.vue";
+import SText from "@/components/c/sText.vue";
 import { markdownExtensions } from "@/utils/markdown";
 import { normalizeUrl } from "@/utils/url";
 
@@ -139,7 +139,7 @@ const ACTIONS: Action[] = [
 
 const linkOpen = ref(false);
 const linkUrl = ref("");
-const linkInputRef = useTemplateRef<InstanceType<typeof HInput>>("linkInputRef");
+const linkInputRef = useTemplateRef<InstanceType<typeof SInput>>("linkInputRef");
 
 const linkHref = computed(() => normalizeUrl(linkUrl.value));
 
@@ -204,15 +204,15 @@ onBeforeUnmount(() => editor.value?.destroy());
 </script>
 
 <template>
-  <h-card
+  <s-card
     :segmented="{ content: true }"
     :theme-overrides="frame"
     class="note-editor"
     header-style="padding: 0.375rem"
     size="small">
     <template #header>
-      <h-flex v-if="editor" :size="2" aria-label="Mise en forme" role="toolbar" wrap>
-        <h-button
+      <s-flex v-if="editor" :size="2" aria-label="Mise en forme" role="toolbar" wrap>
+        <s-button
           v-for="action in ACTIONS"
           :key="action.label"
           :aria-label="action.label"
@@ -223,8 +223,8 @@ onBeforeUnmount(() => editor.value?.destroy());
           size="small"
           @click="action.run(editor)">
           <component :is="action.icon" />
-        </h-button>
-        <h-button
+        </s-button>
+        <s-button
           :aria-label="linkLabel"
           :aria-pressed="onLink"
           :tooltip="linkLabel"
@@ -233,36 +233,36 @@ onBeforeUnmount(() => editor.value?.destroy());
           size="small"
           @click="toggleLink()">
           <component :is="onLink ? IconUnlink : IconLink" />
-        </h-button>
-      </h-flex>
-      <h-flex v-if="linkOpen" :size="6" class="link-row">
-        <h-input
+        </s-button>
+      </s-flex>
+      <s-flex v-if="linkOpen" :size="6" class="link-row">
+        <s-input
           ref="linkInputRef"
           v-model:value="linkUrl"
           :status="linkInvalid ? 'error' : undefined"
           placeholder="https://exemple.fr"
           size="small"
           @keydown="handleLinkKeydown($event)" />
-        <h-button :disabled="!linkHref" size="small" type="primary" @click="applyLink()">
+        <s-button :disabled="!linkHref" size="small" type="primary" @click="applyLink()">
           Ajouter
-        </h-button>
-        <h-button quaternary size="small" @click="cancelLink()">Annuler</h-button>
-      </h-flex>
+        </s-button>
+        <s-button quaternary size="small" @click="cancelLink()">Annuler</s-button>
+      </s-flex>
     </template>
-    <h-scrollbar style="max-height: 22rem">
+    <s-scrollbar style="max-height: 22rem">
       <editor-content :editor="editor" class="content" />
-    </h-scrollbar>
+    </s-scrollbar>
     <template #footer>
-      <h-text
+      <s-text
         :depth="tooLong ? undefined : 3"
         :type="tooLong ? 'error' : undefined"
         class="count"
         tag="p">
         <template v-if="tooLong">Texte trop long : il n'est plus enregistré.</template>
         {{ length }} / {{ maxLength }}
-      </h-text>
+      </s-text>
     </template>
-  </h-card>
+  </s-card>
 </template>
 
 <style lang="scss" scoped>
