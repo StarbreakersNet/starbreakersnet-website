@@ -1,10 +1,13 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
+
 const { title, description = "" } = defineProps<{
   title: string;
   description?: string;
   /** Fond derrière l'exemple, une valeur CSS */
   background?: string;
 }>();
+const themeVars = useThemeVars();
 </script>
 
 <template>
@@ -29,7 +32,7 @@ const { title, description = "" } = defineProps<{
     height: var(--figure-height, 220px);
     overflow: hidden;
     border-radius: 28px;
-    background: var(--card-color);
+    background: v-bind("themeVars.cardColor");
   }
 
   .caption {
@@ -47,7 +50,7 @@ const { title, description = "" } = defineProps<{
   .description {
     font-size: 1rem;
     line-height: 1.45;
-    color: var(--text-color-3);
+    color: v-bind("themeVars.textColor3");
   }
 }
 </style>

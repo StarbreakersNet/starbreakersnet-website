@@ -1,5 +1,7 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { nextTick, useTemplateRef, watch, type ComponentPublicInstance } from "vue";
+import GlassPanel from "@/components/GlassPanel.vue";
 import AppRing from "@/components/AppRing.vue";
 import HP from "@/components/c/hP.vue";
 import HH1 from "@/components/c/hH1.vue";
@@ -20,6 +22,8 @@ const {
   backward?: boolean;
   loading?: boolean;
 }>();
+
+const themeVars = useThemeVars();
 
 const headingRef = useTemplateRef<ComponentPublicInstance>("headingRef");
 
@@ -47,12 +51,12 @@ watch(
         <h-p class="subtitle">{{ subtitle }}</h-p>
       </div>
     </h-theme-provider>
-    <section class="form-side glass--dense">
+    <glass-panel class="form-side" tag="section" thickness="dense">
       <div :key="step" class="form-column">
         <h-h1 ref="headingRef" class="heading" tabindex="-1">{{ heading }}</h-h1>
         <slot />
       </div>
-    </section>
+    </glass-panel>
   </div>
 </template>
 
@@ -75,7 +79,7 @@ watch(
   .welcome {
     position: relative;
     overflow: hidden;
-    background: var(--brand-deep-color);
+    background: v-bind("themeVars.brandDeepColor");
   }
 
   .halo {
@@ -119,7 +123,7 @@ watch(
     text-align: center;
 
     > * {
-      animation: step-in 0.7s var(--cubic-bezier-ease-in-out) backwards;
+      animation: step-in 0.7s v-bind("themeVars.cubicBezierEaseInOut") backwards;
     }
   }
 
@@ -147,6 +151,7 @@ watch(
     align-items: center;
     justify-content: center;
     padding: 72px 28px;
+    box-shadow: none;
     overflow-y: auto;
   }
 
@@ -155,7 +160,7 @@ watch(
 
     > :deep(*),
     > :deep(.n-form > *) {
-      animation: step-in 0.55s var(--cubic-bezier-ease-in-out) backwards;
+      animation: step-in 0.55s v-bind("themeVars.cubicBezierEaseInOut") backwards;
     }
 
     > :deep(.n-form > :nth-child(2)) {
@@ -191,7 +196,11 @@ watch(
   @media (max-width: variables.$sn-tablet) {
     display: block;
     overflow-y: auto;
-    background: color-mix(in srgb, var(--modal-color) 60%, var(--body-color));
+    background: color-mix(
+      in srgb,
+      v-bind("themeVars.modalColor") 60%,
+      v-bind("themeVars.bodyColor")
+    );
 
     .welcome {
       height: calc(268px + var(--header-space, 0px));

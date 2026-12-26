@@ -1,3 +1,5 @@
+import { BRAND } from "@/assets/themes/naive.common";
+
 export interface LogoVersion {
   title: string;
   description: string;
@@ -11,7 +13,7 @@ export const LOGO_VERSIONS: LogoVersion[] = [
     title: "Jaune",
     description: "Sur le bordeaux : la version par défaut",
     file: "/logo/logo-jaune.svg",
-    background: "var(--brand-primary-color)",
+    background: BRAND.brandPrimaryColor,
   },
   {
     title: "Bordeaux",
@@ -35,19 +37,19 @@ export const LOGO_VERSIONS: LogoVersion[] = [
     title: "Icône",
     description: "Icône d'app, coins arrondis",
     file: "/logo/logo-arrondi.svg",
-    background: "var(--brand-deep-color)",
+    background: BRAND.brandDeepColor,
   },
   {
     title: "Étoile seule",
     description: "En dessous de 48 px",
     file: "/logo/etoile-jaune.svg",
-    background: "var(--brand-primary-color)",
+    background: BRAND.brandPrimaryColor,
   },
   {
     title: "Anneau jaune",
     description: "Sur les écrans Starbreakers",
     file: "/logo/anneau-jaune.svg",
-    background: "var(--brand-primary-color)",
+    background: BRAND.brandPrimaryColor,
   },
   {
     title: "Anneau blanc",

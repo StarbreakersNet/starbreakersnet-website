@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import AppRing from "@/components/AppRing.vue";
 import HFlex from "@/components/c/hFlex.vue";
 import HThemeProvider from "@/components/c/hThemeProvider.vue";
@@ -11,6 +12,8 @@ const { loading = false } = defineProps<{
   description: string;
   loading?: boolean;
 }>();
+
+const themeVars = useThemeVars();
 </script>
 
 <template>
@@ -36,7 +39,7 @@ const { loading = false } = defineProps<{
   height: 100dvh;
   min-height: 560px;
   overflow: hidden;
-  background: var(--brand-deep-color);
+  background: v-bind("themeVars.brandDeepColor");
 
   .ring {
     --ring-size: min(66dvh, 44vw);
@@ -45,7 +48,7 @@ const { loading = false } = defineProps<{
     top: 39dvh;
     left: 73vw;
     translate: -50% -50%;
-    color: var(--brand-accent-color);
+    color: v-bind("themeVars.brandAccentColor");
     font-weight: 800;
     letter-spacing: -0.03em;
   }
@@ -53,7 +56,7 @@ const { loading = false } = defineProps<{
   .message {
     position: absolute;
     bottom: 64px;
-    left: var(--page-margin);
+    left: v-bind("themeVars.pageMargin");
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -91,7 +94,7 @@ const { loading = false } = defineProps<{
 
   @media (max-width: variables.$sn-phone) {
     .message {
-      right: var(--page-margin);
+      right: v-bind("themeVars.pageMargin");
       width: auto;
     }
 

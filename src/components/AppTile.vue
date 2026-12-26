@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { computed, useTemplateRef } from "vue";
 import { RouterLink } from "vue-router";
 import AppIcon from "@/components/AppIcon.vue";
@@ -10,6 +11,8 @@ const { app, aimed = false } = defineProps<{
   /** Garde l'état visé même sans la souris, tant que la diapo de l'app est affichée */
   aimed?: boolean;
 }>();
+
+const themeVars = useThemeVars();
 
 const tileRef = useTemplateRef<HTMLElement>("tileRef");
 
@@ -72,8 +75,8 @@ const link = computed(() =>
     transform: translate3d(calc(var(--x) * 7px), calc(var(--y) * 6px), 0)
       rotateX(calc(var(--y) * -9deg)) rotateY(calc(var(--x) * 11deg));
     transition:
-      scale 0.4s var(--cubic-bezier-ease-out),
-      box-shadow 0.4s var(--cubic-bezier-ease-out);
+      scale 0.4s v-bind("themeVars.cubicBezierEaseOut"),
+      box-shadow 0.4s v-bind("themeVars.cubicBezierEaseOut");
 
     > * {
       position: absolute;
@@ -125,8 +128,8 @@ const link = computed(() =>
         calc(var(--y) * var(--depth) * 1.9cqw)
       );
       transition:
-        scale 0.4s var(--cubic-bezier-ease-out),
-        filter 0.4s var(--cubic-bezier-ease-out);
+        scale 0.4s v-bind("themeVars.cubicBezierEaseOut"),
+        filter 0.4s v-bind("themeVars.cubicBezierEaseOut");
       filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.28));
     }
 

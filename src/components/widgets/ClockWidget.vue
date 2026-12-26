@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { DateTime } from "luxon";
 import { localTimezone, timezoneCity } from "@/utils/timezone";
@@ -8,6 +9,8 @@ const { settings, size } = defineProps<{
   settings: ClockSettings;
   size: WidgetSize;
 }>();
+
+const themeVars = useThemeVars();
 
 // Heure courante, rafraîchie chaque seconde (ou chaque minute sans trotteuse), calée sur le début
 // de la seconde ou de la minute
@@ -184,13 +187,13 @@ onBeforeUnmount(() => clearTimeout(timer));
     }
 
     &.second {
-      stroke: var(--primary-color);
+      stroke: v-bind("themeVars.primaryColor");
       stroke-width: 1.2;
     }
   }
 
   .pin {
-    fill: var(--brand-accent-color);
+    fill: v-bind("themeVars.brandAccentColor");
   }
 }
 
@@ -218,7 +221,7 @@ onBeforeUnmount(() => clearTimeout(timer));
   .date,
   .offset {
     font-size: clamp(0.8125rem, 7.4cqh, 1rem);
-    color: var(--text-color-3);
+    color: v-bind("themeVars.textColor3");
   }
 
   .date::first-letter {

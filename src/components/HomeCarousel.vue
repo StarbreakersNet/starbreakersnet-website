@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { computed, ref, useTemplateRef } from "vue";
 import { IconPlayerPauseFilled, IconPlayerPlayFilled } from "@tabler/icons-vue";
 import AppSlide from "@/components/AppSlide.vue";
@@ -20,6 +21,8 @@ const emit = defineEmits<{
   textEntered: [];
   textLeft: [];
 }>();
+
+const themeVars = useThemeVars();
 
 // Celle du panneau ; le texte arrive en même temps, avec un léger décalage
 const SLIDE_DURATION = "1000ms";
@@ -121,9 +124,9 @@ defineExpose({ move });
   // Le texte arrive du côté d'où vient sa diapo, et repart par celui où elle va
   .home-slide :deep(.moving) {
     transition:
-      translate 1s var(--cubic-bezier-ease-in-out) var(--moving-delay, 0s),
-      opacity 1s var(--cubic-bezier-ease-in-out) var(--moving-delay, 0s),
-      filter 1s var(--cubic-bezier-ease-in-out) var(--moving-delay, 0s),
+      translate 1s v-bind("themeVars.cubicBezierEaseInOut") var(--moving-delay, 0s),
+      opacity 1s v-bind("themeVars.cubicBezierEaseInOut") var(--moving-delay, 0s),
+      filter 1s v-bind("themeVars.cubicBezierEaseInOut") var(--moving-delay, 0s),
       visibility 1s;
   }
 
@@ -191,7 +194,7 @@ defineExpose({ move });
     align-items: center;
     height: 44px;
     transform: translateX(-50%);
-    transition: bottom 0.6s var(--cubic-bezier-ease-out);
+    transition: bottom 0.6s v-bind("themeVars.cubicBezierEaseOut");
   }
 
   .page.n-button {
@@ -216,7 +219,7 @@ defineExpose({ move });
     overflow: hidden;
     border-radius: 4px;
     background: rgb(255 255 255 / 0.5);
-    transition: width 0.4s var(--cubic-bezier-ease-out);
+    transition: width 0.4s v-bind("themeVars.cubicBezierEaseOut");
   }
 
   .page:hover .dot {

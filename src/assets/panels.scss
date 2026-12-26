@@ -1,7 +1,7 @@
-// Ce que le thème de Naive UI ne règle pas : le fond derrière une fenêtre et le flou du
-// verre
+// Ce que le thème de Naive UI ne règle pas : le fond derrière une fenêtre, le flou du verre, et les
+// réglages d'accessibilité du système
 .n-modal-mask {
-  background-color: color-mix(in srgb, var(--modal-color) 70%, transparent);
+  background-color: color-mix(in srgb, var(--n-color) 70%, transparent);
   backdrop-filter: blur(22px) saturate(1.15);
 }
 
@@ -13,4 +13,16 @@
 .n-popover:not(.n-tooltip),
 .n-dropdown-menu {
   backdrop-filter: blur(30px) saturate(1.5);
+}
+
+.n-modal:is(.n-dialog, .n-card),
+.n-drawer,
+.n-popover:not(.n-tooltip) {
+  @media (prefers-reduced-transparency: reduce) {
+    background: rgb(from var(--n-color-modal, var(--n-color)) r g b / 1);
+  }
+
+  @media (prefers-contrast: more) {
+    outline: 1.5px solid currentcolor;
+  }
 }

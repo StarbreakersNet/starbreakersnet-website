@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { computed } from "vue";
 import AppTile from "@/components/AppTile.vue";
 import HButton from "@/components/c/hButton.vue";
@@ -21,6 +22,8 @@ const emit = defineEmits<{
   aimed: [aimed: AimedApp];
   released: [];
 }>();
+
+const themeVars = useThemeVars();
 
 // Au-delà, les apps vont dans le tiroir
 const DOCK_SIZE = 5;
@@ -130,7 +133,7 @@ function handleDockArrow(event: KeyboardEvent) {
   padding-top: 30px;
   pointer-events: none;
   transform: translateY(calc(100dvh - var(--dock-height) - 74px));
-  transition: transform 0.7s var(--cubic-bezier-ease-out);
+  transition: transform 0.7s v-bind("themeVars.cubicBezierEaseOut");
 
   &.hidden {
     transform: translateY(calc(100dvh + 20px));
@@ -164,7 +167,7 @@ function handleDockArrow(event: KeyboardEvent) {
       inset: 0;
       border-radius: 40px;
       background: light-dark(rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.1));
-      box-shadow: var(--box-shadow-glass);
+      box-shadow: v-bind("themeVars.boxShadowGlass");
       backdrop-filter: blur(6px) saturate(1.15);
     }
   }

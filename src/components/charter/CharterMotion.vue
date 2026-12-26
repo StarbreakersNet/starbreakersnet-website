@@ -1,9 +1,12 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import CharterChapter from "@/components/charter/CharterChapter.vue";
 import HCard from "@/components/c/hCard.vue";
 import HP from "@/components/c/hP.vue";
 import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
+
+const themeVars = useThemeVars();
 
 const EASINGS = [
   {
@@ -131,7 +134,7 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
   }
 
   .curve {
-    stroke: var(--primary-color);
+    stroke: v-bind("themeVars.primaryColor");
     stroke-width: 5;
     stroke-linecap: round;
   }
@@ -141,7 +144,7 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
     height: 14px;
     margin: 16px 0;
     border-radius: 7px;
-    background: var(--button-color-2);
+    background: v-bind("themeVars.buttonColor2");
     container-type: inline-size;
   }
 
@@ -150,7 +153,7 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
     width: 14px;
     height: 14px;
     border-radius: 7px;
-    background: var(--primary-color);
+    background: v-bind("themeVars.primaryColor");
     animation: charter-run 1.6s infinite alternate;
   }
 

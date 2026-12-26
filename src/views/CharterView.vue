@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { onMounted } from "vue";
 import { useRoute } from "vue-router";
 import HAnchor from "@/components/c/hAnchor.vue";
@@ -14,6 +15,8 @@ import CharterLogo from "@/components/charter/CharterLogo.vue";
 import CharterMotion from "@/components/charter/CharterMotion.vue";
 import CharterThemes from "@/components/charter/CharterThemes.vue";
 import CharterTypography from "@/components/charter/CharterTypography.vue";
+
+const themeVars = useThemeVars();
 
 const CHAPTERS = [
   { id: "logo", title: "Logo", component: CharterLogo },
@@ -106,8 +109,8 @@ onMounted(() => {
     align-items: center;
     gap: 40px;
     min-height: 100dvh;
-    padding: 112px var(--page-margin) 40px;
-    background: var(--brand-deep-color);
+    padding: 112px v-bind("themeVars.pageMargin") 40px;
+    background: v-bind("themeVars.brandDeepColor");
   }
 
   .title {
@@ -144,7 +147,7 @@ onMounted(() => {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
     gap: 28px 32px;
-    padding: 88px var(--page-margin) 0;
+    padding: 88px v-bind("themeVars.pageMargin") 0;
     list-style: none;
   }
 

@@ -5,7 +5,7 @@ import CharterSwatch from "@/components/charter/CharterSwatch.vue";
 import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
 import HAlert from "@/components/c/hAlert.vue";
-import HThemeProvider from "@/components/c/hThemeProvider.vue";
+import CharterPanel from "@/components/charter/CharterPanel.vue";
 import HText from "@/components/c/hText.vue";
 import HP from "@/components/c/hP.vue";
 import { BACKGROUND_COLORS, BRAND_COLORS, COLOR_ROLES, TEXT_COLORS } from "@/models/CharterColor";
@@ -157,7 +157,7 @@ const contrastRows = TEXT_COLORS.map(text => ({
         </h-p>
       </template>
       <div class="themes">
-        <h-theme-provider
+        <charter-panel
           v-for="theme in THEMES"
           :key="theme.id"
           :theme="theme.id"
@@ -170,7 +170,7 @@ const contrastRows = TEXT_COLORS.map(text => ({
             :type="state.type">
             {{ state.text }}
           </h-alert>
-        </h-theme-provider>
+        </charter-panel>
       </div>
     </charter-topic>
 
@@ -228,13 +228,13 @@ const contrastRows = TEXT_COLORS.map(text => ({
     gap: 48px;
     min-height: 300px;
     padding: 28px 30px;
-    border-radius: var(--border-radius-large);
+    border-radius: v-bind("themeVars.borderRadiusLarge");
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
     color: #fff;
     line-height: 1.4;
 
     &.light {
-      color: var(--brand-deep-color);
+      color: v-bind("themeVars.brandDeepColor");
     }
 
     .n-p {
@@ -299,8 +299,6 @@ const contrastRows = TEXT_COLORS.map(text => ({
     flex-direction: column;
     gap: 14px;
     padding: 26px;
-    border-radius: var(--border-radius-large);
-    background: var(--body-color);
   }
 
   .contrast {
@@ -316,13 +314,13 @@ const contrastRows = TEXT_COLORS.map(text => ({
     height: 74px;
     padding: 10px 14px;
     border-radius: 16px;
-    box-shadow: inset 0 0 0 1px var(--divider-color);
+    box-shadow: inset 0 0 0 1px v-bind("themeVars.dividerColor");
     font-size: 0.9375rem;
     line-height: 1.3;
 
     &.unreadable {
       justify-content: center;
-      color: var(--text-color-3);
+      color: v-bind("themeVars.textColor3");
     }
   }
 

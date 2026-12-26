@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import {
   IconCheck,
   IconDeviceFloppy,
@@ -8,6 +9,7 @@ import {
   IconShoppingCart,
 } from "@tabler/icons-vue";
 import { DANGER_BUTTON } from "@/assets/themes/naive.common";
+import GlassPanel from "@/components/GlassPanel.vue";
 import CharterChapter from "@/components/charter/CharterChapter.vue";
 import CharterSwatch from "@/components/charter/CharterSwatch.vue";
 import CharterTable from "@/components/charter/CharterTable.vue";
@@ -15,11 +17,13 @@ import CharterTopic from "@/components/charter/CharterTopic.vue";
 import HButton from "@/components/c/hButton.vue";
 import HCard from "@/components/c/hCard.vue";
 import HFlex from "@/components/c/hFlex.vue";
-import HThemeProvider from "@/components/c/hThemeProvider.vue";
+import CharterPanel from "@/components/charter/CharterPanel.vue";
 import HP from "@/components/c/hP.vue";
 import type { ThemeType } from "@/types/User";
 import { getThemeColors } from "@/utils/naiveTheme";
 import { getPanelColor, getSlideColors } from "@/utils/slideColors";
+
+const themeVars = useThemeVars();
 
 interface StateRow {
   name: string;
@@ -125,7 +129,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
         </h-p>
       </template>
       <ul class="contexts">
-        <h-theme-provider :colors="BRAND_COLORS" class="context" tag="li" theme="dark">
+        <charter-panel :colors="BRAND_COLORS" class="context" tag="li" theme="dark">
           <span>
             <strong>Diapo Starbreakers, 404</strong>
             Accent, texte bordeaux
@@ -137,8 +141,8 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
             </h-button>
             <h-button secondary>En savoir plus</h-button>
           </h-flex>
-        </h-theme-provider>
-        <h-theme-provider :colors="GAME_COLORS" class="context" tag="li" theme="dark">
+        </charter-panel>
+        <charter-panel :colors="GAME_COLORS" class="context" tag="li" theme="dark">
           <span>
             <strong>Diapo d'un jeu</strong>
             Couleur vive de la diapo, texte blanc
@@ -150,8 +154,8 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
             </h-button>
             <h-button secondary>En savoir plus</h-button>
           </h-flex>
-        </h-theme-provider>
-        <h-theme-provider :colors="APP_COLORS" class="context" tag="li" theme="dark">
+        </charter-panel>
+        <charter-panel :colors="APP_COLORS" class="context" tag="li" theme="dark">
           <span>
             <strong>Diapo d'une app</strong>
             Couleur vive de l'app, texte blanc
@@ -160,8 +164,8 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
             <template #icon><icon-external-link /></template>
             Ouvrir Discord
           </h-button>
-        </h-theme-provider>
-        <h-theme-provider class="context" tag="li" theme="dark">
+        </charter-panel>
+        <charter-panel class="context" tag="li" theme="dark">
           <span>
             <strong>Page, thème sombre</strong>
             Accent, texte bordeaux
@@ -171,8 +175,8 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
             <h-button secondary>Annuler</h-button>
             <h-button ghost type="error">Supprimer</h-button>
           </h-flex>
-        </h-theme-provider>
-        <h-theme-provider class="context" tag="li" theme="light">
+        </charter-panel>
+        <charter-panel class="context" tag="li" theme="light">
           <span>
             <strong>Page, thème clair</strong>
             Primaire, texte blanc
@@ -182,13 +186,13 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
             <h-button secondary>Annuler</h-button>
             <h-button ghost type="error">Supprimer</h-button>
           </h-flex>
-        </h-theme-provider>
+        </charter-panel>
         <li class="context photo">
           <span>
             <strong>Sur une photo</strong>
             Toujours dans une barre de verre
           </span>
-          <div class="bar glass glass--thick">
+          <glass-panel class="bar" thickness="thick">
             <h-button quaternary>
               <template #icon><icon-photo /></template>
               Fond d'écran
@@ -197,7 +201,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
               <template #icon><icon-check /></template>
               Terminé
             </h-button>
-          </div>
+          </glass-panel>
         </li>
       </ul>
     </charter-topic>
@@ -260,10 +264,9 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
     justify-content: space-between;
     gap: 16px 28px;
     padding: 20px 20px 20px 28px;
-    border-radius: var(--border-radius-large);
-    background: var(--body-color);
 
     &.photo {
+      border-radius: v-bind("themeVars.borderRadiusLarge");
       background: #6f3d2c url("/games/gta/gta_characters.png") center 20% / cover;
       color: #fff;
       text-shadow: 0 1px 8px rgb(0 0 0 / 0.8);
@@ -279,7 +282,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
     display: flex;
     gap: 6px;
     padding: 7px;
-    border-radius: var(--border-radius-large);
+    border-radius: v-bind("themeVars.borderRadiusLarge");
     text-shadow: none;
   }
 }

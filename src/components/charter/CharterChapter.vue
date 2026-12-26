@@ -1,8 +1,11 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import HH2 from "@/components/c/hH2.vue";
+
 const { title } = defineProps<{
   title: string;
 }>();
+const themeVars = useThemeVars();
 </script>
 
 <template>
@@ -16,7 +19,7 @@ const { title } = defineProps<{
 @use "@/assets/variables";
 
 .charter-chapter {
-  padding: 120px var(--page-margin) 0;
+  padding: 120px v-bind("themeVars.pageMargin") 0;
   scroll-margin-top: 0;
 
   .title {

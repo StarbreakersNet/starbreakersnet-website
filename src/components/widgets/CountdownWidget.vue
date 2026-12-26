@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { IconCheck } from "@tabler/icons-vue";
 import { computed, onBeforeUnmount, ref } from "vue";
 import { DateTime } from "luxon";
@@ -8,6 +9,8 @@ const { settings, size } = defineProps<{
   settings: CountdownSettings;
   size: WidgetSize;
 }>();
+
+const themeVars = useThemeVars();
 
 const now = ref(DateTime.now());
 
@@ -149,7 +152,7 @@ onBeforeUnmount(() => clearInterval(timer));
   align-items: center;
   padding: 5cqh 0;
   border-radius: 20px;
-  background: var(--button-color-2);
+  background: v-bind("themeVars.buttonColor2");
 
   .value {
     font-size: 20cqh;
@@ -173,7 +176,7 @@ onBeforeUnmount(() => clearInterval(timer));
   font-weight: 600;
 
   .done-icon {
-    color: var(--primary-color);
+    color: v-bind("themeVars.primaryColor");
   }
 }
 
@@ -182,6 +185,6 @@ onBeforeUnmount(() => clearInterval(timer));
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 8cqh;
-  color: var(--text-color-3);
+  color: v-bind("themeVars.textColor3");
 }
 </style>

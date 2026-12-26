@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { IconDownload, IconUserFilled } from "@tabler/icons-vue";
 import AppIcon from "@/components/AppIcon.vue";
 import AppRing from "@/components/AppRing.vue";
@@ -13,6 +14,8 @@ import HP from "@/components/c/hP.vue";
 import { APP_ITEMS } from "@/models/AppItem";
 import { LOGO_VERSIONS } from "@/models/LogoVersion";
 import { getPanelColor } from "@/utils/slideColors";
+
+const themeVars = useThemeVars();
 
 const LOGO_SIZES = [
   {
@@ -174,7 +177,7 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
           :key="use.id"
           :class="['forbidden', use.id]"
           :title="use.title"
-          background="var(--brand-primary-color)">
+          :background="themeVars.brandPrimaryColor">
           <img alt="" class="version" src="/logo/logo-jaune.svg" />
           <img v-if="use.id === 'closed'" alt="" class="ring" src="/logo/anneau-jaune.svg" />
         </charter-figure>
@@ -207,19 +210,19 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
           </app-ring>
         </charter-figure>
         <charter-figure
-          background="var(--brand-primary-color)"
+          :background="themeVars.brandPrimaryColor"
           description="Connexion et compte"
           title="Un membre">
           <app-ring class="example-ring"><icon-user-filled /></app-ring>
         </charter-figure>
         <charter-figure
-          background="var(--brand-primary-color)"
+          :background="themeVars.brandPrimaryColor"
           description="Page introuvable"
           title="Un message">
           <app-ring class="example-ring"><span class="code">404</span></app-ring>
         </charter-figure>
         <charter-figure
-          background="var(--brand-primary-color)"
+          :background="themeVars.brandPrimaryColor"
           description="Il tourne pendant un chargement"
           title="Une attente">
           <app-ring class="example-ring" loading />
@@ -291,8 +294,8 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
     display: grid;
     place-items: center;
     padding: 56px 24px;
-    border-radius: var(--border-radius-large);
-    background: var(--brand-primary-color);
+    border-radius: v-bind("themeVars.borderRadiusLarge");
+    background: v-bind("themeVars.brandPrimaryColor");
 
     .logo {
       width: min(440px, 80%);
@@ -310,7 +313,7 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
     width: 100%;
 
     .ground {
-      fill: var(--brand-primary-color);
+      fill: v-bind("themeVars.brandPrimaryColor");
     }
 
     .guides {
@@ -347,7 +350,7 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
       place-items: center;
       height: 116px;
       border-radius: 28px;
-      background: var(--brand-primary-color);
+      background: v-bind("themeVars.brandPrimaryColor");
     }
   }
 
@@ -393,7 +396,7 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
           no-repeat,
         linear-gradient(-45deg, transparent 46%, #fff 46% 54%, transparent 54%) center / 16px 16px
           no-repeat,
-        var(--error-color);
+        v-bind("themeVars.errorColor");
     }
 
     &.stretched .version {
@@ -463,7 +466,7 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
   }
 
   s {
-    text-decoration: line-through 3px var(--error-color);
+    text-decoration: line-through 3px v-bind("themeVars.errorColor");
   }
 }
 </style>

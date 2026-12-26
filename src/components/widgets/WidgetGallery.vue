@@ -1,6 +1,8 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { IconPlus } from "@tabler/icons-vue";
 import { reactive } from "vue";
+import GlassPanel from "@/components/GlassPanel.vue";
 import HButton from "@/components/c/hButton.vue";
 import HFlex from "@/components/c/hFlex.vue";
 import HGrid from "@/components/c/hGrid.vue";
@@ -20,6 +22,8 @@ const emit = defineEmits<{
   add: [widget: NewWidget];
 }>();
 
+const themeVars = useThemeVars();
+
 // Une carte par colonne sur mobile, jusqu'à trois sur un grand écran
 const COLUMNS = "1 620:2 900:3";
 
@@ -36,7 +40,7 @@ function shapeStyle(size: WidgetSize) {
 </script>
 
 <template>
-  <section class="gallery glass glass--thick">
+  <glass-panel class="gallery" tag="section" thickness="thick">
     <h-h2 class="title">Ajouter un widget</h-h2>
     <h-grid :cols="COLUMNS" :x-gap="12" :y-gap="12" responsive="self" role="list">
       <h-grid-item v-for="type in WIDGET_TYPES" :key="type" role="listitem">
@@ -80,7 +84,7 @@ function shapeStyle(size: WidgetSize) {
         </h-card>
       </h-grid-item>
     </h-grid>
-  </section>
+  </glass-panel>
 </template>
 
 <style lang="scss" scoped>
@@ -129,7 +133,7 @@ function shapeStyle(size: WidgetSize) {
 
   .description {
     font-size: 0.875rem;
-    color: var(--text-color-3);
+    color: v-bind("themeVars.textColor3");
   }
 }
 

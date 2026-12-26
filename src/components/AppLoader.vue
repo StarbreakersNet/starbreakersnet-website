@@ -1,6 +1,9 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import AppRing from "@/components/AppRing.vue";
 import { LOGO_STAR, LOGO_STAR_VIEW_BOX } from "@/models/LogoShape";
+
+const themeVars = useThemeVars();
 </script>
 
 <template>
@@ -22,12 +25,12 @@ import { LOGO_STAR, LOGO_STAR_VIEW_BOX } from "@/models/LogoShape";
   place-items: center;
 
   .ring {
-    --ring-color: var(--primary-color);
+    --ring-color: v-bind("themeVars.primaryColor");
   }
 
   .star {
     width: 1.6em;
-    fill: var(--primary-color);
+    fill: v-bind("themeVars.primaryColor");
   }
 }
 </style>

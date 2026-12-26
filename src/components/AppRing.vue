@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { ref, watch } from "vue";
 import {
   RING_LINES,
@@ -15,6 +16,8 @@ const { loading = false, subject } = defineProps<{
   /** Ce que l'anneau entoure : il fait un demi-tour quand cette valeur change */
   subject?: string;
 }>();
+
+const themeVars = useThemeVars();
 
 const turns = ref(0);
 
@@ -49,7 +52,7 @@ watch(
 
 .app-ring {
   --ring-size: 196px;
-  --ring-color: var(--brand-accent-color);
+  --ring-color: v-bind("themeVars.brandAccentColor");
 
   position: relative;
   flex: none;

@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { IconUserFilled } from "@tabler/icons-vue";
 import AppRing from "@/components/AppRing.vue";
 import CharterChapter from "@/components/charter/CharterChapter.vue";
@@ -8,8 +9,10 @@ import HCard from "@/components/c/hCard.vue";
 import HFlex from "@/components/c/hFlex.vue";
 import HFormItem from "@/components/c/hFormItem.vue";
 import HInput from "@/components/c/hInput.vue";
-import HThemeProvider from "@/components/c/hThemeProvider.vue";
+import CharterPanel from "@/components/charter/CharterPanel.vue";
 import HP from "@/components/c/hP.vue";
+
+const themeVars = useThemeVars();
 
 const THEMES = [
   { id: "dark", name: "Thème sombre" },
@@ -30,7 +33,7 @@ const THEMES = [
         </h-p>
       </template>
       <div class="themes">
-        <h-theme-provider v-for="theme in THEMES" :key="theme.id" :theme="theme.id" class="screen">
+        <charter-panel v-for="theme in THEMES" :key="theme.id" :theme="theme.id" class="screen">
           <div class="member">
             <app-ring class="ring"><icon-user-filled /></app-ring>
             <strong>Camille</strong>
@@ -48,7 +51,7 @@ const THEMES = [
               <h-button size="small" type="primary">Enregistrer</h-button>
             </h-flex>
           </div>
-        </h-theme-provider>
+        </charter-panel>
       </div>
       <div class="rules">
         <div>
@@ -84,8 +87,6 @@ const THEMES = [
     display: grid;
     grid-template-columns: 36% minmax(0, 1fr);
     min-height: 420px;
-    border-radius: var(--border-radius-large);
-    background: var(--body-color);
     overflow: hidden;
 
     @media (max-width: variables.$sn-phone) {
@@ -99,7 +100,7 @@ const THEMES = [
     place-items: center;
     align-content: center;
     gap: 12px;
-    background: var(--brand-deep-color);
+    background: v-bind("themeVars.brandDeepColor");
     color: #fff;
   }
 

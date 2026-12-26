@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { computed } from "vue";
 import AppIcon from "@/components/AppIcon.vue";
 import AppRing from "@/components/AppRing.vue";
@@ -8,6 +9,8 @@ const { appId, loaded = false } = defineProps<{
   appId: string;
   loaded?: boolean;
 }>();
+
+const themeVars = useThemeVars();
 
 const catalog = useCatalogStore();
 
@@ -35,7 +38,7 @@ const app = computed(() => catalog.findApp(appId));
   place-items: center;
   min-height: 320px;
   overflow: clip;
-  border-radius: var(--border-radius-large);
+  border-radius: v-bind("themeVars.borderRadiusLarge");
   background: var(--app-color);
 
   .ring {

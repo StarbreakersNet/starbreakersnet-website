@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { nextTick, onBeforeUnmount, onMounted, useTemplateRef, watch } from "vue";
 import { GridStack } from "gridstack";
 import "gridstack/dist/gridstack.min.css";
@@ -34,6 +35,8 @@ const emit = defineEmits<{
 defineSlots<{
   item(props: { id: string }): unknown;
 }>();
+
+const themeVars = useThemeVars();
 
 const rootRef = useTemplateRef<HTMLElement>("rootRef");
 const elements = new Map<string, HTMLElement>();
@@ -183,7 +186,7 @@ onBeforeUnmount(() => {
   }
 
   :deep(.grid-stack-placeholder > .placeholder-content) {
-    border-radius: var(--border-radius-large);
+    border-radius: v-bind("themeVars.borderRadiusLarge");
     background: none;
     box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.4);
   }

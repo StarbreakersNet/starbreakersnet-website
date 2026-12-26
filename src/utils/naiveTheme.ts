@@ -1,4 +1,3 @@
-import _ from "lodash";
 import { darkTheme, lightTheme } from "naive-ui";
 import { createThemeOverrides, type ThemeColors } from "@/assets/themes/naive.common";
 import { DARK_COLORS } from "@/assets/themes/naive.dark";
@@ -31,14 +30,4 @@ export function getThemeColors(theme: ThemeType) {
 /** Avec `colors`, un thème qui remplace quelques couleurs, pour une partie de page */
 export function getNaiveOverrideTheme(theme: ThemeChoice, colors?: Partial<ThemeColors>) {
   return createThemeOverrides({ ...THEMES[resolveTheme(theme)].colors, ...colors });
-}
-
-/**
- * Les variables communes d'un thème sous les noms du composant `n-el` de Naive UI : `primaryColor`
- * devient `--primary-color`
- */
-export function getThemeCssVars(themeVars: object): Record<string, string> {
-  return Object.fromEntries(
-    Object.entries(themeVars).map(([name, value]) => [`--${_.kebabCase(name)}`, value])
-  );
 }

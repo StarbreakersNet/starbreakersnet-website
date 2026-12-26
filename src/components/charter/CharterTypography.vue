@@ -1,8 +1,11 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import CharterChapter from "@/components/charter/CharterChapter.vue";
 import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
 import HP from "@/components/c/hP.vue";
+
+const themeVars = useThemeVars();
 
 const WEIGHTS = [
   { value: 400, name: "Normal 400", usage: "Textes" },
@@ -92,9 +95,9 @@ const SIZES = [
 .charter-typography {
   .specimen {
     padding: clamp(24px, 4vw, 56px);
-    border-radius: var(--border-radius-large);
-    background: var(--brand-accent-color);
-    color: var(--brand-deep-color);
+    border-radius: v-bind("themeVars.borderRadiusLarge");
+    background: v-bind("themeVars.brandAccentColor");
+    color: v-bind("themeVars.brandDeepColor");
     overflow: hidden;
 
     .n-p {
