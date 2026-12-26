@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
 import AppRing from "@/components/AppRing.vue";
-import ScreenEdges from "@/components/ScreenEdges.vue";
 import SFlex from "@/components/c/sFlex.vue";
 import SThemeProvider from "@/components/c/sThemeProvider.vue";
 import SP from "@/components/c/sP.vue";
+import { usePageColor } from "@/composables/usePageColor";
 import SH1 from "@/components/c/sH1.vue";
 
 // Page entière aux couleurs de Starbreakers, la même dans les deux thèmes : un grand anneau et un message
@@ -15,11 +15,12 @@ const { loading = false } = defineProps<{
 }>();
 
 const themeVars = useThemeVars();
+
+usePageColor(() => themeVars.value.brandDeepColor);
 </script>
 
 <template>
   <s-theme-provider class="brand-page" tag="main" theme="dark">
-    <screen-edges :bottom="themeVars.brandDeepColor" :top="themeVars.brandDeepColor" />
     <app-ring :loading class="ring">
       <slot name="ring" />
     </app-ring>

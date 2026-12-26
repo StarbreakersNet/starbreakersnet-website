@@ -3,8 +3,8 @@ import { useThemeVars } from "naive-ui";
 import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
 import HomeCarousel from "@/components/HomeCarousel.vue";
 import MainMenu from "@/components/MainMenu.vue";
-import ScreenEdges from "@/components/ScreenEdges.vue";
 import { useAimedApp } from "@/composables/useAimedApp";
+import { usePageColor } from "@/composables/usePageColor";
 import { useSwipe, type SwipeDirection } from "@/composables/useSwipe";
 import { useTilt } from "@/composables/useTilt";
 import { useCatalogStore } from "@/stores/catalog";
@@ -26,17 +26,20 @@ const { aimedApp, aim, release, hold } = useAimedApp();
 const { tilt } = useTilt(homeRef, "parallax");
 const { handleWheel, handleTouchStart, handleTouchEnd } = useSwipe(handleSwipe);
 
-const edgeColor = computed(() => {
+const pageColor = computed(() => {
   let color = catalog.slides[currentSlide.value]?.color ?? themeVars.value.brandDeepColor;
 
   if (level.value === "drawer") {
-    color = themeVars.value.modalColor;
+    // Celle du thème est translucide, et la page doit rester opaque
+    color = `rgb(from ${themeVars.value.modalColor} r g b / 1)`;
   } else if (aimedApp.value) {
     color = getPanelColor(aimedApp.value.color);
   }
 
   return color;
 });
+
+usePageColor(pageColor);
 
 function handleSwipe(direction: SwipeDirection) {
   const step = direction === "up" ? 1 : -1;
@@ -78,7 +81,6 @@ onBeforeUnmount(() => document.removeEventListener("keydown", handleKeydown));
     @touchend.passive="handleTouchEnd($event)"
     @touchstart.passive="handleTouchStart($event)"
     @wheel.passive="handleWheel($event)">
-    <screen-edges :bottom="edgeColor" :top="edgeColor" />
     <home-carousel
       ref="carouselRef"
       v-model:current="currentSlide"

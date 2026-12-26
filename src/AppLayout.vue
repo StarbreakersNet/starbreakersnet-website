@@ -92,6 +92,7 @@ watch(
 
   // En-tête aligné sur les colonnes de widgets
   &.wallpaper {
+    position: relative;
     --layout-margin: max(1.75rem, (100vw - 82.5rem) / 2);
 
     @media (max-width: variables.$sn-tablet) {

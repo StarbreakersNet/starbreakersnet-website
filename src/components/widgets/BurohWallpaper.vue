@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import ScreenEdges from "@/components/ScreenEdges.vue";
 import AnimatedWallpaper from "@/components/widgets/AnimatedWallpaper.vue";
 import { createStill, isAnimatedImage } from "@/utils/animatedImage";
 import { getMediaEdges } from "@/utils/mediaEdges";
@@ -9,6 +8,7 @@ import { loadWallpaperFile } from "@/utils/wallpaperFile";
 import { isStale, pickVideo, presetById, videoById } from "@/utils/wallpaper";
 import { WALLPAPER_PRESETS } from "@/models/WallpaperPreset";
 import { useAppMessage } from "@/composables/useAppMessage";
+import { usePageColor } from "@/composables/usePageColor";
 import { useUserStore } from "@/stores/user";
 import { useWidgetsStore } from "@/stores/widgets";
 import type { ScreenEdgeColors } from "@/types/ScreenEdgeColors";
@@ -94,6 +94,15 @@ const edges = computed<ScreenEdgeColors>(() => {
 
   return media.value && !failed.value ? (mediaEdges.value ?? UNKNOWN_EDGES) : presetEdges;
 });
+
+// Aux deux bouts du défilement, Safari sur iPhone montre la page au-delà du fond d'écran
+const isPastHalf = ref(false);
+
+usePageColor(() => (isPastHalf.value ? edges.value.bottom : edges.value.top));
+
+function handleScroll() {
+  isPastHalf.value = scrollY > (document.documentElement.scrollHeight - innerHeight) / 2;
+}
 
 const credit = computed(() => {
   const current = wallpaper.value;
@@ -273,9 +282,14 @@ watch(rotationKey, key => {
 
 watch(() => store.unsplashKey, refresh);
 
-onMounted(refresh);
+onMounted(() => {
+  refresh();
+  document.addEventListener("scroll", handleScroll, { passive: true });
+});
 
 onBeforeUnmount(() => {
+  document.removeEventListener("scroll", handleScroll);
+
   if (fileUrl.value) {
     URL.revokeObjectURL(fileUrl.value);
   }
@@ -283,37 +297,38 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div aria-hidden="true" class="wallpaper" :style="{ background: gradient }">
-    <animated-wallpaper v-if="motion" :light="user.settings.theme === 'light'" :motion="motion" />
-    <template v-if="media && !failed">
-      <img
-        v-if="media.kind === 'image'"
-        :key="media.src"
-        :class="{ loaded }"
-        :src="still ?? media.src"
-        alt=""
-        class="media"
-        decoding="async"
-        @error="handleError()"
-        @load="handleImageLoaded($event)" />
-      <video
-        v-else
-        :key="media.src"
-        :autoplay="!reducedMotion"
-        :class="{ loaded }"
-        :src="media.src"
-        class="media"
-        disablepictureinpicture
-        loop
-        muted
-        playsinline
-        preload="auto"
-        @error="handleError()"
-        @loadeddata="handleVideoLoaded($event)"
-        @loadedmetadata="handleVideoMetadata($event)" />
-    </template>
+  <div aria-hidden="true" class="wallpaper-frame">
+    <div class="wallpaper" :style="{ background: gradient }">
+      <animated-wallpaper v-if="motion" :light="user.settings.theme === 'light'" :motion="motion" />
+      <template v-if="media && !failed">
+        <img
+          v-if="media.kind === 'image'"
+          :key="media.src"
+          :class="{ loaded }"
+          :src="still ?? media.src"
+          alt=""
+          class="media"
+          decoding="async"
+          @error="handleError()"
+          @load="handleImageLoaded($event)" />
+        <video
+          v-else
+          :key="media.src"
+          :autoplay="!reducedMotion"
+          :class="{ loaded }"
+          :src="media.src"
+          class="media"
+          disablepictureinpicture
+          loop
+          muted
+          playsinline
+          preload="auto"
+          @error="handleError()"
+          @loadeddata="handleVideoLoaded($event)"
+          @loadedmetadata="handleVideoMetadata($event)" />
+      </template>
+    </div>
   </div>
-  <screen-edges v-bind="edges" />
   <s-p v-if="credit" class="credit">
     Photo :
     <s-a :href="withReferral(credit.authorUrl ?? credit.photoUrl)" rel="noopener" target="_blank">
@@ -326,12 +341,47 @@ onBeforeUnmount(() => {
 </template>
 
 <style lang="scss" scoped>
+.wallpaper-frame {
+  display: contents;
+}
+
 .wallpaper {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   transition: background 0.5s ease;
+}
+
+// Safari sur iPhone coupe un élément fixe au ras de ses barres, mais laisse passer derrière elles ce qui
+// défile avec la page. Le fond d'écran y est donc dans la page, et une animation liée au défilement le
+// garde en place.
+@supports (-webkit-touch-callout: none) and (animation-timeline: scroll()) {
+  .wallpaper-frame {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: clip;
+    container-type: size;
+  }
+
+  .wallpaper {
+    --status-bar: 5rem;
+    --address-bar: 6rem;
+
+    position: absolute;
+    inset: calc(-1 * var(--status-bar)) 0 auto;
+    height: calc(100lvh + var(--status-bar) + var(--address-bar));
+    animation: follow-scroll linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes follow-scroll {
+  to {
+    transform: translateY(calc(100cqh - 100dvh));
+  }
 }
 
 .media {
