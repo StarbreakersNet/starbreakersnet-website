@@ -15,6 +15,7 @@ What changes on the site from one version to the next, starting with the one aft
 - New site colours, burgundy and yellow, in the dark theme and in the light one, and a new typeface, Figtree
 - Buttons, fields, panels and messages redrawn: larger, easier to read and easier to reach with a finger
 - New Starbreakers logo, on the home page, in the browser tab and on the home screen of phones
+- The glass of the header, the app menu and the Buroh widgets now follows the theme: it lightens what is behind it in the light theme, and darkens it in the dark one. It becomes a little more opaque when the background makes the text hard to read
 - New header and profile menu, and new pages for a missing address and for maintenance
 - The app menu on the home page now has large tiles that follow the mouse, and small icons on phones
 - The home carousel is redrawn: games now fill the whole screen, each with its own colour, and aiming at an app in the menu shows what it does. It can be paused, and moved by dragging it with the mouse or a finger, with the arrow keys or with its dots

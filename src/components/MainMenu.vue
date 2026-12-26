@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
 import { computed } from "vue";
+import GlassPanel from "@/components/GlassPanel.vue";
 import AppTile from "@/components/AppTile.vue";
 import SButton from "@/components/c/sButton.vue";
 import SDrawer from "@/components/c/sDrawer.vue";
@@ -91,6 +92,8 @@ function handleDockArrow(event: KeyboardEvent) {
 <template>
   <div :class="{ hidden: level === 'image' }" class="main-menu">
     <nav class="dock" @focusin="handleDockFocus()" @keydown="handleDockArrow($event)">
+      <!-- La mesure lirait la vidéo, sans voir le dégradé qui la couvre ici -->
+      <glass-panel :adaptive="false" class="glass" thickness="thin" />
       <app-tile
         v-for="app in dockApps"
         :key="app.id"
@@ -158,17 +161,14 @@ function handleDockArrow(event: KeyboardEvent) {
     position: relative;
     justify-content: center;
     height: var(--dock-height);
+    color: v-bind("themeVars.textColor1");
     pointer-events: auto;
 
     // Le verre est à part : un backdrop-filter sur .dock aplatirait la perspective des tuiles
-    &::before {
-      content: "";
+    .glass {
       position: absolute;
       inset: 0;
       border-radius: 2.5rem;
-      background: light-dark(rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.1));
-      box-shadow: v-bind("themeVars.boxShadowGlass");
-      backdrop-filter: blur(6px) saturate(1.15);
     }
   }
 
@@ -202,7 +202,7 @@ function handleDockArrow(event: KeyboardEvent) {
       padding: 0.875rem 0.375rem 0.5rem;
     }
 
-    .dock::before {
+    .dock .glass {
       border-radius: 2.25rem;
     }
 

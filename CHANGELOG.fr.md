@@ -15,6 +15,7 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - Nouvelles couleurs du site, bordeaux et jaune, dans le thème sombre comme dans le clair, et nouvelle police, Figtree
 - Boutons, champs, fenêtres et messages redessinés : plus grands, plus lisibles, et plus faciles à atteindre au doigt
 - Nouveau logo des Starbreakers, sur l'accueil, dans l'onglet du navigateur et sur l'écran d'accueil des téléphones
+- Le verre de l'en-tête, du menu d'apps et des widgets de Buroh suit maintenant le thème : il éclaircit ce qu'il y a derrière en thème clair, et l'assombrit en thème sombre. Il devient un peu plus opaque quand le fond rend le texte difficile à lire
 - Nouvel en-tête et nouveau menu du profil, et nouvelles pages pour une adresse introuvable et pour la maintenance
 - Le menu d'apps de l'accueil a maintenant de grandes tuiles qui suivent la souris, et de petites icônes sur téléphone
 - Le carrousel de l'accueil est redessiné : les jeux occupent tout l'écran, chacun avec sa couleur, et viser une app dans le menu montre à quoi elle sert. Il se met en pause et se parcourt en le faisant glisser à la souris ou au doigt, au clavier ou avec ses points

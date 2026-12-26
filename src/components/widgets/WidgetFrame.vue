@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { IconAdjustmentsHorizontal, IconMinus } from "@tabler/icons-vue";
 import { useThemeVars } from "naive-ui";
+import GlassPanel from "@/components/GlassPanel.vue";
 import SButton from "@/components/c/sButton.vue";
 import SCard from "@/components/c/sCard.vue";
 import { GLASS_BUTTON } from "@/models/GlassButton";
@@ -21,13 +22,11 @@ const themeVars = useThemeVars();
 
 <template>
   <article :class="{ editing: editing }" class="widget">
-    <s-card
-      :bordered="false"
-      class="liquid-glass"
-      content-class="content"
-      content-style="padding: 0">
-      <slot />
-    </s-card>
+    <glass-panel class="glass" thickness="medium">
+      <s-card :bordered="false" class="card" content-class="content" content-style="padding: 0">
+        <slot />
+      </s-card>
+    </glass-panel>
     <transition name="pop">
       <s-button
         v-if="editing"
@@ -70,20 +69,14 @@ const themeVars = useThemeVars();
     container-type: size;
   }
 
-  // Pas de backdrop-filter ici : chaque élément flouté coûte une passe de rendu à chaque image, et le fond
-  // est un dégradé que le flou ne changerait presque pas
-  .liquid-glass {
+  .glass {
     height: 100%;
     isolation: isolate;
-    box-shadow: v-bind("themeVars.boxShadowGlass");
+    border-radius: v-bind("themeVars.borderRadiusLarge");
+  }
 
-    @media (prefers-reduced-transparency: reduce) {
-      background: v-bind("themeVars.popoverColor");
-    }
-
-    @media (prefers-contrast: more) {
-      outline: 1.5px solid v-bind("themeVars.borderColor");
-    }
+  .card {
+    height: 100%;
   }
 
   &.editing {
