@@ -17,7 +17,6 @@ import { WIDGET_COMPONENTS } from "@/components/widgets/registry";
 import { MEDIA_WIDGET_COLORS, WIDGET_COLORS } from "@/models/WidgetColors";
 import { GRID_COLUMNS, MOBILE_COLUMNS, WIDGET_SIZES } from "@/models/WidgetSize";
 import { mobileLayout } from "@/utils/widgetGrid";
-import { WIDGET_DEFINITIONS } from "@/models/WidgetDefinition";
 import { useUserStore } from "@/stores/user";
 import { useWidgetsStore } from "@/stores/widgets";
 import type { WallpaperAppearance } from "@/types/Wallpaper";
@@ -234,7 +233,6 @@ onBeforeUnmount(() => {
           <widget-frame
             v-if="widgetsById.get(id)"
             :editing="editing"
-            :label="WIDGET_DEFINITIONS[widgetsById.get(id)!.type].label"
             @configure="configuredId = id"
             @remove="store.remove(id)">
             <component

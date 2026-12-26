@@ -60,7 +60,6 @@ const editor = useEditor({
   extensions: markdownExtensions(),
   editorProps: {
     attributes: {
-      "aria-label": "Texte de la note",
       "aria-multiline": "true",
       "role": "textbox",
     },
@@ -211,11 +210,10 @@ onBeforeUnmount(() => editor.value?.destroy());
     header-style="padding: 0.375rem"
     size="small">
     <template #header>
-      <s-flex v-if="editor" :size="2" aria-label="Mise en forme" role="toolbar" wrap>
+      <s-flex v-if="editor" :size="2" role="toolbar" wrap>
         <s-button
           v-for="action in ACTIONS"
           :key="action.label"
-          :aria-label="action.label"
           :aria-pressed="action.active(editor)"
           :tooltip="action.label"
           :type="action.active(editor) ? 'primary' : 'default'"
@@ -225,7 +223,6 @@ onBeforeUnmount(() => editor.value?.destroy());
           <component :is="action.icon" />
         </s-button>
         <s-button
-          :aria-label="linkLabel"
           :aria-pressed="onLink"
           :tooltip="linkLabel"
           :type="onLink || linkOpen ? 'primary' : 'default'"

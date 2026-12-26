@@ -110,7 +110,6 @@ onBeforeUnmount(() => clearInterval(timer));
     <section class="month">
       <header class="month-name">{{ monthName }}</header>
       <s-table
-        :aria-label="monthAndYear"
         :bordered="false"
         :bottom-bordered="false"
         :theme-overrides="tableTheme"
