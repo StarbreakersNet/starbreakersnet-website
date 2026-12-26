@@ -81,18 +81,10 @@ const GLASSES = [
   {
     id: "thin",
     name: "Fin",
-    usage: "En-tête, menu de l'accueil, barre de Buroh",
+    usage: "En-tête, menu de l'accueil, widgets et barre de Buroh",
     dark: "Noir, de 10 à 25 %",
     light: "Blanc, de 10 à 35 %",
     blur: "16 px",
-  },
-  {
-    id: "medium",
-    name: "Moyen",
-    usage: "Widgets de Buroh",
-    dark: "Noir, de 25 à 65 %",
-    light: "Blanc, de 35 à 70 %",
-    blur: "Aucun",
   },
   {
     id: "thick",

@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { useThemeVars } from "naive-ui";
 import { IconCheck, IconPencil, IconPhoto, IconPlus, IconRotate2, IconX } from "@tabler/icons-vue";
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import GlassPanel from "@/components/GlassPanel.vue";
@@ -20,8 +19,6 @@ import { mobileLayout } from "@/utils/widgetGrid";
 import { useUserStore } from "@/stores/user";
 import { useWidgetsStore } from "@/stores/widgets";
 import type { GridItem, GridPosition, NewWidget } from "@/types/Widget";
-
-const themeVars = useThemeVars();
 
 // Buroh, page d'accueil à widgets à la manière du bureau de macOS : grille libre où l'on place
 // et règle ses widgets.
@@ -107,13 +104,6 @@ function toggleEditing() {
 // --- Fond d'écran
 
 const showWallpaper = ref(false);
-
-// Miniature floue du fond pour le verre des widgets (voir utils/backdrop.ts)
-const backdrop = ref<string | null>(null);
-
-const burohStyle = computed(() =>
-  backdrop.value ? { "--wallpaper-backdrop": `url("${backdrop.value}")` } : {}
-);
 
 const widgetColors = computed(() => WIDGET_COLORS[user.settings.theme]);
 
@@ -206,12 +196,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <main
-    :class="{ editing, 'has-backdrop': !!backdrop }"
-    :style="burohStyle"
-    class="buroh"
-    @contextmenu="handleContextMenu($event)">
-    <buroh-wallpaper @backdrop-changed="backdrop = $event" />
+  <main :class="{ editing }" class="buroh" @contextmenu="handleContextMenu($event)">
+    <buroh-wallpaper />
     <s-theme-provider :colors="widgetColors" :theme="user.settings.theme" class="widgets">
       <widget-grid
         :key="isMobile ? 'mobile' : 'desktop'"
@@ -325,23 +311,6 @@ onBeforeUnmount(() => {
   display: flex;
   flex: 1;
   flex-direction: column;
-}
-
-// Photo : verre dépoli, avec la miniature floue du fond derrière chaque widget, alignée sur le
-// fond (fixed). Calculée une fois, sans backdrop-filter.
-.buroh.has-backdrop {
-  // Un widget réduit décalerait la miniature : le navigateur ignore "fixed" sur un élément transformé
-  --editing-scale: none;
-
-  :deep(.widget .glass) {
-    background:
-      linear-gradient(var(--glass-veil), var(--glass-veil)),
-      var(--wallpaper-backdrop) center / cover fixed;
-
-    @media (prefers-reduced-transparency: reduce) {
-      background: v-bind("themeVars.popoverColor");
-    }
-  }
 }
 
 .grid {
