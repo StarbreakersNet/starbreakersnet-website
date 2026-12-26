@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useThemeVars } from "naive-ui";
 import { onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
 import HomeCarousel from "@/components/HomeCarousel.vue";
 import MainMenu from "@/components/MainMenu.vue";
@@ -7,8 +6,6 @@ import { useAimedApp } from "@/composables/useAimedApp";
 import { useSwipe, type SwipeDirection } from "@/composables/useSwipe";
 import { useTilt } from "@/composables/useTilt";
 import type { HomeLevel } from "@/types/HomeLevel";
-
-const themeVars = useThemeVars();
 
 const LEVELS: HomeLevel[] = ["image", "menu", "drawer"];
 
@@ -90,7 +87,6 @@ onBeforeUnmount(() => document.removeEventListener("keydown", handleKeydown));
   position: relative;
   height: 100dvh;
   overflow: hidden;
-  background: v-bind("themeVars.brandDeepColor");
 
   // Le menu et le carrousel gèrent eux-mêmes les glissements du doigt
   touch-action: pinch-zoom;

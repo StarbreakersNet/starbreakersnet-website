@@ -294,11 +294,14 @@ onBeforeUnmount(() => {
 </template>
 
 <style lang="scss" scoped>
+@use "@/assets/variables";
+
 .wallpaper {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
+  mask-image: variables.$sn-edge-fade;
   transition: background 0.5s ease;
 }
 
