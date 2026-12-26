@@ -94,7 +94,7 @@ const SIZES = [
 <style lang="scss" scoped>
 .charter-typography {
   .specimen {
-    padding: clamp(24px, 4vw, 56px);
+    padding: clamp(1.5rem, 4vw, 3.5rem);
     border-radius: v-bind("themeVars.borderRadiusLarge");
     background: v-bind("themeVars.brandAccentColor");
     color: v-bind("themeVars.brandDeepColor");
@@ -113,7 +113,7 @@ const SIZES = [
   }
 
   .letters {
-    margin: 40px 0;
+    margin: 2.5rem 0;
     font-size: clamp(1.125rem, 2.7vw, 2.375rem);
     font-weight: 600;
     line-height: 1.3;
@@ -128,8 +128,8 @@ const SIZES = [
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 20px;
-      padding: 9px 0;
+      gap: 1.25rem;
+      padding: 0.5625rem 0;
       border-top: 1px solid rgb(76 4 4 / 0.3);
     }
   }

@@ -646,8 +646,8 @@ watch(
 // d'une grille à deux colonnes et la fenêtre grandissait le temps de la transition
 .previews {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(max(7.5rem, (100% - 48px) / 4), 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(max(7.5rem, (100% - 3rem) / 4), 1fr));
+  gap: 1rem;
 }
 
 .preview {
@@ -676,7 +676,7 @@ watch(
 // ni rogner de lettre
 .tabs :deep(.n-tabs-rail .n-tabs-tab-wrapper .n-tabs-tab) {
   overflow: visible;
-  padding-inline: 4px;
+  padding-inline: 0.25rem;
   white-space: normal;
   word-break: normal;
   text-align: center;
@@ -684,25 +684,25 @@ watch(
 }
 
 .preset-group + .preset-group {
-  margin-top: 16px;
+  margin-top: 1rem;
 }
 
 .group-title {
   display: block;
-  margin: 0 0 8px;
+  margin: 0 0 0.5rem;
   font-size: 0.8rem;
 }
 
 .key-help {
-  margin: 0 0 16px;
+  margin: 0 0 1rem;
 }
 
 .kind {
-  margin-bottom: 16px;
+  margin-bottom: 1rem;
 }
 
 .rotation-form {
-  margin-top: 16px;
+  margin-top: 1rem;
 }
 
 .kind-select {
@@ -713,6 +713,6 @@ watch(
 
 <style lang="scss">
 .wallpaper-modal {
-  width: min(760px, calc(100vw - 28px));
+  width: min(47.5rem, calc(100vw - 1.75rem));
 }
 </style>

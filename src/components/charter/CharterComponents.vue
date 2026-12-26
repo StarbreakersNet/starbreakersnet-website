@@ -299,19 +299,19 @@ const catalog = useCatalogStore();
 .charter-components {
   .themes {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(21.25rem, 100%), 1fr));
+    gap: 1.25rem;
   }
 
   .theme-panel {
-    padding: 28px;
+    padding: 1.75rem;
   }
 
   .fields {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 20px;
-    margin-top: 18px;
+    gap: 0 1.25rem;
+    margin-top: 1.125rem;
 
     .wide {
       grid-column: 1 / -1;
@@ -319,13 +319,13 @@ const catalog = useCatalogStore();
   }
 
   .alert-text {
-    margin-bottom: 12px;
+    margin-bottom: 0.75rem;
   }
 
   .rules {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-    gap: 24px 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(12.5rem, 100%), 1fr));
+    gap: 1.5rem 1.25rem;
 
     dt {
       font-weight: 700;
@@ -339,7 +339,7 @@ const catalog = useCatalogStore();
   }
 
   .menu {
-    padding: clamp(16px, 3vw, 36px);
+    padding: clamp(1rem, 3vw, 2.25rem);
     border-radius: v-bind("themeVars.borderRadiusLarge");
     background: linear-gradient(
       155deg,
@@ -352,23 +352,23 @@ const catalog = useCatalogStore();
   .tiles {
     display: flex;
     justify-content: space-between;
-    gap: 14px;
+    gap: 0.875rem;
     min-width: max-content;
-    padding: 16px;
-    border-radius: 34px;
+    padding: 1rem;
+    border-radius: 2.125rem;
     color: #fff;
 
     .app-tile {
       flex: none;
-      width: 150px;
+      width: 9.375rem;
     }
   }
 
   .figures {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
-    --figure-height: 170px;
+    gap: 1.25rem;
+    --figure-height: 10.625rem;
 
     @media (max-width: variables.$sn-phone) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -391,9 +391,9 @@ const catalog = useCatalogStore();
 
   .glasses {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-    gap: 16px;
-    padding: 28px;
+    grid-template-columns: repeat(auto-fit, minmax(min(11.25rem, 100%), 1fr));
+    gap: 1rem;
+    padding: 1.75rem;
     border-radius: v-bind("themeVars.borderRadiusLarge");
     background: #6f3d2c url("/games/gta/gta_characters.png") center / cover;
   }
@@ -402,9 +402,9 @@ const catalog = useCatalogStore();
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    min-height: 150px;
-    padding: 20px 24px;
-    border-radius: 28px;
+    min-height: 9.375rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 1.75rem;
 
     &.thin {
       color: #fff;
@@ -427,15 +427,15 @@ const catalog = useCatalogStore();
 
   .icons {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr));
+    gap: 0.75rem;
   }
 
   .icon {
     display: grid;
     place-items: center;
-    height: 68px;
-    border-radius: 20px;
+    height: 4.25rem;
+    border-radius: 1.25rem;
     background: v-bind("themeVars.cardColor");
     font-size: 1.4375rem;
   }

@@ -322,9 +322,9 @@ onBeforeUnmount(() => {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 1rem;
   width: 100%;
-  max-width: 1320px;
+  max-width: 82.5rem;
   flex: 1;
   margin: 0 auto;
 }
@@ -357,23 +357,23 @@ onBeforeUnmount(() => {
   // Demi-espace de la grille autour des widgets : on le reprend pour les aligner sur la page
   margin: calc(-1 * var(--grid-gap) / 2);
   margin-bottom: 0;
-  --grid-gap: 16px;
+  --grid-gap: 1rem;
 
   &.mobile {
-    --grid-gap: 14px;
+    --grid-gap: 0.875rem;
     align-self: center;
-    width: calc(min(560px, 100%) + var(--grid-gap));
+    width: calc(min(35rem, 100%) + var(--grid-gap));
   }
 }
 
 .dock {
   position: sticky;
-  bottom: 20px;
+  bottom: 1.25rem;
   z-index: 20;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem;
   margin-top: auto;
   pointer-events: none;
 
@@ -382,29 +382,29 @@ onBeforeUnmount(() => {
   }
 
   .gallery {
-    width: min(100%, 1040px);
+    width: min(100%, 65rem);
   }
 }
 
 .toolbar {
-  border-radius: 32px;
+  border-radius: 2rem;
   display: flex;
-  gap: 6px;
-  padding: 7px;
+  gap: 0.375rem;
+  padding: 0.4375rem;
   transition:
     opacity 0.25s ease,
     transform 0.25s ease;
 
   &.hidden {
     opacity: 0;
-    transform: translateY(12px) scale(0.96);
+    transform: translateY(0.75rem) scale(0.96);
     pointer-events: none;
   }
 
   // Petit écran : icônes seules (libellés gardés pour les lecteurs d'écran), sauf le dernier bouton
   @media (max-width: variables.$sn-phone) {
     .n-button:not(.edit) {
-      width: 50px;
+      width: 3.125rem;
       padding: 0;
 
       :deep(.n-button__icon) {
@@ -413,8 +413,8 @@ onBeforeUnmount(() => {
 
       .label {
         position: absolute;
-        width: 1px;
-        height: 1px;
+        width: 0.0625rem;
+        height: 0.0625rem;
         overflow: hidden;
         clip-path: inset(50%);
         white-space: nowrap;
@@ -432,7 +432,7 @@ onBeforeUnmount(() => {
 
 .slide-up-enter-from,
 .slide-up-leave-to {
-  transform: translateY(24px);
+  transform: translateY(1.5rem);
   opacity: 0;
 }
 </style>

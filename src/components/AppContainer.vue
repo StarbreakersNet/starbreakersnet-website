@@ -36,13 +36,13 @@ const app = computed(() => catalog.findApp(appId));
   flex: 1;
   display: grid;
   place-items: center;
-  min-height: 320px;
+  min-height: 20rem;
   overflow: clip;
   border-radius: v-bind("themeVars.borderRadiusLarge");
   background: var(--app-color);
 
   .ring {
-    --ring-size: min(44vmin, 380px);
+    --ring-size: min(44vmin, 23.75rem);
     --ring-color: #fff;
   }
 

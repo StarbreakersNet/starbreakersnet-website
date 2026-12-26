@@ -53,7 +53,7 @@ watch(() => settings.content, showContent);
 .markdown {
   width: 100%;
   height: 100%;
-  padding: 24px 26px;
+  padding: 1.5rem 1.625rem;
   overflow: hidden;
   line-height: 1.45;
   font-size: calc(var(--fit, 1) * 1.05rem);

@@ -91,7 +91,7 @@ const { overflowing } = useFitContent(rootRef, [links], {
 .links {
   width: 100%;
   height: 100%;
-  padding: 16px 18px;
+  padding: 1rem 1.125rem;
   overflow: hidden;
   align-content: safe center;
   font-size: calc(var(--fit, 1) * 0.9375rem);
@@ -106,7 +106,7 @@ const { overflowing } = useFitContent(rootRef, [links], {
 .list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -130,7 +130,7 @@ const { overflowing } = useFitContent(rootRef, [links], {
   align-items: center;
   gap: 0.55em;
   padding: 0.3em 0;
-  border-radius: 20px;
+  border-radius: 1.25rem;
 
   &:hover .icon,
   &:focus-visible .icon {

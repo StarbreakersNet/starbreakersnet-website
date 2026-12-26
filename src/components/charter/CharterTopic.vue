@@ -26,14 +26,14 @@ const themeVars = useThemeVars();
 
 .charter-topic {
   display: grid;
-  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-  gap: 32px 72px;
-  margin-top: 56px;
-  padding-top: 40px;
+  grid-template-columns: minmax(0, 21.25rem) minmax(0, 1fr);
+  gap: 2rem 4.5rem;
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
   border-top: 1px solid v-bind("themeVars.dividerColor");
 
   .title {
-    margin-bottom: 4px;
+    margin-bottom: 0.25rem;
     font-size: 2.125rem;
   }
 
@@ -44,7 +44,7 @@ const themeVars = useThemeVars();
   .content {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 1.5rem;
     min-width: 0;
   }
 

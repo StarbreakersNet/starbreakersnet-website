@@ -50,7 +50,7 @@ const frame = computed((): CardProps["themeOverrides"] => {
     borderColor: tooLong.value ? errorColor : activeColor,
     color: inputColor,
     colorModal: inputColor,
-    paddingSmall: "6px 14px 10px",
+    paddingSmall: "0.375rem 0.875rem 0.625rem",
   };
 });
 
@@ -270,11 +270,11 @@ onBeforeUnmount(() => editor.value?.destroy());
 
 .note-editor {
   .link-row {
-    margin-top: 6px;
+    margin-top: 0.375rem;
   }
 
   .content {
-    padding-top: 12px;
+    padding-top: 0.75rem;
     font-weight: 400;
     line-height: 1.45;
     overflow-wrap: anywhere;
