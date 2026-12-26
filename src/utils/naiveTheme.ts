@@ -24,6 +24,10 @@ export function getNaiveTheme(theme: ThemeChoice) {
   return THEMES[resolveTheme(theme)].base;
 }
 
+export function getThemeColors(theme: ThemeType) {
+  return THEMES[theme].colors;
+}
+
 /** Avec `colors`, un thème qui remplace quelques couleurs, pour une partie de page */
 export function getNaiveOverrideTheme(theme: ThemeChoice, colors?: Partial<ThemeColors>) {
   return createThemeOverrides({ ...THEMES[resolveTheme(theme)].colors, ...colors });

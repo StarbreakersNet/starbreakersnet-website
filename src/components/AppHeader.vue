@@ -35,8 +35,8 @@ function handleHomeClick() {
 .app-header {
   position: fixed;
   top: 28px;
-  left: var(--page-margin);
-  right: var(--page-margin);
+  left: var(--layout-margin);
+  right: var(--layout-margin);
   z-index: 100;
   display: flex;
   align-items: center;
