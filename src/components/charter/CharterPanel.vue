@@ -14,7 +14,7 @@ const { theme, colors = undefined } = defineProps<{
 
 const themeVars = useThemeVars();
 
-const background = computed(() => colors?.bodyColor ?? getThemeColors(theme).bodyColor);
+const background = computed(() => colors?.bodyColor ?? getThemeColors(theme).pageColor);
 </script>
 
 <template>

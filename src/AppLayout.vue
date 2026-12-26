@@ -86,6 +86,10 @@ watch(
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
+
+  &:is(.page, .wide, .split) {
+    background: v-bind("themeVars.pageColor");
+  }
 }
 
 .app-layout,
