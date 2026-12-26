@@ -222,8 +222,12 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
       padding: "0.875rem 1.125rem",
     },
     Radio: {
-      buttonHeightMedium: COMMON.heightSmall,
+      // Avec la marge de la barre (sRadioGroup), le choix a la hauteur d'un champ
+      buttonHeightMedium: `calc(${COMMON.heightMedium} - 0.5rem)`,
       buttonBorderRadius: BUTTON_RADIUS,
+      buttonBorderColor: "transparent",
+      buttonBorderColorActive: "transparent",
+      buttonBoxShadowHover: "none",
       buttonColor: "transparent",
       buttonColorActive: colors.primaryColor,
       buttonTextColorActive: colors.baseColor,
