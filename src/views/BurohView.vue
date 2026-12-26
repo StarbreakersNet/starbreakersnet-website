@@ -300,6 +300,7 @@ onBeforeUnmount(() => {
 @use "@/assets/variables";
 
 .buroh {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 1rem;

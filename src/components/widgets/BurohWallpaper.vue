@@ -1,17 +1,15 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import AnimatedWallpaper from "@/components/widgets/AnimatedWallpaper.vue";
 import { createStill, isAnimatedImage } from "@/utils/animatedImage";
-import { getMediaEdges } from "@/utils/mediaEdges";
 import { fetchRandomPhoto, withReferral } from "@/utils/unsplash";
 import { loadWallpaperFile } from "@/utils/wallpaperFile";
 import { isStale, pickVideo, presetById, videoById } from "@/utils/wallpaper";
 import { WALLPAPER_PRESETS } from "@/models/WallpaperPreset";
 import { useAppMessage } from "@/composables/useAppMessage";
-import { usePageColor } from "@/composables/usePageColor";
 import { useUserStore } from "@/stores/user";
 import { useWidgetsStore } from "@/stores/widgets";
-import type { ScreenEdgeColors } from "@/types/ScreenEdgeColors";
 import type {
   FileWallpaper,
   MediaKind,
@@ -24,11 +22,10 @@ import SP from "@/components/c/sP.vue";
 // Fond d'écran de Buroh, en plein écran derrière les widgets. Le dégradé par défaut reste dessous
 // pendant le chargement d'une photo ou d'une vidéo, et en cas d'échec.
 
-const UNKNOWN_EDGES: ScreenEdgeColors = { top: "#000", bottom: "#000" };
-
 const store = useWidgetsStore();
 const user = useUserStore();
 const message = useAppMessage();
+const themeVars = useThemeVars();
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -36,12 +33,10 @@ const wallpaper = computed(() => store.wallpaper);
 
 // --- Dégradé (préréglage choisi, ou celui par défaut sous les médias)
 
-const preset = computed(() =>
-  wallpaper.value.source === "preset" ? presetById(wallpaper.value.preset) : WALLPAPER_PRESETS[0]!
-);
-
 const gradient = computed(() => {
-  const { dark, light } = preset.value.gradient;
+  const current = wallpaper.value;
+  const preset = current.source === "preset" ? presetById(current.preset) : WALLPAPER_PRESETS[0]!;
+  const { dark, light } = preset.gradient;
 
   return user.settings.theme === "light" ? (light ?? dark) : dark;
 });
@@ -59,7 +54,6 @@ const fileUrl = ref<string | null>(null);
 const still = ref<string | null>(null);
 const loaded = ref(false);
 const failed = ref(false);
-const mediaEdges = ref<ScreenEdgeColors | null>(null);
 
 const media = computed<{ kind: MediaKind; src: string } | null>(() => {
   const current = wallpaper.value;
@@ -85,24 +79,6 @@ const media = computed<{ kind: MediaKind; src: string } | null>(() => {
 
   return result;
 });
-
-// Fond pas encore chargé, ou illisible comme une image d'un site qui ne l'autorise pas : du noir se
-// fond avec la plupart des photos et des vidéos
-const edges = computed<ScreenEdgeColors>(() => {
-  const { dark, light } = preset.value.edges;
-  const presetEdges = user.settings.theme === "light" ? (light ?? dark) : dark;
-
-  return media.value && !failed.value ? (mediaEdges.value ?? UNKNOWN_EDGES) : presetEdges;
-});
-
-// Aux deux bouts du défilement, Safari sur iPhone montre la page au-delà du fond d'écran
-const isPastHalf = ref(false);
-
-usePageColor(() => (isPastHalf.value ? edges.value.bottom : edges.value.top));
-
-function handleScroll() {
-  isPastHalf.value = scrollY > (document.documentElement.scrollHeight - innerHeight) / 2;
-}
 
 const credit = computed(() => {
   const current = wallpaper.value;
@@ -155,28 +131,14 @@ function handleMediaChange() {
   loaded.value = false;
   failed.value = false;
   still.value = null;
-  mediaEdges.value = null;
 }
 
-async function readMediaEdges(element: HTMLImageElement | HTMLVideoElement) {
-  const { src } = media.value!;
-  const colors = await getMediaEdges(element);
-
-  // Sinon, un autre fond a été choisi pendant la lecture
-  if (media.value?.src === src) {
-    mediaEdges.value = colors;
-  }
-}
-
-function handleVideoLoaded(event: Event) {
+function handleVideoLoaded() {
   loaded.value = true;
-  readMediaEdges(event.target as HTMLVideoElement);
 }
 
-async function handleImageLoaded(event: Event) {
+async function handleImageLoaded() {
   const { src } = media.value!;
-
-  readMediaEdges(event.target as HTMLImageElement);
 
   // Avec "Réduire les animations", rien ne bouge avant de savoir si l'image est animée
   if (reducedMotion && !still.value) {
@@ -282,14 +244,9 @@ watch(rotationKey, key => {
 
 watch(() => store.unsplashKey, refresh);
 
-onMounted(() => {
-  refresh();
-  document.addEventListener("scroll", handleScroll, { passive: true });
-});
+onMounted(refresh);
 
 onBeforeUnmount(() => {
-  document.removeEventListener("scroll", handleScroll);
-
   if (fileUrl.value) {
     URL.revokeObjectURL(fileUrl.value);
   }
@@ -297,37 +254,35 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div aria-hidden="true" class="wallpaper-frame">
-    <div class="wallpaper" :style="{ background: gradient }">
-      <animated-wallpaper v-if="motion" :light="user.settings.theme === 'light'" :motion="motion" />
-      <template v-if="media && !failed">
-        <img
-          v-if="media.kind === 'image'"
-          :key="media.src"
-          :class="{ loaded }"
-          :src="still ?? media.src"
-          alt=""
-          class="media"
-          decoding="async"
-          @error="handleError()"
-          @load="handleImageLoaded($event)" />
-        <video
-          v-else
-          :key="media.src"
-          :autoplay="!reducedMotion"
-          :class="{ loaded }"
-          :src="media.src"
-          class="media"
-          disablepictureinpicture
-          loop
-          muted
-          playsinline
-          preload="auto"
-          @error="handleError()"
-          @loadeddata="handleVideoLoaded($event)"
-          @loadedmetadata="handleVideoMetadata($event)" />
-      </template>
-    </div>
+  <div aria-hidden="true" class="wallpaper" :style="{ background: gradient }">
+    <animated-wallpaper v-if="motion" :light="user.settings.theme === 'light'" :motion="motion" />
+    <template v-if="media && !failed">
+      <img
+        v-if="media.kind === 'image'"
+        :key="media.src"
+        :class="{ loaded }"
+        :src="still ?? media.src"
+        alt=""
+        class="media"
+        decoding="async"
+        @error="handleError()"
+        @load="handleImageLoaded()" />
+      <video
+        v-else
+        :key="media.src"
+        :autoplay="!reducedMotion"
+        :class="{ loaded }"
+        :src="media.src"
+        class="media"
+        disablepictureinpicture
+        loop
+        muted
+        playsinline
+        preload="auto"
+        @error="handleError()"
+        @loadeddata="handleVideoLoaded()"
+        @loadedmetadata="handleVideoMetadata($event)" />
+    </template>
   </div>
   <s-p v-if="credit" class="credit">
     Photo :
@@ -341,46 +296,28 @@ onBeforeUnmount(() => {
 </template>
 
 <style lang="scss" scoped>
-.wallpaper-frame {
-  display: contents;
-}
-
 .wallpaper {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   transition: background 0.5s ease;
-}
 
-// Safari sur iPhone coupe un élément fixe au ras de ses barres, mais laisse passer derrière elles ce qui
-// défile avec la page. Le fond d'écran y est donc dans la page, et une animation liée au défilement le
-// garde en place.
-@supports (-webkit-touch-callout: none) and (animation-timeline: scroll()) {
-  .wallpaper-frame {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    overflow: clip;
-    container-type: size;
-  }
+  // Safari sur iPhone coupe un élément fixe au ras de ses barres et montre derrière elles la couleur de
+  // la page : le fond d'écran s'y fond au lieu de s'arrêter net
+  @supports (-webkit-touch-callout: none) {
+    &::after {
+      --fade: 5rem;
 
-  .wallpaper {
-    --status-bar: 5rem;
-    --address-bar: 6rem;
-
-    position: absolute;
-    inset: calc(-1 * var(--status-bar)) 0 auto;
-    height: calc(100lvh + var(--status-bar) + var(--address-bar));
-    animation: follow-scroll linear both;
-    animation-timeline: scroll(root);
-  }
-}
-
-@keyframes follow-scroll {
-  to {
-    transform: translateY(calc(100cqh - 100dvh));
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        v-bind("themeVars.bodyColor"),
+        transparent var(--fade) calc(100% - var(--fade)),
+        v-bind("themeVars.bodyColor")
+      );
+    }
   }
 }
 
@@ -406,6 +343,12 @@ onBeforeUnmount(() => {
   font-size: 0.75rem;
   color: rgb(255 255 255 / 0.8);
   text-shadow: 0 1px 3px rgb(0 0 0 / 0.6);
+
+  // Posé sur le dégradé
+  @supports (-webkit-touch-callout: none) {
+    color: v-bind("themeVars.textColor2");
+    text-shadow: none;
+  }
 
   .n-a {
     color: inherit;
