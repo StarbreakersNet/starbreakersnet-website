@@ -3,6 +3,9 @@ import { useThemeVars } from "naive-ui";
 import { IconCurrentLocation } from "@tabler/icons-vue";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { DateTime } from "luxon";
+import SLi from "@/components/c/sLi.vue";
+import SP from "@/components/c/sP.vue";
+import SUl from "@/components/c/sUl.vue";
 import { describeWeather, fetchForecast, type Forecast } from "@/utils/weather";
 import type { WeatherSettings, WidgetSize } from "@/types/Widget";
 
@@ -100,16 +103,16 @@ onBeforeUnmount(() => clearInterval(timer));
           <span class="range">H : {{ current.max }} B : {{ current.min }}</span>
         </footer>
       </template>
-      <p v-else class="status">{{ status }}</p>
+      <s-p v-else class="status">{{ status }}</s-p>
     </section>
-    <ol v-if="size === 'medium' && days.length" class="days">
-      <li v-for="day in days" :key="day.date" class="day">
+    <s-ul v-if="size === 'medium' && days.length" class="days">
+      <s-li v-for="day in days" :key="day.date" class="day">
         <span class="day-label">{{ day.label }}</span>
         <component :is="day.icon" class="icon" />
         <span class="day-max">{{ day.max }}</span>
         <span class="day-min">{{ day.min }}</span>
-      </li>
-    </ol>
+      </s-li>
+    </s-ul>
   </div>
 </template>
 
@@ -190,6 +193,7 @@ onBeforeUnmount(() => clearInterval(timer));
 .status {
   margin-top: auto;
   font-size: 8cqh;
+  line-height: inherit;
   color: v-bind("themeVars.textColor3");
 }
 
@@ -208,7 +212,9 @@ onBeforeUnmount(() => clearInterval(timer));
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
+  margin: 0;
   font-size: 8.5cqh;
+  line-height: inherit;
   font-weight: 600;
 
   .day-label {

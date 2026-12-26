@@ -111,12 +111,12 @@ defineExpose({ loading });
         Se connecter
       </s-button>
     </s-flex>
-    <div class="footer">
+    <s-flex :size="18" class="footer" vertical>
       <s-p><s-button link @click="emit('forgotten')">Mot de passe oublié ?</s-button></s-p>
       <s-p>
         Vous n'avez pas de compte ?
         <s-button link @click="emit('registerAsked')">S'inscrire</s-button>
       </s-p>
-    </div>
+    </s-flex>
   </s-form>
 </template>

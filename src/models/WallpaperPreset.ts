@@ -1,3 +1,4 @@
+import { BRAND } from "@/assets/themes/naive.common";
 import type { Wallpaper } from "@/types/Wallpaper";
 
 export type WallpaperMotion = "aurora" | "stars" | "waves";
@@ -19,7 +20,7 @@ export const WALLPAPER_PRESETS: WallpaperPreset[] = [
   {
     id: "bordeaux",
     label: "Bordeaux",
-    gradient: { dark: "linear-gradient(155deg, #7a0c10, #4c0404 60%)" },
+    gradient: { dark: `linear-gradient(155deg, #7a0c10, ${BRAND.brandDeepColor} 60%)` },
   },
   {
     id: "starbreakers",

@@ -5,6 +5,7 @@ import AuthPanel from "@/components/AuthPanel.vue";
 import { useLoader } from "@/composables/useLoader";
 import { useRouter } from "vue-router";
 import type { SFormInst } from "@/types/components/c/sForm";
+import SFlex from "@/components/c/sFlex.vue";
 import SForm from "@/components/c/sForm.vue";
 import SFormItem from "@/components/c/sFormItem.vue";
 import SInput from "@/components/c/sInput.vue";
@@ -91,7 +92,7 @@ async function handleSubmit() {
           show-password-on="click"
           type="password" />
       </s-form-item>
-      <div class="footer">
+      <s-flex :size="18" class="footer" vertical>
         <s-button
           :disabled="!formRef?.isValid"
           :loading="saving.loading"
@@ -101,19 +102,19 @@ async function handleSubmit() {
           type="primary">
           Enregistrer le mot de passe
         </s-button>
-      </div>
+      </s-flex>
     </s-form>
     <div v-else>
       <s-p>
         Ce lien de réinitialisation est invalide, a expiré ou a déjà été utilisé. Demandez-en un
         nouveau, il arrive par mail.
       </s-p>
-      <div class="footer">
+      <s-flex :size="18" class="footer" vertical>
         <s-button class="submit" size="large" type="primary" @click="openAuth('forgot')">
           Recevoir un nouveau lien
         </s-button>
         <s-p><s-button link @click="openAuth('1')">Retour à la connexion</s-button></s-p>
-      </div>
+      </s-flex>
     </div>
   </auth-panel>
 </template>

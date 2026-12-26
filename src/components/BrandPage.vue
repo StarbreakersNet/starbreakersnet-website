@@ -21,13 +21,13 @@ const themeVars = useThemeVars();
     <app-ring :loading class="ring">
       <slot name="ring" />
     </app-ring>
-    <div class="message">
+    <s-flex :size="14" class="message" vertical>
       <s-h1 class="title">{{ title }}</s-h1>
       <s-p class="description">{{ description }}</s-p>
       <s-flex v-if="$slots.actions" :size="12" class="actions" wrap>
         <slot name="actions" />
       </s-flex>
-    </div>
+    </s-flex>
   </s-theme-provider>
 </template>
 
@@ -57,9 +57,6 @@ const themeVars = useThemeVars();
     position: absolute;
     bottom: 4rem;
     left: v-bind("themeVars.pageMargin");
-    display: flex;
-    flex-direction: column;
-    gap: 0.875rem;
     width: min(42vw, 47.5rem);
   }
 

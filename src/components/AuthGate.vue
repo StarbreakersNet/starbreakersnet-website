@@ -4,6 +4,7 @@ import { IconX } from "@tabler/icons-vue";
 import { useRoute, useRouter } from "vue-router";
 import AuthPanel from "@/components/AuthPanel.vue";
 import SButton from "@/components/c/sButton.vue";
+import SFlex from "@/components/c/sFlex.vue";
 import SModal from "@/components/c/sModal.vue";
 import SP from "@/components/c/sP.vue";
 import EmailLinkForm from "@/components/EmailLinkForm.vue";
@@ -147,12 +148,12 @@ watch(
           @sent="goTo('confirmationSent')" />
         <div v-else>
           <s-p>{{ notice }}</s-p>
-          <div class="footer">
+          <s-flex :size="18" class="footer" vertical>
             <s-p v-if="step === 'registered'">
               <s-button link @click="goTo('forgot')">Mot de passe oublié ?</s-button>
             </s-p>
             <s-p><s-button link @click="goTo('login')">Retour à la connexion</s-button></s-p>
-          </div>
+          </s-flex>
         </div>
       </auth-panel>
       <s-button circle class="close" v-bind="GLASS_BUTTON" @click="close()">

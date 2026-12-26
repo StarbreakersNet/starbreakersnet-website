@@ -45,7 +45,9 @@ const themeVars = useThemeVars();
   }
 
   @media (prefers-reduced-transparency: reduce) {
-    background: v-bind("themeVars.popoverColor");
+    &:is(.thin, .thick, .dense) {
+      background: v-bind("themeVars.popoverColor");
+    }
   }
 
   @media (prefers-contrast: more) {

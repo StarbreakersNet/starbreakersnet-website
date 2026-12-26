@@ -4,7 +4,7 @@ import { useThemeVars } from "naive-ui";
 import GlassPanel from "@/components/GlassPanel.vue";
 import SButton from "@/components/c/sButton.vue";
 import SCard from "@/components/c/sCard.vue";
-import { GLASS_BUTTON } from "@/models/GlassButton";
+import { GLASS_BUTTON, LIGHT_BUTTON } from "@/models/GlassButton";
 
 // Cadre commun des widgets : verre Liquid Glass et, en mode édition, boutons Supprimer et Réglages.
 
@@ -30,11 +30,10 @@ const themeVars = useThemeVars();
     <transition name="pop">
       <s-button
         v-if="editing"
-        :text-color="themeVars.brandInkColor"
         circle
         class="remove no-drag"
-        color="#f1e6e3"
         size="tiny"
+        v-bind="LIGHT_BUTTON"
         @click="emit('remove')">
         <icon-minus />
       </s-button>

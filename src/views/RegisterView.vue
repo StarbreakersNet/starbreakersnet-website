@@ -2,6 +2,7 @@
 import { computed, reactive, useTemplateRef, watch } from "vue";
 import SA from "@/components/c/sA.vue";
 import SButton from "@/components/c/sButton.vue";
+import SFlex from "@/components/c/sFlex.vue";
 import SForm from "@/components/c/sForm.vue";
 import SFormItem from "@/components/c/sFormItem.vue";
 import SInput from "@/components/c/sInput.vue";
@@ -82,7 +83,7 @@ defineExpose({ loading });
         show-password-on="click"
         type="password" />
     </s-form-item>
-    <div class="footer">
+    <s-flex :size="18" class="footer" vertical>
       <s-button
         :disabled="!formRef?.isValid"
         :loading="registering.loading"
@@ -100,6 +101,6 @@ defineExpose({ loading });
         Vous avez déjà un compte ?
         <s-button link @click="emit('loginAsked')">Se connecter</s-button>
       </s-p>
-    </div>
+    </s-flex>
   </s-form>
 </template>

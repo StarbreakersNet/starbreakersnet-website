@@ -9,8 +9,10 @@ import SCard from "@/components/c/sCard.vue";
 import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
 import SButton from "@/components/c/sButton.vue";
-import SText from "@/components/c/sText.vue";
+import SLi from "@/components/c/sLi.vue";
 import SP from "@/components/c/sP.vue";
+import SText from "@/components/c/sText.vue";
+import SUl from "@/components/c/sUl.vue";
 import { APP_ITEMS } from "@/models/AppItem";
 import { LOGO_VERSIONS } from "@/models/LogoVersion";
 import { getPanelColor } from "@/utils/slideColors";
@@ -120,15 +122,15 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
             <text x="462" y="-450">100</text>
           </g>
         </svg>
-        <ul class="sizes">
-          <li v-for="{ size, file, title, description } in LOGO_SIZES" :key="size" class="size">
+        <s-ul align-text class="sizes">
+          <s-li v-for="{ size, file, title, description } in LOGO_SIZES" :key="size" class="size">
             <span class="sample"><img :src="file" :width="size" alt="" /></span>
             <span>
               <strong>{{ title }}</strong>
               <s-p depth="3">{{ description }}</s-p>
             </span>
-          </li>
-        </ul>
+          </s-li>
+        </s-ul>
       </div>
     </charter-topic>
 
@@ -335,7 +337,6 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
     display: flex;
     flex-direction: column;
     gap: 1.625rem;
-    padding: 0;
     list-style: none;
   }
 
@@ -344,6 +345,7 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
     grid-template-columns: 7.25rem minmax(0, 1fr);
     align-items: center;
     gap: 1.25rem;
+    margin: 0;
 
     .sample {
       display: grid;

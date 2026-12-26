@@ -8,7 +8,7 @@ import {
   IconPhoto,
   IconShoppingCart,
 } from "@tabler/icons-vue";
-import { DANGER_BUTTON } from "@/assets/themes/naive.common";
+import { BRAND, DANGER_BUTTON } from "@/assets/themes/naive.common";
 import GlassPanel from "@/components/GlassPanel.vue";
 import CharterChapter from "@/components/charter/CharterChapter.vue";
 import CharterSwatch from "@/components/charter/CharterSwatch.vue";
@@ -18,7 +18,11 @@ import SButton from "@/components/c/sButton.vue";
 import SCard from "@/components/c/sCard.vue";
 import SFlex from "@/components/c/sFlex.vue";
 import CharterPanel from "@/components/charter/CharterPanel.vue";
+import SLi from "@/components/c/sLi.vue";
 import SP from "@/components/c/sP.vue";
+import SUl from "@/components/c/sUl.vue";
+import { APP_ITEMS } from "@/models/AppItem";
+import { SLIDE_ITEMS } from "@/models/SlideItem";
 import type { ThemeType } from "@/types/User";
 import { getThemeColors } from "@/utils/naiveTheme";
 import { getPanelColor, getSlideColors } from "@/utils/slideColors";
@@ -56,9 +60,12 @@ const STATE_ROWS: StateRow[] = [
   },
 ];
 
-const BRAND_COLORS = { bodyColor: "#4c0404" };
-const GAME_COLORS = getSlideColors("#4a3929");
-const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
+const exampleGame = SLIDE_ITEMS.find(slide => slide.id === "gta-online")!;
+const exampleApp = APP_ITEMS.find(app => app.id === "discord")!;
+
+const BRAND_COLORS = { bodyColor: BRAND.brandDeepColor };
+const GAME_COLORS = getSlideColors(exampleGame.color);
+const APP_COLORS = getSlideColors(getPanelColor(exampleApp.color));
 </script>
 
 <template>
@@ -73,7 +80,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
         <s-p>Un bouton commence par un verbe : Rejoindre, Enregistrer, Ouvrir Discord.</s-p>
         <s-p>Hauteur : 50 px, 44 px au minimum. Coins entièrement ronds.</s-p>
       </template>
-      <ul class="families">
+      <s-ul align-text class="families">
         <s-card class="family" tag="li">
           <s-button type="primary">
             <template #icon><icon-device-floppy /></template>
@@ -114,7 +121,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
             </s-p>
           </div>
         </s-card>
-      </ul>
+      </s-ul>
     </charter-topic>
 
     <charter-topic title="Le bouton selon le contexte">
@@ -128,82 +135,96 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
           plein dans la confirmation.
         </s-p>
       </template>
-      <ul class="contexts">
+      <s-ul align-text class="contexts">
         <charter-panel :colors="BRAND_COLORS" class="context" tag="li" theme="dark">
-          <span>
-            <strong>Diapo Starbreakers, 404</strong>
-            Accent, texte bordeaux
-          </span>
-          <s-flex :size="12" wrap>
-            <s-button type="primary">
-              <template #icon><icon-login2 /></template>
-              Rejoindre
-            </s-button>
-            <s-button secondary>En savoir plus</s-button>
+          <s-flex :size="[28, 16]" justify="space-between" wrap>
+            <span>
+              <strong>Diapo Starbreakers, 404</strong>
+              Accent, texte bordeaux
+            </span>
+            <s-flex :size="12" wrap>
+              <s-button type="primary">
+                <template #icon><icon-login2 /></template>
+                Rejoindre
+              </s-button>
+              <s-button secondary>En savoir plus</s-button>
+            </s-flex>
           </s-flex>
         </charter-panel>
         <charter-panel :colors="GAME_COLORS" class="context" tag="li" theme="dark">
-          <span>
-            <strong>Diapo d'un jeu</strong>
-            Couleur vive de la diapo, texte blanc
-          </span>
-          <s-flex :size="12" wrap>
-            <s-button type="primary">
-              <template #icon><icon-shopping-cart /></template>
-              Acheter
-            </s-button>
-            <s-button secondary>En savoir plus</s-button>
+          <s-flex :size="[28, 16]" justify="space-between" wrap>
+            <span>
+              <strong>Diapo d'un jeu</strong>
+              Couleur vive de la diapo, texte blanc
+            </span>
+            <s-flex :size="12" wrap>
+              <s-button type="primary">
+                <template #icon><icon-shopping-cart /></template>
+                Acheter
+              </s-button>
+              <s-button secondary>En savoir plus</s-button>
+            </s-flex>
           </s-flex>
         </charter-panel>
         <charter-panel :colors="APP_COLORS" class="context" tag="li" theme="dark">
-          <span>
-            <strong>Diapo d'une app</strong>
-            Couleur vive de l'app, texte blanc
-          </span>
-          <s-button type="primary">
-            <template #icon><icon-external-link /></template>
-            Ouvrir Discord
-          </s-button>
+          <s-flex :size="[28, 16]" justify="space-between" wrap>
+            <span>
+              <strong>Diapo d'une app</strong>
+              Couleur vive de l'app, texte blanc
+            </span>
+            <s-button type="primary">
+              <template #icon><icon-external-link /></template>
+              Ouvrir Discord
+            </s-button>
+          </s-flex>
         </charter-panel>
         <charter-panel class="context" tag="li" theme="dark">
-          <span>
-            <strong>Page, thème sombre</strong>
-            Accent, texte bordeaux
-          </span>
-          <s-flex :size="12" wrap>
-            <s-button type="primary">Se connecter</s-button>
-            <s-button secondary>Annuler</s-button>
-            <s-button ghost type="error">Supprimer</s-button>
+          <s-flex :size="[28, 16]" justify="space-between" wrap>
+            <span>
+              <strong>Page, thème sombre</strong>
+              Accent, texte bordeaux
+            </span>
+            <s-flex :size="12" wrap>
+              <s-button type="primary">Se connecter</s-button>
+              <s-button secondary>Annuler</s-button>
+              <s-button ghost type="error">Supprimer</s-button>
+            </s-flex>
           </s-flex>
         </charter-panel>
         <charter-panel class="context" tag="li" theme="light">
-          <span>
-            <strong>Page, thème clair</strong>
-            Primaire, texte blanc
-          </span>
-          <s-flex :size="12" wrap>
-            <s-button type="primary">Se connecter</s-button>
-            <s-button secondary>Annuler</s-button>
-            <s-button ghost type="error">Supprimer</s-button>
+          <s-flex :size="[28, 16]" justify="space-between" wrap>
+            <span>
+              <strong>Page, thème clair</strong>
+              Primaire, texte blanc
+            </span>
+            <s-flex :size="12" wrap>
+              <s-button type="primary">Se connecter</s-button>
+              <s-button secondary>Annuler</s-button>
+              <s-button ghost type="error">Supprimer</s-button>
+            </s-flex>
           </s-flex>
         </charter-panel>
-        <li class="context photo">
-          <span>
-            <strong>Sur une photo</strong>
-            Toujours dans une barre de verre
-          </span>
-          <glass-panel class="bar" thickness="thin">
-            <s-button quaternary>
-              <template #icon><icon-photo /></template>
-              Fond d'écran
-            </s-button>
-            <s-button type="primary">
-              <template #icon><icon-check /></template>
-              Terminé
-            </s-button>
-          </glass-panel>
-        </li>
-      </ul>
+        <s-li class="context photo">
+          <s-flex :size="[28, 16]" justify="space-between" wrap>
+            <span>
+              <strong>Sur une photo</strong>
+              Toujours dans une barre de verre
+            </span>
+            <glass-panel class="bar" thickness="thin">
+              <s-flex :size="6">
+                <s-button quaternary>
+                  <template #icon><icon-photo /></template>
+                  Fond d'écran
+                </s-button>
+                <s-button type="primary">
+                  <template #icon><icon-check /></template>
+                  Terminé
+                </s-button>
+              </s-flex>
+            </glass-panel>
+          </s-flex>
+        </s-li>
+      </s-ul>
     </charter-topic>
 
     <charter-topic title="Les états d'un bouton">
@@ -241,8 +262,11 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0.875rem;
-    padding: 0;
     list-style: none;
+  }
+
+  .family {
+    margin: 0;
   }
 
   .family > :deep(.n-card__content) {
@@ -258,11 +282,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
   }
 
   .context {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem 1.75rem;
+    margin: 0;
     padding: 1.25rem 1.25rem 1.25rem 1.75rem;
 
     &.photo {
@@ -279,8 +299,6 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
   }
 
   .bar {
-    display: flex;
-    gap: 0.375rem;
     padding: 0.4375rem;
     border-radius: v-bind("themeVars.borderRadiusLarge");
     text-shadow: none;

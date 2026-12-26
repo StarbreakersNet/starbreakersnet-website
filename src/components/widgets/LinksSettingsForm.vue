@@ -7,8 +7,10 @@ import SForm from "@/components/c/sForm.vue";
 import SFormItem from "@/components/c/sFormItem.vue";
 import SInput from "@/components/c/sInput.vue";
 import SInputGroup from "@/components/c/sInputGroup.vue";
+import SLi from "@/components/c/sLi.vue";
 import SSwitch from "@/components/c/sSwitch.vue";
 import SText from "@/components/c/sText.vue";
+import SUl from "@/components/c/sUl.vue";
 import { createId } from "@/utils/id";
 import { LINKS_MAX } from "@/models/WidgetDefinition";
 import { normalizeUrl } from "@/utils/url";
@@ -71,8 +73,8 @@ function updateNewTab(newTab: boolean) {
   <s-form :model="settings" label-placement="top" @submit="addLink()">
     <s-form-item label="Liens">
       <s-text v-if="settings.links.length === 0" depth="3">Aucun lien pour l'instant.</s-text>
-      <ol v-else class="list">
-        <li v-for="(link, index) in settings.links" :key="link.id">
+      <s-ul v-else align-text class="list">
+        <s-li v-for="(link, index) in settings.links" :key="link.id" class="item">
           <s-flex :size="8" :wrap="false">
             <s-input
               :maxlength="40"
@@ -109,8 +111,8 @@ function updateNewTab(newTab: boolean) {
               </s-button>
             </s-flex>
           </s-flex>
-        </li>
-      </ol>
+        </s-li>
+      </s-ul>
     </s-form-item>
     <s-form-item
       v-if="settings.links.length < LINKS_MAX"
@@ -139,8 +141,11 @@ function updateNewTab(newTab: boolean) {
   flex-direction: column;
   gap: 0.5rem;
   width: 100%;
-  padding: 0;
   list-style: none;
+}
+
+.item {
+  margin: 0;
 }
 
 .title {

@@ -176,9 +176,6 @@ watch(
     }
 
     :deep(.footer) {
-      display: flex;
-      flex-direction: column;
-      gap: 1.125rem;
       margin-top: 1.25rem;
     }
 

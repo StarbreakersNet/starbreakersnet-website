@@ -2,7 +2,9 @@
 import CharterChapter from "@/components/charter/CharterChapter.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
 import type { SlideLayout } from "@/types/SlideLayout";
+import SLi from "@/components/c/sLi.vue";
 import SP from "@/components/c/sP.vue";
+import SUl from "@/components/c/sUl.vue";
 
 interface LayoutExample {
   id: string;
@@ -63,8 +65,8 @@ const LAYOUTS: LayoutExample[] = [
         </s-p>
         <s-p>Sur téléphone, l'image et le sujet passent en haut, le texte en dessous.</s-p>
       </template>
-      <ul class="layouts">
-        <li v-for="example in LAYOUTS" :key="example.id">
+      <s-ul align-text class="layouts">
+        <s-li v-for="example in LAYOUTS" :key="example.id" class="layout">
           <div :class="example.layout" class="screen">
             <span class="picture" />
             <img
@@ -82,8 +84,8 @@ const LAYOUTS: LayoutExample[] = [
           </div>
           <strong>{{ example.title }}</strong>
           <s-p depth="3">{{ example.description }}</s-p>
-        </li>
-      </ul>
+        </s-li>
+      </s-ul>
     </charter-topic>
   </charter-chapter>
 </template>
@@ -94,8 +96,11 @@ const LAYOUTS: LayoutExample[] = [
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr));
     gap: 2rem 1.375rem;
-    padding: 0;
     list-style: none;
+  }
+
+  .layout {
+    margin: 0;
   }
 
   .screen {

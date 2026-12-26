@@ -15,9 +15,9 @@ const themeVars = useThemeVars();
       <s-h3 class="title">{{ title }}</s-h3>
       <slot name="intro" />
     </s-flex>
-    <div class="content">
+    <s-flex :size="24" class="content" vertical>
       <slot />
-    </div>
+    </s-flex>
   </article>
 </template>
 
@@ -42,9 +42,6 @@ const themeVars = useThemeVars();
   }
 
   .content {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
     min-width: 0;
   }
 
