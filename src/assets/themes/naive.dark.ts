@@ -49,7 +49,6 @@ export const DARK_COLORS: ThemeColors = {
   popoverColor: "#4a1717",
   glass: {
     color: "rgb(0 0 0 / 0.1)",
-    colorWithoutBlur: "rgb(0 0 0 / 0.65)",
     filter: "blur(16px) contrast(0.8) brightness(0.52) saturate(1.7)",
   },
 };

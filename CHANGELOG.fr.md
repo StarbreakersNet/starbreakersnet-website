@@ -32,7 +32,7 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - Un lien de confirmation expiré ou déjà utilisé l'explique maintenant, et propose d'en recevoir un nouveau
 - Après une inscription, le message dit maintenant quoi faire si l'adresse a déjà un compte, au lieu d'annoncer seulement un mail de confirmation
 - Changer son pseudo et son email en même temps modifie bien les deux
-- Buroh : sur une photo, le fond derrière les widgets est maintenant un flou doux, sans blocs visibles
+- Buroh : le fond derrière les widgets est maintenant un flou doux, sans blocs visibles, sur une vidéo ou un fond animé comme sur une photo
 - Buroh : sur un GIF animé, les widgets ne gardent plus les couleurs de sa première image. Avec "Réduire les animations", le GIF reste fixe
 
 ## [4.1.0] - 2026-12-24

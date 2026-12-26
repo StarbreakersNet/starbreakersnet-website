@@ -32,7 +32,7 @@ What changes on the site from one version to the next, starting with the one aft
 - A confirmation link that has expired or was already used now says so, and offers a new one
 - After signing up, the message now says what to do when the address already has an account, instead of only announcing a confirmation email
 - Changing your username and your email at the same time now changes both
-- Buroh: on a photo, the background behind the widgets is now a smooth blur, without visible blocks
+- Buroh: the background behind the widgets is now a smooth blur, without visible blocks, on videos and animated wallpapers as well as on photos
 - Buroh: on an animated GIF, the widgets no longer keep the colours of its first image. With "Reduce motion", the GIF stays still
 
 ## [4.1.0] - 2026-12-24

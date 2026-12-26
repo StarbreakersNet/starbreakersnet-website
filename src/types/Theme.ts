@@ -3,8 +3,6 @@ import "naive-ui";
 export interface GlassTheme {
   /** Voile neutre : blanc en clair, noir en sombre */
   color: string;
-  /** Le même voile, plus couvrant là où le verre n'a pas de flou */
-  colorWithoutBlur: string;
   /** Flou, et luminosité ramenée du côté du thème */
   filter: string;
 }

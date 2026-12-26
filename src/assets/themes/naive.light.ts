@@ -49,7 +49,6 @@ export const LIGHT_COLORS: ThemeColors = {
   actionColor: "#fbf4f1",
   glass: {
     color: "rgb(255 255 255 / 0.35)",
-    colorWithoutBlur: "rgb(255 255 255 / 0.7)",
     filter: "blur(16px) contrast(0.6) brightness(1.35) saturate(1.7)",
   },
 };

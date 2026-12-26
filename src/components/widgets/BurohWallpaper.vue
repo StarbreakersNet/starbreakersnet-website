@@ -1,8 +1,7 @@
 <script lang="ts" setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import AnimatedWallpaper from "@/components/widgets/AnimatedWallpaper.vue";
-import { isAnimatedImage } from "@/utils/animatedImage";
-import { createBackdrop, createStill } from "@/utils/backdrop";
+import { createStill, isAnimatedImage } from "@/utils/animatedImage";
 import { fetchRandomPhoto, withReferral } from "@/utils/unsplash";
 import { loadWallpaperFile } from "@/utils/wallpaperFile";
 import { isStale, pickVideo, presetById, videoById } from "@/utils/wallpaper";
@@ -20,11 +19,6 @@ import SA from "@/components/c/sA.vue";
 
 // Fond d'écran de Buroh, en plein écran derrière les widgets. Le dégradé par défaut reste dessous
 // pendant le chargement d'une photo ou d'une vidéo, et en cas d'échec.
-
-const emit = defineEmits<{
-  /** Miniature floue pour le verre des widgets : photos fixes seulement (voir utils/backdrop.ts) */
-  backdropChanged: [backdrop: string | null];
-}>();
 
 const store = useWidgetsStore();
 const user = useUserStore();
@@ -99,7 +93,6 @@ function showFile(file: Blob | null, name: string) {
   if (file) {
     fileUrl.value = URL.createObjectURL(file);
   } else {
-    emit("backdropChanged", null);
     message.info(
       `Le fond d'écran "${name}" a été choisi sur un autre navigateur : choisissez à nouveau le fichier dans Fond d'écran pour l'afficher ici`,
       { duration: 8000 }
@@ -135,7 +128,6 @@ function handleMediaChange() {
   loaded.value = false;
   failed.value = false;
   still.value = null;
-  emit("backdropChanged", null);
 }
 
 function handleVideoLoaded() {
@@ -144,31 +136,24 @@ function handleVideoLoaded() {
 
 async function handleImageLoaded() {
   const { src } = media.value!;
-  const displayed = still.value ?? src;
 
   // Avec "Réduire les animations", rien ne bouge avant de savoir si l'image est animée
-  loaded.value = !reducedMotion;
+  if (reducedMotion && !still.value) {
+    const firstFrame = (await isAnimatedImage(src)) ? await createStill(src) : null;
 
-  const animated = await isAnimatedImage(displayed);
-  const firstFrame = animated && reducedMotion ? await createStill(displayed) : null;
-  // Une miniature garderait les couleurs de la première image pendant que le fond change
-  const backdrop = animated ? null : await createBackdrop(displayed);
-
-  // Sinon, un autre fond a été choisi pendant ces calculs
-  if (media.value?.src === src) {
-    still.value ??= firstFrame;
-
-    // L'image fixe vient de remplacer le GIF : elle repasse ici une fois chargée
-    if (!firstFrame) {
-      loaded.value = true;
-      emit("backdropChanged", backdrop);
+    // Sinon, un autre fond a été choisi pendant ces calculs
+    if (media.value?.src === src) {
+      still.value = firstFrame;
+      // L'image fixe qui remplace un GIF repasse ici une fois chargée
+      loaded.value = !firstFrame;
     }
+  } else {
+    loaded.value = true;
   }
 }
 
 function handleError() {
   failed.value = true;
-  emit("backdropChanged", null);
   message.error("Impossible d'afficher ce fond d'écran : retour au dégradé");
 }
 

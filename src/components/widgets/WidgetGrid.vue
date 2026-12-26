@@ -191,8 +191,12 @@ onBeforeUnmount(() => {
     box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.4);
   }
 
-  // Widget saisi : ombre plus portée. Pas de transform : il décalerait la miniature floue du fond
-  // (background-attachment: fixed).
+  // Gridstack rend le widget saisi translucide, ce qui supprime le flou de son verre
+  :deep(.ui-draggable-dragging > .grid-stack-item-content) {
+    opacity: 1;
+  }
+
+  // Widget saisi : ombre plus portée
   :deep(.ui-draggable-dragging .widget) {
     box-shadow: 0 24px 48px rgb(0 0 0 / 0.35);
   }

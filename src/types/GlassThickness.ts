@@ -1,1 +1,1 @@
-export type GlassThickness = "thin" | "medium" | "thick" | "dense";
+export type GlassThickness = "thin" | "thick" | "dense";

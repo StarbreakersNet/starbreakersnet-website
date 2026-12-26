@@ -3,7 +3,7 @@ import { useThemeVars } from "naive-ui";
 import type { GlassThickness } from "@/types/GlassThickness";
 
 // Le verre de la charte : plus il y a de texte à lire dessus, plus il est couvrant.
-// "thin" et "medium" posent un voile neutre, sans la couleur du thème.
+// "thin" pose un voile neutre, sans la couleur du thème.
 const { thickness, tag = "div" } = defineProps<{
   thickness: GlassThickness;
   tag?: string;
@@ -29,14 +29,6 @@ const themeVars = useThemeVars();
       v-bind("themeVars.boxShadowGlass"),
       0 2px 10px light-dark(rgb(0 0 0 / 0.1), transparent);
     backdrop-filter: v-bind("themeVars.glass.filter");
-  }
-
-  // "medium" n'a pas de backdrop-filter : avec une dizaine de widgets à l'écran, chaque élément flouté
-  // coûterait une passe de rendu à chaque image
-  &.medium {
-    --glass-veil: v-bind("themeVars.glass.colorWithoutBlur");
-
-    background: var(--glass-veil);
   }
 
   &.thick {

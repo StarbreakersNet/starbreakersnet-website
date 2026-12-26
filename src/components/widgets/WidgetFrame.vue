@@ -22,7 +22,7 @@ const themeVars = useThemeVars();
 
 <template>
   <article :class="{ editing: editing }" class="widget">
-    <glass-panel class="glass" thickness="medium">
+    <glass-panel class="glass" thickness="thin">
       <s-card :bordered="false" class="card" content-class="content" content-style="padding: 0">
         <slot />
       </s-card>
@@ -80,7 +80,7 @@ const themeVars = useThemeVars();
   }
 
   &.editing {
-    scale: var(--editing-scale, 0.955);
+    scale: 0.955;
     cursor: grab;
 
     // Contenu inerte pendant l'édition : un clic déplace le widget au lieu d'ouvrir un lien

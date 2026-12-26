@@ -17,12 +17,31 @@ async function hasSeveralFrames(response: Response) {
   return animated;
 }
 
-/** Vrai pour un GIF animé et ses équivalents, dont une miniature fixe ne suivrait pas les couleurs */
+/** Vrai pour un GIF animé et ses équivalents */
 export async function isAnimatedImage(source: string) {
   try {
     return await hasSeveralFrames(await fetch(source));
   } catch {
     // Site qui n'autorise pas la lecture de ses images : il ne reste que l'adresse
     return GIF_PATTERN.test(source);
+  }
+}
+
+/** La première image d'une image animée, ou null si le site qui l'héberge n'autorise pas sa lecture */
+export async function createStill(source: string): Promise<string | null> {
+  try {
+    const image = new Image();
+    image.crossOrigin = "anonymous";
+    image.src = source;
+    await image.decode();
+
+    const canvas = document.createElement("canvas");
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    canvas.getContext("2d")!.drawImage(image, 0, 0);
+
+    return canvas.toDataURL("image/jpeg", 0.92);
+  } catch {
+    return null;
   }
 }
