@@ -196,7 +196,7 @@ watch(
     background: color-mix(
       in srgb,
       v-bind("themeVars.modalColor") 60%,
-      v-bind("themeVars.bodyColor")
+      v-bind("themeVars.pageColor")
     );
 
     .welcome {

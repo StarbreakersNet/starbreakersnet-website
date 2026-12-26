@@ -10,6 +10,6 @@ export const GLASS_BUTTON = {
 
 /** Bouton clair dans les deux thèmes, pour ressortir sur le verre d'un widget */
 export const LIGHT_BUTTON = {
-  color: LIGHT_COLORS.bodyColor,
+  color: LIGHT_COLORS.pageColor,
   textColor: BRAND.brandInkColor,
 } satisfies ButtonProps;
