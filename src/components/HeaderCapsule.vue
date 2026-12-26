@@ -1,9 +1,8 @@
 <script lang="ts" setup>
-import type { GlobalThemeOverrides } from "naive-ui";
+import { NConfigProvider, type GlobalThemeOverrides } from "naive-ui";
 import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { DARK_COLORS } from "@/assets/themes/naive.dark";
-import HConfigProvider from "@/components/c/hConfigProvider.vue";
 import { useUserStore } from "@/stores/user";
 
 // Conteneur de l'en-tête : des h-button `size="small"`, `quaternary` ou `secondary`, et du texte.
@@ -34,12 +33,12 @@ const isOnLightPage = computed(
 </script>
 
 <template>
-  <h-config-provider
+  <n-config-provider
     :class="{ solid: isOnLightPage }"
     :theme-overrides="BUTTONS"
     class="header-capsule">
     <slot />
-  </h-config-provider>
+  </n-config-provider>
 </template>
 
 <style lang="scss" scoped>
