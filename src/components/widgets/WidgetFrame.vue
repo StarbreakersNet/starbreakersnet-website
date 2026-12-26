@@ -44,7 +44,7 @@ const themeVars = useThemeVars();
         circle
         class="configure no-drag"
         size="small"
-        v-bind="GLASS_BUTTON.thick"
+        v-bind="GLASS_BUTTON"
         @click="emit('configure')">
         <icon-adjustments-horizontal />
       </h-button>
