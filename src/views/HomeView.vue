@@ -1,23 +1,18 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
-import AppDrawer from "@/components/AppDrawer.vue";
+import { onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
 import HomeCarousel from "@/components/HomeCarousel.vue";
 import MainMenu from "@/components/MainMenu.vue";
 import { useAimedApp } from "@/composables/useAimedApp";
 import { useTilt } from "@/composables/useTilt";
 import { useWheelSteps } from "@/composables/useWheelSteps";
-import { useCatalogStore } from "@/stores/catalog";
-import { DOCK_SIZE, moveBetweenTiles } from "@/utils/appTiles";
-
-const catalog = useCatalogStore();
 
 const isMenuHidden = ref(false);
-// Vrai dès que le tiroir passe la moitié de l'écran
+// Vrai dès que les tuiles ont fait la moitié du chemin
 const isDrawerOpen = ref(false);
 
 const homeRef = useTemplateRef<HTMLElement>("homeRef");
 const stageRef = useTemplateRef<HTMLElement>("stageRef");
-const drawerRef = useTemplateRef<HTMLElement>("drawerRef");
+const travelRef = useTemplateRef<HTMLElement>("travelRef");
 const carouselRef = useTemplateRef<InstanceType<typeof HomeCarousel>>("carouselRef");
 const menuRef = useTemplateRef<InstanceType<typeof MainMenu>>("menuRef");
 
@@ -25,37 +20,26 @@ const { aimedApp, aim, release, hold } = useAimedApp();
 const { tilt, releaseSoftly } = useTilt(stageRef, "parallax");
 const { handleWheel } = useWheelSteps(moveWithWheel, isInsideDrawer);
 
-const hasDrawer = computed(() => catalog.apps.length > DOCK_SIZE);
-
 const drawerObserver = new IntersectionObserver(
   entries => {
-    isDrawerOpen.value = entries.some(entry => entry.isIntersecting);
+    isDrawerOpen.value = entries.every(entry => entry.intersectionRatio < 0.5);
   },
-  { rootMargin: "-50% 0px" }
+  { threshold: 0.5 }
 );
 
-function scrollToStop(stop: HTMLElement | null) {
+function scrollPage(top: number) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  stop?.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth" });
+  window.scrollTo({ top, behavior: reducedMotion ? "instant" : "smooth" });
 }
 
 function openDrawer() {
-  scrollToStop(drawerRef.value);
+  scrollPage(travelRef.value?.offsetHeight ?? 0);
 }
 
 function closeDrawer() {
-  scrollToStop(homeRef.value);
-
-  if (drawerRef.value?.contains(document.activeElement)) {
-    menuRef.value?.focus();
-  }
-}
-
-function handleDrawerFocus() {
-  if (!isDrawerOpen.value) {
-    openDrawer();
-  }
+  scrollPage(0);
+  menuRef.value?.restoreFocus();
 }
 
 function handleStageFocus() {
@@ -66,9 +50,8 @@ function handleStageFocus() {
 
 /** Le tiroir occupe tout l'écran, et il lui reste des apps à montrer de ce côté */
 function isInsideDrawer(deltaY: number) {
-  const box = drawerRef.value?.getBoundingClientRect();
-  const top = Math.round(box?.top ?? 1);
-  const bottom = Math.round(box?.bottom ?? 0);
+  const top = Math.round(travelRef.value?.getBoundingClientRect().bottom ?? 0);
+  const bottom = Math.round(homeRef.value?.getBoundingClientRect().bottom ?? 0);
 
   return deltaY > 0 ? top <= 0 && bottom > window.innerHeight : top < 0;
 }
@@ -76,11 +59,11 @@ function isInsideDrawer(deltaY: number) {
 function moveWithWheel(step: 1 | -1) {
   if (step === 1 && isMenuHidden.value) {
     isMenuHidden.value = false;
-  } else if (step === 1) {
+  } else if (step === 1 && !isDrawerOpen.value) {
     openDrawer();
-  } else if (isDrawerOpen.value) {
+  } else if (step === -1 && isDrawerOpen.value) {
     closeDrawer();
-  } else {
+  } else if (step === -1) {
     isMenuHidden.value = true;
   }
 }
@@ -98,10 +81,6 @@ function handleKeydown(event: KeyboardEvent) {
   const target = event.target as HTMLElement;
   const isHere = target === document.body || homeRef.value?.contains(target);
 
-  if (homeRef.value) {
-    moveBetweenTiles(event, homeRef.value);
-  }
-
   if (isHere && !event.defaultPrevented && event.key === "Escape") {
     isMenuHidden.value = false;
     closeDrawer();
@@ -115,8 +94,8 @@ onMounted(() => {
   // Sur la page entière : au-dessus de l'en-tête, la souris est encore dans la fenêtre
   document.documentElement.addEventListener("pointerleave", releaseSoftly);
 
-  if (drawerRef.value) {
-    drawerObserver.observe(drawerRef.value);
+  if (travelRef.value) {
+    drawerObserver.observe(travelRef.value);
   }
 });
 
@@ -140,17 +119,17 @@ onBeforeUnmount(() => {
         :paused="isDrawerOpen"
         @text-entered="hold()"
         @text-left="release()" />
-      <main-menu
-        ref="menuRef"
-        v-model:hidden="isMenuHidden"
-        :aimed-app="aimedApp"
-        @aimed="aim($event)"
-        @drawer-opened="openDrawer()"
-        @released="release()" />
     </div>
-    <div v-if="hasDrawer" ref="drawerRef" class="drawer" @focusin="handleDrawerFocus()">
-      <app-drawer @closed="closeDrawer()" />
-    </div>
+    <div ref="travelRef" class="travel" />
+    <main-menu
+      ref="menuRef"
+      v-model:hidden="isMenuHidden"
+      :aimed-app="aimedApp"
+      :open="isDrawerOpen"
+      @aimed="aim($event)"
+      @closed="closeDrawer()"
+      @opened="openDrawer()"
+      @released="release()" />
   </main>
 </template>
 
@@ -166,47 +145,50 @@ onBeforeUnmount(() => {
 
 .home {
   --full-height: 100lvh;
+  --bar-height: calc(var(--full-height) - 100svh);
+  --dock-width: min(91.1vw, calc(128svh + 7.5rem));
+  --dock-height: calc((var(--dock-width) - 7.5rem) / 5 * 0.6 + 2.5rem);
+  --dock-bottom: 2.75rem;
+  --drawer-header: 5.25rem;
+  --drawer-travel: calc(100svh - var(--drawer-header) - var(--dock-height) - var(--dock-bottom));
+  --dock-margin: calc((100vw - var(--dock-width)) / 2);
+  --slide-margin: var(--dock-margin);
+  --slide-bottom: calc(var(--bar-height) + var(--dock-height) + 4.875rem);
+  --dots-bottom: calc(var(--bar-height) + var(--dock-height) + 2.375rem);
 
   position: relative;
+  min-height: var(--full-height);
+  // Pas hidden : le navigateur ferait défiler le contenu du bloc pour montrer un bouton qui dépasse
+  overflow: clip;
 
   // Sur iPhone, l'écran continue sous 100lvh, derrière la barre repliée (environ 58px)
   @supports (-webkit-touch-callout: none) {
     --full-height: calc(100lvh + 4rem);
   }
 
-  // Premier arrêt : .stage ne peut pas le porter, sa place change pendant le défilement. Pas plus haut
-  // que l'écran (svh), sinon la page pourrait s'arrêter quelques pixels trop bas
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 100svh;
-    scroll-snap-align: start;
+  @media (max-width: variables.$sn-phone) {
+    --dock-height: 7rem;
+    --dock-bottom: 1.5rem;
+    --dock-margin: 0.75rem;
+    --slide-margin: 1.375rem;
+    --slide-bottom: calc(var(--bar-height) + 12rem);
+    --dots-bottom: calc(var(--bar-height) + 8.875rem);
   }
 }
 
-.drawer {
-  display: grid;
-  min-height: var(--full-height);
+// Le chemin des tuiles, du bas de l'écran jusqu'au tiroir. Porte aussi le premier arrêt
+.travel {
+  height: var(--drawer-travel);
   scroll-snap-align: start;
 }
 
-// Reste en place pendant que le tiroir monte par-dessus. Le menu et le texte se posent au-dessus de la
-// barre de Safari (svh), et l'image continue derrière elle
+// Reste en place pendant que les tuiles montent par-dessus. Le texte se pose au-dessus de la barre de
+// Safari (svh), et l'image continue derrière elle
 .stage {
-  --bar-height: calc(var(--full-height) - 100svh);
-  --dock-width: min(91.1vw, calc(128svh + 7.5rem));
-  --tile-width: calc((var(--dock-width) - 7.5rem) / 5);
-  --tile-height: calc(var(--tile-width) * 0.6);
-  --dock-height: calc(var(--tile-height) + 2.5rem);
-  --slide-margin: calc((100vw - var(--dock-width)) / 2);
-  --slide-bottom: calc(var(--bar-height) + var(--dock-height) + 4.875rem);
-  --dots-bottom: calc(var(--bar-height) + var(--dock-height) + 2.375rem);
-
   position: sticky;
   top: 0;
   height: var(--full-height);
-  // Pas hidden : le navigateur ferait défiler le contenu du bloc pour montrer un bouton qui dépasse
+  margin-bottom: calc(var(--full-height) * -1);
   overflow: clip;
 
   // Le carrousel gère lui-même les glissements sur le côté
@@ -215,19 +197,26 @@ onBeforeUnmount(() => {
   &.menu-hidden {
     --slide-bottom: calc(var(--bar-height) + 4rem);
     --dots-bottom: calc(var(--bar-height) + 0.875rem);
-  }
 
-  @media (max-width: variables.$sn-phone) {
-    --dock-height: 7rem;
-    --tile-width: 20%;
-    --slide-margin: 1.375rem;
-    --slide-bottom: calc(var(--bar-height) + 12rem);
-    --dots-bottom: calc(var(--bar-height) + 8.875rem);
-
-    &.menu-hidden {
+    @media (max-width: variables.$sn-phone) {
       --slide-bottom: calc(var(--bar-height) + 5.25rem);
       --dots-bottom: calc(var(--bar-height) + 1.625rem);
     }
+  }
+
+  // Safari sur iPhone coupe un élément sticky au ras de sa barre. L'image défile donc avec la page, et
+  // cette animation la ramène d'autant
+  @supports (-webkit-touch-callout: none) and (animation-timeline: scroll()) {
+    position: relative;
+    animation: follow linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 1000svh;
+  }
+}
+
+@keyframes follow {
+  to {
+    translate: 0 1000svh;
   }
 }
 </style>
