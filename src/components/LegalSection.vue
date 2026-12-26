@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import HFlex from "@/components/c/hFlex.vue";
+import HH2 from "@/components/c/hH2.vue";
 const { title } = defineProps<{
   title: string;
 }>();
@@ -6,10 +8,10 @@ const { title } = defineProps<{
 
 <template>
   <section class="legal-section">
-    <h2 class="title">{{ title }}</h2>
-    <div class="text">
+    <h-h2>{{ title }}</h-h2>
+    <h-flex :size="18" class="text" vertical>
       <slot />
-    </div>
+    </h-flex>
   </section>
 </template>
 
@@ -23,19 +25,7 @@ const { title } = defineProps<{
   padding: 36px 0 44px;
   border-top: 1px solid var(--divider-color);
 
-  .title {
-    font-size: 1.625rem;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-
   .text {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    line-height: 1.6;
     text-wrap: pretty;
   }
 

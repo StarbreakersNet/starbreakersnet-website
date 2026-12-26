@@ -8,6 +8,8 @@ import HCard from "@/components/c/hCard.vue";
 import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
 import HButton from "@/components/c/hButton.vue";
+import HText from "@/components/c/hText.vue";
+import HP from "@/components/c/hP.vue";
 import { APP_ITEMS } from "@/models/AppItem";
 import { LOGO_VERSIONS } from "@/models/LogoVersion";
 import { getPanelColor } from "@/utils/slideColors";
@@ -75,10 +77,10 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
   <charter-chapter class="charter-logo" title="Logo">
     <charter-topic title="Le logo">
       <template #intro>
-        <p>
+        <h-p>
           Une étoile qui sert de boussole, et deux petites étoiles qui tournent autour, chacune
           poursuivie par une ligne.
-        </p>
+        </h-p>
       </template>
       <div class="showcase">
         <img alt="Logo des Starbreakers" class="logo" src="/logo/logo-jaune.svg" />
@@ -87,19 +89,19 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
 
     <charter-topic title="Construction">
       <template #intro>
-        <p>
+        <h-p>
           Le logo se pose sur une grille de 1024. Il en occupe 824, centré, avec 100 de marge tout
           autour.
-        </p>
-        <p>
+        </h-p>
+        <h-p>
           <strong>Zone de protection.</strong>
           Rien n'entre dans cette marge : un huitième de la hauteur du logo, de chaque côté.
-        </p>
-        <p>
+        </h-p>
+        <h-p>
           <strong>Taille minimale.</strong>
           L'anneau disparaît quand le logo est trop petit. En dessous de 48 px, on garde l'étoile
           seule.
-        </p>
+        </h-p>
       </template>
       <div class="construction">
         <svg class="grid" viewBox="-512 -512 1024 1024">
@@ -120,7 +122,7 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
             <span class="sample"><img :src="file" :width="size" alt="" /></span>
             <span>
               <strong>{{ title }}</strong>
-              <span class="soft">{{ description }}</span>
+              <h-p depth="3">{{ description }}</h-p>
             </span>
           </li>
         </ul>
@@ -129,11 +131,13 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
 
     <charter-topic title="Versions et fichiers">
       <template #intro>
-        <p>Le logo est jaune sur le bordeaux primaire. C'est la version à prendre par défaut.</p>
-        <p>
+        <h-p>
+          Le logo est jaune sur le bordeaux primaire. C'est la version à prendre par défaut.
+        </h-p>
+        <h-p>
           Les autres existent pour des cas précis, et il n'y en a pas d'autres. Pour un avatar, on
           garde le fond bordeaux : carré sur GitHub, rond sur Discord.
-        </p>
+        </h-p>
         <h-button class="download-all" download href="/logo/logo-starbreakers.zip" type="primary">
           <template #icon>
             <icon-download />
@@ -160,9 +164,9 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
 
     <charter-topic title="Usages interdits">
       <template #intro>
-        <p>
+        <h-p>
           Le logo ne se modifie pas. Si aucune version ne convient, on change le fond, pas le logo.
-        </p>
+        </h-p>
       </template>
       <div class="figures">
         <charter-figure
@@ -179,19 +183,19 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
 
     <charter-topic title="L'anneau">
       <template #intro>
-        <p>
+        <h-p>
           Il quitte le logo pour entourer ce qui compte sur l'écran : une app, un avatar, un
           message.
-        </p>
-        <p>
+        </h-p>
+        <h-p>
           <strong>Toujours complet.</strong>
           Deux lignes, chacune à la poursuite de son étoile : fines au départ, épaisses à l'arrivée.
           On ne reprend jamais l'anneau coupé du logo.
-        </p>
-        <p>
+        </h-p>
+        <h-p>
           <strong>Il tourne dans le sens des aiguilles d'une montre,</strong>
           pour que les lignes suivent les étoiles. Les étoiles restent droites.
-        </p>
+        </h-p>
       </template>
       <div class="figures">
         <charter-figure
@@ -224,53 +228,55 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
       <div class="rules">
         <div>
           <strong>Ses proportions</strong>
-          <p class="soft">
+          <h-p depth="3">
             Le sujet occupe au plus les trois quarts du diamètre. Il est toujours centré. Les deux
             étoiles sont face à face, inclinées de 30°.
-          </p>
+          </h-p>
         </div>
         <div>
           <strong>Sa taille</strong>
-          <p class="soft">120 px au minimum. En dessous, les lignes sont trop fines.</p>
+          <h-p depth="3">120 px au minimum. En dessous, les lignes sont trop fines.</h-p>
         </div>
         <div>
           <strong>Sa couleur</strong>
-          <p class="soft">Jaune sur les écrans Starbreakers, blanc sur la diapo d'une app.</p>
+          <h-p depth="3">Jaune sur les écrans Starbreakers, blanc sur la diapo d'une app.</h-p>
         </div>
       </div>
     </charter-topic>
 
     <charter-topic title="Le nom et le ton">
       <template #intro>
-        <p>
+        <h-p>
           Starbreakers prend une seule majuscule, au début. Le nom ne se dessine pas : il s'écrit en
           Figtree gras, comme un titre.
-        </p>
-        <p>Le site, lui, s'appelle StarbreakersNet.</p>
-        <p>
+        </h-p>
+        <h-p>Le site, lui, s'appelle StarbreakersNet.</h-p>
+        <h-p>
           <strong>Le site vouvoie,</strong>
           avec le sourire. On parle comme à quelqu'un qui passe à la maison.
-        </p>
+        </h-p>
       </template>
       <div class="rules">
         <h-card>
           <strong class="word">Starbreakers</strong>
-          <span class="soft">La communauté et le logo</span>
+          <h-text depth="3">La communauté et le logo</h-text>
         </h-card>
         <h-card>
           <s class="word">StarBreakers</s>
-          <span class="soft">Pas de majuscule au milieu</span>
+          <h-text depth="3">Pas de majuscule au milieu</h-text>
         </h-card>
         <h-card>
           <s class="word">STARBREAKERS</s>
-          <span class="soft">Pas tout en capitales</span>
+          <h-text depth="3">Pas tout en capitales</h-text>
         </h-card>
       </div>
       <charter-table :columns="['On écrit', 'Plutôt que', 'Pourquoi']">
         <tr v-for="{ good, bad, reason } in WORDINGS" :key="good">
           <td class="wide">{{ good }}</td>
           <td class="wide">{{ bad }}</td>
-          <td class="soft wide">{{ reason }}</td>
+          <td class="wide">
+            <h-text depth="3">{{ reason }}</h-text>
+          </td>
         </tr>
       </charter-table>
     </charter-topic>
@@ -281,17 +287,6 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
 @use "@/assets/variables";
 
 .charter-logo {
-  .soft {
-    display: block;
-    font-size: 1rem;
-    line-height: 1.45;
-    color: var(--text-color-3);
-  }
-
-  td.soft {
-    display: table-cell;
-  }
-
   .showcase {
     display: grid;
     place-items: center;

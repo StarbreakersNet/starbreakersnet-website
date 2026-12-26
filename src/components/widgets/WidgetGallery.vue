@@ -5,6 +5,7 @@ import HButton from "@/components/c/hButton.vue";
 import HFlex from "@/components/c/hFlex.vue";
 import HGrid from "@/components/c/hGrid.vue";
 import HGridItem from "@/components/c/hGridItem.vue";
+import HH2 from "@/components/c/hH2.vue";
 import { WIDGET_DEFINITIONS, WIDGET_TYPES } from "@/models/WidgetDefinition";
 import { WIDGET_SIZES } from "@/models/WidgetSize";
 import type { NewWidget, WidgetSize, WidgetType } from "@/types/Widget";
@@ -32,7 +33,7 @@ function shapeStyle(size: WidgetSize) {
 
 <template>
   <section aria-label="Ajouter un widget" class="gallery glass glass--thick">
-    <h2 class="title">Ajouter un widget</h2>
+    <h-h2 class="title">Ajouter un widget</h-h2>
     <h-grid :cols="COLUMNS" :x-gap="12" :y-gap="12" responsive="self" role="list">
       <h-grid-item v-for="type in WIDGET_TYPES" :key="type" role="listitem">
         <h-flex :size="10" class="item" justify="space-between" vertical>
@@ -96,9 +97,6 @@ function shapeStyle(size: WidgetSize) {
 
 .title {
   margin-bottom: 14px;
-  font-size: 1.375rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 .item {
