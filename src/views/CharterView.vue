@@ -95,7 +95,7 @@ onMounted(() => {
 @use "@/assets/variables";
 
 .charter-view {
-  padding-bottom: 120px;
+  padding-bottom: 7.5rem;
   overflow-x: clip;
 
   // Hauteur connue avant le chargement : un lien vers un chapitre tombe au bon endroit
@@ -107,9 +107,9 @@ onMounted(() => {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 40px;
+    gap: 2.5rem;
     min-height: 100dvh;
-    padding: 112px v-bind("themeVars.pageMargin") 40px;
+    padding: 7rem v-bind("themeVars.pageMargin") 2.5rem;
     background: v-bind("themeVars.brandDeepColor");
   }
 
@@ -121,39 +121,39 @@ onMounted(() => {
 
   .lead {
     max-width: 24em;
-    margin-top: 32px;
+    margin-top: 2rem;
     font-size: clamp(1.1875rem, 1.7vw, 1.625rem);
     line-height: 1.4;
   }
 
   .edition {
-    margin-top: 12px;
+    margin-top: 0.75rem;
     color: #ebd6d2;
   }
 
   .logo {
-    width: min(40vw, 62vh, 600px);
+    width: min(40vw, 62vh, 37.5rem);
   }
 
   .chapters {
     display: grid;
     grid-column: 1 / -1;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(8.125rem, 1fr));
     align-items: end;
-    gap: 0 20px;
+    gap: 0 1.25rem;
   }
 
   .principles {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-    gap: 28px 32px;
-    padding: 88px v-bind("themeVars.pageMargin") 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    gap: 1.75rem 2rem;
+    padding: 5.5rem v-bind("themeVars.pageMargin") 0;
     list-style: none;
   }
 
   .principle {
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: 0.375rem;
     font-size: 1.375rem;
     line-height: 1.25;
     letter-spacing: -0.02em;

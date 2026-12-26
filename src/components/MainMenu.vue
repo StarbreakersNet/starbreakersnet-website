@@ -130,22 +130,22 @@ function handleDockArrow(event: KeyboardEvent) {
   position: absolute;
   inset: 0 0 auto;
   z-index: 30;
-  padding-top: 30px;
+  padding-top: 1.875rem;
   pointer-events: none;
-  transform: translateY(calc(100dvh - var(--dock-height) - 74px));
+  transform: translateY(calc(100dvh - var(--dock-height) - 4.625rem));
   transition: transform 0.7s v-bind("themeVars.cubicBezierEaseOut");
 
   &.hidden {
-    transform: translateY(calc(100dvh + 20px));
+    transform: translateY(calc(100dvh + 1.25rem));
   }
 
   .dock,
   .row {
     display: flex;
-    gap: 20px;
+    gap: 1.25rem;
     width: var(--dock-width);
     margin: 0 auto;
-    padding: 20px;
+    padding: 1.25rem;
     color: #fff;
 
     .app-tile {
@@ -165,7 +165,7 @@ function handleDockArrow(event: KeyboardEvent) {
       content: "";
       position: absolute;
       inset: 0;
-      border-radius: 40px;
+      border-radius: 2.5rem;
       background: light-dark(rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.1));
       box-shadow: v-bind("themeVars.boxShadowGlass");
       backdrop-filter: blur(6px) saturate(1.15);
@@ -179,7 +179,7 @@ function handleDockArrow(event: KeyboardEvent) {
   }
 
   .row {
-    padding-top: 10px;
+    padding-top: 0.625rem;
   }
 
   .open {
@@ -192,22 +192,22 @@ function handleDockArrow(event: KeyboardEvent) {
   }
 
   @media (max-width: variables.$sn-phone) {
-    transform: translateY(calc(100dvh - 166px));
+    transform: translateY(calc(100dvh - 10.375rem));
 
     .dock,
     .row {
       gap: 0;
       width: auto;
-      margin: 0 12px;
-      padding: 14px 6px 8px;
+      margin: 0 0.75rem;
+      padding: 0.875rem 0.375rem 0.5rem;
     }
 
     .dock::before {
-      border-radius: 36px;
+      border-radius: 2.25rem;
     }
 
     .row {
-      padding-top: 12px;
+      padding-top: 0.75rem;
     }
   }
 

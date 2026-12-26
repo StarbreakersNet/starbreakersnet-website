@@ -121,6 +121,6 @@ async function handleSubmit() {
 <style lang="scss" scoped>
 // Sur téléphone, l'en-tête du site recouvre le haut de l'anneau
 .reset-password {
-  --header-space: 44px;
+  --header-space: 2.75rem;
 }
 </style>

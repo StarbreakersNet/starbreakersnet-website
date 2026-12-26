@@ -60,11 +60,17 @@ const colors = computed(() => getSlideColors(getPanelColor(app.color)));
     top: 39dvh;
     left: 73vw;
     margin: calc(var(--ring-size) / -2) 0 0 calc(var(--ring-size) / -2);
-    transform: translate(calc(var(--parallax-x, 0) * -6px), calc(var(--parallax-y, 0) * -6px));
+    transform: translate(
+      calc(var(--parallax-x, 0) * -0.375rem),
+      calc(var(--parallax-y, 0) * -0.375rem)
+    );
   }
 
   .icon {
-    transform: translate(calc(var(--parallax-x, 0) * -10px), calc(var(--parallax-y, 0) * -10px));
+    transform: translate(
+      calc(var(--parallax-x, 0) * -0.625rem),
+      calc(var(--parallax-y, 0) * -0.625rem)
+    );
   }
 
   @media (max-aspect-ratio: 1 / 1) {

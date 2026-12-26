@@ -42,7 +42,7 @@ const EMAIL_CHANGE_TEXT =
   "Le changement sera effectif une fois les deux liens validés.";
 const EMAIL_CHANGE_DURATION = 10000;
 // La place des messages d'erreur, sous la dernière ligne de champs, sert déjà de marge
-const FORM_CARD_STYLE = "padding-bottom: 8px";
+const FORM_CARD_STYLE = "padding-bottom: 0.5rem";
 
 const user = useUserStore();
 const auth = useAuthStore();
@@ -357,10 +357,10 @@ onMounted(() => {
 
   .who {
     position: absolute;
-    top: calc(41dvh + min(14vw, 25dvh) + 30px);
+    top: calc(41dvh + min(14vw, 25dvh) + 1.875rem);
     right: 0;
     left: 0;
-    padding: 0 28px;
+    padding: 0 1.75rem;
     text-align: center;
   }
 
@@ -375,22 +375,22 @@ onMounted(() => {
   }
 
   .page-name {
-    margin-top: 8px;
+    margin-top: 0.5rem;
     font-size: 1.125rem;
   }
 
   .groups {
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: 2.25rem;
     width: 100%;
-    max-width: 980px;
+    max-width: 61.25rem;
     // Le bas laisse la place à la barre d'enregistrement
-    padding: 112px v-bind("themeVars.pageMargin");
+    padding: 7rem v-bind("themeVars.pageMargin");
   }
 
   .group-title {
-    margin-bottom: 14px;
+    margin-bottom: 0.875rem;
   }
 
   .consequences {
@@ -404,16 +404,16 @@ onMounted(() => {
   .save-bar {
     position: fixed;
     right: v-bind("themeVars.pageMargin");
-    bottom: 24px;
+    bottom: 1.5rem;
     z-index: 30;
-    padding: 8px 8px 8px 26px;
-    border-radius: 34px;
+    padding: 0.5rem 0.5rem 0.5rem 1.625rem;
+    border-radius: 2.125rem;
     font-weight: 600;
     box-shadow: v-bind("themeVars.boxShadow2");
   }
 
   .state {
-    margin-right: 10px;
+    margin-right: 0.625rem;
   }
 
   .save-bar-enter-active,
@@ -426,7 +426,7 @@ onMounted(() => {
   .save-bar-enter-from,
   .save-bar-leave-to {
     opacity: 0;
-    translate: 0 60px;
+    translate: 0 3.75rem;
   }
 
   @media (max-width: variables.$sn-tablet) {
@@ -434,17 +434,17 @@ onMounted(() => {
 
     .identity {
       position: relative;
-      height: 330px;
+      height: 20.625rem;
     }
 
     .ring {
-      --ring-size: 190px;
+      --ring-size: 11.875rem;
 
-      top: 158px;
+      top: 9.875rem;
     }
 
     .who {
-      top: 264px;
+      top: 16.5rem;
     }
 
     .username {
@@ -457,43 +457,43 @@ onMounted(() => {
 
     .groups {
       margin: 0 auto;
-      padding-top: 32px;
+      padding-top: 2rem;
     }
   }
 
   @media (max-width: variables.$sn-phone) {
     .ring {
-      --ring-size: 176px;
+      --ring-size: 11rem;
 
-      top: 178px;
+      top: 11.125rem;
     }
 
     .identity {
-      height: 348px;
+      height: 21.75rem;
     }
 
     .who {
-      top: 276px;
+      top: 17.25rem;
     }
 
     .groups {
-      gap: 30px;
-      padding-right: 14px;
-      padding-left: 14px;
+      gap: 1.875rem;
+      padding-right: 0.875rem;
+      padding-left: 0.875rem;
     }
 
     .group-title {
-      padding: 0 8px;
+      padding: 0 0.5rem;
     }
 
     .save-bar {
-      right: 12px;
-      bottom: 12px;
-      left: 12px;
-      padding-left: 20px;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      padding-left: 1.25rem;
 
       .n-button {
-        padding: 0 16px;
+        padding: 0 1rem;
       }
     }
 

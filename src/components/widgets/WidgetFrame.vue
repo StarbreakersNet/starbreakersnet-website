@@ -107,8 +107,8 @@ const themeVars = useThemeVars();
 
 .remove {
   position: absolute;
-  top: -10px;
-  left: -10px;
+  top: -0.625rem;
+  left: -0.625rem;
   z-index: 1;
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.35);
 
@@ -116,14 +116,14 @@ const themeVars = useThemeVars();
   &::after {
     content: "";
     position: absolute;
-    inset: -6px;
+    inset: -0.375rem;
   }
 }
 
 .configure {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
+  right: 0.75rem;
+  bottom: 0.75rem;
   z-index: 1;
 }
 

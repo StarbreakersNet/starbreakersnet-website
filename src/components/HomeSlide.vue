@@ -93,7 +93,10 @@ const colors = computed(() =>
     height: var(--map-size);
     margin: calc(var(--map-size) / -2) 0 0 calc(var(--map-size) / -2);
     opacity: 0.42;
-    transform: translate(calc(var(--parallax-x, 0) * -6px), calc(var(--parallax-y, 0) * -6px));
+    transform: translate(
+      calc(var(--parallax-x, 0) * -0.375rem),
+      calc(var(--parallax-y, 0) * -0.375rem)
+    );
     animation: map-turn 400s linear infinite;
   }
 
@@ -101,7 +104,10 @@ const colors = computed(() =>
     width: calc(var(--map-size) * 0.205);
     height: calc(var(--map-size) * 0.205);
     margin: calc(var(--map-size) * -0.1025) 0 0 calc(var(--map-size) * -0.1025);
-    transform: translate(calc(var(--parallax-x, 0) * -14px), calc(var(--parallax-y, 0) * -14px));
+    transform: translate(
+      calc(var(--parallax-x, 0) * -0.875rem),
+      calc(var(--parallax-y, 0) * -0.875rem)
+    );
   }
 
   .subject {
@@ -113,7 +119,10 @@ const colors = computed(() =>
     height: 88dvh;
     object-fit: contain;
     object-position: 50% 100%;
-    transform: translate(calc(var(--parallax-x, 0) * -12px), calc(var(--parallax-y, 0) * -6px));
+    transform: translate(
+      calc(var(--parallax-x, 0) * -0.75rem),
+      calc(var(--parallax-y, 0) * -0.375rem)
+    );
   }
 
   &.right .subject {

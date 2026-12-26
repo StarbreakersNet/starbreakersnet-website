@@ -249,8 +249,8 @@ const WAVE_LAYERS = [
 .shooting-star {
   position: absolute;
   width: 14%;
-  height: 2px;
-  border-radius: 1px;
+  height: 0.125rem;
+  border-radius: 0.0625rem;
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.9));
   opacity: 0;
   transform-origin: left center;

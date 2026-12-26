@@ -92,8 +92,8 @@ const LAYOUTS: LayoutExample[] = [
 .charter-carousel {
   .layouts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-    gap: 32px 22px;
+    grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr));
+    gap: 2rem 1.375rem;
     padding: 0;
     list-style: none;
   }
@@ -103,8 +103,8 @@ const LAYOUTS: LayoutExample[] = [
 
     position: relative;
     aspect-ratio: 16 / 10;
-    margin-bottom: 14px;
-    border-radius: 22px;
+    margin-bottom: 0.875rem;
+    border-radius: 1.375rem;
     overflow: hidden;
     background: var(--panel);
     color: #fff;
@@ -130,7 +130,7 @@ const LAYOUTS: LayoutExample[] = [
     bottom: 27%;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 0.4375rem;
   }
 
   .heading {
@@ -141,16 +141,16 @@ const LAYOUTS: LayoutExample[] = [
   }
 
   .action {
-    width: 62px;
-    height: 16px;
-    border-radius: 8px;
+    width: 3.875rem;
+    height: 1rem;
+    border-radius: 0.5rem;
     background: #a35a1b;
   }
 
   .dock {
     inset: auto 6% 7%;
     height: 14%;
-    border-radius: 9px;
+    border-radius: 0.5625rem;
     background: rgb(255 255 255 / 0.24);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
   }

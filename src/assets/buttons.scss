@@ -1,13 +1,13 @@
 .h-button--link,
 .n-a {
-  border-radius: 6px;
+  border-radius: 0.4em;
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
-  text-underline-offset: 4px;
+  text-underline-offset: 0.25em;
 }
 
 .h-button--link.n-button {
-  min-height: 24px;
+  min-height: 1.5rem;
   font-size: inherit;
 }

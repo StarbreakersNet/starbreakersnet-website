@@ -240,17 +240,17 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
   .contexts {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 0.875rem;
     padding: 0;
     list-style: none;
   }
 
   .family > :deep(.n-card__content) {
     display: grid;
-    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-columns: 16.25rem minmax(0, 1fr);
     align-items: center;
     justify-items: start;
-    gap: 20px 32px;
+    gap: 1.25rem 2rem;
 
     @media (max-width: variables.$sn-phone) {
       grid-template-columns: minmax(0, 1fr);
@@ -262,8 +262,8 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px 28px;
-    padding: 20px 20px 20px 28px;
+    gap: 1rem 1.75rem;
+    padding: 1.25rem 1.25rem 1.25rem 1.75rem;
 
     &.photo {
       border-radius: v-bind("themeVars.borderRadiusLarge");
@@ -280,8 +280,8 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
 
   .bar {
     display: flex;
-    gap: 6px;
-    padding: 7px;
+    gap: 0.375rem;
+    padding: 0.4375rem;
     border-radius: v-bind("themeVars.borderRadiusLarge");
     text-shadow: none;
   }

@@ -92,6 +92,6 @@ function handleUpdateShow(show: boolean) {
 
 <style lang="scss">
 .widget-settings {
-  width: min(560px, calc(100vw - 32px));
+  width: min(35rem, calc(100vw - 2rem));
 }
 </style>

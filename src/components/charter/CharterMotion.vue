@@ -118,12 +118,12 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
 
   .easings {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(14.375rem, 100%), 1fr));
+    gap: 1.25rem;
   }
 
   .graph {
-    width: 132px;
+    width: 8.25rem;
     fill: none;
   }
 
@@ -141,18 +141,18 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
 
   .track {
     display: block;
-    height: 14px;
-    margin: 16px 0;
-    border-radius: 7px;
+    height: 0.875rem;
+    margin: 1rem 0;
+    border-radius: 0.4375rem;
     background: v-bind("themeVars.buttonColor2");
     container-type: inline-size;
   }
 
   .runner {
     display: block;
-    width: 14px;
-    height: 14px;
-    border-radius: 7px;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 0.4375rem;
     background: v-bind("themeVars.primaryColor");
     animation: charter-run 1.6s infinite alternate;
   }
@@ -166,7 +166,7 @@ function getCurve([x1 = 0, y1 = 0, x2 = 1, y2 = 1]: number[]) {
 
 @keyframes charter-run {
   to {
-    transform: translateX(calc(100cqw - 14px));
+    transform: translateX(calc(100cqw - 0.875rem));
   }
 }
 </style>

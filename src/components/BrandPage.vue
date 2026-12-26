@@ -37,7 +37,7 @@ const themeVars = useThemeVars();
 .brand-page {
   position: relative;
   height: 100dvh;
-  min-height: 560px;
+  min-height: 35rem;
   overflow: hidden;
   background: v-bind("themeVars.brandDeepColor");
 
@@ -55,12 +55,12 @@ const themeVars = useThemeVars();
 
   .message {
     position: absolute;
-    bottom: 64px;
+    bottom: 4rem;
     left: v-bind("themeVars.pageMargin");
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    width: min(42vw, 760px);
+    gap: 0.875rem;
+    width: min(42vw, 47.5rem);
   }
 
   .title {
@@ -76,7 +76,7 @@ const themeVars = useThemeVars();
   }
 
   .actions {
-    margin-top: 8px;
+    margin-top: 0.5rem;
   }
 
   @media (max-aspect-ratio: 1/1) {
@@ -88,7 +88,7 @@ const themeVars = useThemeVars();
     }
 
     .message {
-      width: min(80vw, 640px);
+      width: min(80vw, 40rem);
     }
   }
 

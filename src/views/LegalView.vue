@@ -152,10 +152,10 @@ function handleAccountClick() {
 @use "@/assets/variables";
 
 .legal-view {
-  max-width: 1080px;
+  max-width: 67.5rem;
 
   .head {
-    padding: 24px 0 56px;
+    padding: 1.5rem 0 3.5rem;
   }
 
   .title {
@@ -164,10 +164,10 @@ function handleAccountClick() {
   }
 
   @media (max-width: variables.$sn-phone) {
-    padding: 0 8px;
+    padding: 0 0.5rem;
 
     .head {
-      padding: 16px 0 40px;
+      padding: 1rem 0 2.5rem;
     }
   }
 }

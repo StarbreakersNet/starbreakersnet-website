@@ -217,17 +217,17 @@ const contrastRows = TEXT_COLORS.map(text => ({
 
   .palette {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(18.75rem, 100%), 1fr));
+    gap: 1.25rem;
   }
 
   .color {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 48px;
-    min-height: 300px;
-    padding: 28px 30px;
+    gap: 3rem;
+    min-height: 18.75rem;
+    padding: 1.75rem 1.875rem;
     border-radius: v-bind("themeVars.borderRadiusLarge");
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
     color: #fff;
@@ -250,8 +250,8 @@ const contrastRows = TEXT_COLORS.map(text => ({
 
   .notations {
     display: grid;
-    grid-template-columns: 62px 1fr;
-    gap: 3px 0;
+    grid-template-columns: 3.875rem 1fr;
+    gap: 0.1875rem 0;
     font-size: 1rem;
     font-variant-numeric: tabular-nums;
 
@@ -262,7 +262,7 @@ const contrastRows = TEXT_COLORS.map(text => ({
 
   .slides {
     display: grid;
-    gap: 12px;
+    gap: 0.75rem;
     padding: 0;
     list-style: none;
   }
@@ -271,9 +271,9 @@ const contrastRows = TEXT_COLORS.map(text => ({
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
     align-items: center;
-    gap: 24px;
-    padding: 14px 14px 14px 24px;
-    border-radius: 25px;
+    gap: 1.5rem;
+    padding: 0.875rem 0.875rem 0.875rem 1.5rem;
+    border-radius: 1.5625rem;
     color: #fff;
   }
 
@@ -282,7 +282,7 @@ const contrastRows = TEXT_COLORS.map(text => ({
     font-variant-numeric: tabular-nums;
 
     &.action {
-      padding: 10px 20px;
+      padding: 0.625rem 1.25rem;
       border-radius: 999px;
       font-weight: 700;
     }
@@ -290,19 +290,19 @@ const contrastRows = TEXT_COLORS.map(text => ({
 
   .themes {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    gap: 1.25rem;
   }
 
   .theme-panel {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding: 26px;
+    gap: 0.875rem;
+    padding: 1.625rem;
   }
 
   .contrast {
-    padding: 5px;
+    padding: 0.3125rem;
     border: 0;
   }
 
@@ -310,10 +310,10 @@ const contrastRows = TEXT_COLORS.map(text => ({
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-width: 112px;
-    height: 74px;
-    padding: 10px 14px;
-    border-radius: 16px;
+    min-width: 7rem;
+    height: 4.625rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 1rem;
     box-shadow: inset 0 0 0 1px v-bind("themeVars.dividerColor");
     font-size: 0.9375rem;
     line-height: 1.3;

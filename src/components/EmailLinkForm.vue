@@ -75,6 +75,6 @@ defineExpose({ loading });
 
 <style lang="scss" scoped>
 .description {
-  margin-bottom: 20px;
+  margin-bottom: 1.25rem;
 }
 </style>

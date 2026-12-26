@@ -15,7 +15,7 @@ const IMAGE_LAYOUTS = ["home", "wallpaper", "brand"];
 const BUTTONS: GlobalThemeOverrides = {
   Button: {
     fontSizeSmall: "1.0625rem",
-    paddingSmall: "0 20px",
+    paddingSmall: "0 1.25rem",
     textColor: DARK_COLORS.textColor2,
     colorSecondary: DARK_COLORS.buttonColor2,
     colorSecondaryHover: DARK_COLORS.buttonColor2Hover,
@@ -46,9 +46,9 @@ const isOnLightPage = computed(
 <style lang="scss" scoped>
 .header-capsule {
   display: flex;
-  gap: 3px;
+  gap: 0.1875rem;
   align-items: center;
-  padding: 3px;
+  padding: 0.1875rem;
   border-radius: 999px;
   background: rgb(20 6 8 / 0.32);
   color: #fff;

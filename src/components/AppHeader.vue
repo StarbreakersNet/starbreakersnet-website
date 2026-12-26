@@ -41,7 +41,7 @@ function handleHomeClick() {
 
 .app-header {
   position: fixed;
-  top: 28px;
+  top: 1.75rem;
   left: var(--layout-margin);
   right: var(--layout-margin);
   z-index: 100;
@@ -58,11 +58,11 @@ function handleHomeClick() {
   }
 
   .time {
-    padding: 0 8px 0 17px;
+    padding: 0 0.5rem 0 1.0625rem;
   }
 
   @media (max-width: variables.$sn-phone) {
-    top: 16px;
+    top: 1rem;
   }
 }
 </style>

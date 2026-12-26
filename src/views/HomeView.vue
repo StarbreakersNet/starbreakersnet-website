@@ -79,13 +79,13 @@ onBeforeUnmount(() => document.removeEventListener("keydown", handleKeydown));
 @use "@/assets/variables";
 
 .home {
-  --dock-width: min(91.1vw, calc(128dvh + 120px));
-  --tile-width: calc((var(--dock-width) - 120px) / 5);
+  --dock-width: min(91.1vw, calc(128dvh + 7.5rem));
+  --tile-width: calc((var(--dock-width) - 7.5rem) / 5);
   --tile-height: calc(var(--tile-width) * 0.6);
-  --dock-height: calc(var(--tile-height) + 40px);
+  --dock-height: calc(var(--tile-height) + 2.5rem);
   --slide-margin: calc((100vw - var(--dock-width)) / 2);
-  --slide-bottom: calc(var(--dock-height) + 78px);
-  --dots-bottom: calc(var(--dock-height) + 38px);
+  --slide-bottom: calc(var(--dock-height) + 4.875rem);
+  --dots-bottom: calc(var(--dock-height) + 2.375rem);
 
   position: relative;
   height: 100dvh;
@@ -96,20 +96,20 @@ onBeforeUnmount(() => document.removeEventListener("keydown", handleKeydown));
   touch-action: pinch-zoom;
 
   &.image {
-    --slide-bottom: 64px;
-    --dots-bottom: 14px;
+    --slide-bottom: 4rem;
+    --dots-bottom: 0.875rem;
   }
 
   @media (max-width: variables.$sn-phone) {
-    --dock-height: 112px;
+    --dock-height: 7rem;
     --tile-width: 20%;
-    --slide-margin: 22px;
-    --slide-bottom: 192px;
-    --dots-bottom: 142px;
+    --slide-margin: 1.375rem;
+    --slide-bottom: 12rem;
+    --dots-bottom: 8.875rem;
 
     &.image {
-      --slide-bottom: 84px;
-      --dots-bottom: 26px;
+      --slide-bottom: 5.25rem;
+      --dots-bottom: 1.625rem;
     }
   }
 }

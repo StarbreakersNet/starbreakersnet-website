@@ -19,7 +19,7 @@ const themeVars = useThemeVars();
 @use "@/assets/variables";
 
 .charter-chapter {
-  padding: 120px v-bind("themeVars.pageMargin") 0;
+  padding: 7.5rem v-bind("themeVars.pageMargin") 0;
   scroll-margin-top: 0;
 
   .title {
@@ -28,7 +28,7 @@ const themeVars = useThemeVars();
   }
 
   @media (max-width: variables.$sn-phone) {
-    padding-top: 96px;
+    padding-top: 6rem;
   }
 }
 </style>

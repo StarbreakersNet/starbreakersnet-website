@@ -29,9 +29,9 @@ const themeVars = useThemeVars();
     position: relative;
     display: grid;
     place-items: center;
-    height: var(--figure-height, 220px);
+    height: var(--figure-height, 13.75rem);
     overflow: hidden;
-    border-radius: 28px;
+    border-radius: 1.75rem;
     background: v-bind("themeVars.cardColor");
   }
 
@@ -39,7 +39,7 @@ const themeVars = useThemeVars();
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    margin-top: 12px;
+    margin-top: 0.75rem;
   }
 
   .name {

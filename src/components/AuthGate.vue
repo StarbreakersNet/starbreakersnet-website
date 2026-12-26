@@ -172,13 +172,13 @@ watch(
 
   .close {
     position: absolute;
-    top: 28px;
-    right: 28px;
+    top: 1.75rem;
+    right: 1.75rem;
     z-index: 4;
 
     @media (max-width: variables.$sn-tablet) {
-      top: 16px;
-      right: 16px;
+      top: 1rem;
+      right: 1rem;
     }
   }
 
