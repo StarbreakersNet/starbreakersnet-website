@@ -90,7 +90,7 @@ defineSlots<ButtonSlots>();
 </template>
 ```
 
-L'apparence commune à tous les usages d'un composant (tailles, rayons, couleurs) ne se règle pas dans le wrapper mais dans `assets/themes/naive.common.ts`, et dans `assets/buttons.scss`, `fields.scss` ou `panels.scss` pour ce que Naive UI ne propose pas.
+L'apparence commune à tous les usages d'un composant (tailles, rayons, couleurs) ne se règle pas dans le wrapper mais dans `assets/themes/naive.common.ts`, et dans `assets/buttons.scss` ou `panels.scss` pour ce que Naive UI ne propose pas.
 
 ## Règles
 
