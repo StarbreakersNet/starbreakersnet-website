@@ -5,6 +5,7 @@ import { useRoute, useRouter } from "vue-router";
 import AuthPanel from "@/components/AuthPanel.vue";
 import HButton from "@/components/c/hButton.vue";
 import HModal from "@/components/c/hModal.vue";
+import HP from "@/components/c/hP.vue";
 import EmailLinkForm from "@/components/EmailLinkForm.vue";
 import { AUTH_NOTICES, AUTH_STEPS } from "@/models/AuthStep";
 import { GLASS_BUTTON } from "@/models/GlassButton";
@@ -145,12 +146,12 @@ watch(
           @login-asked="goTo('login')"
           @sent="goTo('confirmationSent')" />
         <div v-else>
-          <p>{{ notice }}</p>
+          <h-p>{{ notice }}</h-p>
           <div class="footer">
-            <p v-if="step === 'registered'">
+            <h-p v-if="step === 'registered'">
               <h-button link @click="goTo('forgot')">Mot de passe oublié ?</h-button>
-            </p>
-            <p><h-button link @click="goTo('login')">Retour à la connexion</h-button></p>
+            </h-p>
+            <h-p><h-button link @click="goTo('login')">Retour à la connexion</h-button></h-p>
           </div>
         </div>
       </auth-panel>

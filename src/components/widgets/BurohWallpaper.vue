@@ -17,6 +17,7 @@ import type {
   VideosWallpaper,
   WallpaperAppearance,
 } from "@/types/Wallpaper";
+import HA from "@/components/c/hA.vue";
 
 // Fond d'écran de Buroh, en plein écran derrière les widgets. Le dégradé par défaut reste dessous
 // pendant le chargement d'une photo ou d'une vidéo, et en cas d'échec.
@@ -300,11 +301,11 @@ onBeforeUnmount(() => {
   </div>
   <p v-if="credit" class="credit">
     Photo :
-    <a :href="withReferral(credit.authorUrl ?? credit.photoUrl)" rel="noopener" target="_blank">
+    <h-a :href="withReferral(credit.authorUrl ?? credit.photoUrl)" rel="noopener" target="_blank">
       {{ credit.author }}
-    </a>
+    </h-a>
     sur
-    <a :href="withReferral(credit.photoUrl)" rel="noopener" target="_blank">Unsplash</a>
+    <h-a :href="withReferral(credit.photoUrl)" rel="noopener" target="_blank">Unsplash</h-a>
   </p>
   <p v-else-if="videoCredit" class="credit">Vidéo : {{ videoCredit }}</p>
 </template>
@@ -341,9 +342,8 @@ onBeforeUnmount(() => {
   color: rgb(255 255 255 / 0.8);
   text-shadow: 0 1px 3px rgb(0 0 0 / 0.6);
 
-  a {
-    text-decoration: underline;
-    text-underline-offset: 2px;
+  .n-a {
+    color: inherit;
   }
 }
 </style>

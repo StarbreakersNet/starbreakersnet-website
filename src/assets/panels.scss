@@ -1,5 +1,5 @@
-// Ce que le thème de Naive UI ne règle pas : le fond derrière une fenêtre, le flou du verre et
-// l'espacement des titres
+// Ce que le thème de Naive UI ne règle pas : le fond derrière une fenêtre et le flou du
+// verre
 .n-modal-mask {
   background-color: color-mix(in srgb, var(--modal-color) 70%, transparent);
   backdrop-filter: blur(22px) saturate(1.15);
@@ -7,12 +7,6 @@
 
 .n-modal:is(.n-dialog, .n-card) {
   backdrop-filter: blur(30px) saturate(1.4);
-}
-
-.n-dialog__title,
-.n-card-header__main {
-  letter-spacing: -0.025em;
-  line-height: 1.1;
 }
 
 .n-popover:not(.n-tooltip),

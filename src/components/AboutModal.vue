@@ -8,6 +8,11 @@ import HText from "@/components/c/hText.vue";
 const show = defineModel<boolean>("show", { required: true });
 
 const currentYear = new Date().getFullYear();
+
+function handleCharterClick(event: MouseEvent, navigate: (event: MouseEvent) => void) {
+  show.value = false;
+  navigate(event);
+}
 </script>
 
 <template>
@@ -29,8 +34,10 @@ const currentYear = new Date().getFullYear();
       </h-text>
       <h-text>
         Pour parler des Starbreakers en images, tout est dans la
-        <router-link :to="{ name: 'charter' }" class="n-a charter-link" @click="show = false">
-          charte graphique
+        <router-link #default="{ href, navigate }" :to="{ name: 'charter' }" custom>
+          <h-a :href="href" class="charter-link" @click="handleCharterClick($event, navigate)">
+            charte graphique
+          </h-a>
         </router-link>
         : logos à télécharger, couleurs et composants.
       </h-text>

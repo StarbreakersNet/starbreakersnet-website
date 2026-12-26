@@ -4,6 +4,8 @@ import { useRoute } from "vue-router";
 import HAnchor from "@/components/c/hAnchor.vue";
 import HAnchorLink from "@/components/c/hAnchorLink.vue";
 import HThemeProvider from "@/components/c/hThemeProvider.vue";
+import HP from "@/components/c/hP.vue";
+import HH1 from "@/components/c/hH1.vue";
 import CharterButtons from "@/components/charter/CharterButtons.vue";
 import CharterCarousel from "@/components/charter/CharterCarousel.vue";
 import CharterColors from "@/components/charter/CharterColors.vue";
@@ -55,25 +57,23 @@ onMounted(() => {
 
 <template>
   <main class="charter-view">
-    <header class="cover">
+    <h-theme-provider class="cover" tag="header" theme="dark">
       <div>
-        <h1 class="title">Charte graphique</h1>
-        <p class="lead">
+        <h-h1 class="title">Charte graphique</h-h1>
+        <h-p class="lead">
           Une grande image, un menu d'apps comme sur une télé, et peu de choses autour.
-        </p>
-        <p class="edition">Starbreakers, version 1.0, décembre 2026</p>
+        </h-p>
+        <h-p class="edition">Starbreakers, version 1.0, décembre 2026</h-p>
       </div>
       <img alt="Logo des Starbreakers" class="logo" src="/logo/logo-jaune.svg" />
-      <h-theme-provider class="chapters" theme="dark">
-        <h-anchor :show-background="false" :show-rail="false" class="links">
-          <h-anchor-link
-            v-for="{ id, title } in CHAPTERS"
-            :key="id"
-            :href="`#${id}`"
-            :title="title" />
-        </h-anchor>
-      </h-theme-provider>
-    </header>
+      <h-anchor :show-background="false" :show-rail="false" class="chapters">
+        <h-anchor-link
+          v-for="{ id, title } in CHAPTERS"
+          :key="id"
+          :href="`#${id}`"
+          :title="title" />
+      </h-anchor>
+    </h-theme-provider>
     <ul class="principles">
       <li v-for="{ title, text } in PRINCIPLES" :key="title">
         <strong class="principle">{{ title }}</strong>
@@ -108,15 +108,12 @@ onMounted(() => {
     min-height: 100dvh;
     padding: 112px var(--page-margin) 40px;
     background: var(--brand-deep-color);
-    color: #fff;
   }
 
   .title {
     max-width: 6em;
     font-size: clamp(3.5rem, 9vw, 8.75rem);
-    font-weight: 700;
     line-height: 0.94;
-    letter-spacing: -0.04em;
   }
 
   .lead {
@@ -136,11 +133,8 @@ onMounted(() => {
   }
 
   .chapters {
-    grid-column: 1 / -1;
-  }
-
-  .links {
     display: grid;
+    grid-column: 1 / -1;
     grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
     align-items: end;
     gap: 0 20px;
@@ -174,7 +168,7 @@ onMounted(() => {
       width: min(64vw, 38vh);
     }
 
-    .links {
+    .chapters {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }

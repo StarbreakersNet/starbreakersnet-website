@@ -6,6 +6,8 @@ import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
 import HAlert from "@/components/c/hAlert.vue";
 import HThemeProvider from "@/components/c/hThemeProvider.vue";
+import HText from "@/components/c/hText.vue";
+import HP from "@/components/c/hP.vue";
 import { BACKGROUND_COLORS, BRAND_COLORS, COLOR_ROLES, TEXT_COLORS } from "@/models/CharterColor";
 import { useCatalogStore } from "@/stores/catalog";
 import { getColorNotations, getContrast } from "@/utils/colorFormat";
@@ -56,15 +58,15 @@ const contrastRows = TEXT_COLORS.map(text => ({
   <charter-chapter class="charter-colors" title="Couleurs">
     <charter-topic title="Primaire et accent">
       <template #intro>
-        <p>
+        <h-p>
           <strong>La couleur primaire est le bordeaux du logo.</strong>
           C'est la couleur de Starbreakers : elle remplit, elle porte les textes blancs.
-        </p>
-        <p>
+        </h-p>
+        <h-p>
           <strong>La couleur d'accent est le jaune.</strong>
           Il montre l'action principale et l'anneau, sur fond sombre uniquement.
-        </p>
-        <p>Les valeurs CMJN sont un point de départ : un imprimeur doit les caler.</p>
+        </h-p>
+        <h-p>Les valeurs CMJN sont un point de départ : un imprimeur doit les caler.</h-p>
       </template>
       <div class="palette">
         <div
@@ -75,7 +77,7 @@ const contrastRows = TEXT_COLORS.map(text => ({
           class="color">
           <div>
             <strong class="name">{{ color.name }}</strong>
-            <p>{{ color.description }}</p>
+            <h-p>{{ color.description }}</h-p>
           </div>
           <dl class="notations">
             <template
@@ -91,12 +93,12 @@ const contrastRows = TEXT_COLORS.map(text => ({
 
     <charter-topic title="Le rôle de chaque couleur">
       <template #intro>
-        <p>On choisit une couleur par son rôle, jamais par son code.</p>
-        <p>
+        <h-p>On choisit une couleur par son rôle, jamais par son code.</h-p>
+        <h-p>
           Quand le thème change, le rôle reste et la couleur suit. L'action principale est jaune sur
           le sombre, bordeaux sur le clair : elle se voit dans les deux cas.
-        </p>
-        <p>Dans le code, chaque rôle est une clé du thème de Naive UI.</p>
+        </h-p>
+        <h-p>Dans le code, chaque rôle est une clé du thème de Naive UI.</h-p>
       </template>
       <charter-table :columns="['Rôle', 'Thème sombre', 'Thème clair', 'Où', 'Clé du thème']">
         <tr v-for="role in COLOR_ROLES" :key="role.key">
@@ -104,7 +106,9 @@ const contrastRows = TEXT_COLORS.map(text => ({
           <td v-for="{ id } in THEMES" :key="id">
             <charter-swatch :color="getThemeColors(id)[role.key] ?? ''" :theme="id" />
           </td>
-          <td class="soft">{{ role.description }}</td>
+          <td>
+            <h-text depth="3">{{ role.description }}</h-text>
+          </td>
           <td>
             <code>{{ role.key }}</code>
           </td>
@@ -114,21 +118,21 @@ const contrastRows = TEXT_COLORS.map(text => ({
 
     <charter-topic title="Les couleurs du carrousel">
       <template #intro>
-        <p>Chaque diapo apporte sa couleur. Le site en calcule le reste.</p>
-        <p>
+        <h-p>Chaque diapo apporte sa couleur. Le site en calcule le reste.</h-p>
+        <h-p>
           <strong>L'aplat</strong>
           prend la teinte dominante de l'image, ou la couleur de l'app, assombrie jusqu'à ce que le
           blanc y soit à 11:1.
-        </p>
-        <p>
+        </h-p>
+        <h-p>
           <strong>Le bouton principal</strong>
           garde cette teinte, plus vive, avec un texte blanc à 5,8:1. Il s'éclaircit au survol et
           s'assombrit quand on appuie, sans jamais passer sous 4,6:1.
-        </p>
-        <p>
+        </h-p>
+        <h-p>
           <strong>Exception :</strong>
           la diapo Starbreakers garde l'accent jaune et son texte bordeaux.
-        </p>
+        </h-p>
       </template>
       <ul class="slides">
         <li v-for="row in slideRows" :key="row.id" :style="{ background: row.color }" class="slide">
@@ -143,12 +147,14 @@ const contrastRows = TEXT_COLORS.map(text => ({
 
     <charter-topic title="Les états">
       <template #intro>
-        <p>Quatre couleurs pour dire où l'on en est. Elles ne servent à rien d'autre.</p>
-        <p>Une icône les accompagne toujours : la couleur seule ne suffit pas à tout le monde.</p>
-        <p>
+        <h-p>Quatre couleurs pour dire où l'on en est. Elles ne servent à rien d'autre.</h-p>
+        <h-p>
+          Une icône les accompagne toujours : la couleur seule ne suffit pas à tout le monde.
+        </h-p>
+        <h-p>
           <strong>L'alerte est orange,</strong>
           pour ne pas se confondre avec l'accent jaune.
-        </p>
+        </h-p>
       </template>
       <div class="themes">
         <h-theme-provider
@@ -170,14 +176,14 @@ const contrastRows = TEXT_COLORS.map(text => ({
 
     <charter-topic title="Les contrastes">
       <template #intro>
-        <p>
+        <h-p>
           Un texte se lit à partir de 4,5:1. C'est le niveau AA des règles d'accessibilité WCAG, et
           le minimum chez nous.
-        </p>
-        <p>Les couples marqués Non ne servent jamais pour un texte.</p>
-        <p>
+        </h-p>
+        <h-p>Les couples marqués Non ne servent jamais pour un texte.</h-p>
+        <h-p>
           Le blanc sur l'accent est illisible : un texte posé sur le jaune est toujours bordeaux.
-        </p>
+        </h-p>
       </template>
       <charter-table :columns="['Texte', ...BACKGROUND_COLORS.map(({ name }) => name)]">
         <tr v-for="row in contrastRows" :key="row.hex">
@@ -204,11 +210,6 @@ const contrastRows = TEXT_COLORS.map(text => ({
 
 <style lang="scss" scoped>
 .charter-colors {
-  .soft {
-    font-size: 1rem;
-    color: var(--text-color-3);
-  }
-
   code {
     font-size: 0.875rem;
     white-space: nowrap;
@@ -234,6 +235,10 @@ const contrastRows = TEXT_COLORS.map(text => ({
 
     &.light {
       color: var(--brand-deep-color);
+    }
+
+    .n-p {
+      color: inherit;
     }
 
     .name {

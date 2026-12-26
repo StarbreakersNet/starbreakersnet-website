@@ -7,6 +7,7 @@ import HFlex from "@/components/c/hFlex.vue";
 import HForm from "@/components/c/hForm.vue";
 import HFormItem from "@/components/c/hFormItem.vue";
 import HInput from "@/components/c/hInput.vue";
+import HP from "@/components/c/hP.vue";
 import { useLoader } from "@/composables/useLoader";
 import { useAuthStore } from "@/stores/auth";
 import type { HFormInst } from "@/types/components/c/hForm";
@@ -111,11 +112,11 @@ defineExpose({ loading });
       </h-button>
     </h-flex>
     <div class="footer">
-      <p><h-button link @click="emit('forgotten')">Mot de passe oublié ?</h-button></p>
-      <p>
+      <h-p><h-button link @click="emit('forgotten')">Mot de passe oublié ?</h-button></h-p>
+      <h-p>
         Vous n'avez pas de compte ?
         <h-button link @click="emit('registerAsked')">S'inscrire</h-button>
-      </p>
+      </h-p>
     </div>
   </h-form>
 </template>

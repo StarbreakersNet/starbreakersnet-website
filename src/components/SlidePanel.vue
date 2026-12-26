@@ -1,5 +1,8 @@
 <script lang="ts" setup>
 import HThemeProvider from "@/components/c/hThemeProvider.vue";
+import HP from "@/components/c/hP.vue";
+import HH1 from "@/components/c/hH1.vue";
+import HH2 from "@/components/c/hH2.vue";
 import type { ThemeColors } from "@/assets/themes/naive.common";
 import type { SlideLayout } from "@/types/SlideLayout";
 
@@ -20,6 +23,8 @@ const emit = defineEmits<{
   textEntered: [];
   textLeft: [];
 }>();
+
+const HEADINGS = { h1: HH1, h2: HH2 };
 </script>
 
 <template>
@@ -35,8 +40,8 @@ const emit = defineEmits<{
     <div class="bottom-shade" />
     <div class="text" @pointerenter="emit('textEntered')" @pointerleave="emit('textLeft')">
       <div class="words">
-        <component :is="heading" class="title moving">{{ title }}</component>
-        <p class="description moving">{{ description }}</p>
+        <component :is="HEADINGS[heading]" class="title moving">{{ title }}</component>
+        <h-p class="description moving">{{ description }}</h-p>
       </div>
       <div class="actions moving">
         <slot name="actions" />
@@ -105,17 +110,12 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
   }
 
   .title {
-    margin: 0;
     font-size: min(5.2vw, 8.8dvh);
-    font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
   }
 
   .description {
     max-width: 30em;
-    margin: 0;
     font-size: 1.1875rem;
     line-height: 1.45;
     text-wrap: pretty;

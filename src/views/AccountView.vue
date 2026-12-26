@@ -10,6 +10,10 @@ import HCard from "@/components/c/hCard.vue";
 import HFlex from "@/components/c/hFlex.vue";
 import HFormItemGi from "@/components/c/hFormItemGi.vue";
 import HButton from "@/components/c/hButton.vue";
+import HH1 from "@/components/c/hH1.vue";
+import HH2 from "@/components/c/hH2.vue";
+import HP from "@/components/c/hP.vue";
+import HThemeProvider from "@/components/c/hThemeProvider.vue";
 import type { FormRules } from "naive-ui";
 import { computed, onMounted, reactive, ref, useTemplateRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -188,18 +192,18 @@ onMounted(() => {
 
 <template>
   <main class="account-view">
-    <section class="identity">
+    <h-theme-provider class="identity" tag="section" theme="dark">
       <app-ring :loading="saving.loading" class="ring">
         <icon-user-filled />
       </app-ring>
       <div class="who">
-        <h1 class="username">
+        <h-h1 class="username">
           {{ user.infos.me?.username }}
           <span class="tag">{{ userTag }}</span>
-        </h1>
-        <p class="page-name">Mon compte</p>
+        </h-h1>
+        <h-p class="page-name">Mon compte</h-p>
       </div>
-    </section>
+    </h-theme-provider>
     <div class="groups">
       <h-alert v-if="pendingEmail" type="warning">
         <template #header>Changement d'adresse email en attente</template>
@@ -210,7 +214,7 @@ onMounted(() => {
         </template>
       </h-alert>
       <section>
-        <h2 class="group-title">Informations</h2>
+        <h-h2 class="group-title">Informations</h-h2>
         <h-card :content-style="FORM_CARD_STYLE">
           <h-form ref="accountFormRef" :model="account" :rules="accountRules">
             <h-grid :x-gap="20" :y-gap="4" cols="1 520:2">
@@ -250,7 +254,7 @@ onMounted(() => {
         </h-card>
       </section>
       <section>
-        <h2 class="group-title">Sécurité</h2>
+        <h-h2 class="group-title">Sécurité</h-h2>
         <h-card :content-style="FORM_CARD_STYLE">
           <h-form ref="passwordFormRef" :model="passwords" :rules="passwordRules">
             <h-grid :x-gap="20" :y-gap="4" cols="1 520:2">
@@ -287,10 +291,12 @@ onMounted(() => {
         </h-card>
       </section>
       <section>
-        <h2 class="group-title">Supprimer mon compte</h2>
+        <h-h2 class="group-title">Supprimer mon compte</h-h2>
         <h-card>
-          <h-flex :size="[24, 18]" class="deletion" justify="space-between" wrap>
-            <p>Votre compte, votre profil et vos paramètres sont supprimés définitivement.</p>
+          <h-flex :size="[24, 18]" justify="space-between" wrap>
+            <h-p class="consequences" depth="3">
+              Votre compte, votre profil et vos paramètres sont supprimés définitivement.
+            </h-p>
             <h-button ghost type="error" @click="showDeleteModal = true">
               <template #icon>
                 <icon-trash />
@@ -328,7 +334,6 @@ onMounted(() => {
     height: 100dvh;
     overflow: hidden;
     background: var(--brand-deep-color);
-    color: #fff;
   }
 
   .ring {
@@ -350,11 +355,7 @@ onMounted(() => {
   }
 
   .username {
-    margin: 0;
     font-size: clamp(1.875rem, 3.2vw, 3rem);
-    font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.025em;
     overflow-wrap: anywhere;
   }
 
@@ -364,7 +365,7 @@ onMounted(() => {
   }
 
   .page-name {
-    margin: 8px 0 0;
+    margin-top: 8px;
     font-size: 1.125rem;
   }
 
@@ -379,21 +380,11 @@ onMounted(() => {
   }
 
   .group-title {
-    margin: 0 0 14px;
-    font-size: 1.625rem;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    margin-bottom: 14px;
   }
 
-  .deletion {
-    p {
-      max-width: 26em;
-      margin: 0;
-      color: var(--text-color-3);
-      font-size: 1.0625rem;
-      line-height: 1.5;
-    }
+  .consequences {
+    max-width: 26em;
   }
 
   .pending-email {
@@ -483,7 +474,6 @@ onMounted(() => {
 
     .group-title {
       padding: 0 8px;
-      font-size: 1.5rem;
     }
 
     .save-bar {
