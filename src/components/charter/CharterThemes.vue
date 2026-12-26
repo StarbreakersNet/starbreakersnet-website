@@ -38,7 +38,7 @@ const THEMES = [
             <app-ring class="ring"><icon-user-filled /></app-ring>
             <strong>Camille</strong>
           </div>
-          <div class="form">
+          <s-flex :size="16" class="form" justify="center" vertical>
             <strong class="heading">Informations</strong>
             <s-card size="small">
               <s-form-item :show-feedback="false" label="Nom d'utilisateur" label-placement="top">
@@ -50,7 +50,7 @@ const THEMES = [
               <s-button secondary size="small">Annuler</s-button>
               <s-button size="small" type="primary">Enregistrer</s-button>
             </s-flex>
-          </div>
+          </s-flex>
         </charter-panel>
       </div>
       <div class="rules">
@@ -109,10 +109,6 @@ const THEMES = [
   }
 
   .form {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 1rem;
     padding: 1.75rem 1.5rem;
   }
 

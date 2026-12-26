@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { computed, reactive, useTemplateRef, watch } from "vue";
 import SButton from "@/components/c/sButton.vue";
+import SFlex from "@/components/c/sFlex.vue";
 import SForm from "@/components/c/sForm.vue";
 import SFormItem from "@/components/c/sFormItem.vue";
 import SInput from "@/components/c/sInput.vue";
@@ -58,7 +59,7 @@ defineExpose({ loading });
         :input-props="{ type: 'email', autocomplete: 'email', name: 'email' }"
         placeholder="" />
     </s-form-item>
-    <div class="footer">
+    <s-flex :size="18" class="footer" vertical>
       <s-button
         :disabled="!formRef?.isValid"
         :loading="sending.loading"
@@ -69,7 +70,7 @@ defineExpose({ loading });
         {{ submitLabel }}
       </s-button>
       <s-p><s-button link @click="emit('loginAsked')">Retour à la connexion</s-button></s-p>
-    </div>
+    </s-flex>
   </s-form>
 </template>
 

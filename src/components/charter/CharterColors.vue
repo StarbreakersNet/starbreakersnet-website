@@ -6,6 +6,7 @@ import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
 import SAlert from "@/components/c/sAlert.vue";
 import CharterPanel from "@/components/charter/CharterPanel.vue";
+import SFlex from "@/components/c/sFlex.vue";
 import SLi from "@/components/c/sLi.vue";
 import SP from "@/components/c/sP.vue";
 import SText from "@/components/c/sText.vue";
@@ -71,12 +72,15 @@ const contrastRows = TEXT_COLORS.map(text => ({
         <s-p>Les valeurs CMJN sont un point de départ : un imprimeur doit les caler.</s-p>
       </template>
       <div class="palette">
-        <div
+        <s-flex
           v-for="color in BRAND_COLORS"
           :key="color.key"
           :class="{ light: color.key === 'brandAccentColor' }"
           :style="{ background: themeVars[color.key] }"
-          class="color">
+          :size="48"
+          class="color"
+          justify="space-between"
+          vertical>
           <div>
             <strong class="name">{{ color.name }}</strong>
             <s-p>{{ color.description }}</s-p>
@@ -89,7 +93,7 @@ const contrastRows = TEXT_COLORS.map(text => ({
               <dd>{{ value }}</dd>
             </template>
           </dl>
-        </div>
+        </s-flex>
       </div>
     </charter-topic>
 
@@ -168,14 +172,16 @@ const contrastRows = TEXT_COLORS.map(text => ({
           :key="theme.id"
           :theme="theme.id"
           class="theme-panel">
-          <strong>{{ theme.name }}</strong>
-          <s-alert
-            v-for="state in STATES"
-            :key="state.type"
-            :title="state.title"
-            :type="state.type">
-            {{ state.text }}
-          </s-alert>
+          <s-flex :size="14" vertical>
+            <strong>{{ theme.name }}</strong>
+            <s-alert
+              v-for="state in STATES"
+              :key="state.type"
+              :title="state.title"
+              :type="state.type">
+              {{ state.text }}
+            </s-alert>
+          </s-flex>
         </charter-panel>
       </div>
     </charter-topic>
@@ -228,10 +234,6 @@ const contrastRows = TEXT_COLORS.map(text => ({
   }
 
   .color {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 3rem;
     min-height: 18.75rem;
     padding: 1.75rem 1.875rem;
     border-radius: v-bind("themeVars.borderRadiusLarge");
@@ -301,9 +303,6 @@ const contrastRows = TEXT_COLORS.map(text => ({
   }
 
   .theme-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 0.875rem;
     padding: 1.625rem;
   }
 

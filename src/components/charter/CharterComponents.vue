@@ -28,6 +28,7 @@ import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
 import SAlert from "@/components/c/sAlert.vue";
 import SButton from "@/components/c/sButton.vue";
+import SFlex from "@/components/c/sFlex.vue";
 import SFormItem from "@/components/c/sFormItem.vue";
 import SInput from "@/components/c/sInput.vue";
 import CharterPanel from "@/components/charter/CharterPanel.vue";
@@ -208,7 +209,9 @@ const catalog = useCatalogStore();
       </template>
       <div class="menu">
         <glass-panel class="tiles" thickness="thin">
-          <app-tile v-for="app in catalog.apps.slice(0, 5)" :key="app.id" :app />
+          <s-flex :size="14" justify="space-between">
+            <app-tile v-for="app in catalog.apps.slice(0, 5)" :key="app.id" :app />
+          </s-flex>
         </glass-panel>
       </div>
       <div class="figures">
@@ -239,7 +242,7 @@ const catalog = useCatalogStore();
           l'assombrissent en thème sombre, sans lui donner de couleur.
           <strong>Leur opacité monte un peu quand le fond rend le texte difficile à lire.</strong>
         </s-p>
-        <s-p>Le bord est éclairé par le haut. Pas de contour gris.</s-p>
+        <s-p>Le bord est éclairé par le haut et par le bas. Pas de contour gris.</s-p>
       </template>
       <div class="glasses">
         <img alt="" class="picture" src="/games/gta/gta_characters.png" />
@@ -345,9 +348,6 @@ const catalog = useCatalogStore();
   }
 
   .tiles {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.875rem;
     min-width: max-content;
     padding: 1rem;
     border-radius: 2.125rem;

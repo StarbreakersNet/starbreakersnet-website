@@ -4,6 +4,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import GlassPanel from "@/components/GlassPanel.vue";
 import SButton from "@/components/c/sButton.vue";
 import SDropdown from "@/components/c/sDropdown.vue";
+import SFlex from "@/components/c/sFlex.vue";
 import SPopconfirm from "@/components/c/sPopconfirm.vue";
 import SThemeProvider from "@/components/c/sThemeProvider.vue";
 import BurohWallpaper from "@/components/widgets/BurohWallpaper.vue";
@@ -224,7 +225,7 @@ onBeforeUnmount(() => {
         </template>
       </widget-grid>
     </s-theme-provider>
-    <div class="dock">
+    <s-flex :size="12" align="center" class="dock" vertical>
       <transition name="slide-up">
         <widget-gallery v-if="galleryOpen" @add="addWidget($event)" />
       </transition>
@@ -236,49 +237,51 @@ onBeforeUnmount(() => {
         @focusout="toolbarFocused = false"
         @pointerenter="toolbarHovered = true"
         @pointerleave="toolbarHovered = false">
-        <s-button quaternary @click="showWallpaper = true">
-          <template #icon>
-            <icon-photo />
-          </template>
-          <span class="label">Fond d'écran</span>
-        </s-button>
-        <s-button
-          v-if="editing"
-          :aria-expanded="galleryOpen"
-          quaternary
-          @click="galleryOpen = !galleryOpen">
-          <template #icon>
-            <component :is="galleryOpen ? IconX : IconPlus" />
-          </template>
-          <span class="label">{{ galleryLabel }}</span>
-        </s-button>
-        <s-popconfirm
-          v-if="editing"
-          negative-text="Annuler"
-          positive-text="Réinitialiser"
-          @positive-click="store.reset()">
-          <template #trigger>
-            <s-button quaternary>
-              <template #icon>
-                <icon-rotate2 />
-              </template>
-              <span class="label">Réinitialiser</span>
-            </s-button>
-          </template>
-          Remplacer vos widgets par ceux d'origine ?
-        </s-popconfirm>
-        <s-button
-          :quaternary="!editing"
-          :type="editing ? 'primary' : 'default'"
-          class="edit"
-          @click="toggleEditing()">
-          <template #icon>
-            <component :is="editing ? IconCheck : IconPencil" />
-          </template>
-          <span class="label">{{ editing ? "Terminé" : "Modifier les widgets" }}</span>
-        </s-button>
+        <s-flex :size="6">
+          <s-button quaternary @click="showWallpaper = true">
+            <template #icon>
+              <icon-photo />
+            </template>
+            <span class="label">Fond d'écran</span>
+          </s-button>
+          <s-button
+            v-if="editing"
+            :aria-expanded="galleryOpen"
+            quaternary
+            @click="galleryOpen = !galleryOpen">
+            <template #icon>
+              <component :is="galleryOpen ? IconX : IconPlus" />
+            </template>
+            <span class="label">{{ galleryLabel }}</span>
+          </s-button>
+          <s-popconfirm
+            v-if="editing"
+            negative-text="Annuler"
+            positive-text="Réinitialiser"
+            @positive-click="store.reset()">
+            <template #trigger>
+              <s-button quaternary>
+                <template #icon>
+                  <icon-rotate2 />
+                </template>
+                <span class="label">Réinitialiser</span>
+              </s-button>
+            </template>
+            Remplacer vos widgets par ceux d'origine ?
+          </s-popconfirm>
+          <s-button
+            :quaternary="!editing"
+            :type="editing ? 'primary' : 'default'"
+            class="edit"
+            @click="toggleEditing()">
+            <template #icon>
+              <component :is="editing ? IconCheck : IconPencil" />
+            </template>
+            <span class="label">{{ editing ? "Terminé" : "Modifier les widgets" }}</span>
+          </s-button>
+        </s-flex>
       </glass-panel>
-    </div>
+    </s-flex>
     <widget-settings-modal :widget-id="configuredId" @close="closeSettings()" />
     <wallpaper-modal v-model:show="showWallpaper" />
     <s-dropdown
@@ -331,10 +334,6 @@ onBeforeUnmount(() => {
   position: sticky;
   bottom: 1.25rem;
   z-index: 20;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
   margin-top: auto;
   pointer-events: none;
 
@@ -349,8 +348,6 @@ onBeforeUnmount(() => {
 
 .toolbar {
   border-radius: 2rem;
-  display: flex;
-  gap: 0.375rem;
   padding: 0.4375rem;
   transition:
     background-color 1.2s,

@@ -137,78 +137,92 @@ const APP_COLORS = getSlideColors(getPanelColor(exampleApp.color));
       </template>
       <s-ul align-text class="contexts">
         <charter-panel :colors="BRAND_COLORS" class="context" tag="li" theme="dark">
-          <span>
-            <strong>Diapo Starbreakers, 404</strong>
-            Accent, texte bordeaux
-          </span>
-          <s-flex :size="12" wrap>
-            <s-button type="primary">
-              <template #icon><icon-login2 /></template>
-              Rejoindre
-            </s-button>
-            <s-button secondary>En savoir plus</s-button>
+          <s-flex :size="[28, 16]" justify="space-between" wrap>
+            <span>
+              <strong>Diapo Starbreakers, 404</strong>
+              Accent, texte bordeaux
+            </span>
+            <s-flex :size="12" wrap>
+              <s-button type="primary">
+                <template #icon><icon-login2 /></template>
+                Rejoindre
+              </s-button>
+              <s-button secondary>En savoir plus</s-button>
+            </s-flex>
           </s-flex>
         </charter-panel>
         <charter-panel :colors="GAME_COLORS" class="context" tag="li" theme="dark">
-          <span>
-            <strong>Diapo d'un jeu</strong>
-            Couleur vive de la diapo, texte blanc
-          </span>
-          <s-flex :size="12" wrap>
-            <s-button type="primary">
-              <template #icon><icon-shopping-cart /></template>
-              Acheter
-            </s-button>
-            <s-button secondary>En savoir plus</s-button>
+          <s-flex :size="[28, 16]" justify="space-between" wrap>
+            <span>
+              <strong>Diapo d'un jeu</strong>
+              Couleur vive de la diapo, texte blanc
+            </span>
+            <s-flex :size="12" wrap>
+              <s-button type="primary">
+                <template #icon><icon-shopping-cart /></template>
+                Acheter
+              </s-button>
+              <s-button secondary>En savoir plus</s-button>
+            </s-flex>
           </s-flex>
         </charter-panel>
         <charter-panel :colors="APP_COLORS" class="context" tag="li" theme="dark">
-          <span>
-            <strong>Diapo d'une app</strong>
-            Couleur vive de l'app, texte blanc
-          </span>
-          <s-button type="primary">
-            <template #icon><icon-external-link /></template>
-            Ouvrir Discord
-          </s-button>
+          <s-flex :size="[28, 16]" justify="space-between" wrap>
+            <span>
+              <strong>Diapo d'une app</strong>
+              Couleur vive de l'app, texte blanc
+            </span>
+            <s-button type="primary">
+              <template #icon><icon-external-link /></template>
+              Ouvrir Discord
+            </s-button>
+          </s-flex>
         </charter-panel>
         <charter-panel class="context" tag="li" theme="dark">
-          <span>
-            <strong>Page, thème sombre</strong>
-            Accent, texte bordeaux
-          </span>
-          <s-flex :size="12" wrap>
-            <s-button type="primary">Se connecter</s-button>
-            <s-button secondary>Annuler</s-button>
-            <s-button ghost type="error">Supprimer</s-button>
+          <s-flex :size="[28, 16]" justify="space-between" wrap>
+            <span>
+              <strong>Page, thème sombre</strong>
+              Accent, texte bordeaux
+            </span>
+            <s-flex :size="12" wrap>
+              <s-button type="primary">Se connecter</s-button>
+              <s-button secondary>Annuler</s-button>
+              <s-button ghost type="error">Supprimer</s-button>
+            </s-flex>
           </s-flex>
         </charter-panel>
         <charter-panel class="context" tag="li" theme="light">
-          <span>
-            <strong>Page, thème clair</strong>
-            Primaire, texte blanc
-          </span>
-          <s-flex :size="12" wrap>
-            <s-button type="primary">Se connecter</s-button>
-            <s-button secondary>Annuler</s-button>
-            <s-button ghost type="error">Supprimer</s-button>
+          <s-flex :size="[28, 16]" justify="space-between" wrap>
+            <span>
+              <strong>Page, thème clair</strong>
+              Primaire, texte blanc
+            </span>
+            <s-flex :size="12" wrap>
+              <s-button type="primary">Se connecter</s-button>
+              <s-button secondary>Annuler</s-button>
+              <s-button ghost type="error">Supprimer</s-button>
+            </s-flex>
           </s-flex>
         </charter-panel>
         <s-li class="context photo">
-          <span>
-            <strong>Sur une photo</strong>
-            Toujours dans une barre de verre
-          </span>
-          <glass-panel class="bar" thickness="thin">
-            <s-button quaternary>
-              <template #icon><icon-photo /></template>
-              Fond d'écran
-            </s-button>
-            <s-button type="primary">
-              <template #icon><icon-check /></template>
-              Terminé
-            </s-button>
-          </glass-panel>
+          <s-flex :size="[28, 16]" justify="space-between" wrap>
+            <span>
+              <strong>Sur une photo</strong>
+              Toujours dans une barre de verre
+            </span>
+            <glass-panel class="bar" thickness="thin">
+              <s-flex :size="6">
+                <s-button quaternary>
+                  <template #icon><icon-photo /></template>
+                  Fond d'écran
+                </s-button>
+                <s-button type="primary">
+                  <template #icon><icon-check /></template>
+                  Terminé
+                </s-button>
+              </s-flex>
+            </glass-panel>
+          </s-flex>
         </s-li>
       </s-ul>
     </charter-topic>
@@ -251,6 +265,10 @@ const APP_COLORS = getSlideColors(getPanelColor(exampleApp.color));
     list-style: none;
   }
 
+  .family {
+    margin: 0;
+  }
+
   .family > :deep(.n-card__content) {
     display: grid;
     grid-template-columns: 16.25rem minmax(0, 1fr);
@@ -264,11 +282,6 @@ const APP_COLORS = getSlideColors(getPanelColor(exampleApp.color));
   }
 
   .context {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem 1.75rem;
     margin: 0;
     padding: 1.25rem 1.25rem 1.25rem 1.75rem;
 
@@ -286,8 +299,6 @@ const APP_COLORS = getSlideColors(getPanelColor(exampleApp.color));
   }
 
   .bar {
-    display: flex;
-    gap: 0.375rem;
     padding: 0.4375rem;
     border-radius: v-bind("themeVars.borderRadiusLarge");
     text-shadow: none;
