@@ -1,8 +1,11 @@
 <script lang="ts" setup>
-import { computed, useTemplateRef } from "vue";
+import { computed } from "vue";
 import AppTile from "@/components/AppTile.vue";
 import HButton from "@/components/c/hButton.vue";
-import HH2 from "@/components/c/hH2.vue";
+import HDrawer from "@/components/c/hDrawer.vue";
+import HDrawerContent from "@/components/c/hDrawerContent.vue";
+import HGrid from "@/components/c/hGrid.vue";
+import HGridItem from "@/components/c/hGridItem.vue";
 import type { AimedApp } from "@/composables/useAimedApp";
 import type { AppItem } from "@/models/AppItem";
 import { useCatalogStore } from "@/stores/catalog";
@@ -31,18 +34,15 @@ const ARROW_STEPS: Record<string, number> = {
 
 const catalog = useCatalogStore();
 
-const trayRef = useTemplateRef<HTMLElement>("trayRef");
-
 const dockApps = computed(() => catalog.apps.slice(0, DOCK_SIZE));
-const drawerApps = computed(() => catalog.apps.slice(DOCK_SIZE));
+const nextApps = computed(() => catalog.apps.slice(DOCK_SIZE, DOCK_SIZE * 2));
 
-function isScrolled() {
-  return (trayRef.value?.scrollTop ?? 0) > 0;
-}
-
-function handleDrawerFocus() {
-  level.value = "drawer";
-}
+const isDrawerOpen = computed({
+  get: () => level.value === "drawer",
+  set: isOpen => {
+    level.value = isOpen ? "drawer" : "menu";
+  },
+});
 
 function handleDockFocus() {
   if (level.value === "image") {
@@ -65,49 +65,58 @@ function handleTileFocus(event: FocusEvent, app: AppItem) {
 
 // Flèches du clavier d'une tuile à l'autre, comme sur une télécommande
 function handleArrow(event: KeyboardEvent) {
-  const tiles = [...(trayRef.value?.querySelectorAll<HTMLElement>(".app-tile") ?? [])];
+  const menu = event.currentTarget as HTMLElement;
+  const tiles = [...menu.querySelectorAll<HTMLElement>(".app-tile")];
   const step = ARROW_STEPS[event.key];
   const current = tiles.indexOf(event.target as HTMLElement);
 
   if (step && current >= 0) {
-    const next = Math.min(tiles.length - 1, current + step);
-
     event.preventDefault();
-
-    if (next >= 0) {
-      tiles[next]?.focus({ preventScroll: true });
-    }
-
-    if (next < DOCK_SIZE && event.key === "ArrowUp") {
-      level.value = "menu";
-    }
+    tiles[current + step]?.focus();
   }
 }
 
-defineExpose({ isScrolled });
+function handleDockArrow(event: KeyboardEvent) {
+  handleArrow(event);
+
+  if (event.key === "ArrowDown" && nextApps.value.length) {
+    isDrawerOpen.value = true;
+  }
+}
 </script>
 
 <template>
-  <div :class="level" class="main-menu">
-    <div class="shade" @click="level = 'menu'" />
-    <h-h2 class="title">Applications</h-h2>
-    <nav ref="trayRef" class="tray" @keydown="handleArrow($event)">
-      <div class="dock" @focusin="handleDockFocus()">
-        <app-tile
-          v-for="app in dockApps"
-          :key="app.id"
-          :aimed="level === 'menu' && app.id === aimedApp?.id"
-          :app="app"
-          @blur="emit('released')"
-          @focus="handleTileFocus($event, app)"
-          @pointerenter="handlePointerEnter($event, app)"
-          @pointerleave="emit('released')" />
-      </div>
-      <div v-if="drawerApps.length" class="drawer" @focusin="handleDrawerFocus()">
-        <app-tile v-for="app in drawerApps" :key="app.id" :app="app" />
-        <h-button v-if="level !== 'drawer'" class="open" text @click="level = 'drawer'" />
-      </div>
+  <div :class="{ hidden: level === 'image' }" class="main-menu">
+    <nav class="dock" @focusin="handleDockFocus()" @keydown="handleDockArrow($event)">
+      <app-tile
+        v-for="app in dockApps"
+        :key="app.id"
+        :aimed="level === 'menu' && app.id === aimedApp?.id"
+        :app="app"
+        @blur="emit('released')"
+        @focus="handleTileFocus($event, app)"
+        @pointerenter="handlePointerEnter($event, app)"
+        @pointerleave="emit('released')" />
     </nav>
+    <div v-if="nextApps.length" class="next">
+      <div class="row" inert>
+        <app-tile v-for="app in nextApps" :key="app.id" :app="app" />
+      </div>
+      <h-button class="open" text @click="isDrawerOpen = true">
+        <span class="tw:sr-only">Toutes les applications</span>
+      </h-button>
+    </div>
+    <h-drawer v-model:show="isDrawerOpen" height="100%" placement="bottom">
+      <h-drawer-content closable title="Applications">
+        <nav @keydown="handleArrow($event)">
+          <h-grid :cols="DOCK_SIZE" class="apps" responsive="self" x-gap="0 640:20" y-gap="18">
+            <h-grid-item v-for="app in catalog.apps" :key="app.id">
+              <app-tile :app="app" />
+            </h-grid-item>
+          </h-grid>
+        </nav>
+      </h-drawer-content>
+    </h-drawer>
   </div>
 </template>
 
@@ -115,56 +124,38 @@ defineExpose({ isScrolled });
 @use "@/assets/variables";
 
 .main-menu {
-  .shade {
-    position: absolute;
-    inset: 0;
-    z-index: 20;
-    background: color-mix(in srgb, var(--modal-color) 70%, transparent);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.6s;
-  }
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 30;
+  padding-top: 30px;
+  pointer-events: none;
+  transform: translateY(calc(100dvh - var(--dock-height) - 74px));
+  transition: transform 0.7s var(--cubic-bezier-ease-out);
 
-  .title {
-    position: absolute;
-    top: 28px;
-    left: var(--page-margin);
-    z-index: 40;
-    font-size: 2.125rem;
-    font-weight: 700;
-    line-height: 48px;
-    letter-spacing: -0.025em;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.4s;
-  }
-
-  .tray {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: 30;
-    height: 100%;
-    padding-top: 30px;
-    pointer-events: none;
-    transform: translateY(calc(100dvh - var(--dock-height) - 74px));
-    transition: transform 0.7s var(--cubic-bezier-ease-out);
+  &.hidden {
+    transform: translateY(calc(100dvh + 20px));
   }
 
   .dock,
-  .drawer {
-    position: relative;
+  .row {
     display: flex;
-    flex-wrap: wrap;
     gap: 20px;
     width: var(--dock-width);
     margin: 0 auto;
     padding: 20px;
-    pointer-events: auto;
+    color: #fff;
+
+    .app-tile {
+      flex: none;
+      width: var(--tile-width);
+    }
   }
 
   .dock {
+    position: relative;
     justify-content: center;
     height: var(--dock-height);
+    pointer-events: auto;
 
     // Le verre est à part : un backdrop-filter sur .dock aplatirait la perspective des tuiles
     &::before {
@@ -175,15 +166,19 @@ defineExpose({ isScrolled });
       background: light-dark(rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.1));
       box-shadow: var(--box-shadow-glass);
       backdrop-filter: blur(6px) saturate(1.15);
-      transition: opacity 0.4s;
     }
   }
 
-  .drawer {
+  // Le haut des tuiles suivantes dépasse en bas de l'écran : cette bande ouvre le tiroir
+  .next {
+    position: relative;
+    pointer-events: auto;
+  }
+
+  .row {
     padding-top: 10px;
   }
 
-  // Le haut des tuiles du tiroir dépasse en bas de l'écran : viser cette bande ouvre le tiroir
   .open {
     position: absolute;
     inset: 0;
@@ -193,45 +188,11 @@ defineExpose({ isScrolled });
     border-radius: 0;
   }
 
-  &.drawer {
-    .shade,
-    .title {
-      opacity: 1;
-    }
-
-    .shade {
-      pointer-events: auto;
-    }
-
-    .tray {
-      height: calc(100dvh - 74px);
-      overflow-y: auto;
-      pointer-events: auto;
-      touch-action: pan-y;
-      transform: translateY(74px);
-    }
-
-    .dock::before {
-      opacity: 0;
-    }
-  }
-
-  &.image .tray {
-    transform: translateY(calc(100dvh + 20px));
-  }
-
   @media (max-width: variables.$sn-phone) {
-    .title {
-      top: 16px;
-      font-size: 1.875rem;
-    }
-
-    .tray {
-      transform: translateY(calc(100dvh - 166px));
-    }
+    transform: translateY(calc(100dvh - 166px));
 
     .dock,
-    .drawer {
+    .row {
       gap: 0;
       width: auto;
       margin: 0 12px;
@@ -242,19 +203,18 @@ defineExpose({ isScrolled });
       border-radius: 36px;
     }
 
-    .drawer {
-      row-gap: 18px;
+    .row {
       padding-top: 12px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .shade,
-    .title,
-    .tray,
-    .dock::before {
-      transition: none;
-    }
+    transition: none;
   }
+}
+
+.apps {
+  max-width: 80rem;
+  margin: 0 auto;
 }
 </style>

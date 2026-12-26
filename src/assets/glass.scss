@@ -46,6 +46,7 @@
 .glass:not(.glass--thin),
 .glass--dense,
 .n-modal:is(.n-dialog, .n-card),
+.n-drawer,
 .n-popover:not(.n-tooltip) {
   @media (prefers-reduced-transparency: reduce) {
     background: var(--popover-color);

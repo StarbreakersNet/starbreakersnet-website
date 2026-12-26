@@ -51,12 +51,13 @@ const link = computed(() =>
 .app-tile {
   position: relative;
   display: block;
-  flex: none;
-  width: var(--tile-width);
-  height: var(--tile-height);
+  width: 100%;
+  aspect-ratio: 5 / 3;
   border-radius: 20px;
-  color: #fff;
+  color: inherit;
   perspective: 760px;
+  // Les textes et les icônes suivent la largeur de la tuile (cqw)
+  container-type: inline-size;
   outline: none;
 
   .tile {
@@ -88,7 +89,7 @@ const link = computed(() =>
 
   .shape {
     inset: -24% -14% auto auto !important;
-    font-size: calc(var(--tile-height) * 1.48);
+    font-size: 88.8cqw;
     opacity: 0.11;
     transform: translate(calc(var(--x) * -5px), calc(var(--y) * -4px));
 
@@ -98,32 +99,30 @@ const link = computed(() =>
   }
 
   .front {
+    color: #fff;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: calc(var(--tile-width) * 0.012);
-    font-size: max(0.875rem, calc(var(--tile-width) * 0.078));
+    gap: 1.2cqw;
+    font-size: max(0.875rem, 7.8cqw);
     font-weight: 800;
     line-height: 1.2;
     letter-spacing: -0.01em;
   }
 
   .name {
-    transform: translate(
-      calc(var(--x) * var(--tile-width) * 0.022),
-      calc(var(--y) * var(--tile-width) * 0.018)
-    );
+    transform: translate(calc(var(--x) * 2.2cqw), calc(var(--y) * 1.8cqw));
   }
 
   .icon {
-    margin-top: calc(var(--tile-width) * -0.02);
-    font-size: calc(var(--tile-width) * 0.35);
+    margin-top: -2cqw;
+    font-size: 35cqw;
 
     :deep(.level) {
       transform: translate(
-        calc(var(--x) * var(--depth) * var(--tile-width) * 0.026),
-        calc(var(--y) * var(--depth) * var(--tile-width) * 0.019)
+        calc(var(--x) * var(--depth) * 2.6cqw),
+        calc(var(--y) * var(--depth) * 1.9cqw)
       );
       transition:
         scale 0.4s var(--cubic-bezier-ease-out),
@@ -202,6 +201,7 @@ const link = computed(() =>
   // Téléphone : une icône carrée, le nom en dessous
   @media (max-width: variables.$sn-phone) {
     height: 90px;
+    aspect-ratio: auto;
 
     .tile {
       inset: 0 auto auto 50%;
