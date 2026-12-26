@@ -1,9 +1,11 @@
 <script lang="ts" setup>
-import { NConfigProvider, type GlobalThemeOverrides } from "naive-ui";
+import { useThemeVars, NConfigProvider, type GlobalThemeOverrides } from "naive-ui";
 import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { DARK_COLORS } from "@/assets/themes/naive.dark";
 import { useUserStore } from "@/stores/user";
+
+const themeVars = useThemeVars();
 
 // Conteneur de l'en-tête : des h-button `size="small"`, `quaternary` ou `secondary`, et du texte.
 // Il flotte sur n'importe quel fond : verre sombre, ou bordeaux sur les pages claires.
@@ -54,7 +56,7 @@ const isOnLightPage = computed(
   backdrop-filter: blur(14px) saturate(1.3);
 
   &.solid {
-    background: var(--brand-primary-color);
+    background: v-bind("themeVars.brandPrimaryColor");
   }
 }
 </style>

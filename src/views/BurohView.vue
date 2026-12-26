@@ -1,6 +1,8 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { IconCheck, IconPencil, IconPhoto, IconPlus, IconRotate2, IconX } from "@tabler/icons-vue";
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import GlassPanel from "@/components/GlassPanel.vue";
 import HButton from "@/components/c/hButton.vue";
 import HDropdown from "@/components/c/hDropdown.vue";
 import HPopconfirm from "@/components/c/hPopconfirm.vue";
@@ -20,6 +22,8 @@ import { useUserStore } from "@/stores/user";
 import { useWidgetsStore } from "@/stores/widgets";
 import type { WallpaperAppearance } from "@/types/Wallpaper";
 import type { GridItem, GridPosition, NewWidget } from "@/types/Widget";
+
+const themeVars = useThemeVars();
 
 // Buroh, page d'accueil à widgets à la manière du bureau de macOS : grille libre où l'on place
 // et règle ses widgets.
@@ -246,9 +250,10 @@ onBeforeUnmount(() => {
       <transition name="slide-up">
         <widget-gallery v-if="galleryOpen" @add="addWidget($event)" />
       </transition>
-      <div
+      <glass-panel
         :class="{ hidden: !toolbarVisible }"
-        class="toolbar glass glass--thick"
+        class="toolbar"
+        thickness="thick"
         @focusin="handleToolbarFocusIn($event)"
         @focusout="toolbarFocused = false"
         @pointerenter="toolbarHovered = true"
@@ -294,7 +299,7 @@ onBeforeUnmount(() => {
           </template>
           <span class="label">{{ editing ? "Terminé" : "Modifier les widgets" }}</span>
         </h-button>
-      </div>
+      </glass-panel>
     </div>
     <widget-settings-modal :widget-id="configuredId" @close="closeSettings()" />
     <wallpaper-modal v-model:show="showWallpaper" />
@@ -338,11 +343,11 @@ onBeforeUnmount(() => {
 
   :deep(.widget .liquid-glass) {
     background:
-      linear-gradient(var(--card-color), var(--card-color)),
+      linear-gradient(var(--n-color), var(--n-color)),
       var(--wallpaper-backdrop) center / cover fixed;
 
     @media (prefers-reduced-transparency: reduce) {
-      background: var(--popover-color);
+      background: v-bind("themeVars.popoverColor");
     }
   }
 }

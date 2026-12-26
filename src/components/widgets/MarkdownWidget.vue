@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { useTemplateRef, watch } from "vue";
 import { EditorContent, useEditor } from "@tiptap/vue-3";
 import { markdownExtensions } from "@/utils/markdown";
@@ -12,6 +13,8 @@ const { settings } = defineProps<{
 const emit = defineEmits<{
   fit: [state: FitState];
 }>();
+
+const themeVars = useThemeVars();
 
 // Note affichée par TipTap en lecture seule, avec les mêmes extensions que son éditeur
 // (utils/markdown.ts) : même rendu, et pas d'injection de HTML possible.
@@ -54,7 +57,7 @@ watch(() => settings.content, showContent);
   overflow: hidden;
   line-height: 1.45;
   font-size: calc(var(--fit, 1) * 1.05rem);
-  color: var(--text-color-1);
+  color: v-bind("themeVars.textColor1");
   overflow-wrap: anywhere;
 
   // Trop long même réduit : la fin s'estompe au lieu d'afficher un ascenseur
@@ -62,7 +65,11 @@ watch(() => settings.content, showContent);
     mask-image: linear-gradient(to bottom, #000 80%, transparent);
   }
 
-  @include markdown.content;
+  @include markdown.content(
+    v-bind("themeVars.buttonColor2"),
+    v-bind("themeVars.dividerColor"),
+    v-bind("themeVars.textColor3")
+  );
 
   :deep(.ProseMirror > :last-child) {
     margin-bottom: 0;

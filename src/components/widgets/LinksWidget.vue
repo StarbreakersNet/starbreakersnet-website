@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { computed, reactive, useTemplateRef } from "vue";
 import HFlex from "@/components/c/hFlex.vue";
 import HTooltip from "@/components/c/hTooltip.vue";
@@ -12,6 +13,8 @@ const { settings } = defineProps<{
 const emit = defineEmits<{
   fit: [state: FitState];
 }>();
+
+const themeVars = useThemeVars();
 
 // Icônes servies par DuckDuckGo (seul le nom de domaine lui est transmis), lettre à défaut
 const failedIcons = reactive(new Set<string>());
@@ -118,7 +121,7 @@ const { overflowing } = useFitContent(rootRef, [links], {
   padding: 0 0.5rem;
   text-align: center;
   font-size: 0.9rem;
-  color: var(--text-color-3);
+  color: v-bind("themeVars.textColor3");
 }
 
 .link {
@@ -138,7 +141,7 @@ const { overflowing } = useFitContent(rootRef, [links], {
   }
 
   &:focus-visible {
-    outline: 2px solid var(--text-color-1);
+    outline: 2px solid v-bind("themeVars.textColor1");
   }
 }
 
@@ -152,8 +155,8 @@ const { overflowing } = useFitContent(rootRef, [links], {
   box-shadow: inset 0 1.5px 1px -0.5px rgb(255 255 255 / 0.5);
   overflow: hidden;
   transition:
-    scale 0.35s var(--cubic-bezier-ease-in-out),
-    box-shadow 0.35s var(--cubic-bezier-ease-in-out);
+    scale 0.35s v-bind("themeVars.cubicBezierEaseInOut"),
+    box-shadow 0.35s v-bind("themeVars.cubicBezierEaseInOut");
 
   .site-icon {
     width: 2.2em;

@@ -64,7 +64,7 @@ async function handleRemove() {
 
 <style lang="scss" scoped>
 .member-card {
-  border-radius: var(--border-radius);
+  max-width: 40rem;
 }
 </style>
 ```

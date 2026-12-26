@@ -285,7 +285,11 @@ onBeforeUnmount(() => editor.value?.destroy());
       outline: none;
     }
 
-    @include markdown.content;
+    @include markdown.content(
+      v-bind("themeVars.buttonColor2"),
+      v-bind("themeVars.dividerColor"),
+      v-bind("themeVars.textColor3")
+    );
   }
 
   .count {

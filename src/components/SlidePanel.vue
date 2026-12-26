@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import HThemeProvider from "@/components/c/hThemeProvider.vue";
 import HP from "@/components/c/hP.vue";
 import HH1 from "@/components/c/hH1.vue";
@@ -8,7 +9,11 @@ import type { SlideLayout } from "@/types/SlideLayout";
 
 // Une diapo de l'accueil : son image, ses dégradés et son texte. Elle se place au-dessus du menu
 // grâce à --slide-bottom, que donne HomeView.
-const { heading = "h2", narrow = false } = defineProps<{
+const {
+  colors,
+  heading = "h2",
+  narrow = false,
+} = defineProps<{
   title: string;
   description: string;
   layout: SlideLayout;
@@ -23,6 +28,8 @@ const emit = defineEmits<{
   textEntered: [];
   textLeft: [];
 }>();
+
+const themeVars = useThemeVars();
 
 const HEADINGS = { h1: HH1, h2: HH2 };
 </script>
@@ -61,7 +68,7 @@ const HEADINGS = { h1: HH1, h2: HH2 };
   @each $opacity, $position in $steps {
     $stops: list.append(
       $stops,
-      color-mix(in srgb, var(--body-color) $opacity * 1%, transparent) $position * 1%,
+      color-mix(in srgb, v-bind("colors.bodyColor") $opacity * 1%, transparent) $position * 1%,
       $separator: comma
     );
   }
@@ -80,7 +87,7 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: var(--body-color);
+  background: v-bind("colors.bodyColor");
 
   .side-shade,
   .bottom-shade {
@@ -100,7 +107,7 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
     display: flex;
     flex-direction: column;
     gap: 16px;
-    transition: bottom 0.6s var(--cubic-bezier-ease-out);
+    transition: bottom 0.6s v-bind("themeVars.cubicBezierEaseOut");
   }
 
   .words {
