@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import CharterChapter from "@/components/charter/CharterChapter.vue";
 import CharterSwatch from "@/components/charter/CharterSwatch.vue";
 import CharterTable from "@/components/charter/CharterTable.vue";
@@ -8,6 +9,7 @@ import HThemeProvider from "@/components/c/hThemeProvider.vue";
 import { BACKGROUND_COLORS, BRAND_COLORS, COLOR_ROLES, TEXT_COLORS } from "@/models/CharterColor";
 import { useCatalogStore } from "@/stores/catalog";
 import { getColorNotations, getContrast } from "@/utils/colorFormat";
+import { getThemeColors } from "@/utils/naiveTheme";
 import { getPanelColor, getSlideColors } from "@/utils/slideColors";
 
 const READABLE_CONTRAST = 4.5;
@@ -26,6 +28,7 @@ const THEMES = [
 ] as const;
 
 const catalog = useCatalogStore();
+const themeVars = useThemeVars();
 
 const slideRows = [
   ...catalog.slides
@@ -66,16 +69,18 @@ const contrastRows = TEXT_COLORS.map(text => ({
       <div class="palette">
         <div
           v-for="color in BRAND_COLORS"
-          :key="color.variable"
-          :class="{ light: color.variable === '--brand-accent-color' }"
-          :style="{ background: `var(${color.variable})` }"
+          :key="color.key"
+          :class="{ light: color.key === 'brandAccentColor' }"
+          :style="{ background: themeVars[color.key] }"
           class="color">
           <div>
             <strong class="name">{{ color.name }}</strong>
             <p>{{ color.description }}</p>
           </div>
           <dl class="notations">
-            <template v-for="{ name, value } in getColorNotations(color.hex)" :key="name">
+            <template
+              v-for="{ name, value } in getColorNotations(themeVars[color.key])"
+              :key="name">
               <dt>{{ name }}</dt>
               <dd>{{ value }}</dd>
             </template>
@@ -91,24 +96,17 @@ const contrastRows = TEXT_COLORS.map(text => ({
           Quand le thème change, le rôle reste et la couleur suit. L'action principale est jaune sur
           le sombre, bordeaux sur le clair : elle se voit dans les deux cas.
         </p>
-        <p>Dans le code, chaque rôle est une variable du thème de Naive UI.</p>
+        <p>Dans le code, chaque rôle est une clé du thème de Naive UI.</p>
       </template>
-      <charter-table :columns="['Rôle', 'Thème sombre', 'Thème clair', 'Où', 'Variable']">
-        <tr v-for="role in COLOR_ROLES" :key="role.variable">
+      <charter-table :columns="['Rôle', 'Thème sombre', 'Thème clair', 'Où', 'Clé du thème']">
+        <tr v-for="role in COLOR_ROLES" :key="role.key">
           <td>{{ role.name }}</td>
-          <td>
-            <h-theme-provider class="role" tag="span" theme="dark">
-              <charter-swatch :color="`var(${role.variable})`" />
-            </h-theme-provider>
-          </td>
-          <td>
-            <h-theme-provider class="role" tag="span" theme="light">
-              <charter-swatch :color="`var(${role.variable})`" />
-            </h-theme-provider>
+          <td v-for="{ id } in THEMES" :key="id">
+            <charter-swatch :color="getThemeColors(id)[role.key] ?? ''" :theme="id" />
           </td>
           <td class="soft">{{ role.description }}</td>
           <td>
-            <code>{{ role.variable }}</code>
+            <code>{{ role.key }}</code>
           </td>
         </tr>
       </charter-table>
@@ -255,13 +253,6 @@ const contrastRows = TEXT_COLORS.map(text => ({
     dt {
       font-weight: 600;
     }
-  }
-
-  .role {
-    display: inline-block;
-    padding: 8px 16px 8px 8px;
-    border-radius: 17px;
-    background: var(--body-color);
   }
 
   .slides {

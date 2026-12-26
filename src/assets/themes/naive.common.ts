@@ -91,6 +91,10 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
       iconColorWarning: colors.warningColor,
       iconColorError: colors.errorColor,
     },
+    Anchor: {
+      linkFontSize: COMMON.fontSizeMedium,
+      linkPadding: "8px 0",
+    },
     Button: {
       borderRadiusTiny: BUTTON_RADIUS,
       borderRadiusSmall: BUTTON_RADIUS,

@@ -16,31 +16,33 @@ import HButton from "@/components/c/hButton.vue";
 import HFlex from "@/components/c/hFlex.vue";
 import HThemeProvider from "@/components/c/hThemeProvider.vue";
 import type { ThemeType } from "@/types/User";
+import { getThemeColors } from "@/utils/naiveTheme";
 import { getPanelColor, getSlideColors } from "@/utils/slideColors";
 
 interface StateRow {
   name: string;
   theme: ThemeType;
   /** Au repos, au survol, appuyé */
-  colors: string[];
+  colors: (string | undefined)[];
 }
 
-const PRIMARY = [
-  "var(--primary-color)",
-  "var(--primary-color-hover)",
-  "var(--primary-color-pressed)",
-];
-const SECONDARY = [
-  "var(--button-color-2)",
-  "var(--button-color-2-hover)",
-  "var(--button-color-2-pressed)",
-];
+function getPrimaryStates(theme: ThemeType) {
+  const { primaryColor, primaryColorHover, primaryColorPressed } = getThemeColors(theme);
+
+  return [primaryColor, primaryColorHover, primaryColorPressed];
+}
+
+function getSecondaryStates(theme: ThemeType) {
+  const { buttonColor2, buttonColor2Hover, buttonColor2Pressed } = getThemeColors(theme);
+
+  return [buttonColor2, buttonColor2Hover, buttonColor2Pressed];
+}
 
 const STATE_ROWS: StateRow[] = [
-  { name: "Principal, thème sombre", theme: "dark", colors: PRIMARY },
-  { name: "Principal, thème clair", theme: "light", colors: PRIMARY },
-  { name: "Secondaire, thème sombre", theme: "dark", colors: SECONDARY },
-  { name: "Secondaire, thème clair", theme: "light", colors: SECONDARY },
+  { name: "Principal, thème sombre", theme: "dark", colors: getPrimaryStates("dark") },
+  { name: "Principal, thème clair", theme: "light", colors: getPrimaryStates("light") },
+  { name: "Secondaire, thème sombre", theme: "dark", colors: getSecondaryStates("dark") },
+  { name: "Secondaire, thème clair", theme: "light", colors: getSecondaryStates("light") },
   {
     name: "Danger, confirmation",
     theme: "light",
@@ -216,9 +218,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
         <tr v-for="{ name, theme, colors } in STATE_ROWS" :key="name">
           <td>{{ name }}</td>
           <td v-for="(color, index) in colors" :key="index">
-            <h-theme-provider :theme class="state" tag="span">
-              <charter-swatch :color />
-            </h-theme-provider>
+            <charter-swatch :color="color ?? ''" :theme />
           </td>
         </tr>
       </charter-table>
@@ -282,13 +282,6 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
     padding: 7px;
     border-radius: var(--border-radius-large);
     text-shadow: none;
-  }
-
-  .state {
-    display: inline-block;
-    padding: 8px 16px 8px 8px;
-    border-radius: 17px;
-    background: var(--body-color);
   }
 }
 </style>

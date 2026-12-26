@@ -43,6 +43,7 @@ export const LIGHT_COLORS: ThemeColors = {
   bodyColor: "#f8ece8",
   cardColor: "#fff",
   tableColor: "#fff",
+  tableHeaderColor: "rgba(76, 4, 4, 0.06)",
   modalColor: "rgba(255, 252, 250, 0.82)",
   popoverColor: "#fff",
   actionColor: "#fbf4f1",

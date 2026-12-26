@@ -1,78 +1,75 @@
+import type { ThemeColors } from "@/assets/themes/naive.common";
+
 export interface BrandColor {
   name: string;
-  /** Variable du thème de Naive UI */
-  variable: string;
-  hex: string;
+  /** Clé du thème de Naive UI */
+  key: "brandPrimaryColor" | "brandAccentColor" | "brandDeepColor" | "brandInkColor";
   description: string;
 }
 
 export const BRAND_COLORS: BrandColor[] = [
   {
     name: "Primaire",
-    variable: "--brand-primary-color",
-    hex: "#610505",
+    key: "brandPrimaryColor",
     description: "Fond du logo, bouton principal en thème clair",
   },
   {
     name: "Accent",
-    variable: "--brand-accent-color",
-    hex: "#fcee00",
+    key: "brandAccentColor",
     description: "Bouton principal en thème sombre, anneau",
   },
   {
     name: "Primaire profond",
-    variable: "--brand-deep-color",
-    hex: "#4c0404",
+    key: "brandDeepColor",
     description: "Aplat des écrans Starbreakers, texte sur le jaune",
   },
   {
     name: "Encre",
-    variable: "--brand-ink-color",
-    hex: "#2a0a0b",
+    key: "brandInkColor",
     description: "Textes sur fond clair",
   },
 ];
 
 export interface ColorRole {
   name: string;
-  variable: string;
+  /** Clé du thème de Naive UI */
+  key: keyof ThemeColors;
   description: string;
 }
 
 export const COLOR_ROLES: ColorRole[] = [
   {
     name: "Fond de page",
-    variable: "--body-color",
+    key: "bodyColor",
     description: "Derrière les listes et les formulaires",
   },
-  { name: "Surface", variable: "--card-color", description: "Groupes de champs, cartes" },
-  { name: "Texte", variable: "--text-color-1", description: "Titres et textes" },
+  { name: "Surface", key: "cardColor", description: "Groupes de champs, cartes" },
+  { name: "Texte", key: "textColor1", description: "Titres et textes" },
   {
     name: "Texte secondaire",
-    variable: "--text-color-3",
+    key: "textColor3",
     description: "Aides, dates, légendes",
   },
   {
     name: "Action principale",
-    variable: "--primary-color",
+    key: "primaryColor",
     description: "Un seul bouton par écran",
   },
   {
     name: "Texte sur l'action",
-    variable: "--base-color",
+    key: "baseColor",
     description: "Libellé et icône du bouton principal",
   },
   {
     name: "Contrôle",
-    variable: "--button-color-2",
+    key: "buttonColor2",
     description: "Bouton secondaire, tuile d'une liste",
   },
   {
     name: "Bordure de champ",
-    variable: "--border-color",
+    key: "borderColor",
     description: "Au moins 3:1 avec le fond",
   },
-  { name: "Contour du focus", variable: "--text-color-base", description: "3 px, décalé de 3 px" },
 ];
 
 /** Couples à vérifier : un texte se lit à partir de 4,5:1 */
