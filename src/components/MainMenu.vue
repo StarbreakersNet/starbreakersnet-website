@@ -29,6 +29,9 @@ const themeVars = useThemeVars();
 // Au-delà, les apps vont dans le tiroir
 const DOCK_SIZE = 5;
 
+// Au-dessus de l'en-tête, sous les bandes de ScreenEdges : Safari lit la couleur de l'élément du dessus
+const DRAWER_Z_INDEX = 150;
+
 const ARROW_STEPS: Record<string, number> = {
   ArrowRight: 1,
   ArrowLeft: -1,
@@ -111,7 +114,11 @@ function handleDockArrow(event: KeyboardEvent) {
         <span class="tw:sr-only">Toutes les applications</span>
       </s-button>
     </div>
-    <s-drawer v-model:show="isDrawerOpen" height="100%" placement="bottom">
+    <s-drawer
+      v-model:show="isDrawerOpen"
+      :z-index="DRAWER_Z_INDEX"
+      height="100%"
+      placement="bottom">
       <s-drawer-content closable title="Applications">
         <nav @keydown="handleArrow($event)">
           <s-grid :cols="DOCK_SIZE" class="apps" responsive="self" x-gap="0 640:20" y-gap="18">

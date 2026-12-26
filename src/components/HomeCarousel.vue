@@ -10,6 +10,8 @@ import HomeSlide from "@/components/HomeSlide.vue";
 import type { AppItem } from "@/models/AppItem";
 import { useCatalogStore } from "@/stores/catalog";
 
+const current = defineModel<number>("current", { default: 0 });
+
 const { aimedApp, paused = false } = defineProps<{
   /** App visée dans le menu : sa diapo recouvre le carrousel */
   aimedApp?: AppItem;
@@ -34,7 +36,6 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
 
 const carouselRef = useTemplateRef<InstanceType<typeof SCarousel>>("carouselRef");
 
-const current = ref(0);
 const playing = ref(!reducedMotion);
 
 const isRunning = computed(() => playing.value && !paused && !aimedApp);

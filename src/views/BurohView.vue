@@ -317,7 +317,9 @@ onBeforeUnmount(() => {
 }
 
 .grid {
-  flex: 1;
+  // Les widgets sont en position absolue : avec une base à 0, la hauteur que Gridstack donne à la grille
+  // serait perdue, et la barre d'outils remonterait en bas de page
+  flex: 1 0 auto;
   // Demi-espace de la grille autour des widgets : on le reprend pour les aligner sur la page
   margin: calc(-1 * var(--grid-gap) / 2);
   margin-bottom: 0;
