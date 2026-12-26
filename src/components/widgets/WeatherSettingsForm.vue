@@ -124,6 +124,7 @@ onBeforeUnmount(() => searchLater.cancel());
           @update:value="select($event)" />
         <h-button
           :loading="locating.loading"
+          :secondary="settings.mode !== 'device'"
           :type="settings.mode === 'device' ? 'primary' : 'default'"
           aria-label="Ma position"
           title="Ma position"

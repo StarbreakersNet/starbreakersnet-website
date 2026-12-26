@@ -7,6 +7,7 @@ import HButton from "@/components/c/hButton.vue";
 import HModal from "@/components/c/hModal.vue";
 import EmailLinkForm from "@/components/EmailLinkForm.vue";
 import { AUTH_NOTICES, AUTH_STEPS } from "@/models/AuthStep";
+import { GLASS_BUTTON } from "@/models/GlassButton";
 import { useAuthStore } from "@/stores/auth";
 import { useUserStore } from "@/stores/user";
 import type { AuthStep } from "@/types/AuthStep";
@@ -153,7 +154,7 @@ watch(
           </div>
         </div>
       </auth-panel>
-      <h-button circle class="close" @click="close()">
+      <h-button circle class="close" v-bind="GLASS_BUTTON.thick" @click="close()">
         <template #icon>
           <icon-x />
         </template>
@@ -175,13 +176,6 @@ watch(
     z-index: 4;
 
     @media (max-width: variables.$sn-tablet) {
-      --n-color: rgb(255 255 255 / 0.16) !important;
-      --n-color-hover: rgb(255 255 255 / 0.28) !important;
-      --n-color-focus: rgb(255 255 255 / 0.28) !important;
-      --n-text-color: #fff !important;
-      --n-text-color-hover: #fff !important;
-      --n-text-color-focus: #fff !important;
-
       top: 16px;
       right: 16px;
     }

@@ -40,7 +40,7 @@ const THEMES = [
             </div>
             <p class="soft">Visible par les autres membres.</p>
             <h-flex :size="10" wrap>
-              <h-button size="small">Annuler</h-button>
+              <h-button secondary size="small">Annuler</h-button>
               <h-button size="small" type="primary">Enregistrer</h-button>
             </h-flex>
           </div>

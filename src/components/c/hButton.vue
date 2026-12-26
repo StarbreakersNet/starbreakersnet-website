@@ -13,13 +13,10 @@ interface Props extends /* @vue-ignore */ ButtonProps {
   /** Cible du lien (`_blank`…) */
   target?: string;
   disabled?: boolean;
-  nativeFocusBehavior?: boolean;
 }
 
 defineOptions({ inheritAttrs: false });
 
-// nativeFocusBehavior : sinon Naive UI force le focus au clic sous Safari, et le contour prévu pour le
-// clavier resterait affiché après un clic à la souris
 const {
   link = false,
   tooltip = "",
@@ -27,7 +24,6 @@ const {
   href,
   target,
   disabled = undefined,
-  nativeFocusBehavior = true,
 } = defineProps<Props>();
 
 const emit = defineEmits<{
@@ -51,7 +47,6 @@ function handleClick(event: MouseEvent) {
         :class="{ 'h-button--link': link }"
         :disabled="disabled"
         :href="disabled ? undefined : href"
-        :native-focus-behavior="nativeFocusBehavior"
         :tag="href ? 'a' : undefined"
         :target="target"
         :text="link || undefined"
@@ -69,7 +64,6 @@ function handleClick(event: MouseEvent) {
     :class="{ 'h-button--link': link }"
     :disabled="disabled"
     :href="disabled ? undefined : href"
-    :native-focus-behavior="nativeFocusBehavior"
     :tag="href ? 'a' : undefined"
     :target="target"
     :text="link || undefined"

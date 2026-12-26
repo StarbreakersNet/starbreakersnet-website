@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import { IconAdjustmentsHorizontal, IconMinus } from "@tabler/icons-vue";
+import { useThemeVars } from "naive-ui";
 import HButton from "@/components/c/hButton.vue";
+import { GLASS_BUTTON } from "@/models/GlassButton";
 
 // Cadre commun des widgets : verre Liquid Glass et, en mode édition, boutons Supprimer et Réglages.
 
@@ -13,6 +15,8 @@ const emit = defineEmits<{
   remove: [];
   configure: [];
 }>();
+
+const themeVars = useThemeVars();
 </script>
 
 <template>
@@ -24,9 +28,11 @@ const emit = defineEmits<{
       <h-button
         v-if="editing"
         :aria-label="`Supprimer le widget ${label}`"
-        :bordered="false"
+        :text-color="themeVars.brandInkColor"
         circle
         class="remove no-drag"
+        color="#f1e6e3"
+        size="tiny"
         @click="emit('remove')">
         <icon-minus />
       </h-button>
@@ -37,7 +43,8 @@ const emit = defineEmits<{
         :aria-label="`Régler le widget ${label}`"
         circle
         class="configure no-drag"
-        :bordered="false"
+        size="small"
+        v-bind="GLASS_BUTTON.thick"
         @click="emit('configure')">
         <icon-adjustments-horizontal />
       </h-button>
@@ -78,38 +85,12 @@ const emit = defineEmits<{
   }
 }
 
-.widget .remove,
-.widget .configure {
-  --n-color: rgb(20 6 8 / 0.72);
-  --n-color-hover: rgb(20 6 8 / 0.86);
-  --n-color-focus: rgb(20 6 8 / 0.86);
-  --n-color-pressed: rgb(20 6 8);
-  --n-text-color: #fff;
-  --n-text-color-hover: #fff;
-  --n-text-color-focus: #fff;
-  --n-text-color-pressed: #fff;
-  --n-width: 44px;
-  --n-height: 44px;
-}
-
-.widget .remove {
-  --n-color: #fff;
-  --n-color-hover: #f1e6e3;
-  --n-color-focus: #f1e6e3;
-  --n-color-pressed: #e0d2ce;
-  --n-text-color: var(--brand-ink-color);
-  --n-text-color-hover: var(--brand-ink-color);
-  --n-text-color-focus: var(--brand-ink-color);
-  --n-text-color-pressed: var(--brand-ink-color);
-  --n-width: 34px;
-  --n-height: 34px;
-
+.remove {
   position: absolute;
   top: -10px;
   left: -10px;
   z-index: 1;
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.35);
-  font-size: 1rem;
 
   // Surface de clic de 46 px
   &::after {

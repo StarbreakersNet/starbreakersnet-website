@@ -13,7 +13,7 @@ What changes on the site from one version to the next, starting with the one aft
 
 - All icons on the site are redrawn in one consistent style
 - New site colours, burgundy and yellow, in the dark theme and in the light one, and a new typeface, Figtree
-- Buttons, fields, panels and messages redrawn: larger, easier to read and easier to reach with a finger or the keyboard
+- Buttons, fields, panels and messages redrawn: larger, easier to read and easier to reach with a finger
 - New Starbreakers logo, on the home page, in the browser tab and on the home screen of phones
 - New header and profile menu, and new pages for a missing address and for maintenance
 - The app menu on the home page now has large tiles that follow the mouse, and small icons on phones
