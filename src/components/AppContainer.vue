@@ -3,6 +3,7 @@ import { useThemeVars } from "naive-ui";
 import { computed } from "vue";
 import AppIcon from "@/components/AppIcon.vue";
 import AppRing from "@/components/AppRing.vue";
+import PageContainer from "@/components/PageContainer.vue";
 import { useCatalogStore } from "@/stores/catalog";
 
 const { appId, loaded = false } = defineProps<{
@@ -18,16 +19,18 @@ const app = computed(() => catalog.findApp(appId));
 </script>
 
 <template>
-  <div :style="{ '--app-color': app?.color }" class="app-container">
-    <transition>
-      <app-ring v-if="app && !loaded" class="ring" loading>
-        <app-icon :app="app" />
-      </app-ring>
-    </transition>
-    <div :class="{ loaded }" class="app-wrapper">
-      <slot name="default" />
+  <page-container>
+    <div :style="{ '--app-color': app?.color }" class="app-container">
+      <transition>
+        <app-ring v-if="app && !loaded" class="ring" loading>
+          <app-icon :app="app" />
+        </app-ring>
+      </transition>
+      <div :class="{ loaded }" class="app-wrapper">
+        <slot name="default" />
+      </div>
     </div>
-  </div>
+  </page-container>
 </template>
 
 <style lang="scss" scoped>
