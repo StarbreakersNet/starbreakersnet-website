@@ -1,23 +1,43 @@
 import { useThemeVars } from "naive-ui";
 import { computed, onBeforeUnmount, onMounted, ref, watch, type Ref } from "vue";
-import type { AdaptiveThickness } from "@/types/GlassThickness";
-import { readBackdropLuminance } from "@/utils/backdropLuminance";
+import { clearSnapshots, readBackdropLuminance } from "@/utils/backdropLuminance";
 
 const MEASURE_INTERVAL = 1000;
 
 // La plus gênante des dernières mesures compte : le verre suit une vidéo sans varier à chaque plan
 const KEPT_MEASURES = 5;
 
-// Sans flou, un petit détail de l'image suffit à gêner la lecture : il faut le voir
-const COLUMNS: Record<AdaptiveThickness, number> = { thin: 4, medium: 16 };
+// Tous les verres de la page se mesurent ensemble : leur fond commun n'est lu qu'une fois
+const measures = new Set<() => void>();
 
-/**
- * Opacité du voile d'un verre : la normale du thème, un peu plus quand le fond gêne la lecture.
- * Sans épaisseur, rien n'est mesuré.
- */
+let timer: ReturnType<typeof setInterval> | undefined;
+
+function measureAll() {
+  if (!document.hidden) {
+    clearSnapshots();
+    measures.forEach(measure => measure());
+  }
+}
+
+function addMeasure(measure: () => void) {
+  measures.add(measure);
+  timer ??= setInterval(measureAll, MEASURE_INTERVAL);
+}
+
+function removeMeasure(measure: () => void) {
+  measures.delete(measure);
+
+  if (!measures.size) {
+    clearInterval(timer);
+    timer = undefined;
+    clearSnapshots();
+  }
+}
+
+/** Opacité du voile d'un verre : la normale du thème, un peu plus quand le fond gêne la lecture */
 export function useGlassOpacity(
   panel: Readonly<Ref<HTMLElement | null>>,
-  getOptions: () => { thickness: AdaptiveThickness | null; ignoreMedia: boolean }
+  getOptions: () => { enabled: boolean; ignoreMedia: boolean }
 ) {
   const themeVars = useThemeVars();
 
@@ -25,7 +45,7 @@ export function useGlassOpacity(
   const difficulties = ref<number[]>([]);
 
   const opacity = computed(() => {
-    const { normal, max } = themeVars.value.glass.opacity[getOptions().thickness ?? "thin"];
+    const { normal, max } = themeVars.value.glass.opacity;
 
     return normal + (max - normal) * Math.max(0, ...difficulties.value);
   });
@@ -41,10 +61,10 @@ export function useGlassOpacity(
   }
 
   function measure() {
-    const { thickness, ignoreMedia } = getOptions();
+    const { enabled, ignoreMedia } = getOptions();
 
-    if (panel.value && thickness && !document.hidden) {
-      const luminances = readBackdropLuminance(panel.value, COLUMNS[thickness], ignoreMedia);
+    if (panel.value && enabled) {
+      const luminances = readBackdropLuminance(panel.value, ignoreMedia);
 
       // Fond illisible, comme la vidéo d'un autre site : dans le doute, le plus couvrant
       if (!luminances) {
@@ -55,12 +75,14 @@ export function useGlassOpacity(
     }
   }
 
-  const timer = setInterval(measure, MEASURE_INTERVAL);
+  onMounted(() => {
+    measure();
+    addMeasure(measure);
+  });
 
-  onMounted(measure);
-  onBeforeUnmount(() => clearInterval(timer));
+  onBeforeUnmount(() => removeMeasure(measure));
 
-  watch([themeVars, () => getOptions().thickness], () => {
+  watch([themeVars, () => getOptions().enabled], () => {
     difficulties.value = [];
     measure();
   });

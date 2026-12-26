@@ -1,18 +1,12 @@
 import "naive-ui";
-import type { AdaptiveThickness } from "@/types/GlassThickness";
-
-interface GlassOpacity {
-  normal: number;
-  /** Quand le fond rend le texte difficile à lire */
-  max: number;
-}
 
 export interface GlassTheme {
   /** Voile neutre : blanc en clair, noir en sombre */
   color: string;
   /** Flou, et luminosité ramenée du côté du thème */
   filter: string;
-  opacity: Record<AdaptiveThickness, GlassOpacity>;
+  /** `max` quand le fond rend le texte difficile à lire */
+  opacity: { normal: number; max: number };
   /** Luminosité du fond, de 0 à 1 : à partir de `easy` l'opacité monte, à `hard` elle est au maximum */
   luminance: { easy: number; hard: number };
 }
