@@ -5,12 +5,10 @@ import AppDrawer from "@/components/AppDrawer.vue";
 import HomeCarousel from "@/components/HomeCarousel.vue";
 import MainMenu from "@/components/MainMenu.vue";
 import { useAimedApp } from "@/composables/useAimedApp";
-import { usePageColor } from "@/composables/usePageColor";
 import { useTilt } from "@/composables/useTilt";
 import { useWheelSteps } from "@/composables/useWheelSteps";
 import { useCatalogStore } from "@/stores/catalog";
 import { DOCK_SIZE, moveBetweenTiles } from "@/utils/appTiles";
-import { getPanelColor } from "@/utils/slideColors";
 
 const themeVars = useThemeVars();
 const catalog = useCatalogStore();
@@ -18,7 +16,6 @@ const catalog = useCatalogStore();
 const isMenuHidden = ref(false);
 // Vrai dès que le tiroir passe la moitié de l'écran
 const isDrawerOpen = ref(false);
-const currentSlide = ref(0);
 
 const homeRef = useTemplateRef<HTMLElement>("homeRef");
 const stageRef = useTemplateRef<HTMLElement>("stageRef");
@@ -31,21 +28,6 @@ const { tilt, releaseSoftly } = useTilt(stageRef, "parallax");
 const { handleWheel } = useWheelSteps(moveWithWheel, isInsideDrawer);
 
 const hasDrawer = computed(() => catalog.apps.length > DOCK_SIZE);
-
-const pageColor = computed(() => {
-  let color = catalog.slides[currentSlide.value]?.color ?? themeVars.value.brandDeepColor;
-
-  if (isDrawerOpen.value) {
-    // Celle du thème est translucide, et la page doit rester opaque
-    color = `rgb(from ${themeVars.value.modalColor} r g b / 1)`;
-  } else if (aimedApp.value) {
-    color = getPanelColor(aimedApp.value.color);
-  }
-
-  return color;
-});
-
-usePageColor(pageColor);
 
 const drawerObserver = new IntersectionObserver(
   entries => {
@@ -156,7 +138,6 @@ onBeforeUnmount(() => {
       @focusin="handleStageFocus()">
       <home-carousel
         ref="carouselRef"
-        v-model:current="currentSlide"
         :aimed-app="aimedApp"
         :paused="isDrawerOpen"
         @text-entered="hold()"
