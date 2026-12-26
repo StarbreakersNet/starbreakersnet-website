@@ -12,18 +12,7 @@ const themeVars = useThemeVars();
 const IMAGE_LAYOUTS = ["home", "wallpaper", "brand"];
 
 // Seuls les boutons prennent les couleurs du thème sombre : un menu ouvert d'ici garde celles du site
-const BUTTONS: GlobalThemeOverrides = {
-  Button: {
-    fontSizeSmall: "1.0625rem",
-    paddingSmall: "0 1.25rem",
-    textColor: DARK_COLORS.textColor2,
-    colorSecondary: DARK_COLORS.buttonColor2,
-    colorSecondaryHover: DARK_COLORS.buttonColor2Hover,
-    colorSecondaryPressed: DARK_COLORS.buttonColor2Pressed,
-    colorQuaternaryHover: DARK_COLORS.buttonColor2,
-    colorQuaternaryPressed: DARK_COLORS.buttonColor2Pressed,
-  },
-};
+const BUTTONS: GlobalThemeOverrides = { Button: { common: DARK_COLORS } };
 
 const route = useRoute();
 const user = useUserStore();
