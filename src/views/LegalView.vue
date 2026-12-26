@@ -3,6 +3,8 @@ import HFlex from "@/components/c/hFlex.vue";
 import HButton from "@/components/c/hButton.vue";
 import HUl from "@/components/c/hUl.vue";
 import HLi from "@/components/c/hLi.vue";
+import HDescriptions from "@/components/c/hDescriptions.vue";
+import HDescriptionsItem from "@/components/c/hDescriptionsItem.vue";
 import HA from "@/components/c/hA.vue";
 import LegalSection from "@/components/LegalSection.vue";
 import { CONTACT_EMAIL } from "@/utils/contact";
@@ -45,28 +47,19 @@ function handleAccountClick() {
         la confiance dans l'économie numérique, l'éditeur a choisi de ne pas rendre publique son
         identité, qu'il a communiquée à l'hébergeur.
       </p>
-      <dl class="contacts">
-        <div>
-          <dt>Éditeur</dt>
-          <dd>{{ EDITOR }}</dd>
-        </div>
-        <div>
-          <dt>Contact</dt>
-          <dd>
-            <h-a :href="`mailto:${CONTACT_EMAIL}`">{{ CONTACT_EMAIL }}</h-a>
-          </dd>
-        </div>
-        <div>
-          <dt>Hébergeur</dt>
-          <dd>
-            <strong>{{ HOST.name }}</strong>
-            <br />
-            {{ HOST.address }}
-            <br />
-            Téléphone : {{ HOST.phone }}
-          </dd>
-        </div>
-      </dl>
+      <h-descriptions :column="1" bordered label-placement="left">
+        <h-descriptions-item label="Éditeur">{{ EDITOR }}</h-descriptions-item>
+        <h-descriptions-item label="Contact">
+          <h-a :href="`mailto:${CONTACT_EMAIL}`">{{ CONTACT_EMAIL }}</h-a>
+        </h-descriptions-item>
+        <h-descriptions-item label="Hébergeur">
+          <strong>{{ HOST.name }}</strong>
+          <br />
+          {{ HOST.address }}
+          <br />
+          Téléphone : {{ HOST.phone }}
+        </h-descriptions-item>
+      </h-descriptions>
     </legal-section>
 
     <legal-section title="Données collectées">
@@ -177,42 +170,11 @@ function handleAccountClick() {
     color: var(--text-color-3);
   }
 
-  .contacts {
-    display: grid;
-    gap: 14px;
-    padding: 24px 28px;
-    border-radius: var(--border-radius-large);
-    background: var(--card-color);
-
-    div {
-      display: grid;
-      grid-template-columns: 110px minmax(0, 1fr);
-      gap: 16px;
-    }
-
-    dt {
-      color: var(--text-color-3);
-    }
-
-    dd {
-      overflow-wrap: anywhere;
-    }
-  }
-
   @media (max-width: variables.$sn-phone) {
     padding: 0 8px;
 
     .head {
       padding: 16px 0 40px;
-    }
-
-    .contacts {
-      padding: 22px;
-
-      div {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 2px;
-      }
     }
   }
 }

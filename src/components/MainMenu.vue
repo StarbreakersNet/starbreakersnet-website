@@ -172,7 +172,7 @@ defineExpose({ isScrolled });
       inset: 0;
       border-radius: 40px;
       background: light-dark(rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.1));
-      box-shadow: variables.$sn-glass-rim;
+      box-shadow: var(--box-shadow-glass);
       backdrop-filter: blur(6px) saturate(1.15);
       transition: opacity 0.4s;
     }

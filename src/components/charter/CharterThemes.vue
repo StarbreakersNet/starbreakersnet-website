@@ -4,6 +4,7 @@ import AppRing from "@/components/AppRing.vue";
 import CharterChapter from "@/components/charter/CharterChapter.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
 import HButton from "@/components/c/hButton.vue";
+import HCard from "@/components/c/hCard.vue";
 import HFlex from "@/components/c/hFlex.vue";
 import HFormItem from "@/components/c/hFormItem.vue";
 import HInput from "@/components/c/hInput.vue";
@@ -33,11 +34,11 @@ const THEMES = [
           </div>
           <div class="form">
             <strong class="heading">Informations</strong>
-            <div class="group">
+            <h-card size="small">
               <h-form-item :show-feedback="false" label="Nom d'utilisateur" label-placement="top">
                 <h-input default-value="Camille" />
               </h-form-item>
-            </div>
+            </h-card>
             <p class="soft">Visible par les autres membres.</p>
             <h-flex :size="10" wrap>
               <h-button secondary size="small">Annuler</h-button>
@@ -120,12 +121,6 @@ const THEMES = [
   .heading {
     font-size: 1.625rem;
     letter-spacing: -0.02em;
-  }
-
-  .group {
-    padding: 18px 20px 22px;
-    border-radius: 24px;
-    background: var(--card-color);
   }
 
   .rules {

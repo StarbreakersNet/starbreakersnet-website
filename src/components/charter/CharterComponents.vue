@@ -40,9 +40,9 @@ const SHAPES = [
   { name: "Champ", rule: "50 px de haut, coins de 18 px" },
   {
     name: "Groupe de champs",
-    rule: "Coins de 32 px, 28 px de marge, 22 px entre les lignes",
+    rule: "Coins de 32 px, 28 px de marge",
   },
-  { name: "Panneau", rule: "Coins de 40 px, 468 px de large, centré sur l'écran flouté" },
+  { name: "Panneau", rule: "Coins de 40 px, 446 px de large, centré sur l'écran flouté" },
   { name: "Message", rule: "Coins de 22 px, une action au plus" },
 ];
 

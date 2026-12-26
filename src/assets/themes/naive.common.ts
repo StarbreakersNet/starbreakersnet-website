@@ -27,6 +27,12 @@ export type ThemeColors = Partial<ThemeCommonVars & CustomThemeCommonVars> &
     | "warningColorSuppl"
   >;
 
+const GLASS_RIM = [
+  "inset 0 2px 1px -0.5px light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.36))",
+  "inset 1.5px 0 1px -0.5px light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.12))",
+  "inset -1.5px 0 1px -0.5px light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.12))",
+].join(", ");
+
 const COMMON = {
   fontFamily: '"Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif',
   fontWeightStrong: "600",
@@ -46,6 +52,9 @@ const COMMON = {
   fontSizeHuge: "1.0625rem",
   lineHeight: "1.5",
   cubicBezierEaseOut: "cubic-bezier(0.25, 0.8, 0.25, 1)",
+  boxShadowGlass: GLASS_RIM,
+  boxShadow2: `${GLASS_RIM}, 0 24px 50px -18px rgb(0 0 0 / 0.55)`,
+  boxShadow3: `${GLASS_RIM}, 0 40px 90px -20px rgb(0 0 0 / 0.55)`,
   pageMargin: "max(22px, 4.45vw)",
   brandPrimaryColor: "#610505",
   brandDeepColor: "#4c0404",
@@ -127,7 +136,8 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
       borderRadius: COMMON.borderRadiusLarge,
       borderColor: "transparent",
       paddingSmall: "20px 22px 24px",
-      paddingMedium: "26px 28px 30px",
+      // Sans espace dans les parenthèses : Naive UI découpe cette valeur aux espaces
+      paddingMedium: "clamp(20px,3vw,26px) clamp(18px,3vw,28px) clamp(22px,3vw,30px)",
       titleFontSizeSmall: "1.25rem",
       titleFontSizeMedium: "1.625rem",
       titleFontWeight: "700",
@@ -138,9 +148,9 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
     Dialog: {
       border: NO_BORDER,
       borderRadius: "40px",
-      padding: "36px 36px 32px",
+      padding: "clamp(28px, 4vw, 36px) clamp(22px, 4vw, 36px) clamp(24px, 4vw, 32px)",
       contentMargin: "16px 0 24px",
-      titleFontSize: "2.125rem",
+      titleFontSize: "clamp(1.875rem, 4vw, 2.125rem)",
       titleFontWeight: "700",
       closeSize: "44px",
       closeIconSize: "24px",
@@ -180,6 +190,9 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
       colorSuccess: mix(colors.successColorSuppl, 16, colors.popoverColor),
       colorWarning: mix(colors.warningColorSuppl, 16, colors.popoverColor),
       colorError: mix(colors.errorColorSuppl, 16, colors.popoverColor),
+    },
+    Modal: {
+      peers: { Card: { borderRadius: "40px", boxShadow: COMMON.boxShadow3 } },
     },
     Notification: {
       borderRadius: "22px",

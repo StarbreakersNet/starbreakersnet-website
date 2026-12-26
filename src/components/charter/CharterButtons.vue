@@ -13,6 +13,7 @@ import CharterSwatch from "@/components/charter/CharterSwatch.vue";
 import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
 import HButton from "@/components/c/hButton.vue";
+import HCard from "@/components/c/hCard.vue";
 import HFlex from "@/components/c/hFlex.vue";
 import HThemeProvider from "@/components/c/hThemeProvider.vue";
 import type { ThemeType } from "@/types/User";
@@ -68,7 +69,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
         <p>Hauteur : 50 px, 44 px au minimum. Coins entièrement ronds.</p>
       </template>
       <ul class="families">
-        <li class="family">
+        <h-card class="family" tag="li">
           <h-button type="primary">
             <template #icon><icon-device-floppy /></template>
             Enregistrer
@@ -77,8 +78,8 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
             <strong>Principal</strong>
             <p>Ce que la personne est venue faire.</p>
           </div>
-        </li>
-        <li class="family">
+        </h-card>
+        <h-card class="family" tag="li">
           <h-button secondary>
             <template #icon><icon-external-link /></template>
             En savoir plus
@@ -90,15 +91,15 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
               ce qu'il y a derrière.
             </p>
           </div>
-        </li>
-        <li class="family">
+        </h-card>
+        <h-card class="family" tag="li">
           <h-button link>Mot de passe oublié ?</h-button>
           <div>
             <strong>Discret</strong>
             <p>Une action rare, dans un texte ou sous un formulaire.</p>
           </div>
-        </li>
-        <li class="family">
+        </h-card>
+        <h-card class="family" tag="li">
           <h-button :bordered="false" type="error">Supprimer définitivement</h-button>
           <div>
             <strong>Danger</strong>
@@ -107,7 +108,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
               page.
             </p>
           </div>
-        </li>
+        </h-card>
       </ul>
     </charter-topic>
 
@@ -239,15 +240,12 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
     list-style: none;
   }
 
-  .family {
+  .family > :deep(.n-card__content) {
     display: grid;
     grid-template-columns: 260px minmax(0, 1fr);
     align-items: center;
     justify-items: start;
     gap: 20px 32px;
-    padding: 26px 30px;
-    border-radius: 28px;
-    background: var(--card-color);
 
     @media (max-width: variables.$sn-phone) {
       grid-template-columns: minmax(0, 1fr);
