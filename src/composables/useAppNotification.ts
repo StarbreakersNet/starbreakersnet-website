@@ -63,14 +63,7 @@ export function useAppNotification() {
     }
 
     const notificationOptions: NaiveNotificationOptions = {
-      title: () =>
-        h(
-          "div",
-          {
-            class: `notification-${options.type || "default"}`,
-          },
-          options.title
-        ),
+      title: options.title,
       content: getPreparedContent,
       type: options.type ?? "default",
       duration: options.duration || 2000,
