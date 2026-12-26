@@ -82,16 +82,16 @@ const GLASSES = [
     id: "thin",
     name: "Fin",
     usage: "En-tête, menu de l'accueil, barre de Buroh",
-    dark: "Noir, de 10 à 25 %",
-    light: "Blanc, de 10 à 35 %",
+    dark: "Noir à 10 %",
+    light: "Blanc à 35 %",
     blur: "16 px",
   },
   {
     id: "medium",
     name: "Moyen",
     usage: "Widgets de Buroh",
-    dark: "Noir, de 25 à 65 %",
-    light: "Blanc, de 35 à 70 %",
+    dark: "Noir à 65 %",
+    light: "Blanc à 70 %",
     blur: "Aucun",
   },
   {
@@ -245,7 +245,6 @@ const catalog = useCatalogStore();
         <s-p>
           Les deux premiers sont neutres : ils éclaircissent l'image en thème clair, ils
           l'assombrissent en thème sombre, sans lui donner de couleur.
-          <strong>Leur opacité monte un peu quand le fond rend le texte difficile à lire.</strong>
         </s-p>
         <s-p>Le bord est éclairé par le haut. Pas de contour gris.</s-p>
       </template>
