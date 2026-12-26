@@ -56,9 +56,9 @@ const link = computed(() =>
   display: block;
   width: 100%;
   aspect-ratio: 5 / 3;
-  border-radius: 20px;
+  border-radius: 1.25rem;
   color: inherit;
-  perspective: 760px;
+  perspective: 47.5rem;
   // Les textes et les icônes suivent la largeur de la tuile (cqw)
   container-type: inline-size;
   outline: none;
@@ -72,7 +72,7 @@ const link = computed(() =>
     overflow: hidden;
     border-radius: inherit;
     background: var(--tile-color);
-    transform: translate3d(calc(var(--x) * 7px), calc(var(--y) * 6px), 0)
+    transform: translate3d(calc(var(--x) * 0.4375rem), calc(var(--y) * 0.375rem), 0)
       rotateX(calc(var(--y) * -9deg)) rotateY(calc(var(--x) * 11deg));
     transition:
       scale 0.4s v-bind("themeVars.cubicBezierEaseOut"),
@@ -87,14 +87,14 @@ const link = computed(() =>
   .background {
     inset: -12% !important;
     background: linear-gradient(155deg, var(--tile-highlight), var(--tile-color) 62%);
-    transform: translate(calc(var(--x) * -12px), calc(var(--y) * -9px));
+    transform: translate(calc(var(--x) * -0.75rem), calc(var(--y) * -0.5625rem));
   }
 
   .shape {
     inset: -24% -14% auto auto !important;
     font-size: 88.8cqw;
     opacity: 0.11;
-    transform: translate(calc(var(--x) * -5px), calc(var(--y) * -4px));
+    transform: translate(calc(var(--x) * -0.3125rem), calc(var(--y) * -0.25rem));
 
     :deep(.level-1) {
       display: none;
@@ -203,15 +203,16 @@ const link = computed(() =>
 
   // Téléphone : une icône carrée, le nom en dessous
   @media (max-width: variables.$sn-phone) {
-    height: 90px;
+    height: 5.625rem;
     aspect-ratio: auto;
 
     .tile {
-      inset: 0 auto auto 50%;
-      width: 60px;
-      height: 60px;
-      margin-left: -30px;
-      border-radius: 18px;
+      inset: 0 0 auto;
+      width: min(3.75rem, 94cqw);
+      height: auto;
+      aspect-ratio: 1;
+      margin-inline: auto;
+      border-radius: 1.125rem;
     }
 
     &:is(:hover, :focus-visible, .aimed) .tile {
@@ -226,12 +227,12 @@ const link = computed(() =>
 
     .icon {
       margin: 0;
-      font-size: 2.5rem;
+      font-size: min(2.5rem, 62cqw);
     }
 
     .name-below {
       position: absolute;
-      top: 65px;
+      top: 4.0625rem;
       right: 0;
       left: 0;
       display: block;

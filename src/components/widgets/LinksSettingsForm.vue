@@ -140,7 +140,7 @@ function updateNewTab(newTab: boolean) {
 .list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0.5rem;
   width: 100%;
   padding: 0;
   list-style: none;

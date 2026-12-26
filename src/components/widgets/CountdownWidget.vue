@@ -151,7 +151,7 @@ onBeforeUnmount(() => clearInterval(timer));
   flex-direction: column;
   align-items: center;
   padding: 5cqh 0;
-  border-radius: 20px;
+  border-radius: 1.25rem;
   background: v-bind("themeVars.buttonColor2");
 
   .value {

@@ -137,19 +137,19 @@ onBeforeUnmount(() => clearTimeout(timer));
 .clock {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 1.25rem;
   width: 100%;
   height: 100%;
-  padding: 14px 22px 14px 14px;
+  padding: 0.875rem 1.375rem 0.875rem 0.875rem;
   container-type: size;
 
   &.analog.small {
     justify-content: center;
-    padding: 14px;
+    padding: 0.875rem;
   }
 
   &.digital {
-    padding: 20px 22px;
+    padding: 1.25rem 1.375rem;
   }
 }
 

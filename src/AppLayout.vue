@@ -92,18 +92,18 @@ watch(
 
   // En-tête aligné sur les colonnes de widgets
   &.wallpaper {
-    --layout-margin: max(28px, (100vw - 1320px) / 2);
+    --layout-margin: max(1.75rem, (100vw - 82.5rem) / 2);
 
     @media (max-width: variables.$sn-tablet) {
-      --layout-margin: max(22px, (100vw - 560px) / 2);
+      --layout-margin: max(1.375rem, (100vw - 35rem) / 2);
     }
   }
 
   &:is(.page, .wallpaper) .content {
-    padding: 104px var(--layout-margin) 40px;
+    padding: 6.5rem var(--layout-margin) 2.5rem;
 
     @media (max-width: variables.$sn-phone) {
-      padding: 80px 14px 24px;
+      padding: 5rem 0.875rem 1.5rem;
     }
 
     > :deep(*) {

@@ -106,14 +106,14 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
     left: var(--slide-margin);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 1rem;
     transition: bottom 0.6s v-bind("themeVars.cubicBezierEaseOut");
   }
 
   .words {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 0.875rem;
   }
 
   .title {
@@ -131,16 +131,16 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 6px;
+    gap: 0.75rem;
+    margin-top: 0.375rem;
   }
 
   &:is(.left, .right) .text {
-    width: min(42vw, 760px);
+    width: min(42vw, 47.5rem);
   }
 
   &.narrow .text {
-    width: min(42vw, 760px, 48vw - var(--slide-margin));
+    width: min(42vw, 47.5rem, 48vw - var(--slide-margin));
   }
 
   &.left .side-shade {
@@ -176,13 +176,13 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
     .text {
       right: var(--slide-margin);
       flex-direction: row;
-      gap: 40px;
+      gap: 2.5rem;
       align-items: flex-end;
       justify-content: space-between;
     }
 
     .words {
-      gap: 6px;
+      gap: 0.375rem;
     }
 
     .title {
@@ -207,15 +207,15 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
     }
 
     .text {
-      bottom: calc(var(--slide-bottom) + 14px);
-      left: calc(50vw - min(40vw, 430px));
+      bottom: calc(var(--slide-bottom) + 0.875rem);
+      left: calc(50vw - min(40vw, 26.875rem));
       align-items: center;
-      width: min(80vw, 860px);
+      width: min(80vw, 53.75rem);
       text-align: center;
     }
 
     .words {
-      gap: 8px;
+      gap: 0.5rem;
       align-items: center;
     }
 
@@ -239,7 +239,7 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
     }
 
     &:is(.left, .right, .narrow) .text {
-      width: min(80vw, 640px);
+      width: min(80vw, 40rem);
     }
   }
 
@@ -250,7 +250,7 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
         bottom: var(--slide-bottom);
         left: var(--slide-margin);
         flex-direction: column;
-        gap: 10px;
+        gap: 0.625rem;
         width: auto;
       }
 
@@ -264,7 +264,7 @@ $bottom-short: (100 0, 100 50, 80 56, 40 64, 0 76);
 
       .actions {
         flex-wrap: wrap;
-        margin-top: 6px;
+        margin-top: 0.375rem;
       }
     }
 

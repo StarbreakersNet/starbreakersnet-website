@@ -127,10 +127,10 @@ function handleSelect(key: string) {
 <style lang="scss">
 // Non scoped : le menu est rendu hors du composant (téléporté dans body)
 .user-dropdown.n-dropdown-menu {
-  width: 272px;
+  width: 17rem;
 
   .user-identity {
-    padding: 8px 16px 10px;
+    padding: 0.5rem 1rem 0.625rem;
     overflow: hidden;
     text-overflow: ellipsis;
 
@@ -140,7 +140,7 @@ function handleSelect(key: string) {
   }
 
   .app-version {
-    padding: 8px 16px;
+    padding: 0.5rem 1rem;
     font-size: 0.875rem;
   }
 }

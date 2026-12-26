@@ -335,8 +335,8 @@ onBeforeUnmount(() => {
 
 .credit {
   position: fixed;
-  left: 16px;
-  bottom: 12px;
+  left: 1rem;
+  bottom: 0.75rem;
   z-index: 1;
   font-size: 0.75rem;
   color: rgb(255 255 255 / 0.8);

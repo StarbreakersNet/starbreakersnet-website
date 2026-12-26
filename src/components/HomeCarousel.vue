@@ -192,32 +192,32 @@ defineExpose({ move });
     z-index: 5;
     display: flex;
     align-items: center;
-    height: 44px;
+    height: 2.75rem;
     transform: translateX(-50%);
     transition: bottom 0.6s v-bind("themeVars.cubicBezierEaseOut");
   }
 
   .page.n-button {
-    min-width: 24px;
-    height: 44px;
-    padding: 0 6px;
-    border-radius: 12px;
+    min-width: 1.5rem;
+    height: 2.75rem;
+    padding: 0 0.375rem;
+    border-radius: 0.75rem;
   }
 
   .toggle.n-button {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
     font-size: 0.8125rem;
     opacity: 0.85;
   }
 
   .dot {
     display: block;
-    width: 8px;
-    height: 8px;
+    width: 0.5rem;
+    height: 0.5rem;
     overflow: hidden;
-    border-radius: 4px;
+    border-radius: 0.25rem;
     background: rgb(255 255 255 / 0.5);
     transition: width 0.4s v-bind("themeVars.cubicBezierEaseOut");
   }
@@ -227,14 +227,14 @@ defineExpose({ move });
   }
 
   .current .dot {
-    width: 30px;
+    width: 1.875rem;
     background: rgb(255 255 255 / 0.38) !important;
   }
 
   .progress {
     display: block;
     height: 100%;
-    border-radius: 4px;
+    border-radius: 0.25rem;
     background: #fff;
   }
 

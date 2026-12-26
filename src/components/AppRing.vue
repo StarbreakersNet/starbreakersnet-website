@@ -51,7 +51,7 @@ watch(
 @use "@/assets/variables";
 
 .app-ring {
-  --ring-size: 196px;
+  --ring-size: 12.25rem;
   --ring-color: v-bind("themeVars.brandAccentColor");
 
   position: relative;

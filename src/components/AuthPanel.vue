@@ -116,10 +116,10 @@ watch(
 
   .message {
     position: absolute;
-    top: calc(41dvh + min(16.5vw, 27dvh) + 34px);
+    top: calc(41dvh + min(16.5vw, 27dvh) + 2.125rem);
     right: 0;
     left: 0;
-    padding: 0 32px;
+    padding: 0 2rem;
     text-align: center;
 
     > * {
@@ -138,7 +138,7 @@ watch(
 
   .subtitle {
     max-width: 26em;
-    margin: 10px auto 0;
+    margin: 0.625rem auto 0;
     font-size: 1.125rem;
     line-height: 1.45;
     text-wrap: balance;
@@ -147,10 +147,10 @@ watch(
 
   .form-side {
     display: grid;
-    grid-template-columns: minmax(0, 440px);
+    grid-template-columns: minmax(0, 27.5rem);
     align-items: center;
     justify-content: center;
-    padding: 72px 28px;
+    padding: 4.5rem 1.75rem;
     box-shadow: none;
     overflow-y: auto;
   }
@@ -178,8 +178,8 @@ watch(
     :deep(.footer) {
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      margin-top: 20px;
+      gap: 1.125rem;
+      margin-top: 1.25rem;
     }
 
     :deep(.submit) {
@@ -188,7 +188,7 @@ watch(
   }
 
   .heading {
-    margin-bottom: 26px;
+    margin-bottom: 1.625rem;
     outline: none;
   }
 
@@ -203,22 +203,22 @@ watch(
     );
 
     .welcome {
-      height: calc(268px + var(--header-space, 0px));
+      height: calc(16.75rem + var(--header-space, 0rem));
     }
 
     .halo {
-      top: calc(108px + var(--header-space, 0px));
-      width: 520px;
+      top: calc(6.75rem + var(--header-space, 0rem));
+      width: 32.5rem;
     }
 
     .ring {
-      --ring-size: 164px;
+      --ring-size: 10.25rem;
 
-      top: calc(108px + var(--header-space, 0px));
+      top: calc(6.75rem + var(--header-space, 0rem));
     }
 
     .message {
-      top: calc(204px + var(--header-space, 0px));
+      top: calc(12.75rem + var(--header-space, 0rem));
     }
 
     .greeting {
@@ -230,13 +230,13 @@ watch(
     }
 
     .form-side {
-      padding: 30px 24px 40px;
+      padding: 1.875rem 1.5rem 2.5rem;
       overflow: visible;
       background: none;
     }
 
     .heading {
-      margin-bottom: 20px;
+      margin-bottom: 1.25rem;
     }
   }
 
@@ -262,7 +262,7 @@ watch(
   from {
     opacity: 0;
     filter: blur(8px);
-    translate: calc(var(--from) * 90px) 0;
+    translate: calc(var(--from) * 5.625rem) 0;
   }
 }
 </style>

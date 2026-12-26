@@ -35,7 +35,7 @@ const selectedSizes = reactive(Object.fromEntries(defaultSizes) as Record<Widget
 function shapeStyle(size: WidgetSize) {
   const { w, h } = WIDGET_SIZES[size];
 
-  return { width: `${w * 5}px`, height: `${h * 5}px` };
+  return { width: `${w * 0.3125}rem`, height: `${h * 0.3125}rem` };
 }
 </script>
 
@@ -91,19 +91,19 @@ function shapeStyle(size: WidgetSize) {
 @use "@/assets/variables";
 
 .gallery {
-  border-radius: 36px;
-  padding: 22px 24px 24px;
+  border-radius: 2.25rem;
+  padding: 1.375rem 1.5rem 1.5rem;
 
   @media (max-width: variables.$sn-phone) {
     max-height: 56vh;
-    padding: 20px 16px;
-    border-radius: 30px;
+    padding: 1.25rem 1rem;
+    border-radius: 1.875rem;
     overflow-y: auto;
   }
 }
 
 .title {
-  margin-bottom: 14px;
+  margin-bottom: 0.875rem;
 }
 
 .item {
@@ -114,9 +114,9 @@ function shapeStyle(size: WidgetSize) {
   flex: none;
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 15px;
+  width: 2.875rem;
+  height: 2.875rem;
+  border-radius: 0.9375rem;
   color: white;
   background: linear-gradient(155deg, #2fa98b, #0f6b57 62%);
   font-size: 1.4rem;
@@ -140,7 +140,7 @@ function shapeStyle(size: WidgetSize) {
 .shape {
   display: inline-block;
   vertical-align: middle;
-  border-radius: 3px;
+  border-radius: 0.1875rem;
   background: currentcolor;
 }
 </style>

@@ -293,20 +293,20 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
   .showcase {
     display: grid;
     place-items: center;
-    padding: 56px 24px;
+    padding: 3.5rem 1.5rem;
     border-radius: v-bind("themeVars.borderRadiusLarge");
     background: v-bind("themeVars.brandPrimaryColor");
 
     .logo {
-      width: min(440px, 80%);
+      width: min(27.5rem, 80%);
     }
   }
 
   .construction {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(18.75rem, 100%), 1fr));
     align-items: center;
-    gap: 40px;
+    gap: 2.5rem;
   }
 
   .grid {
@@ -334,22 +334,22 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
   .sizes {
     display: flex;
     flex-direction: column;
-    gap: 26px;
+    gap: 1.625rem;
     padding: 0;
     list-style: none;
   }
 
   .size {
     display: grid;
-    grid-template-columns: 116px minmax(0, 1fr);
+    grid-template-columns: 7.25rem minmax(0, 1fr);
     align-items: center;
-    gap: 20px;
+    gap: 1.25rem;
 
     .sample {
       display: grid;
       place-items: center;
-      height: 116px;
-      border-radius: 28px;
+      height: 7.25rem;
+      border-radius: 1.75rem;
       background: v-bind("themeVars.brandPrimaryColor");
     }
   }
@@ -357,27 +357,27 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
   .figures {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 32px 20px;
+    gap: 2rem 1.25rem;
 
     @media (max-width: variables.$sn-tablet) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     @media (max-width: variables.$sn-phone) {
-      --figure-height: 170px;
+      --figure-height: 10.625rem;
     }
   }
 
   .version {
-    width: min(170px, 78%);
+    width: min(10.625rem, 78%);
   }
 
   .download-all {
-    margin-top: 24px;
+    margin-top: 1.5rem;
   }
 
   .download {
-    margin-top: 4px;
+    margin-top: 0.25rem;
     font-size: 1rem;
   }
 
@@ -386,15 +386,15 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
     :deep(.frame)::after {
       content: "";
       position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 30px;
-      height: 30px;
+      top: 0.875rem;
+      right: 0.875rem;
+      width: 1.875rem;
+      height: 1.875rem;
       border-radius: 50%;
       background:
-        linear-gradient(45deg, transparent 46%, #fff 46% 54%, transparent 54%) center / 16px 16px
+        linear-gradient(45deg, transparent 46%, #fff 46% 54%, transparent 54%) center / 1rem 1rem
           no-repeat,
-        linear-gradient(-45deg, transparent 46%, #fff 46% 54%, transparent 54%) center / 16px 16px
+        linear-gradient(-45deg, transparent 46%, #fff 46% 54%, transparent 54%) center / 1rem 1rem
           no-repeat,
         v-bind("themeVars.errorColor");
     }
@@ -425,7 +425,7 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
 
     &.closed .ring {
       position: absolute;
-      width: min(144px, 66%);
+      width: min(9rem, 66%);
     }
 
     &.cut .version {
@@ -434,7 +434,7 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
   }
 
   .example-ring {
-    --ring-size: 168px;
+    --ring-size: 10.5rem;
 
     color: #fff;
 
@@ -449,14 +449,14 @@ const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
     }
 
     @media (max-width: variables.$sn-phone) {
-      --ring-size: 130px;
+      --ring-size: 8.125rem;
     }
   }
 
   .rules {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
-    gap: 24px 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(14.375rem, 100%), 1fr));
+    gap: 1.5rem 1.25rem;
   }
 
   .word {

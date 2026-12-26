@@ -79,14 +79,14 @@ const THEMES = [
 .charter-themes {
   .themes {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(25rem, 100%), 1fr));
+    gap: 1.25rem;
   }
 
   .screen {
     display: grid;
     grid-template-columns: 36% minmax(0, 1fr);
-    min-height: 420px;
+    min-height: 26.25rem;
     overflow: hidden;
 
     @media (max-width: variables.$sn-phone) {
@@ -95,25 +95,25 @@ const THEMES = [
   }
 
   .member {
-    padding: 28px 0;
+    padding: 1.75rem 0;
     display: grid;
     place-items: center;
     align-content: center;
-    gap: 12px;
+    gap: 0.75rem;
     background: v-bind("themeVars.brandDeepColor");
     color: #fff;
   }
 
   .ring {
-    --ring-size: 120px;
+    --ring-size: 7.5rem;
   }
 
   .form {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 16px;
-    padding: 28px 24px;
+    gap: 1rem;
+    padding: 1.75rem 1.5rem;
   }
 
   .heading {
@@ -123,8 +123,8 @@ const THEMES = [
 
   .rules {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-    gap: 24px 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(16.25rem, 100%), 1fr));
+    gap: 1.5rem 1.25rem;
   }
 }
 </style>

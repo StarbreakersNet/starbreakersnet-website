@@ -29,11 +29,11 @@ const { columns } = defineProps<{
   }
 
   :deep(td) {
-    min-width: 128px;
+    min-width: 8rem;
   }
 
   :deep(.wide) {
-    min-width: 230px;
+    min-width: 14.375rem;
   }
 
   :deep(td:first-child) {

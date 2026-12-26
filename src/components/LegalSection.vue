@@ -23,9 +23,9 @@ const themeVars = useThemeVars();
 
 .legal-section {
   display: grid;
-  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-  gap: 18px 56px;
-  padding: 36px 0 44px;
+  grid-template-columns: minmax(0, 18.75rem) minmax(0, 1fr);
+  gap: 1.125rem 3.5rem;
+  padding: 2.25rem 0 2.75rem;
   border-top: 1px solid v-bind("themeVars.dividerColor");
 
   .text {
@@ -34,7 +34,7 @@ const themeVars = useThemeVars();
 
   @media (max-width: variables.$sn-phone) {
     grid-template-columns: minmax(0, 1fr);
-    padding: 28px 0 34px;
+    padding: 1.75rem 0 2.125rem;
   }
 }
 </style>

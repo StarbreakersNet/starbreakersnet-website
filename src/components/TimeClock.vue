@@ -16,7 +16,7 @@ const currentTime = useCurrentTime();
 <style lang="scss" scoped>
 .time-clock {
   display: inline-flex;
-  gap: 1px;
+  gap: 0.0625rem;
   font-variant-numeric: tabular-nums;
 }
 </style>
