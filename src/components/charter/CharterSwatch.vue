@@ -1,16 +1,21 @@
 <script lang="ts" setup>
-import { onMounted, ref, useTemplateRef } from "vue";
+import { computed, onMounted, ref, useTemplateRef } from "vue";
+import type { ThemeType } from "@/types/User";
 import { formatComputedColor } from "@/utils/colorFormat";
+import { getThemeColors } from "@/utils/naiveTheme";
 
-// Une couleur et sa valeur, lue dans la page : la charte montre toujours ce que le site utilise
-const { color } = defineProps<{
-  /** Valeur CSS, "var(--primary-color)" par exemple */
+// Une couleur sur le fond de son thème, quel que soit celui du site
+const { color, theme } = defineProps<{
   color: string;
+  theme: ThemeType;
 }>();
 
 const sampleRef = useTemplateRef<HTMLElement>("sampleRef");
 
 const value = ref("");
+
+const background = computed(() => getThemeColors(theme).bodyColor);
+const textColor = computed(() => getThemeColors(theme).textColor1);
 
 onMounted(() => {
   if (sampleRef.value) {
@@ -31,6 +36,10 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  padding: 8px 16px 8px 8px;
+  border-radius: 17px;
+  background: v-bind(background);
+  color: v-bind(textColor);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 

@@ -1,6 +1,9 @@
 <script lang="ts" setup>
 import { onMounted } from "vue";
 import { useRoute } from "vue-router";
+import HAnchor from "@/components/c/hAnchor.vue";
+import HAnchorLink from "@/components/c/hAnchorLink.vue";
+import HThemeProvider from "@/components/c/hThemeProvider.vue";
 import CharterButtons from "@/components/charter/CharterButtons.vue";
 import CharterCarousel from "@/components/charter/CharterCarousel.vue";
 import CharterColors from "@/components/charter/CharterColors.vue";
@@ -61,11 +64,15 @@ onMounted(() => {
         <p class="edition">Starbreakers, version 1.0, décembre 2026</p>
       </div>
       <img alt="Logo des Starbreakers" class="logo" src="/logo/logo-jaune.svg" />
-      <nav class="chapters">
-        <a v-for="{ id, title } in CHAPTERS" :key="id" :href="`#${id}`" class="chapter">
-          {{ title }}
-        </a>
-      </nav>
+      <h-theme-provider class="chapters" theme="dark">
+        <h-anchor :show-background="false" :show-rail="false" class="links">
+          <h-anchor-link
+            v-for="{ id, title } in CHAPTERS"
+            :key="id"
+            :href="`#${id}`"
+            :title="title" />
+        </h-anchor>
+      </h-theme-provider>
     </header>
     <ul class="principles">
       <li v-for="{ title, text } in PRINCIPLES" :key="title">
@@ -129,21 +136,14 @@ onMounted(() => {
   }
 
   .chapters {
-    display: grid;
     grid-column: 1 / -1;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 0 20px;
   }
 
-  .chapter {
-    padding: 14px 0;
-    border-top: 1px solid rgb(255 255 255 / 0.22);
-    font-weight: 700;
-
-    &:is(:hover, :focus-visible) {
-      border-color: var(--brand-accent-color);
-      color: var(--brand-accent-color);
-    }
+  .links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    align-items: end;
+    gap: 0 20px;
   }
 
   .principles {
@@ -174,7 +174,7 @@ onMounted(() => {
       width: min(64vw, 38vh);
     }
 
-    .chapters {
+    .links {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }

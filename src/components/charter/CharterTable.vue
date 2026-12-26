@@ -1,12 +1,15 @@
 <script lang="ts" setup>
+import HScrollbar from "@/components/c/hScrollbar.vue";
+import HTable from "@/components/c/hTable.vue";
+
 const { columns } = defineProps<{
   columns: string[];
 }>();
 </script>
 
 <template>
-  <div class="charter-table">
-    <table>
+  <h-scrollbar :y-scrollable="false" x-scrollable>
+    <h-table :bordered="false" class="charter-table">
       <thead>
         <tr>
           <th v-for="column in columns" :key="column" scope="col">{{ column }}</th>
@@ -15,33 +18,18 @@ const { columns } = defineProps<{
       <tbody>
         <slot />
       </tbody>
-    </table>
-  </div>
+    </h-table>
+  </h-scrollbar>
 </template>
 
 <style lang="scss" scoped>
 .charter-table {
-  overflow-x: auto;
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    line-height: 1.4;
-    text-align: left;
-  }
-
   th {
-    padding: 0 20px 12px 0;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--text-color-3);
     white-space: nowrap;
   }
 
   :deep(td) {
     min-width: 128px;
-    padding: 13px 20px 13px 0;
-    border-top: 1px solid var(--divider-color);
   }
 
   :deep(.wide) {

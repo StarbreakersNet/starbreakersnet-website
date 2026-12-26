@@ -5,7 +5,7 @@ import AppHeader from "@/components/AppHeader.vue";
 import AuthGate from "@/components/AuthGate.vue";
 import { computed, watch } from "vue";
 import MaintenanceView from "@/views/MaintenanceView.vue";
-import { useMessage, useNotification } from "naive-ui";
+import { useMessage, useNotification, useThemeVars } from "naive-ui";
 import { registerMessageApi } from "@/composables/useAppMessage";
 import { registerNotificationApi } from "@/composables/useAppNotification";
 import { useThemeCssVars } from "@/composables/useThemeCssVars";
@@ -24,6 +24,7 @@ const route = useRoute();
 const router = useRouter();
 const auth = useAuthStore();
 const user = useUserStore();
+const themeVars = useThemeVars();
 
 const layout = computed(() => route.meta.layout ?? "page");
 
@@ -83,6 +84,8 @@ watch(
   flex-direction: column;
   min-height: 100dvh;
 
+  --layout-margin: v-bind("themeVars.pageMargin");
+
   .content {
     display: flex;
     flex: 1;
@@ -91,15 +94,15 @@ watch(
 
   // En-tête aligné sur les colonnes de widgets
   &.wallpaper {
-    --page-margin: max(28px, (100vw - 1320px) / 2);
+    --layout-margin: max(28px, (100vw - 1320px) / 2);
 
     @media (max-width: variables.$sn-tablet) {
-      --page-margin: max(22px, (100vw - 560px) / 2);
+      --layout-margin: max(22px, (100vw - 560px) / 2);
     }
   }
 
   &:is(.page, .wallpaper) .content {
-    padding: 104px var(--page-margin) 40px;
+    padding: 104px var(--layout-margin) 40px;
 
     @media (max-width: variables.$sn-phone) {
       padding: 80px 14px 24px;
