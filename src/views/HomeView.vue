@@ -15,7 +15,7 @@ const homeRef = useTemplateRef<HTMLElement>("homeRef");
 const carouselRef = useTemplateRef<InstanceType<typeof HomeCarousel>>("carouselRef");
 
 const { aimedApp, aim, release, hold } = useAimedApp();
-const { tilt } = useTilt(homeRef, "parallax");
+const { tilt, releaseSoftly } = useTilt(homeRef, "parallax");
 const { handleWheel, handleTouchStart, handleTouchEnd } = useSwipe(handleSwipe);
 
 function handleSwipe(direction: SwipeDirection) {
@@ -44,9 +44,16 @@ function handleKeydown(event: KeyboardEvent) {
   }
 }
 
-onMounted(() => document.addEventListener("keydown", handleKeydown));
+onMounted(() => {
+  document.addEventListener("keydown", handleKeydown);
+  // Sur la page entière : au-dessus de l'en-tête, la souris est encore dans la fenêtre
+  document.documentElement.addEventListener("pointerleave", releaseSoftly);
+});
 
-onBeforeUnmount(() => document.removeEventListener("keydown", handleKeydown));
+onBeforeUnmount(() => {
+  document.removeEventListener("keydown", handleKeydown);
+  document.documentElement.removeEventListener("pointerleave", releaseSoftly);
+});
 </script>
 
 <template>
