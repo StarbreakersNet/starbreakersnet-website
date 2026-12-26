@@ -143,9 +143,11 @@ function handleAccountClick() {
         nationale de l'informatique et des libertés).
       </p>
       <h-flex wrap>
-        <h-button @click="handleAccountClick()">Mon compte</h-button>
-        <h-button :href="`mailto:${CONTACT_EMAIL}`" tag="a">Nous écrire</h-button>
-        <h-button :href="CNIL_COMPLAINT_URL" tag="a" target="_blank">Saisir la CNIL</h-button>
+        <h-button secondary @click="handleAccountClick()">Mon compte</h-button>
+        <h-button :href="`mailto:${CONTACT_EMAIL}`" secondary tag="a">Nous écrire</h-button>
+        <h-button :href="CNIL_COMPLAINT_URL" secondary tag="a" target="_blank">
+          Saisir la CNIL
+        </h-button>
       </h-flex>
     </legal-section>
   </div>

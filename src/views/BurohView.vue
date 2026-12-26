@@ -396,14 +396,10 @@ onBeforeUnmount(() => {
     pointer-events: none;
   }
 
-  .n-button {
-    --n-height: 48px;
-  }
-
   // Petit écran : icônes seules (libellés gardés pour les lecteurs d'écran), sauf le dernier bouton
   @media (max-width: variables.$sn-phone) {
     .n-button:not(.edit) {
-      width: 48px;
+      width: 50px;
       padding: 0;
 
       :deep(.n-button__icon) {

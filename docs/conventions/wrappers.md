@@ -4,6 +4,8 @@ Les règles marquées **`lint`** sont vérifiées par `yarn lint`.
 
 Un wrapper `hXxx.vue` est la seule porte d'entrée vers un composant Naive UI `NXxx`. Il porte les valeurs par défaut du projet et les props maison (`link`, `tooltip`…). C'est aussi le seul endroit à modifier si un composant Naive change ou est remplacé.
 
+Exception : les providers (`n-config-provider`, `n-message-provider`, `n-notification-provider`, `n-modal-provider`…) s'utilisent directement. Ils n'affichent rien, un wrapper n'y ajouterait rien.
+
 ## Principe : le minimum, seulement ce que le wrapper ajoute ou modifie
 
 Un wrapper ne contient que ce qu'il ajoute au composant Naive ou ce qu'il y change : props maison, valeurs par défaut du projet, comportements en plus. Tout le reste (props, événements, `v-model`, slots) passe tel quel, sans être recopié.

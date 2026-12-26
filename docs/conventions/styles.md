@@ -14,7 +14,7 @@ Et :
 - Couleurs, rayons, marge de page, tailles de texte : le thème de Naive UI (`assets/themes/`) est la seule source. Dans un style, on lit ses variables, sous les mêmes noms que son composant `n-el` : `primaryColor` devient `var(--primary-color)`, `cardColor` devient `var(--card-color)`. Dans un script, `useThemeVars()`. Elles changent seules avec le thème. L'apparence d'un composant Naive UI se règle dans `createThemeOverrides` (`naive.common.ts`), pas en CSS. La page `/charte` montre ces couleurs, ces boutons et ces champs tels que le site les utilise : elle suit le code, mais ses textes se relisent quand une règle change.
 - Pas de variable CSS globale à côté du thème. Si Naive UI n'a vraiment pas d'équivalent, comme pour les couleurs de la marque, on ajoute une clé au thème, déclarée dans `types/Theme.ts`. Une variable CSS reste possible à l'intérieur d'un composant, pour une valeur calculée ou réglée par son parent.
 - Verre : `class="glass glass--thin|medium|thick|dense"` (`assets/glass.scss`). Plus il y a de texte à lire dessus, plus il est couvrant.
-- `scoped` toujours. Les classes partagées par plusieurs composants (`.glass--thick`, `.capsule`) vivent dans `assets/`.
+- `scoped` toujours. Les classes partagées par plusieurs composants (`.glass--thick`, `.liquid-glass`) vivent dans `assets/`.
 - Un `<style>` non scoped dans un composant ne sert qu'à cibler du contenu téléporté hors du composant (menu déroulant, modale), avec un commentaire qui le dit.
 - `:deep()` sert dans les wrappers à ajuster l'intérieur d'un composant Naive UI. Ailleurs, c'est le signe qu'il manque une prop ou une variante au wrapper.
 - Classes en kebab-case, imbriquées sous une classe racine au nom du composant (`.member-card .name`).

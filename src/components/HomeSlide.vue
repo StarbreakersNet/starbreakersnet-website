@@ -52,6 +52,7 @@ const colors = computed(() =>
         v-for="action in slide.actions"
         :key="action.label"
         :href="action.externalLink"
+        :secondary="!action.primary"
         :type="action.primary ? 'primary' : 'default'"
         rel="noopener"
         tag="a"

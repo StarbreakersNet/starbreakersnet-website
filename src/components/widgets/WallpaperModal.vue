@@ -426,7 +426,6 @@ watch(
                 :aria-pressed="isPresetSelected(preset.id)"
                 :class="{ selected: isPresetSelected(preset.id) }"
                 class="preset"
-                native-focus-behavior
                 text
                 @click="choosePreset(preset.id)">
                 <span :style="{ background: presetPreview(preset.id) }" class="preview">
@@ -499,7 +498,7 @@ watch(
                   show-password-on="click"
                   type="password"
                   @keydown.enter.prevent="saveKey()" />
-                <h-button v-if="hasKey" @click="removeKey()">Retirer</h-button>
+                <h-button v-if="hasKey" secondary @click="removeKey()">Retirer</h-button>
                 <h-button
                   v-else
                   :disabled="!keyForm.key.trim()"
@@ -533,7 +532,12 @@ watch(
             <h-button v-if="!unsplash" :disabled="!hasKey" type="primary" @click="useUnsplash()">
               Utiliser Unsplash
             </h-button>
-            <h-button v-else :disabled="!hasKey" :loading="fetching.loading" @click="nextPhoto()">
+            <h-button
+              v-else
+              :disabled="!hasKey"
+              :loading="fetching.loading"
+              secondary
+              @click="nextPhoto()">
               <template #icon>
                 <icon-refresh />
               </template>
@@ -548,7 +552,6 @@ watch(
                 :aria-pressed="isVideoSelected(video.id)"
                 :class="{ selected: isVideoSelected(video.id) }"
                 class="preset"
-                native-focus-behavior
                 text
                 @click="chooseVideo(video.id)">
                 <span class="preview">
@@ -573,7 +576,7 @@ watch(
             <h-button v-if="!videos" type="primary" @click="useVideos()">
               Utiliser les vidéos
             </h-button>
-            <h-button v-else :disabled="WALLPAPER_VIDEOS.length < 2" @click="nextVideo()">
+            <h-button v-else :disabled="WALLPAPER_VIDEOS.length < 2" secondary @click="nextVideo()">
               <template #icon>
                 <icon-refresh />
               </template>
@@ -604,7 +607,7 @@ watch(
           </h-form-item>
           <h-form-item label="Depuis votre ordinateur">
             <h-flex>
-              <h-button :loading="saving.loading" @click="fileInputRef?.click()">
+              <h-button :loading="saving.loading" secondary @click="fileInputRef?.click()">
                 <template #icon>
                   <icon-upload />
                 </template>
@@ -696,10 +699,6 @@ watch(
 
   &.selected .preview {
     outline-color: var(--text-color-1);
-  }
-
-  &:focus-visible {
-    border-radius: 20px;
   }
 }
 

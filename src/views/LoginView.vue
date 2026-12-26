@@ -96,7 +96,7 @@ defineExpose({ loading });
       <h-alert v-if="unconfirmedEmail" type="warning">
         <h-flex vertical>
           <span>Votre adresse n'est pas encore confirmée. Lien perdu ou expiré ?</span>
-          <h-button :loading="resending.loading" size="small" @click="handleResend()">
+          <h-button :loading="resending.loading" secondary size="small" @click="handleResend()">
             Renvoyer le mail de confirmation
           </h-button>
         </h-flex>
