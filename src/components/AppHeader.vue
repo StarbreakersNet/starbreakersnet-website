@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { IconArrowLeft } from "@tabler/icons-vue";
+import { useThemeVars } from "naive-ui";
 import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import HeaderCapsule from "@/components/HeaderCapsule.vue";
@@ -9,6 +10,7 @@ import SButton from "@/components/c/sButton.vue";
 
 const route = useRoute();
 const router = useRouter();
+const themeVars = useThemeVars();
 
 const layout = computed(() => route.meta.layout ?? "page");
 
@@ -18,7 +20,7 @@ function handleHomeClick() {
 </script>
 
 <template>
-  <header class="app-header">
+  <header :class="layout" class="app-header">
     <transition name="fade-y">
       <header-capsule v-if="layout !== 'home'">
         <s-button quaternary size="small" @click="handleHomeClick()">
@@ -42,11 +44,11 @@ function handleHomeClick() {
 .app-header {
   position: fixed;
   top: 1.75rem;
-  left: var(--layout-margin);
-  right: var(--layout-margin);
+  inset-inline: v-bind("themeVars.pageMargin");
   z-index: 100;
   display: flex;
   align-items: center;
+  transition: inset-inline 0.4s v-bind("themeVars.cubicBezierEaseInOut");
   pointer-events: none;
 
   > * {
@@ -59,6 +61,15 @@ function handleHomeClick() {
 
   .time {
     padding: 0 0.5rem 0 1.0625rem;
+  }
+
+  // Aligné sur les colonnes de widgets
+  &.wallpaper {
+    inset-inline: max(1.75rem, (100vw - 82.5rem) / 2);
+
+    @media (max-width: variables.$sn-tablet) {
+      inset-inline: max(1.375rem, (100vw - 35rem) / 2);
+    }
   }
 
   @media (max-width: variables.$sn-phone) {

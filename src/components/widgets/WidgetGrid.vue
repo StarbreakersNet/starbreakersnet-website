@@ -154,8 +154,13 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  const { style } = rootRef.value!;
+  const { height } = style;
+
   grid?.destroy(false);
   grid = null;
+  // Effacée par gridstack, alors que la page s'affiche encore le temps de la transition
+  style.height = height;
 });
 </script>
 
