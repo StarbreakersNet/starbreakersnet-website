@@ -1,33 +1,12 @@
-@use "variables";
-
+// Ce que le thème de Naive UI ne règle pas : le fond derrière une fenêtre, le flou du verre et
+// l'espacement des titres
 .n-modal-mask {
   background-color: color-mix(in srgb, var(--modal-color) 70%, transparent);
   backdrop-filter: blur(22px) saturate(1.15);
 }
 
 .n-modal:is(.n-dialog, .n-card) {
-  border-radius: 40px;
-  box-shadow:
-    variables.$sn-glass-rim,
-    0 40px 90px -20px rgb(0 0 0 / 0.55);
   backdrop-filter: blur(30px) saturate(1.4);
-
-  @media (max-width: variables.$sn-phone) {
-    border-radius: 34px;
-  }
-}
-
-.n-modal.n-dialog {
-  width: min(468px, calc(100vw - 24px));
-
-  @media (max-width: variables.$sn-phone) {
-    padding: 28px 22px 24px;
-    font-size: 1rem;
-
-    .n-dialog__title {
-      font-size: 1.875rem;
-    }
-  }
 }
 
 .n-dialog__title,
@@ -38,8 +17,5 @@
 
 .n-popover:not(.n-tooltip),
 .n-dropdown-menu {
-  box-shadow:
-    variables.$sn-glass-rim,
-    0 24px 50px -18px rgb(0 0 0 / 0.55);
   backdrop-filter: blur(30px) saturate(1.5);
 }
