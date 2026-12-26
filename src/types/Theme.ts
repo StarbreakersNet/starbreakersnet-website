@@ -23,7 +23,7 @@ declare module "naive-ui" {
     /** Cartes et grandes surfaces */
     borderRadiusLarge: string;
     glass: GlassTheme;
-    /** Bord d'un verre éclairé par le haut */
+    /** Bord d'un verre, éclairé par le haut et par le bas */
     boxShadowGlass: string;
     /** Entre le bord de l'écran et le contenu */
     pageMargin: string;

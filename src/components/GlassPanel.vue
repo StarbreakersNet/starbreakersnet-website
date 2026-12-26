@@ -46,7 +46,7 @@ const veil = computed(
     background-color: v-bind(veil);
     box-shadow:
       v-bind("themeVars.boxShadowGlass"),
-      0 2px 10px light-dark(rgb(0 0 0 / 0.1), transparent);
+      0 4px 16px rgb(0 0 0 / 0.05);
     backdrop-filter: v-bind("themeVars.glass.filter");
     transition: background-color 1.2s;
   }
