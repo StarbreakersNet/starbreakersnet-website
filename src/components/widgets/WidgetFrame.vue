@@ -7,8 +7,7 @@ import { GLASS_BUTTON } from "@/models/GlassButton";
 
 // Cadre commun des widgets : verre Liquid Glass et, en mode édition, boutons Supprimer et Réglages.
 
-const { label, editing = false } = defineProps<{
-  label: string;
+const { editing = false } = defineProps<{
   editing?: boolean;
 }>();
 
@@ -21,7 +20,7 @@ const themeVars = useThemeVars();
 </script>
 
 <template>
-  <article :aria-label="label" :class="{ editing: editing }" class="widget">
+  <article :class="{ editing: editing }" class="widget">
     <s-card
       :bordered="false"
       class="liquid-glass"
@@ -32,7 +31,6 @@ const themeVars = useThemeVars();
     <transition name="pop">
       <s-button
         v-if="editing"
-        :aria-label="`Supprimer le widget ${label}`"
         :text-color="themeVars.brandInkColor"
         circle
         class="remove no-drag"
@@ -45,7 +43,6 @@ const themeVars = useThemeVars();
     <transition name="pop">
       <s-button
         v-if="editing"
-        :aria-label="`Régler le widget ${label}`"
         circle
         class="configure no-drag"
         size="small"

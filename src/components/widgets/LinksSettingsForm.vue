@@ -85,7 +85,6 @@ function updateNewTab(newTab: boolean) {
             <s-flex :size="2">
               <s-button
                 :disabled="index === 0"
-                aria-label="Monter"
                 quaternary
                 size="small"
                 tooltip="Monter"
@@ -94,7 +93,6 @@ function updateNewTab(newTab: boolean) {
               </s-button>
               <s-button
                 :disabled="index === settings.links.length - 1"
-                aria-label="Descendre"
                 quaternary
                 size="small"
                 tooltip="Descendre"
@@ -102,7 +100,6 @@ function updateNewTab(newTab: boolean) {
                 <icon-arrow-down />
               </s-button>
               <s-button
-                aria-label="Supprimer"
                 quaternary
                 size="small"
                 tooltip="Supprimer"
