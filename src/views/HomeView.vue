@@ -7,7 +7,6 @@ import { useSwipe, type SwipeDirection } from "@/composables/useSwipe";
 import { useTilt } from "@/composables/useTilt";
 import type { HomeLevel } from "@/types/HomeLevel";
 
-
 const LEVELS: HomeLevel[] = ["image", "menu", "drawer"];
 
 const level = ref<HomeLevel>("menu");
