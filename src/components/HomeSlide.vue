@@ -80,7 +80,7 @@ const colors = computed(() =>
 
   .sky-map,
   .logo {
-    --map-size: 124vmin;
+    --map-size: 124svmin;
 
     position: absolute;
     top: 28svh;
@@ -159,7 +159,7 @@ const colors = computed(() =>
 
     .sky-map,
     .logo {
-      --map-size: 150vmin;
+      --map-size: 150svmin;
 
       top: 26svh;
     }

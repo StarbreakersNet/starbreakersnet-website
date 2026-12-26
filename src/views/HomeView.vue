@@ -188,12 +188,13 @@ onBeforeUnmount(() => {
 .home {
   position: relative;
 
-  // Premier arrêt : .stage ne peut pas le porter, sa place change pendant le défilement
+  // Premier arrêt : .stage ne peut pas le porter, sa place change pendant le défilement. Pas plus haut
+  // que l'écran (svh), sinon la page pourrait s'arrêter quelques pixels trop bas
   &::before {
     content: "";
     position: absolute;
     inset: 0 0 auto;
-    height: 100lvh;
+    height: 100svh;
     scroll-snap-align: start;
   }
 }
@@ -202,8 +203,8 @@ onBeforeUnmount(() => {
   scroll-snap-align: start;
 }
 
-// Reste en place pendant que le tiroir monte par-dessus. Haut comme l'écran quand la barre de Safari est
-// repliée (lvh) : déployée, elle laisse voir l'image derrière elle, et le reste se pose au-dessus (svh)
+// Reste en place pendant que le tiroir monte par-dessus. Le menu et le texte se posent au-dessus de la
+// barre de Safari (svh), et l'image continue derrière elle
 .stage {
   --bar-height: calc(100lvh - 100svh);
   --dock-width: min(91.1vw, calc(128svh + 7.5rem));
@@ -216,13 +217,18 @@ onBeforeUnmount(() => {
 
   position: sticky;
   top: 0;
-  height: 100lvh;
+  height: calc(100svh + var(--bar-height));
   // Pas hidden : le navigateur ferait défiler le contenu du bloc pour montrer un bouton qui dépasse
   overflow: clip;
   background: v-bind("themeVars.brandDeepColor");
 
   // Le carrousel gère lui-même les glissements sur le côté
   touch-action: pan-y pinch-zoom;
+
+  // Sur iPhone, l'écran continue sous 100lvh, derrière la barre repliée (environ 58px)
+  @supports (-webkit-touch-callout: none) {
+    --bar-height: calc(100lvh - 100svh + 4rem);
+  }
 
   &.menu-hidden {
     --slide-bottom: calc(var(--bar-height) + 4rem);
