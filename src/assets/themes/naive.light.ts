@@ -39,7 +39,7 @@ export const LIGHT_COLORS: ThemeColors = {
   buttonColor2Pressed: "rgba(76, 4, 4, 0.24)",
   inputColor: "#fff",
   inputColorDisabled: "rgba(255, 255, 255, 0)",
-  boxShadow1: "inset 0 0 0 2.5px #610505, 0 18px 34px -14px rgba(76, 4, 4, 0.5)",
+  boxShadow1: "0 18px 34px -14px rgba(76, 4, 4, 0.5)",
   bodyColor: "#f8ece8",
   cardColor: "#fff",
   tableColor: "#fff",

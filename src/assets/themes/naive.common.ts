@@ -35,7 +35,7 @@ const COMMON = {
   borderRadiusLarge: "32px",
   heightTiny: "34px",
   heightSmall: "44px",
-  heightMedium: "54px",
+  heightMedium: "50px",
   heightLarge: "56px",
   fontSize: "1.0625rem",
   fontSizeMini: "0.875rem",
@@ -65,9 +65,9 @@ function mix(color: string, percentage: number, other = "transparent") {
 
 /** Le thème de Naive UI tiré des couleurs d'un thème : la seule source des couleurs du site */
 export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides {
-  const fieldBorder = `1.5px solid ${colors.borderColor}`;
-  const fieldBorderError = `2.5px solid ${colors.errorColor}`;
-  const fieldBorderFocus = `2.5px solid ${colors.textColorBase}`;
+  // Champ actif : le halo de Naive UI, et une ombre portée qui le soulève
+  const fieldFocus = `0 0 0 2px ${mix(colors.primaryColor, 20)}, ${colors.boxShadow1}`;
+  const fieldFocusError = `0 0 0 2px ${mix(colors.errorColor, 20)}, ${colors.boxShadow1}`;
 
   return {
     common: { ...COMMON, ...colors },
@@ -92,7 +92,6 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
       iconColorError: colors.errorColor,
     },
     Button: {
-      heightMedium: "50px",
       borderRadiusTiny: BUTTON_RADIUS,
       borderRadiusSmall: BUTTON_RADIUS,
       borderRadiusMedium: BUTTON_RADIUS,
@@ -166,17 +165,8 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
       paddingMedium: "0 18px",
       fontWeight: "500",
       iconSize: "22px",
-      colorFocus: "#fff",
-      colorFocusError: "#fff",
-      border: fieldBorder,
-      borderHover: fieldBorder,
-      borderDisabled: fieldBorder,
-      borderFocus: "1.5px solid transparent",
-      boxShadowFocus: colors.boxShadow1,
-      borderError: fieldBorderError,
-      borderHoverError: fieldBorderError,
-      borderFocusError: fieldBorderError,
-      boxShadowFocusError: colors.boxShadow1,
+      boxShadowFocus: fieldFocus,
+      boxShadowFocusError: fieldFocusError,
     },
     Message: {
       borderRadius: "22px",
@@ -196,27 +186,22 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
       padding: "14px 18px",
     },
     Radio: {
-      buttonHeightMedium: "42px",
-      buttonBorderRadius: "21px",
-      fontSizeMedium: "1rem",
+      buttonHeightMedium: COMMON.heightSmall,
+      buttonBorderRadius: BUTTON_RADIUS,
       buttonColor: "transparent",
       buttonColorActive: colors.primaryColor,
-      buttonTextColorHover: colors.textColor2,
       buttonTextColorActive: colors.baseColor,
     },
     Select: {
       peers: {
         InternalSelection: {
           paddingSingle: "0 40px 0 18px",
-          border: fieldBorder,
-          borderHover: fieldBorder,
-          borderActive: fieldBorderFocus,
-          borderFocus: fieldBorderFocus,
-          boxShadowActive: "none",
-          boxShadowFocus: "none",
+          boxShadowActive: fieldFocus,
+          boxShadowFocus: fieldFocus,
+          boxShadowActiveError: fieldFocusError,
+          boxShadowFocusError: fieldFocusError,
         },
         InternalSelectMenu: {
-          color: colors.modalColor,
           borderRadius: "22px",
           optionHeightMedium: "44px",
         },

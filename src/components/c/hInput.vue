@@ -42,7 +42,19 @@ defineExpose({ blur, clear, focus, scrollTo, select });
 </template>
 
 <style lang="scss" scoped>
-:deep(.n-input) {
-  width: 100%;
+// Le champ actif se soulève : l'ombre vient du thème, Naive UI n'a pas de variable pour la taille
+.n-input {
+  transition:
+    scale 0.3s var(--n-bezier),
+    background-color 0.3s var(--n-bezier);
+
+  &.n-input--focus {
+    z-index: 1;
+    scale: 1.025;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    scale: none !important;
+  }
 }
 </style>
