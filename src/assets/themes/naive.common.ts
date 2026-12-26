@@ -4,7 +4,6 @@ export type ThemeColors = Partial<ThemeCommonVars & CustomThemeCommonVars> &
   Pick<
     ThemeCommonVars,
     | "baseColor"
-    | "bodyColor"
     | "borderColor"
     | "boxShadow1"
     | "buttonColor2"
@@ -26,7 +25,7 @@ export type ThemeColors = Partial<ThemeCommonVars & CustomThemeCommonVars> &
     | "warningColor"
     | "warningColorSuppl"
   > &
-  Pick<CustomThemeCommonVars, "glass">;
+  Pick<CustomThemeCommonVars, "glass" | "pageColor">;
 
 const GLASS_REFLECTION = "light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.42))";
 const GLASS_GLOW = "light-dark(rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.05))";
@@ -74,6 +73,7 @@ const COMMON = {
   boxShadow2: `${GLASS_RIM}, 0 24px 50px -18px rgb(0 0 0 / 0.55)`,
   boxShadow3: `${GLASS_RIM}, 0 40px 90px -20px rgb(0 0 0 / 0.55)`,
   pageMargin: "max(1.375rem, 4.45vw)",
+  bodyColor: BRAND.brandDeepColor,
   ...BRAND,
 } satisfies GlobalThemeOverrides["common"];
 
@@ -257,7 +257,7 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
       tabPaddingMediumSegment: "0.5625rem 0",
     },
     Tooltip: {
-      color: mix(colors.modalColor, 60, colors.bodyColor),
+      color: mix(colors.modalColor, 60, colors.pageColor),
       textColor: colors.textColor2,
       borderRadius: "0.875rem",
       padding: "0.5rem 0.875rem",

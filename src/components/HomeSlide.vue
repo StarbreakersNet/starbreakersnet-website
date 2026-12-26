@@ -131,10 +131,6 @@ const colors = computed(() =>
   }
 
   @media (max-aspect-ratio: 1 / 1) {
-    .video {
-      height: 62svh;
-    }
-
     .sky-map,
     .logo {
       --map-size: min(300vw, 150svh);
@@ -153,10 +149,6 @@ const colors = computed(() =>
   }
 
   @media (max-width: variables.$sn-phone) and (max-height: 700px) {
-    .video {
-      height: 50svh;
-    }
-
     .sky-map,
     .logo {
       --map-size: 150svmin;
