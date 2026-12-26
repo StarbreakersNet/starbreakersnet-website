@@ -82,8 +82,8 @@ const GLASSES = [
     id: "thin",
     name: "Fin",
     usage: "En-tête, menu de l'accueil, widgets et barre de Buroh",
-    dark: "Noir, de 10 à 25 %",
-    light: "Blanc, de 10 à 35 %",
+    dark: "Noir à 10 %",
+    light: "Blanc à 35 %",
     blur: "16 px",
   },
   {
@@ -235,9 +235,8 @@ const catalog = useCatalogStore();
           <strong>Plus il y a de texte, plus il est couvrant.</strong>
         </s-p>
         <s-p>
-          Les deux premiers sont neutres : ils éclaircissent l'image en thème clair, ils
-          l'assombrissent en thème sombre, sans lui donner de couleur.
-          <strong>Leur opacité monte un peu quand le fond rend le texte difficile à lire.</strong>
+          Le premier est neutre : il éclaircit l'image en thème clair, il l'assombrit en thème
+          sombre, sans lui donner de couleur.
         </s-p>
         <s-p>Le bord est éclairé par le haut. Pas de contour gris.</s-p>
       </template>

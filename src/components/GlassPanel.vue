@@ -1,38 +1,19 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
-import { computed, useTemplateRef } from "vue";
-import { useGlassOpacity } from "@/composables/useGlassOpacity";
 import type { GlassThickness } from "@/types/GlassThickness";
 
 // Le verre de la charte : plus il y a de texte à lire dessus, plus il est couvrant.
-// "thin" pose un voile neutre, un peu plus opaque quand le fond gêne la lecture.
-const {
-  thickness,
-  tag = "div",
-  ignoreMedia = false,
-} = defineProps<{
+// "thin" pose un voile neutre, sans la couleur du thème.
+const { thickness, tag = "div" } = defineProps<{
   thickness: GlassThickness;
   tag?: string;
-  /** Mesure seulement les couleurs de fond, quand un dégradé cache l'image ou la vidéo ici */
-  ignoreMedia?: boolean;
 }>();
 
 const themeVars = useThemeVars();
-
-const panelRef = useTemplateRef<HTMLElement>("panelRef");
-
-const opacity = useGlassOpacity(panelRef, () => ({
-  enabled: thickness === "thin",
-  ignoreMedia,
-}));
-
-const veil = computed(
-  () => `color-mix(in srgb, ${themeVars.value.glass.color} ${opacity.value * 100}%, transparent)`
-);
 </script>
 
 <template>
-  <component :is="tag" ref="panelRef" :class="thickness" class="glass-panel">
+  <component :is="tag" :class="thickness" class="glass-panel">
     <slot />
   </component>
 </template>
@@ -43,12 +24,11 @@ const veil = computed(
   box-shadow: v-bind("themeVars.boxShadowGlass");
 
   &.thin {
-    background-color: v-bind(veil);
+    background: v-bind("themeVars.glass.color");
     box-shadow:
       v-bind("themeVars.boxShadowGlass"),
       0 4px 16px rgb(0 0 0 / 0.05);
     backdrop-filter: v-bind("themeVars.glass.filter");
-    transition: background-color 1.2s;
   }
 
   &.thick {
