@@ -94,12 +94,7 @@ onBeforeUnmount(() => clearTimeout(timer));
 
 <template>
   <div :class="[settings.style, size]" class="clock">
-    <svg
-      v-if="settings.style === 'analog'"
-      :aria-label="`${time}, ${label}`"
-      class="face"
-      role="img"
-      viewBox="0 0 100 100">
+    <svg v-if="settings.style === 'analog'" class="face" viewBox="0 0 100 100">
       <line
         v-for="angle in marks"
         :key="angle"
