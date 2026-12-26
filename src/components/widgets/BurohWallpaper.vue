@@ -294,31 +294,14 @@ onBeforeUnmount(() => {
 </template>
 
 <style lang="scss" scoped>
-// Safari sur iPhone coupe un élément fixe au ras de ses barres et montre derrière elles la couleur de la
-// page. Sur Buroh, elle est neutre pour aller avec tous les fonds, et le fond d'écran s'y fond.
-$edge: light-dark(#fff, #000);
-
-@supports (-webkit-touch-callout: none) {
-  // !important : Naive UI écrit la couleur de la page dans l'attribut style de body
-  :global(body:has(.wallpaper)) {
-    background-color: $edge !important;
-  }
-
-  .wallpaper::after {
-    --fade: 0.625rem;
-
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient($edge, transparent var(--fade) calc(100% - var(--fade)), $edge);
-  }
-}
+@use "@/assets/variables";
 
 .wallpaper {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
+  mask-image: variables.$sn-edge-fade;
   transition: background 0.5s ease;
 }
 
