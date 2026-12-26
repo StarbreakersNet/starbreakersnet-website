@@ -27,7 +27,7 @@ const themeVars = useThemeVars();
     background: v-bind("themeVars.glass.color");
     box-shadow:
       v-bind("themeVars.boxShadowGlass"),
-      0 2px 10px light-dark(rgb(0 0 0 / 0.1), transparent);
+      0 4px 16px rgb(0 0 0 / 0.05);
     backdrop-filter: v-bind("themeVars.glass.filter");
   }
 

@@ -28,10 +28,19 @@ export type ThemeColors = Partial<ThemeCommonVars & CustomThemeCommonVars> &
   > &
   Pick<CustomThemeCommonVars, "glass">;
 
+const GLASS_REFLECTION = "light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.42))";
+const GLASS_GLOW = "light-dark(rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.05))";
+const GLASS_SIDE = "light-dark(rgb(0 0 0 / 0.23), rgb(0 0 0 / 0.62))";
+
+// Bord d'iOS 27 : la lumière vient d'en haut et d'en bas, un trait sombre extérieur marque les côtés
 const GLASS_RIM = [
-  "inset 0 2px 1px -0.5px light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.36))",
-  "inset 1.5px 0 1px -0.5px light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.12))",
-  "inset -1.5px 0 1px -0.5px light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.12))",
+  `inset 0 1.4px 1.3px -0.7px ${GLASS_REFLECTION}`,
+  `inset 0 -1.4px 1.3px -0.7px ${GLASS_REFLECTION}`,
+  `inset 0 7px 7px -3.5px ${GLASS_GLOW}`,
+  `inset 0 -7px 7px -3.5px ${GLASS_GLOW}`,
+  "0 0 0 0.5px light-dark(rgb(0 0 0 / 0.1), transparent)",
+  `0.5px 0 0 ${GLASS_SIDE}`,
+  `-0.5px 0 0 ${GLASS_SIDE}`,
 ].join(", ");
 
 /** Couleurs de la marque, les mêmes dans les deux thèmes */
