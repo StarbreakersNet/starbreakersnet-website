@@ -2,6 +2,8 @@
 import { IconArrowLeft } from "@tabler/icons-vue";
 import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import HeaderCapsule from "@/components/HeaderCapsule.vue";
+import TimeClock from "@/components/TimeClock.vue";
 import UserMenu from "@/components/UserMenu.vue";
 import HButton from "@/components/c/hButton.vue";
 
@@ -16,16 +18,21 @@ function handleHomeClick() {
 </script>
 
 <template>
-  <header :class="layout" class="app-header">
+  <header class="app-header">
     <transition name="fade-y">
-      <h-button v-if="layout !== 'home'" class="capsule back" @click="handleHomeClick()">
-        <template #icon>
-          <icon-arrow-left />
-        </template>
-        Accueil
-      </h-button>
+      <header-capsule v-if="layout !== 'home'">
+        <h-button quaternary size="small" @click="handleHomeClick()">
+          <template #icon>
+            <icon-arrow-left />
+          </template>
+          Accueil
+        </h-button>
+      </header-capsule>
     </transition>
-    <user-menu class="profile" />
+    <header-capsule class="profile">
+      <time-clock class="time" />
+      <user-menu />
+    </header-capsule>
   </header>
 </template>
 
@@ -33,9 +40,6 @@ function handleHomeClick() {
 @use "@/assets/variables";
 
 .app-header {
-  --capsule-background: rgb(20 6 8 / 0.32);
-  --capsule-background-hover: rgb(20 6 8 / 0.5);
-
   position: fixed;
   top: 28px;
   left: var(--page-margin);
@@ -49,17 +53,12 @@ function handleHomeClick() {
     pointer-events: auto;
   }
 
-  &:is(.page, .wide, .split):where([data-theme="light"] *) {
-    --capsule-background: var(--brand-primary-color);
-    --capsule-background-hover: #7a0a0a;
-  }
-
-  .back {
-    --n-padding: 0 22px 0 18px;
-  }
-
   .profile {
     margin-left: auto;
+  }
+
+  .time {
+    padding: 0 8px 0 17px;
   }
 
   @media (max-width: variables.$sn-phone) {

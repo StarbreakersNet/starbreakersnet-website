@@ -294,7 +294,7 @@ onMounted(() => {
     <transition name="save-bar">
       <div v-if="hasChanges" class="save-bar glass glass--thick" role="status">
         <span class="state">Modifications non enregistrées</span>
-        <h-button :disabled="saving.loading" @click="handleCancel()">Annuler</h-button>
+        <h-button :disabled="saving.loading" secondary @click="handleCancel()">Annuler</h-button>
         <h-button :loading="saving.loading" type="primary" @click="handleSubmit()">
           Enregistrer
         </h-button>
@@ -512,7 +512,7 @@ onMounted(() => {
       padding-left: 20px;
 
       .n-button {
-        --n-padding: 0 16px;
+        padding: 0 16px;
       }
     }
 

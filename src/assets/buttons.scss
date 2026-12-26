@@ -1,15 +1,3 @@
-.n-button {
-  &:focus-visible {
-    outline: 3px solid var(--text-color-base);
-    outline-offset: 3px;
-  }
-
-  // Suppression proposée dans la page : contour seul, le rouge plein est gardé pour la confirmation
-  &.n-button--ghost > :is(.n-button__border, .n-button__state-border) {
-    border: 2px solid currentColor;
-  }
-}
-
 .h-button--link,
 .n-a {
   border-radius: 6px;
@@ -17,32 +5,9 @@
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
-
-  &:focus-visible {
-    outline: 3px solid var(--text-color-base);
-    outline-offset: 3px;
-  }
 }
 
 .h-button--link.n-button {
   min-height: 24px;
   font-size: inherit;
-}
-
-// Pastilles de l'en-tête (retour, menu du profil). Elles flottent sur n'importe quel fond : verre sombre
-// et texte blanc dans les deux thèmes, bordeaux plein sur les pages claires.
-.capsule.n-button {
-  --n-color: var(--capsule-background);
-  --n-color-hover: var(--capsule-background-hover);
-  --n-color-focus: var(--capsule-background-hover);
-  --n-color-pressed: var(--capsule-background);
-  --n-text-color: #fff;
-  --n-text-color-hover: #fff;
-  --n-text-color-focus: #fff;
-  --n-text-color-pressed: #fff;
-  --n-height: 48px;
-  --n-font-size: 1.125rem;
-  --n-font-weight: 600;
-
-  backdrop-filter: blur(14px) saturate(1.3);
 }

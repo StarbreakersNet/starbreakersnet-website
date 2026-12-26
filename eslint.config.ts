@@ -22,9 +22,9 @@ const NO_RELATIVE_IMPORT = {
 
 const NAIVE_COMPONENT_IMPORTS = {
   group: ["naive-ui"],
-  importNamePattern: "^N[A-Z]",
+  importNamePattern: "^N[A-Z](?!.*Provider$)",
   allowTypeImports: true,
-  message: `Utiliser le wrapper h-* de components/c/, à créer s'il n'existe pas (voir docs/conventions/wrappers.md)`,
+  message: `Utiliser le wrapper h-* de components/c/, à créer s'il n'existe pas, sauf pour un provider (voir docs/conventions/wrappers.md)`,
 };
 
 const NAIVE_FEEDBACK_IMPORTS = {
@@ -114,7 +114,8 @@ const SCRIPT_SYNTAX = [
     message: `async / await à la place de .then() (${COMPONENTS_DOC})`,
   },
   {
-    selector: "MemberExpression[object.name='_'][property.name!=/^(debounce|isEqual|cloneDeep|kebabCase)$/]",
+    selector:
+      "MemberExpression[object.name='_'][property.name!=/^(debounce|isEqual|cloneDeep|kebabCase)$/]",
     message: `Natif d'abord : find, some, structuredClone… plutôt que lodash (${ORGANISATION_DOC})`,
   },
   {

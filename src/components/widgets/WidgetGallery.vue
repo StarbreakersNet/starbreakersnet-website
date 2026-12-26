@@ -54,14 +54,19 @@ function shapeStyle(size: WidgetSize) {
                 :aria-label="WIDGET_SIZES[size].label"
                 :class="{ selected: selectedSizes[type] === size }"
                 :quaternary="selectedSizes[type] !== size"
+                :secondary="selectedSizes[type] === size"
                 :title="WIDGET_SIZES[size].label"
                 class="size"
                 role="radio"
+                size="small"
                 @click="selectedSizes[type] = size">
                 <span :style="shapeStyle(size)" class="shape" />
               </h-button>
             </h-flex>
-            <h-button size="small" @click="emit('add', { type, size: selectedSizes[type] })">
+            <h-button
+              secondary
+              size="small"
+              @click="emit('add', { type, size: selectedSizes[type] })">
               <template #icon>
                 <icon-plus />
               </template>
@@ -132,8 +137,6 @@ function shapeStyle(size: WidgetSize) {
 
 // Taille choisie : bouton rempli ; les autres, transparents (quaternary)
 .size {
-  --n-height: 44px;
-
   width: 44px;
   padding: 0;
   border-radius: 14px;

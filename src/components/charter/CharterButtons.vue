@@ -77,7 +77,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
           </div>
         </li>
         <li class="family">
-          <h-button>
+          <h-button secondary>
             <template #icon><icon-external-link /></template>
             En savoir plus
           </h-button>
@@ -97,7 +97,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
           </div>
         </li>
         <li class="family">
-          <h-button type="error">Supprimer définitivement</h-button>
+          <h-button :bordered="false" type="error">Supprimer définitivement</h-button>
           <div>
             <strong>Danger</strong>
             <p>
@@ -131,7 +131,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
               <template #icon><icon-login2 /></template>
               Rejoindre
             </h-button>
-            <h-button>En savoir plus</h-button>
+            <h-button secondary>En savoir plus</h-button>
           </h-flex>
         </h-theme-provider>
         <h-theme-provider :colors="GAME_COLORS" class="context" tag="li" theme="dark">
@@ -144,7 +144,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
               <template #icon><icon-shopping-cart /></template>
               Acheter
             </h-button>
-            <h-button>En savoir plus</h-button>
+            <h-button secondary>En savoir plus</h-button>
           </h-flex>
         </h-theme-provider>
         <h-theme-provider :colors="APP_COLORS" class="context" tag="li" theme="dark">
@@ -164,7 +164,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
           </span>
           <h-flex :size="12" wrap>
             <h-button type="primary">Se connecter</h-button>
-            <h-button>Annuler</h-button>
+            <h-button secondary>Annuler</h-button>
             <h-button ghost type="error">Supprimer</h-button>
           </h-flex>
         </h-theme-provider>
@@ -175,7 +175,7 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
           </span>
           <h-flex :size="12" wrap>
             <h-button type="primary">Se connecter</h-button>
-            <h-button>Annuler</h-button>
+            <h-button secondary>Annuler</h-button>
             <h-button ghost type="error">Supprimer</h-button>
           </h-flex>
         </h-theme-provider>
@@ -201,15 +201,14 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
     <charter-topic title="Les états d'un bouton">
       <template #intro>
         <p>
-          Seule la couleur change : plus claire au survol, plus sombre quand on appuie. Le bouton ne
-          bouge pas et ne change pas de taille.
+          Ce sont ceux de Naive UI. Seule la couleur change : plus claire au survol, plus sombre
+          quand on appuie, et une onde part du bouton principal au clic.
         </p>
-        <p>Au clavier, le focus reprend la couleur du survol, avec un contour en plus.</p>
+        <p>Au clavier, le focus reprend la couleur du survol.</p>
         <p>Pendant un chargement, le texte reste et le bouton ne réagit plus.</p>
       </template>
       <h-flex :size="16" wrap>
         <h-button type="primary">Normal</h-button>
-        <h-button class="focused" type="primary">Focus clavier</h-button>
         <h-button disabled type="primary">Désactivé</h-button>
         <h-button loading type="primary">Chargement</h-button>
       </h-flex>
@@ -283,16 +282,6 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
     padding: 7px;
     border-radius: var(--border-radius-large);
     text-shadow: none;
-
-    .n-button {
-      --n-height: 48px;
-      --n-padding: 0 16px;
-    }
-  }
-
-  .focused {
-    outline: 3px solid var(--text-color-base);
-    outline-offset: 3px;
   }
 
   .state {

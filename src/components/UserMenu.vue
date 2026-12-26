@@ -14,7 +14,6 @@ import { computed, h, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { version } from "@/../package.json";
 import AboutModal from "@/components/AboutModal.vue";
-import TimeClock from "@/components/TimeClock.vue";
 import HButton from "@/components/c/hButton.vue";
 import HDropdown from "@/components/c/hDropdown.vue";
 import { useAuthStore } from "@/stores/auth";
@@ -111,36 +110,18 @@ function handleSelect(key: string) {
       placement="bottom-end"
       trigger="click"
       @select="handleSelect($event)">
-      <h-button class="capsule trigger">
-        <time-clock />
-        <span class="avatar">
+      <h-button circle secondary size="small">
+        <template #icon>
           <transition mode="out-in" name="scale">
             <icon-user-circle v-if="user.infos.connected" key="member" />
             <icon-user v-else key="visitor" />
           </transition>
-        </span>
+        </template>
       </h-button>
     </h-dropdown>
     <about-modal v-model:show="showAbout" />
   </div>
 </template>
-
-<style lang="scss" scoped>
-.trigger {
-  --n-padding: 0 6px 0 20px;
-
-  .avatar {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    margin-left: 12px;
-    border-radius: 50%;
-    background: rgb(255 255 255 / 0.24);
-    font-size: 1rem;
-  }
-}
-</style>
 
 <style lang="scss">
 // Non scoped : le menu est rendu hors du composant (téléporté dans body)

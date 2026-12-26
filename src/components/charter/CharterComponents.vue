@@ -185,7 +185,7 @@ const catalog = useCatalogStore();
           </div>
           <h-alert title="Votre adresse n'est pas encore confirmée" type="warning">
             <p class="alert-text">Lien perdu ou expiré ?</p>
-            <h-button size="small">Renvoyer le mail</h-button>
+            <h-button secondary size="small">Renvoyer le mail</h-button>
           </h-alert>
         </h-theme-provider>
       </div>
