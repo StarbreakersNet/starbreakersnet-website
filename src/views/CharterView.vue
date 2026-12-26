@@ -110,7 +110,7 @@ onMounted(() => {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 2.5rem;
-    min-height: 100dvh;
+    min-height: 100svh;
     padding: 7rem v-bind("themeVars.pageMargin") 2.5rem;
     background: v-bind("themeVars.brandDeepColor");
   }
@@ -133,7 +133,7 @@ onMounted(() => {
   }
 
   .logo {
-    width: min(40vw, 62vh, 37.5rem);
+    width: min(40vw, 62svh, 37.5rem);
   }
 
   .chapters {
@@ -173,7 +173,7 @@ onMounted(() => {
 
     .logo {
       order: -1;
-      width: min(64vw, 38vh);
+      width: min(64vw, 38svh);
     }
 
     .chapters {

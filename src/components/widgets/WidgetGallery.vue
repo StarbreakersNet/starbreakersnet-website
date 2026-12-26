@@ -98,7 +98,7 @@ function shapeStyle(size: WidgetSize) {
   padding: 1.375rem 1.5rem 1.5rem;
 
   @media (max-width: variables.$sn-phone) {
-    max-height: 56vh;
+    max-height: 56svh;
     padding: 1.25rem 1rem;
     border-radius: 1.875rem;
     overflow-y: auto;
