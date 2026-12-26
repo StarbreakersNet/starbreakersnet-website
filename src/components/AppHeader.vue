@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { IconArrowLeft } from "@tabler/icons-vue";
+import { useThemeVars } from "naive-ui";
 import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import HeaderCapsule from "@/components/HeaderCapsule.vue";
@@ -9,6 +10,7 @@ import SButton from "@/components/c/sButton.vue";
 
 const route = useRoute();
 const router = useRouter();
+const themeVars = useThemeVars();
 
 const layout = computed(() => route.meta.layout ?? "page");
 
@@ -47,6 +49,9 @@ function handleHomeClick() {
   z-index: 100;
   display: flex;
   align-items: center;
+  transition:
+    left 0.4s v-bind("themeVars.cubicBezierEaseInOut"),
+    right 0.4s v-bind("themeVars.cubicBezierEaseInOut");
   pointer-events: none;
 
   > * {

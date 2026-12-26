@@ -62,13 +62,18 @@ watch(
       <transition name="shrink">
         <app-header v-if="route.name" />
       </transition>
-      <div class="content">
-        <router-view #default="{ Component }">
-          <transition mode="out-in" name="scale">
+      <router-view #default="{ Component, route: shownRoute }">
+        <transition mode="out-in" name="scale">
+          <!-- Dans la transition : la page qui part garde sa mise en page jusqu'au bout -->
+          <div
+            v-if="Component"
+            :key="shownRoute.name"
+            :class="shownRoute.meta.layout ?? 'page'"
+            class="content">
             <component :is="Component" />
-          </transition>
-        </router-view>
-      </div>
+          </div>
+        </transition>
+      </router-view>
       <auth-gate />
     </div>
   </transition>
@@ -81,14 +86,11 @@ watch(
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
+}
 
+.app-layout,
+.content {
   --layout-margin: v-bind("themeVars.pageMargin");
-
-  .content {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-  }
 
   // En-tête aligné sur les colonnes de widgets
   &.wallpaper {
@@ -98,8 +100,14 @@ watch(
       --layout-margin: max(1.375rem, (100vw - 35rem) / 2);
     }
   }
+}
 
-  &:is(.page, .wallpaper) .content {
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  &:is(.page, .wallpaper) {
     padding: 6.5rem var(--layout-margin) 2.5rem;
 
     @media (max-width: variables.$sn-phone) {
@@ -110,6 +118,11 @@ watch(
       width: 100%;
       margin-inline: auto;
     }
+  }
+
+  // Un parent transformé décalerait le fond d'écran, qui est fixe : simple fondu
+  &.wallpaper:is(.scale-enter-from, .scale-leave-to) {
+    transform: none;
   }
 }
 </style>
