@@ -14,11 +14,11 @@ import CharterChapter from "@/components/charter/CharterChapter.vue";
 import CharterSwatch from "@/components/charter/CharterSwatch.vue";
 import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
-import HButton from "@/components/c/hButton.vue";
-import HCard from "@/components/c/hCard.vue";
-import HFlex from "@/components/c/hFlex.vue";
+import SButton from "@/components/c/sButton.vue";
+import SCard from "@/components/c/sCard.vue";
+import SFlex from "@/components/c/sFlex.vue";
 import CharterPanel from "@/components/charter/CharterPanel.vue";
-import HP from "@/components/c/hP.vue";
+import SP from "@/components/c/sP.vue";
 import type { ThemeType } from "@/types/User";
 import { getThemeColors } from "@/utils/naiveTheme";
 import { getPanelColor, getSlideColors } from "@/utils/slideColors";
@@ -65,68 +65,68 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
   <charter-chapter class="charter-buttons" title="Boutons">
     <charter-topic title="Les quatre familles">
       <template #intro>
-        <h-p>On choisit un bouton par ce qu'il fait, pas par sa couleur.</h-p>
-        <h-p>
+        <s-p>On choisit un bouton par ce qu'il fait, pas par sa couleur.</s-p>
+        <s-p>
           <strong>Un seul bouton principal par écran.</strong>
           S'il y en a deux, c'est qu'il faut en rétrograder un.
-        </h-p>
-        <h-p>Un bouton commence par un verbe : Rejoindre, Enregistrer, Ouvrir Discord.</h-p>
-        <h-p>Hauteur : 50 px, 44 px au minimum. Coins entièrement ronds.</h-p>
+        </s-p>
+        <s-p>Un bouton commence par un verbe : Rejoindre, Enregistrer, Ouvrir Discord.</s-p>
+        <s-p>Hauteur : 50 px, 44 px au minimum. Coins entièrement ronds.</s-p>
       </template>
       <ul class="families">
-        <h-card class="family" tag="li">
-          <h-button type="primary">
+        <s-card class="family" tag="li">
+          <s-button type="primary">
             <template #icon><icon-device-floppy /></template>
             Enregistrer
-          </h-button>
+          </s-button>
           <div>
             <strong>Principal</strong>
-            <h-p>Ce que la personne est venue faire.</h-p>
+            <s-p>Ce que la personne est venue faire.</s-p>
           </div>
-        </h-card>
-        <h-card class="family" tag="li">
-          <h-button secondary>
+        </s-card>
+        <s-card class="family" tag="li">
+          <s-button secondary>
             <template #icon><icon-external-link /></template>
             En savoir plus
-          </h-button>
+          </s-button>
           <div>
             <strong>Secondaire</strong>
-            <h-p>
+            <s-p>
               Une autre possibilité, ou un retour en arrière. Translucide : il prend la couleur de
               ce qu'il y a derrière.
-            </h-p>
+            </s-p>
           </div>
-        </h-card>
-        <h-card class="family" tag="li">
-          <h-button link>Mot de passe oublié ?</h-button>
+        </s-card>
+        <s-card class="family" tag="li">
+          <s-button link>Mot de passe oublié ?</s-button>
           <div>
             <strong>Discret</strong>
-            <h-p>Une action rare, dans un texte ou sous un formulaire.</h-p>
+            <s-p>Une action rare, dans un texte ou sous un formulaire.</s-p>
           </div>
-        </h-card>
-        <h-card class="family" tag="li">
-          <h-button :bordered="false" type="error">Supprimer définitivement</h-button>
+        </s-card>
+        <s-card class="family" tag="li">
+          <s-button :bordered="false" type="error">Supprimer définitivement</s-button>
           <div>
             <strong>Danger</strong>
-            <h-p>
+            <s-p>
               Ce qui ne se rattrape pas. Rouge plein dans la confirmation, contour rouge dans la
               page.
-            </h-p>
+            </s-p>
           </div>
-        </h-card>
+        </s-card>
       </ul>
     </charter-topic>
 
     <charter-topic title="Le bouton selon le contexte">
       <template #intro>
-        <h-p>
+        <s-p>
           Le contexte, c'est ce qu'il y a derrière le bouton. Il décide de la couleur du bouton
           principal.
-        </h-p>
-        <h-p>
+        </s-p>
+        <s-p>
           Le secondaire reste translucide. Le danger est un contour rouge dans la page, et devient
           plein dans la confirmation.
-        </h-p>
+        </s-p>
       </template>
       <ul class="contexts">
         <charter-panel :colors="BRAND_COLORS" class="context" tag="li" theme="dark">
@@ -134,58 +134,58 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
             <strong>Diapo Starbreakers, 404</strong>
             Accent, texte bordeaux
           </span>
-          <h-flex :size="12" wrap>
-            <h-button type="primary">
+          <s-flex :size="12" wrap>
+            <s-button type="primary">
               <template #icon><icon-login2 /></template>
               Rejoindre
-            </h-button>
-            <h-button secondary>En savoir plus</h-button>
-          </h-flex>
+            </s-button>
+            <s-button secondary>En savoir plus</s-button>
+          </s-flex>
         </charter-panel>
         <charter-panel :colors="GAME_COLORS" class="context" tag="li" theme="dark">
           <span>
             <strong>Diapo d'un jeu</strong>
             Couleur vive de la diapo, texte blanc
           </span>
-          <h-flex :size="12" wrap>
-            <h-button type="primary">
+          <s-flex :size="12" wrap>
+            <s-button type="primary">
               <template #icon><icon-shopping-cart /></template>
               Acheter
-            </h-button>
-            <h-button secondary>En savoir plus</h-button>
-          </h-flex>
+            </s-button>
+            <s-button secondary>En savoir plus</s-button>
+          </s-flex>
         </charter-panel>
         <charter-panel :colors="APP_COLORS" class="context" tag="li" theme="dark">
           <span>
             <strong>Diapo d'une app</strong>
             Couleur vive de l'app, texte blanc
           </span>
-          <h-button type="primary">
+          <s-button type="primary">
             <template #icon><icon-external-link /></template>
             Ouvrir Discord
-          </h-button>
+          </s-button>
         </charter-panel>
         <charter-panel class="context" tag="li" theme="dark">
           <span>
             <strong>Page, thème sombre</strong>
             Accent, texte bordeaux
           </span>
-          <h-flex :size="12" wrap>
-            <h-button type="primary">Se connecter</h-button>
-            <h-button secondary>Annuler</h-button>
-            <h-button ghost type="error">Supprimer</h-button>
-          </h-flex>
+          <s-flex :size="12" wrap>
+            <s-button type="primary">Se connecter</s-button>
+            <s-button secondary>Annuler</s-button>
+            <s-button ghost type="error">Supprimer</s-button>
+          </s-flex>
         </charter-panel>
         <charter-panel class="context" tag="li" theme="light">
           <span>
             <strong>Page, thème clair</strong>
             Primaire, texte blanc
           </span>
-          <h-flex :size="12" wrap>
-            <h-button type="primary">Se connecter</h-button>
-            <h-button secondary>Annuler</h-button>
-            <h-button ghost type="error">Supprimer</h-button>
-          </h-flex>
+          <s-flex :size="12" wrap>
+            <s-button type="primary">Se connecter</s-button>
+            <s-button secondary>Annuler</s-button>
+            <s-button ghost type="error">Supprimer</s-button>
+          </s-flex>
         </charter-panel>
         <li class="context photo">
           <span>
@@ -193,14 +193,14 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
             Toujours dans une barre de verre
           </span>
           <glass-panel class="bar" thickness="thick">
-            <h-button quaternary>
+            <s-button quaternary>
               <template #icon><icon-photo /></template>
               Fond d'écran
-            </h-button>
-            <h-button type="primary">
+            </s-button>
+            <s-button type="primary">
               <template #icon><icon-check /></template>
               Terminé
-            </h-button>
+            </s-button>
           </glass-panel>
         </li>
       </ul>
@@ -208,18 +208,18 @@ const APP_COLORS = getSlideColors(getPanelColor("#4650cf"));
 
     <charter-topic title="Les états d'un bouton">
       <template #intro>
-        <h-p>
+        <s-p>
           Ce sont ceux de Naive UI. Seule la couleur change : plus claire au survol, plus sombre
           quand on appuie, et une onde part du bouton principal au clic.
-        </h-p>
-        <h-p>Au clavier, le focus reprend la couleur du survol.</h-p>
-        <h-p>Pendant un chargement, le texte reste et le bouton ne réagit plus.</h-p>
+        </s-p>
+        <s-p>Au clavier, le focus reprend la couleur du survol.</s-p>
+        <s-p>Pendant un chargement, le texte reste et le bouton ne réagit plus.</s-p>
       </template>
-      <h-flex :size="16" wrap>
-        <h-button type="primary">Normal</h-button>
-        <h-button disabled type="primary">Désactivé</h-button>
-        <h-button loading type="primary">Chargement</h-button>
-      </h-flex>
+      <s-flex :size="16" wrap>
+        <s-button type="primary">Normal</s-button>
+        <s-button disabled type="primary">Désactivé</s-button>
+        <s-button loading type="primary">Chargement</s-button>
+      </s-flex>
       <charter-table :columns="['Bouton', 'Normal', 'Survol', 'Appuyé']">
         <tr v-for="{ name, theme, colors } in STATE_ROWS" :key="name">
           <td>{{ name }}</td>

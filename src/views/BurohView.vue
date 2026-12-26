@@ -3,10 +3,10 @@ import { useThemeVars } from "naive-ui";
 import { IconCheck, IconPencil, IconPhoto, IconPlus, IconRotate2, IconX } from "@tabler/icons-vue";
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import GlassPanel from "@/components/GlassPanel.vue";
-import HButton from "@/components/c/hButton.vue";
-import HDropdown from "@/components/c/hDropdown.vue";
-import HPopconfirm from "@/components/c/hPopconfirm.vue";
-import HThemeProvider from "@/components/c/hThemeProvider.vue";
+import SButton from "@/components/c/sButton.vue";
+import SDropdown from "@/components/c/sDropdown.vue";
+import SPopconfirm from "@/components/c/sPopconfirm.vue";
+import SThemeProvider from "@/components/c/sThemeProvider.vue";
 import BurohWallpaper from "@/components/widgets/BurohWallpaper.vue";
 import WallpaperModal from "@/components/widgets/WallpaperModal.vue";
 import WidgetFrame from "@/components/widgets/WidgetFrame.vue";
@@ -219,7 +219,7 @@ onBeforeUnmount(() => {
     class="buroh"
     @contextmenu="handleContextMenu($event)">
     <buroh-wallpaper @appearance="appearance = $event" />
-    <h-theme-provider :colors="widgetColors" :theme="user.settings.theme" class="widgets">
+    <s-theme-provider :colors="widgetColors" :theme="user.settings.theme" class="widgets">
       <widget-grid
         :key="isMobile ? 'mobile' : 'desktop'"
         :class="{ mobile: isMobile }"
@@ -245,7 +245,7 @@ onBeforeUnmount(() => {
           </widget-frame>
         </template>
       </widget-grid>
-    </h-theme-provider>
+    </s-theme-provider>
     <div class="dock">
       <transition name="slide-up">
         <widget-gallery v-if="galleryOpen" @add="addWidget($event)" />
@@ -258,13 +258,13 @@ onBeforeUnmount(() => {
         @focusout="toolbarFocused = false"
         @pointerenter="toolbarHovered = true"
         @pointerleave="toolbarHovered = false">
-        <h-button quaternary @click="showWallpaper = true">
+        <s-button quaternary @click="showWallpaper = true">
           <template #icon>
             <icon-photo />
           </template>
           <span class="label">Fond d'écran</span>
-        </h-button>
-        <h-button
+        </s-button>
+        <s-button
           v-if="editing"
           :aria-expanded="galleryOpen"
           quaternary
@@ -273,23 +273,23 @@ onBeforeUnmount(() => {
             <component :is="galleryOpen ? IconX : IconPlus" />
           </template>
           <span class="label">{{ galleryLabel }}</span>
-        </h-button>
-        <h-popconfirm
+        </s-button>
+        <s-popconfirm
           v-if="editing"
           negative-text="Annuler"
           positive-text="Réinitialiser"
           @positive-click="store.reset()">
           <template #trigger>
-            <h-button quaternary>
+            <s-button quaternary>
               <template #icon>
                 <icon-rotate2 />
               </template>
               <span class="label">Réinitialiser</span>
-            </h-button>
+            </s-button>
           </template>
           Remplacer vos widgets par ceux d'origine ?
-        </h-popconfirm>
-        <h-button
+        </s-popconfirm>
+        <s-button
           :quaternary="!editing"
           :type="editing ? 'primary' : 'default'"
           class="edit"
@@ -298,12 +298,12 @@ onBeforeUnmount(() => {
             <component :is="editing ? IconCheck : IconPencil" />
           </template>
           <span class="label">{{ editing ? "Terminé" : "Modifier les widgets" }}</span>
-        </h-button>
+        </s-button>
       </glass-panel>
     </div>
     <widget-settings-modal :widget-id="configuredId" @close="closeSettings()" />
     <wallpaper-modal v-model:show="showWallpaper" />
-    <h-dropdown
+    <s-dropdown
       :options="menuOptions"
       :show="menu.show"
       :x="menu.x"

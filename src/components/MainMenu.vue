@@ -2,11 +2,11 @@
 import { useThemeVars } from "naive-ui";
 import { computed } from "vue";
 import AppTile from "@/components/AppTile.vue";
-import HButton from "@/components/c/hButton.vue";
-import HDrawer from "@/components/c/hDrawer.vue";
-import HDrawerContent from "@/components/c/hDrawerContent.vue";
-import HGrid from "@/components/c/hGrid.vue";
-import HGridItem from "@/components/c/hGridItem.vue";
+import SButton from "@/components/c/sButton.vue";
+import SDrawer from "@/components/c/sDrawer.vue";
+import SDrawerContent from "@/components/c/sDrawerContent.vue";
+import SGrid from "@/components/c/sGrid.vue";
+import SGridItem from "@/components/c/sGridItem.vue";
 import type { AimedApp } from "@/composables/useAimedApp";
 import type { AppItem } from "@/models/AppItem";
 import { useCatalogStore } from "@/stores/catalog";
@@ -105,21 +105,21 @@ function handleDockArrow(event: KeyboardEvent) {
       <div class="row" inert>
         <app-tile v-for="app in nextApps" :key="app.id" :app="app" />
       </div>
-      <h-button class="open" text @click="isDrawerOpen = true">
+      <s-button class="open" text @click="isDrawerOpen = true">
         <span class="tw:sr-only">Toutes les applications</span>
-      </h-button>
+      </s-button>
     </div>
-    <h-drawer v-model:show="isDrawerOpen" height="100%" placement="bottom">
-      <h-drawer-content closable title="Applications">
+    <s-drawer v-model:show="isDrawerOpen" height="100%" placement="bottom">
+      <s-drawer-content closable title="Applications">
         <nav @keydown="handleArrow($event)">
-          <h-grid :cols="DOCK_SIZE" class="apps" responsive="self" x-gap="0 640:20" y-gap="18">
-            <h-grid-item v-for="app in catalog.apps" :key="app.id">
+          <s-grid :cols="DOCK_SIZE" class="apps" responsive="self" x-gap="0 640:20" y-gap="18">
+            <s-grid-item v-for="app in catalog.apps" :key="app.id">
               <app-tile :app="app" />
-            </h-grid-item>
-          </h-grid>
+            </s-grid-item>
+          </s-grid>
         </nav>
-      </h-drawer-content>
-    </h-drawer>
+      </s-drawer-content>
+    </s-drawer>
   </div>
 </template>
 

@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 import { computed } from "vue";
 import { DateTime } from "luxon";
-import HDatePicker from "@/components/c/hDatePicker.vue";
-import HForm from "@/components/c/hForm.vue";
-import HFormItem from "@/components/c/hFormItem.vue";
-import HInput from "@/components/c/hInput.vue";
+import SDatePicker from "@/components/c/sDatePicker.vue";
+import SForm from "@/components/c/sForm.vue";
+import SFormItem from "@/components/c/sFormItem.vue";
+import SInput from "@/components/c/sInput.vue";
 import type { CountdownSettings } from "@/types/Widget";
 
 const settings = defineModel<CountdownSettings>("settings", { required: true });
@@ -26,24 +26,24 @@ function updateTarget(millis: number | null) {
 </script>
 
 <template>
-  <h-form :model="settings" label-placement="top">
-    <h-form-item label="Évènement">
-      <h-input
+  <s-form :model="settings" label-placement="top">
+    <s-form-item label="Évènement">
+      <s-input
         :maxlength="40"
         :value="settings.title"
         placeholder="Soirée jeux, anniversaire…"
         @update:value="updateTitle($event)" />
-    </h-form-item>
-    <h-form-item label="Date et heure">
-      <h-date-picker
+    </s-form-item>
+    <s-form-item label="Date et heure">
+      <s-date-picker
         :actions="['now', 'confirm']"
         :value="targetMillis"
         class="date-picker"
         format="d MMMM yyyy, HH:mm"
         type="datetime"
         @update:value="updateTarget($event)" />
-    </h-form-item>
-  </h-form>
+    </s-form-item>
+  </s-form>
 </template>
 
 <style lang="scss" scoped>

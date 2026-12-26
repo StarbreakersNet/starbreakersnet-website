@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
-import HFlex from "@/components/c/hFlex.vue";
-import HH2 from "@/components/c/hH2.vue";
+import SFlex from "@/components/c/sFlex.vue";
+import SH2 from "@/components/c/sH2.vue";
 
 const { title } = defineProps<{
   title: string;
@@ -11,10 +11,10 @@ const themeVars = useThemeVars();
 
 <template>
   <section class="legal-section">
-    <h-h2>{{ title }}</h-h2>
-    <h-flex :size="18" class="text" vertical>
+    <s-h2>{{ title }}</s-h2>
+    <s-flex :size="18" class="text" vertical>
       <slot />
-    </h-flex>
+    </s-flex>
   </section>
 </template>
 

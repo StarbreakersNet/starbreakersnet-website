@@ -3,7 +3,7 @@ import { useThemeVars } from "naive-ui";
 import CharterChapter from "@/components/charter/CharterChapter.vue";
 import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
-import HP from "@/components/c/hP.vue";
+import SP from "@/components/c/sP.vue";
 
 const themeVars = useThemeVars();
 
@@ -37,24 +37,24 @@ const SIZES = [
   <charter-chapter class="charter-typography" title="Typographie">
     <charter-topic title="Figtree">
       <template #intro>
-        <h-p>
+        <s-p>
           Une seule police, du titre de diapo au plus petit libellé. Ses formes rondes vont bien
           avec les tuiles, et elle reste lisible en petit.
-        </h-p>
-        <h-p>
+        </s-p>
+        <s-p>
           Elle est libre et gratuite, sur Google Fonts. Si elle ne charge pas, le site prend la
           police du système.
-        </h-p>
+        </s-p>
       </template>
       <div class="specimen">
-        <h-p class="name">Figtree</h-p>
-        <h-p class="letters">
+        <s-p class="name">Figtree</s-p>
+        <s-p class="letters">
           AaBbCcDdEeFfGgHhIiJjKkLlMm
           <br />
           NnOoPpQqRrSsTtUuVvWwXxYyZz
           <br />
           0123456789 éèàçœ !?&amp;#
-        </h-p>
+        </s-p>
         <ul class="weights">
           <li v-for="{ value, name, usage } in WEIGHTS" :key="value">
             <span :style="{ fontWeight: value }" class="weight">{{ name }}</span>
@@ -66,10 +66,10 @@ const SIZES = [
 
     <charter-topic title="Les tailles">
       <template #intro>
-        <h-p>Neuf tailles, chacune a son usage. On n'en invente pas entre deux.</h-p>
-        <h-p>Les titres sont serrés (-0,025 em) et jamais en capitales.</h-p>
-        <h-p>Rien sous 14 px. Un paragraphe ne dépasse pas 75 caractères par ligne.</h-p>
-        <h-p>Dans le code, elles s'écrivent en rem : 16 px font 1 rem.</h-p>
+        <s-p>Neuf tailles, chacune a son usage. On n'en invente pas entre deux.</s-p>
+        <s-p>Les titres sont serrés (-0,025 em) et jamais en capitales.</s-p>
+        <s-p>Rien sous 14 px. Un paragraphe ne dépasse pas 75 caractères par ligne.</s-p>
+        <s-p>Dans le code, elles s'écrivent en rem : 16 px font 1 rem.</s-p>
       </template>
       <charter-table :columns="['Usage', 'Exemple', 'Ordinateur', 'Téléphone', 'Graisse']">
         <tr v-for="{ usage, example, size, phone, weight } in SIZES" :key="usage">

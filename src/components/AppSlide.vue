@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import AppIcon from "@/components/AppIcon.vue";
 import AppRing from "@/components/AppRing.vue";
-import HButton from "@/components/c/hButton.vue";
+import SButton from "@/components/c/sButton.vue";
 import SlidePanel from "@/components/SlidePanel.vue";
 import type { AppItem } from "@/models/AppItem";
 import { getPanelColor, getSlideColors } from "@/utils/slideColors";
@@ -33,11 +33,11 @@ const colors = computed(() => getSlideColors(getPanelColor(app.color)));
         v-slot="{ href, navigate }"
         :to="{ name: app.routeName }"
         custom>
-        <h-button :href="href" tag="a" type="primary" @click="navigate($event)">
+        <s-button :href="href" tag="a" type="primary" @click="navigate($event)">
           {{ app.actionLabel }}
-        </h-button>
+        </s-button>
       </router-link>
-      <h-button
+      <s-button
         v-else
         :href="app.externalLink"
         rel="noopener"
@@ -45,7 +45,7 @@ const colors = computed(() => getSlideColors(getPanelColor(app.color)));
         target="_blank"
         type="primary">
         {{ app.actionLabel }}
-      </h-button>
+      </s-button>
     </template>
   </slide-panel>
 </template>

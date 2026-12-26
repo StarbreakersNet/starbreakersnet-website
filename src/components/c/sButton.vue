@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { NButton, type ButtonProps, type ButtonSlots, type PopoverPlacement } from "naive-ui";
-import HTooltip from "@/components/c/hTooltip.vue";
+import STooltip from "@/components/c/sTooltip.vue";
 
 interface Props extends /* @vue-ignore */ ButtonProps {
   /** Bouton discret : du texte souligné, pour une action rare */
@@ -41,10 +41,10 @@ function handleClick(event: MouseEvent) {
 </script>
 
 <template>
-  <h-tooltip v-if="tooltip" :placement="tooltipPosition">
+  <s-tooltip v-if="tooltip" :placement="tooltipPosition">
     <template #trigger>
       <n-button
-        :class="{ 'h-button--link': link }"
+        :class="{ 's-button--link': link }"
         :disabled="disabled"
         :href="disabled ? undefined : href"
         :tag="href ? 'a' : undefined"
@@ -58,10 +58,10 @@ function handleClick(event: MouseEvent) {
       </n-button>
     </template>
     {{ tooltip }}
-  </h-tooltip>
+  </s-tooltip>
   <n-button
     v-else
-    :class="{ 'h-button--link': link }"
+    :class="{ 's-button--link': link }"
     :disabled="disabled"
     :href="disabled ? undefined : href"
     :tag="href ? 'a' : undefined"

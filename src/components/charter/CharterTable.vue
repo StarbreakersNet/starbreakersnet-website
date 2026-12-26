@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import HScrollbar from "@/components/c/hScrollbar.vue";
-import HTable from "@/components/c/hTable.vue";
+import SScrollbar from "@/components/c/sScrollbar.vue";
+import STable from "@/components/c/sTable.vue";
 
 const { columns } = defineProps<{
   columns: string[];
@@ -8,8 +8,8 @@ const { columns } = defineProps<{
 </script>
 
 <template>
-  <h-scrollbar x-scrollable>
-    <h-table :bordered="false" class="charter-table">
+  <s-scrollbar x-scrollable>
+    <s-table :bordered="false" class="charter-table">
       <thead>
         <tr>
           <th v-for="column in columns" :key="column" scope="col">{{ column }}</th>
@@ -18,8 +18,8 @@ const { columns } = defineProps<{
       <tbody>
         <slot />
       </tbody>
-    </h-table>
-  </h-scrollbar>
+    </s-table>
+  </s-scrollbar>
 </template>
 
 <style lang="scss" scoped>

@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
-import HH2 from "@/components/c/hH2.vue";
+import SH2 from "@/components/c/sH2.vue";
 
 const { title } = defineProps<{
   title: string;
@@ -10,7 +10,7 @@ const themeVars = useThemeVars();
 
 <template>
   <section class="charter-chapter">
-    <h-h2 class="title">{{ title }}</h-h2>
+    <s-h2 class="title">{{ title }}</s-h2>
     <slot />
   </section>
 </template>

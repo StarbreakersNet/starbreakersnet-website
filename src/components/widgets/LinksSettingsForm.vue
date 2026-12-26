@@ -1,14 +1,14 @@
 <script lang="ts" setup>
 import { IconArrowDown, IconArrowUp, IconTrash } from "@tabler/icons-vue";
 import { ref } from "vue";
-import HButton from "@/components/c/hButton.vue";
-import HFlex from "@/components/c/hFlex.vue";
-import HForm from "@/components/c/hForm.vue";
-import HFormItem from "@/components/c/hFormItem.vue";
-import HInput from "@/components/c/hInput.vue";
-import HInputGroup from "@/components/c/hInputGroup.vue";
-import HSwitch from "@/components/c/hSwitch.vue";
-import HText from "@/components/c/hText.vue";
+import SButton from "@/components/c/sButton.vue";
+import SFlex from "@/components/c/sFlex.vue";
+import SForm from "@/components/c/sForm.vue";
+import SFormItem from "@/components/c/sFormItem.vue";
+import SInput from "@/components/c/sInput.vue";
+import SInputGroup from "@/components/c/sInputGroup.vue";
+import SSwitch from "@/components/c/sSwitch.vue";
+import SText from "@/components/c/sText.vue";
 import { createId } from "@/utils/id";
 import { LINKS_MAX } from "@/models/WidgetDefinition";
 import { normalizeUrl } from "@/utils/url";
@@ -68,22 +68,22 @@ function updateNewTab(newTab: boolean) {
 </script>
 
 <template>
-  <h-form :model="settings" label-placement="top" @submit="addLink()">
-    <h-form-item label="Liens">
-      <h-text v-if="settings.links.length === 0" depth="3">Aucun lien pour l'instant.</h-text>
+  <s-form :model="settings" label-placement="top" @submit="addLink()">
+    <s-form-item label="Liens">
+      <s-text v-if="settings.links.length === 0" depth="3">Aucun lien pour l'instant.</s-text>
       <ol v-else class="list">
         <li v-for="(link, index) in settings.links" :key="link.id">
-          <h-flex :size="8" :wrap="false">
-            <h-input
+          <s-flex :size="8" :wrap="false">
+            <s-input
               :maxlength="40"
               :placeholder="hostname(link.url)"
               :value="link.title"
               class="title"
               size="small"
               @update:value="renameLink(link.id, $event)" />
-            <h-text class="url" depth="3">{{ link.url }}</h-text>
-            <h-flex :size="2">
-              <h-button
+            <s-text class="url" depth="3">{{ link.url }}</s-text>
+            <s-flex :size="2">
+              <s-button
                 :disabled="index === 0"
                 aria-label="Monter"
                 quaternary
@@ -91,8 +91,8 @@ function updateNewTab(newTab: boolean) {
                 tooltip="Monter"
                 @click="moveLink(index, -1)">
                 <icon-arrow-up />
-              </h-button>
-              <h-button
+              </s-button>
+              <s-button
                 :disabled="index === settings.links.length - 1"
                 aria-label="Descendre"
                 quaternary
@@ -100,8 +100,8 @@ function updateNewTab(newTab: boolean) {
                 tooltip="Descendre"
                 @click="moveLink(index, 1)">
                 <icon-arrow-down />
-              </h-button>
-              <h-button
+              </s-button>
+              <s-button
                 aria-label="Supprimer"
                 quaternary
                 size="small"
@@ -109,31 +109,31 @@ function updateNewTab(newTab: boolean) {
                 type="error"
                 @click="removeLink(link.id)">
                 <icon-trash />
-              </h-button>
-            </h-flex>
-          </h-flex>
+              </s-button>
+            </s-flex>
+          </s-flex>
         </li>
       </ol>
-    </h-form-item>
-    <h-form-item
+    </s-form-item>
+    <s-form-item
       v-if="settings.links.length < LINKS_MAX"
       :feedback="urlError"
       :validation-status="urlError ? 'error' : undefined"
       label="Ajouter un lien">
-      <h-input-group>
-        <h-input v-model:value="newTitle" :maxlength="40" placeholder="Nom (facultatif)" />
-        <h-input
+      <s-input-group>
+        <s-input v-model:value="newTitle" :maxlength="40" placeholder="Nom (facultatif)" />
+        <s-input
           v-model:value="newUrl"
           placeholder="exemple.fr"
           @keydown.enter.prevent="addLink()"
           @update:value="urlError = ''" />
-        <h-button :disabled="!newUrl.trim()" type="primary" @click="addLink()">Ajouter</h-button>
-      </h-input-group>
-    </h-form-item>
-    <h-form-item label="Ouvrir dans un nouvel onglet">
-      <h-switch :value="settings.newTab" @update:value="updateNewTab($event)" />
-    </h-form-item>
-  </h-form>
+        <s-button :disabled="!newUrl.trim()" type="primary" @click="addLink()">Ajouter</s-button>
+      </s-input-group>
+    </s-form-item>
+    <s-form-item label="Ouvrir dans un nouvel onglet">
+      <s-switch :value="settings.newTab" @update:value="updateNewTab($event)" />
+    </s-form-item>
+  </s-form>
 </template>
 
 <style lang="scss" scoped>

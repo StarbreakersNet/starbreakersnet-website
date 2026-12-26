@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
-import HFlex from "@/components/c/hFlex.vue";
-import HH3 from "@/components/c/hH3.vue";
+import SFlex from "@/components/c/sFlex.vue";
+import SH3 from "@/components/c/sH3.vue";
 
 const { title } = defineProps<{
   title: string;
@@ -11,10 +11,10 @@ const themeVars = useThemeVars();
 
 <template>
   <article class="charter-topic">
-    <h-flex :size="14" class="intro" vertical>
-      <h-h3 class="title">{{ title }}</h-h3>
+    <s-flex :size="14" class="intro" vertical>
+      <s-h3 class="title">{{ title }}</s-h3>
       <slot name="intro" />
-    </h-flex>
+    </s-flex>
     <div class="content">
       <slot />
     </div>
