@@ -14,7 +14,7 @@ const sampleRef = useTemplateRef<HTMLElement>("sampleRef");
 
 const value = ref("");
 
-const background = computed(() => getThemeColors(theme).bodyColor);
+const background = computed(() => getThemeColors(theme).pageColor);
 const textColor = computed(() => getThemeColors(theme).textColor1);
 
 onMounted(() => {

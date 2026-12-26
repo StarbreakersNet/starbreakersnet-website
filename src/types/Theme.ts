@@ -16,6 +16,8 @@ declare module "naive-ui" {
     brandDeepColor: string;
     brandAccentColor: string;
     brandInkColor: string;
+    /** Fond des pages de texte et de formulaires, posé sur celui du site (`bodyColor`) */
+    pageColor: string;
     /** Cartes et grandes surfaces */
     borderRadiusLarge: string;
     glass: GlassTheme;

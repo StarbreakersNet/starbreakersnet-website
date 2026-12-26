@@ -21,7 +21,7 @@ export const BRAND_COLORS: BrandColor[] = [
   {
     name: "Primaire profond",
     key: "brandDeepColor",
-    description: "Aplat des écrans Starbreakers, texte sur le jaune",
+    description: "Fond du site et des écrans Starbreakers, texte sur le jaune",
   },
   {
     name: "Encre",
@@ -40,7 +40,7 @@ export interface ColorRole {
 export const COLOR_ROLES: ColorRole[] = [
   {
     name: "Fond de page",
-    key: "bodyColor",
+    key: "pageColor",
     description: "Derrière les listes et les formulaires",
   },
   { name: "Surface", key: "cardColor", description: "Groupes de champs, cartes" },
