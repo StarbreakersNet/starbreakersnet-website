@@ -17,7 +17,7 @@ const COLUMNS: Record<AdaptiveThickness, number> = { thin: 4, medium: 16 };
  */
 export function useGlassOpacity(
   panel: Readonly<Ref<HTMLElement | null>>,
-  getThickness: () => AdaptiveThickness | null
+  getOptions: () => { thickness: AdaptiveThickness | null; ignoreMedia: boolean }
 ) {
   const themeVars = useThemeVars();
 
@@ -25,7 +25,7 @@ export function useGlassOpacity(
   const difficulties = ref<number[]>([]);
 
   const opacity = computed(() => {
-    const { normal, max } = themeVars.value.glass.opacity[getThickness() ?? "thin"];
+    const { normal, max } = themeVars.value.glass.opacity[getOptions().thickness ?? "thin"];
 
     return normal + (max - normal) * Math.max(0, ...difficulties.value);
   });
@@ -41,10 +41,10 @@ export function useGlassOpacity(
   }
 
   function measure() {
-    const thickness = getThickness();
+    const { thickness, ignoreMedia } = getOptions();
 
     if (panel.value && thickness && !document.hidden) {
-      const luminances = readBackdropLuminance(panel.value, COLUMNS[thickness]);
+      const luminances = readBackdropLuminance(panel.value, COLUMNS[thickness], ignoreMedia);
 
       // Fond illisible, comme la vidéo d'un autre site : dans le doute, le plus couvrant
       if (!luminances) {
@@ -60,7 +60,7 @@ export function useGlassOpacity(
   onMounted(measure);
   onBeforeUnmount(() => clearInterval(timer));
 
-  watch([themeVars, getThickness], () => {
+  watch([themeVars, () => getOptions().thickness], () => {
     difficulties.value = [];
     measure();
   });

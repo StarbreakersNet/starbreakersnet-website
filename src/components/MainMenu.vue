@@ -92,8 +92,7 @@ function handleDockArrow(event: KeyboardEvent) {
 <template>
   <div :class="{ hidden: level === 'image' }" class="main-menu">
     <nav class="dock" @focusin="handleDockFocus()" @keydown="handleDockArrow($event)">
-      <!-- La mesure lirait la vidéo, sans voir le dégradé qui la couvre ici -->
-      <glass-panel :adaptive="false" class="glass" thickness="thin" />
+      <glass-panel class="glass" ignore-media thickness="thin" />
       <app-tile
         v-for="app in dockApps"
         :key="app.id"

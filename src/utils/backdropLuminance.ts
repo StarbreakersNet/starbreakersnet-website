@@ -88,15 +88,18 @@ function readMedia(
   return luminances;
 }
 
+function isMedia(element: Element) {
+  return element instanceof HTMLImageElement || element instanceof HTMLVideoElement;
+}
+
 function readElement(element: Element, area: DOMRect, columns: number) {
   const style = getComputedStyle(element);
   let luminances: number[] = [];
 
   if (Number(style.opacity) > 0.5) {
-    luminances =
-      element instanceof HTMLImageElement || element instanceof HTMLVideoElement
-        ? readMedia(element, style.objectFit, area, columns)
-        : readBackground(style);
+    luminances = isMedia(element)
+      ? readMedia(element, style.objectFit, area, columns)
+      : readBackground(style);
   }
 
   return luminances;
@@ -120,11 +123,17 @@ function getElementsBelow(element: Element, { x, y, width, height }: DOMRect) {
  * peuvent pas être lues. Une image est relevée sur `columns` colonnes, et moitié moins de lignes.
  * Ne voit ni les éléments en `pointer-events: none`, ni les pseudo-éléments.
  */
-export function readBackdropLuminance(element: Element, columns: number): number[] | null {
+export function readBackdropLuminance(
+  element: Element,
+  columns: number,
+  ignoreMedia: boolean
+): number[] | null {
   const area = element.getBoundingClientRect();
 
   try {
-    for (const item of getElementsBelow(element, area)) {
+    const elements = getElementsBelow(element, area).filter(item => !ignoreMedia || !isMedia(item));
+
+    for (const item of elements) {
       const luminances = readElement(item, area, columns);
 
       if (luminances.length) {

@@ -9,21 +9,22 @@ import type { GlassThickness } from "@/types/GlassThickness";
 const {
   thickness,
   tag = "div",
-  adaptive = true,
+  ignoreMedia = false,
 } = defineProps<{
   thickness: GlassThickness;
   tag?: string;
-  /** À retirer si le fond ne change jamais, ou ne peut pas être mesuré */
-  adaptive?: boolean;
+  /** Mesure seulement les couleurs de fond, quand un dégradé cache l'image ou la vidéo ici */
+  ignoreMedia?: boolean;
 }>();
 
 const themeVars = useThemeVars();
 
 const panelRef = useTemplateRef<HTMLElement>("panelRef");
 
-const opacity = useGlassOpacity(panelRef, () =>
-  adaptive && (thickness === "thin" || thickness === "medium") ? thickness : null
-);
+const opacity = useGlassOpacity(panelRef, () => ({
+  thickness: thickness === "thin" || thickness === "medium" ? thickness : null,
+  ignoreMedia,
+}));
 
 const veil = computed(
   () => `color-mix(in srgb, ${themeVars.value.glass.color} ${opacity.value * 100}%, transparent)`

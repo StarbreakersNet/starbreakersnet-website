@@ -83,7 +83,7 @@ const GLASSES = [
     name: "Fin",
     usage: "En-tête, menu de l'accueil, barre de Buroh",
     dark: "Noir, de 10 à 25 %",
-    light: "Blanc, de 30 à 45 %",
+    light: "Blanc, de 10 à 35 %",
     blur: "16 px",
   },
   {
