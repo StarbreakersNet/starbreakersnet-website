@@ -7,7 +7,6 @@ import { loadWallpaperFile } from "@/utils/wallpaperFile";
 import { isStale, pickVideo, presetById, videoById } from "@/utils/wallpaper";
 import { WALLPAPER_PRESETS } from "@/models/WallpaperPreset";
 import { useAppMessage } from "@/composables/useAppMessage";
-import { usePageColor } from "@/composables/usePageColor";
 import { useUserStore } from "@/stores/user";
 import { useWidgetsStore } from "@/stores/widgets";
 import type {
@@ -39,11 +38,6 @@ const gradient = computed(() => {
 
   return user.settings.theme === "light" ? (light ?? dark) : dark;
 });
-
-// Autour du fond d'écran, derrière les barres de Safari sur iPhone
-const edgeColor = computed(() => (user.settings.theme === "light" ? "#fff" : "#000"));
-
-usePageColor(edgeColor);
 
 const motion = computed(() => {
   const current = wallpaper.value;
@@ -300,29 +294,32 @@ onBeforeUnmount(() => {
 </template>
 
 <style lang="scss" scoped>
+// Safari sur iPhone coupe un élément fixe au ras de ses barres et montre derrière elles la couleur de la
+// page. Sur Buroh, elle est neutre pour aller avec tous les fonds, et le fond d'écran s'y fond.
+$edge: light-dark(#fff, #000);
+
+@supports (-webkit-touch-callout: none) {
+  // !important : Naive UI écrit la couleur de la page dans l'attribut style de body
+  :global(body:has(.wallpaper)) {
+    background-color: $edge !important;
+  }
+
+  .wallpaper::after {
+    --fade: 0.625rem;
+
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient($edge, transparent var(--fade) calc(100% - var(--fade)), $edge);
+  }
+}
+
 .wallpaper {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   transition: background 0.5s ease;
-
-  // Safari sur iPhone coupe un élément fixe au ras de ses barres et montre derrière elles la couleur de
-  // la page : le fond d'écran s'y fond au lieu de s'arrêter net
-  @supports (-webkit-touch-callout: none) {
-    &::after {
-      --fade: 0.625rem;
-
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        v-bind(edgeColor),
-        transparent var(--fade) calc(100% - var(--fade)),
-        v-bind(edgeColor)
-      );
-    }
-  }
 }
 
 .media {
