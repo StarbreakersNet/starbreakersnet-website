@@ -3,7 +3,9 @@ import { useThemeVars } from "naive-ui";
 import CharterChapter from "@/components/charter/CharterChapter.vue";
 import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
+import SLi from "@/components/c/sLi.vue";
 import SP from "@/components/c/sP.vue";
+import SUl from "@/components/c/sUl.vue";
 
 const themeVars = useThemeVars();
 
@@ -55,12 +57,12 @@ const SIZES = [
           <br />
           0123456789 éèàçœ !?&amp;#
         </s-p>
-        <ul class="weights">
-          <li v-for="{ value, name, usage } in WEIGHTS" :key="value">
+        <s-ul align-text class="weights">
+          <s-li v-for="{ value, name, usage } in WEIGHTS" :key="value" class="weight-row">
             <span :style="{ fontWeight: value }" class="weight">{{ name }}</span>
             <span>{{ usage }}</span>
-          </li>
-        </ul>
+          </s-li>
+        </s-ul>
       </div>
     </charter-topic>
 
@@ -121,17 +123,18 @@ const SIZES = [
   }
 
   .weights {
-    padding: 0;
     list-style: none;
+  }
 
-    li {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1.25rem;
-      padding: 0.5625rem 0;
-      border-top: 1px solid rgb(76 4 4 / 0.3);
-    }
+  .weight-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0.5625rem 0;
+    border-top: 1px solid color-mix(in srgb, currentcolor 30%, transparent);
+    color: inherit;
   }
 
   .weight {

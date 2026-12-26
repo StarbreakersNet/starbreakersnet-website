@@ -1,8 +1,11 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
 import { computed, reactive, useTemplateRef } from "vue";
+import SA from "@/components/c/sA.vue";
 import SFlex from "@/components/c/sFlex.vue";
+import SLi from "@/components/c/sLi.vue";
 import STooltip from "@/components/c/sTooltip.vue";
+import SUl from "@/components/c/sUl.vue";
 import { type FitState, useFitContent } from "@/composables/useFitContent";
 import type { LinksSettings } from "@/types/Widget";
 
@@ -58,11 +61,11 @@ const { overflowing } = useFitContent(rootRef, [links], {
     <s-flex v-if="links.length === 0" class="empty" justify="center">
       Aucun lien pour l'instant. Ajoutez-en dans les réglages du widget.
     </s-flex>
-    <ul v-else class="list">
-      <li v-for="link in links" :key="link.id">
+    <s-ul v-else align-text class="list">
+      <s-li v-for="link in links" :key="link.id" class="item">
         <s-tooltip>
           <template #trigger>
-            <a :href="link.url" :rel="rel" :target="target" class="link">
+            <s-a :href="link.url" :rel="rel" :target="target" class="link">
               <span class="icon">
                 <img
                   v-if="!failedIcons.has(link.id)"
@@ -77,12 +80,12 @@ const { overflowing } = useFitContent(rootRef, [links], {
                 </span>
               </span>
               <span class="title">{{ link.title }}</span>
-            </a>
+            </s-a>
           </template>
           {{ link.url }}
         </s-tooltip>
-      </li>
-    </ul>
+      </s-li>
+    </s-ul>
   </div>
 </template>
 
@@ -107,13 +110,16 @@ const { overflowing } = useFitContent(rootRef, [links], {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
-  margin: 0;
-  padding: 0;
+  font-size: inherit;
   list-style: none;
 
   @container (min-width: 300px) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+.item {
+  margin: 0;
 }
 
 .empty {
@@ -131,6 +137,8 @@ const { overflowing } = useFitContent(rootRef, [links], {
   gap: 0.55em;
   padding: 0.3em 0;
   border-radius: 1.25rem;
+  color: inherit;
+  text-decoration: none;
 
   &:hover .icon,
   &:focus-visible .icon {

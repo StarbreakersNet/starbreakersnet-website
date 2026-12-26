@@ -3,6 +3,9 @@ import { useThemeVars } from "naive-ui";
 import { IconCheck } from "@tabler/icons-vue";
 import { computed, onBeforeUnmount, ref } from "vue";
 import { DateTime } from "luxon";
+import SLi from "@/components/c/sLi.vue";
+import SP from "@/components/c/sP.vue";
+import SUl from "@/components/c/sUl.vue";
 import type { CountdownSettings, WidgetSize } from "@/types/Widget";
 
 const { settings, size } = defineProps<{
@@ -75,20 +78,20 @@ onBeforeUnmount(() => clearInterval(timer));
 <template>
   <div :class="size" class="countdown">
     <header class="title">{{ settings.title || "Évènement" }}</header>
-    <p v-if="past" class="done">
+    <s-p v-if="past" class="done">
       <icon-check class="done-icon" />
       C'est arrivé !
-    </p>
-    <p v-else-if="size === 'small'" :class="{ 'last-day': !headline.label }" class="headline">
+    </s-p>
+    <s-p v-else-if="size === 'small'" :class="{ 'last-day': !headline.label }" class="headline">
       <span class="value">{{ headline.value }}</span>
       <span class="unit">{{ headline.label }}</span>
-    </p>
-    <ol v-else class="units">
-      <li v-for="unit in units" :key="unit.label" class="unit-block">
+    </s-p>
+    <s-ul v-else align-text class="units">
+      <s-li v-for="unit in units" :key="unit.label" class="unit-block">
         <span class="value">{{ unit.value }}</span>
         <span class="unit">{{ unit.label }}</span>
-      </li>
-    </ol>
+      </s-li>
+    </s-ul>
     <footer class="date">{{ date }}</footer>
   </div>
 </template>
@@ -117,6 +120,7 @@ onBeforeUnmount(() => clearInterval(timer));
   display: flex;
   flex-direction: column;
   margin: auto 0;
+  line-height: inherit;
 
   .value {
     font-size: 30cqh;
@@ -141,7 +145,6 @@ onBeforeUnmount(() => clearInterval(timer));
   display: flex;
   gap: 4%;
   margin: auto 0;
-  padding: 0;
   list-style: none;
 }
 
@@ -150,9 +153,11 @@ onBeforeUnmount(() => clearInterval(timer));
   flex: 1;
   flex-direction: column;
   align-items: center;
+  margin: 0;
   padding: 5cqh 0;
   border-radius: 1.25rem;
   background: v-bind("themeVars.buttonColor2");
+  line-height: inherit;
 
   .value {
     font-size: 20cqh;
@@ -174,6 +179,7 @@ onBeforeUnmount(() => clearInterval(timer));
   margin: auto 0;
   font-size: 13cqh;
   font-weight: 600;
+  line-height: inherit;
 
   .done-icon {
     color: v-bind("themeVars.primaryColor");

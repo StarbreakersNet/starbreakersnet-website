@@ -6,8 +6,10 @@ import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
 import SAlert from "@/components/c/sAlert.vue";
 import CharterPanel from "@/components/charter/CharterPanel.vue";
-import SText from "@/components/c/sText.vue";
+import SLi from "@/components/c/sLi.vue";
 import SP from "@/components/c/sP.vue";
+import SText from "@/components/c/sText.vue";
+import SUl from "@/components/c/sUl.vue";
 import { BACKGROUND_COLORS, BRAND_COLORS, COLOR_ROLES, TEXT_COLORS } from "@/models/CharterColor";
 import { useCatalogStore } from "@/stores/catalog";
 import { getColorNotations, getContrast } from "@/utils/colorFormat";
@@ -134,15 +136,19 @@ const contrastRows = TEXT_COLORS.map(text => ({
           la diapo Starbreakers garde l'accent jaune et son texte bordeaux.
         </s-p>
       </template>
-      <ul class="slides">
-        <li v-for="row in slideRows" :key="row.id" :style="{ background: row.color }" class="slide">
+      <s-ul align-text class="slides">
+        <s-li
+          v-for="row in slideRows"
+          :key="row.id"
+          :style="{ background: row.color }"
+          class="slide">
           <strong>{{ row.title }}</strong>
           <span class="value">{{ row.color.toUpperCase() }}</span>
           <span :style="{ background: row.action }" class="value action">
             {{ row.action?.toUpperCase() }}
           </span>
-        </li>
-      </ul>
+        </s-li>
+      </s-ul>
     </charter-topic>
 
     <charter-topic title="Les états">
@@ -263,7 +269,6 @@ const contrastRows = TEXT_COLORS.map(text => ({
   .slides {
     display: grid;
     gap: 0.75rem;
-    padding: 0;
     list-style: none;
   }
 
@@ -272,6 +277,7 @@ const contrastRows = TEXT_COLORS.map(text => ({
     grid-template-columns: minmax(0, 1fr) auto auto;
     align-items: center;
     gap: 1.5rem;
+    margin: 0;
     padding: 0.875rem 0.875rem 0.875rem 1.5rem;
     border-radius: 1.5625rem;
     color: #fff;

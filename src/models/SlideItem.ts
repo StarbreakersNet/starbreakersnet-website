@@ -5,6 +5,7 @@ import {
   IconLogin2,
   IconShoppingCart,
 } from "@tabler/icons-vue";
+import { BRAND } from "@/assets/themes/naive.common";
 import type { SlideLayout } from "@/types/SlideLayout";
 
 export interface SlideAction {
@@ -36,7 +37,7 @@ export const SLIDE_ITEMS: SlideItem[] = [
     title: "Les Starbreakers",
     description: "Une grande famille ouverte à tous, surtout aux plus marrants !",
     layout: "center",
-    color: "#4c0404",
+    color: BRAND.brandDeepColor,
     brand: true,
     actions: [
       {

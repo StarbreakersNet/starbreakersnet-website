@@ -5,7 +5,9 @@ import { useRoute } from "vue-router";
 import SAnchor from "@/components/c/sAnchor.vue";
 import SAnchorLink from "@/components/c/sAnchorLink.vue";
 import SThemeProvider from "@/components/c/sThemeProvider.vue";
+import SLi from "@/components/c/sLi.vue";
 import SP from "@/components/c/sP.vue";
+import SUl from "@/components/c/sUl.vue";
 import SH1 from "@/components/c/sH1.vue";
 import CharterButtons from "@/components/charter/CharterButtons.vue";
 import CharterCarousel from "@/components/charter/CharterCarousel.vue";
@@ -66,7 +68,7 @@ onMounted(() => {
         <s-p class="lead">
           Une grande image, un menu d'apps comme sur une télé, et peu de choses autour.
         </s-p>
-        <s-p class="edition">Starbreakers, version 1.0, décembre 2026</s-p>
+        <s-p class="edition" depth="3">Starbreakers, version 1.0, décembre 2026</s-p>
       </div>
       <img alt="Logo des Starbreakers" class="logo" src="/logo/logo-jaune.svg" />
       <s-anchor :show-background="false" :show-rail="false" class="chapters">
@@ -77,12 +79,12 @@ onMounted(() => {
           :title="title" />
       </s-anchor>
     </s-theme-provider>
-    <ul class="principles">
-      <li v-for="{ title, text } in PRINCIPLES" :key="title">
+    <s-ul class="principles">
+      <s-li v-for="{ title, text } in PRINCIPLES" :key="title" class="item">
         <strong class="principle">{{ title }}</strong>
         {{ text }}
-      </li>
-    </ul>
+      </s-li>
+    </s-ul>
     <component
       :is="chapter.component"
       v-for="chapter in CHAPTERS"
@@ -128,7 +130,6 @@ onMounted(() => {
 
   .edition {
     margin-top: 0.75rem;
-    color: #ebd6d2;
   }
 
   .logo {
@@ -149,6 +150,10 @@ onMounted(() => {
     gap: 1.75rem 2rem;
     padding: 5.5rem v-bind("themeVars.pageMargin") 0;
     list-style: none;
+  }
+
+  .item {
+    margin: 0;
   }
 
   .principle {
