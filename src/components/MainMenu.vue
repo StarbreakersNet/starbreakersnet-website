@@ -116,13 +116,17 @@ function handleKeydown(event: KeyboardEvent) {
   .dock {
     position: relative;
     padding: 1.25rem;
+    border-radius: 2.5rem;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.05);
   }
 
   // Le verre est à part : un backdrop-filter sur .dock aplatirait la perspective des tuiles
-  .glass {
+  // Son ombre aussi : elle agrandirait le verre jusqu'à la barre du carrousel, dont chaque image referait le flou
+  .dock .glass {
     position: absolute;
     inset: 0;
-    border-radius: 2.5rem;
+    border-radius: inherit;
+    box-shadow: v-bind("themeVars.boxShadowGlass");
   }
 
   .others {
@@ -138,9 +142,6 @@ function handleKeydown(event: KeyboardEvent) {
   @media (max-width: variables.$sn-phone) {
     .dock {
       padding: 0.875rem 0.375rem 0.5rem;
-    }
-
-    .glass {
       border-radius: 2.25rem;
     }
 
