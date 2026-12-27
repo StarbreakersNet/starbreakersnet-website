@@ -299,6 +299,8 @@ onBeforeUnmount(() => {
 .wallpaper {
   position: sticky;
   top: 0;
+  // Sans z-index négatif, Safari le prend pour une barre fixe et peint les bords de l'écran de sa couleur
+  z-index: -1;
   height: 100lvh;
   margin-bottom: -100lvh;
   overflow: hidden;

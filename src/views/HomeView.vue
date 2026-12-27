@@ -97,6 +97,8 @@ onBeforeUnmount(() => {
   --slide-bottom: calc(var(--bar-height) + var(--dock-height) + 4.875rem);
   --dots-bottom: calc(var(--bar-height) + var(--dock-height) + 2.375rem);
 
+  // Garde le carrousel, en z-index négatif, devant le fond de la page : il reste cliquable
+  isolation: isolate;
   // Caché, le menu descend sous la page : sans cela, il la rallongerait
   overflow: clip;
 
