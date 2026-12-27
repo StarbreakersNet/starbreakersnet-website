@@ -103,7 +103,7 @@ function handleKeydown(event: KeyboardEvent) {
 .main-menu {
   width: var(--dock-width);
   // Remonte par-dessus le bas du carrousel
-  margin: calc(-1 * (var(--dock-height) + var(--dock-bottom))) auto 0;
+  margin: calc(-1 * (var(--bar-height) + var(--dock-height) + var(--dock-bottom))) auto 0;
   transition: translate 0.7s v-bind("themeVars.cubicBezierEaseOut");
 
   &.hidden {
@@ -123,8 +123,14 @@ function handleKeydown(event: KeyboardEvent) {
   }
 
   .others {
-    padding: 0.625rem 1.25rem var(--dock-bottom);
+    // Avec la place de la barre de Safari : le carrousel, haut de 100lvh, remonterait à la fin du défilement
+    padding: 0.625rem 1.25rem calc(var(--bar-height) + var(--dock-bottom));
     color: #fff;
+
+    .app-tile {
+      scroll-snap-align: end;
+      scroll-margin-bottom: var(--dock-bottom);
+    }
   }
 
   @media (max-width: variables.$sn-phone) {
@@ -137,7 +143,7 @@ function handleKeydown(event: KeyboardEvent) {
     }
 
     .others {
-      padding: 0.75rem 0.375rem var(--dock-bottom);
+      padding-inline: 0.375rem;
     }
   }
 

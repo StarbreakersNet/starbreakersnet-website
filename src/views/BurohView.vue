@@ -349,8 +349,7 @@ onBeforeUnmount(() => {
 
 .dock {
   position: sticky;
-  // lvh - svh : ce que la barre de Safari recouvre
-  bottom: calc(100lvh - 100svh + 1.25rem);
+  bottom: 1.25rem;
   z-index: 20;
   margin-top: auto;
   pointer-events: none;

@@ -77,15 +77,36 @@ onBeforeUnmount(() => {
 <style lang="scss" scoped>
 @use "@/assets/variables";
 
+:global(:root:has(main.home)) {
+  scrollbar-width: none;
+
+  // S'arrête en haut de la page, puis sur chaque ligne d'apps. Sur un écran plus haut, une ligne dépasse deux
+  // crans de molette : un seul cran reviendrait en arrière
+  @media (max-height: 1150px) {
+    scroll-snap-type: y proximity;
+  }
+}
+
 // Mesures partagées par le menu et les textes des diapos, qui se posent au-dessus
 .home {
   --bar-height: calc(100lvh - 100svh);
   --dock-width: min(91.1vw, calc(128svh + 7.5rem));
   --dock-height: calc((var(--dock-width) - 7.5rem) / 5 * 0.6 + 2.5rem);
-  --dock-bottom: calc(var(--bar-height) + 2.75rem);
+  --dock-bottom: 2.75rem;
   --slide-margin: calc((100vw - var(--dock-width)) / 2);
   --slide-bottom: calc(var(--bar-height) + var(--dock-height) + 4.875rem);
   --dots-bottom: calc(var(--bar-height) + var(--dock-height) + 2.375rem);
+
+  // Caché, le menu descend sous la page : sans cela, il la rallongerait
+  overflow: clip;
+
+  // Premier arrêt. Ni .home, plus haute que l'écran, ni le carrousel, en sticky, ne peuvent le porter
+  &::before {
+    content: "";
+    position: absolute;
+    height: 100svh;
+    scroll-snap-align: start;
+  }
 
   &.menu-hidden {
     --slide-bottom: calc(var(--bar-height) + 4rem);
@@ -95,7 +116,7 @@ onBeforeUnmount(() => {
   @media (max-width: variables.$sn-phone) {
     --dock-width: calc(100vw - 1.5rem);
     --dock-height: 7rem;
-    --dock-bottom: calc(var(--bar-height) + 1.5rem);
+    --dock-bottom: 1.5rem;
     --slide-margin: 1.375rem;
     --slide-bottom: calc(var(--bar-height) + 12rem);
     --dots-bottom: calc(var(--bar-height) + 8.875rem);

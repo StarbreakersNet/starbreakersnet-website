@@ -17,12 +17,11 @@ const themeVars = useThemeVars();
 @use "@/assets/variables";
 
 .page-container {
-  min-height: 100%;
+  min-height: 100dvh;
   padding: 6.5rem var(--page-margin, v-bind("themeVars.pageMargin")) 2.5rem;
 
   @media (max-width: variables.$sn-phone) {
-    // En bas, la place de la barre de Safari
-    padding: 5rem 0.875rem 4.5rem;
+    padding: 5rem 0.875rem 1.5rem;
   }
 }
 </style>
