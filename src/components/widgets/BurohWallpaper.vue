@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import AnimatedWallpaper from "@/components/widgets/AnimatedWallpaper.vue";
 import { createStill, isAnimatedImage } from "@/utils/animatedImage";
@@ -24,6 +25,7 @@ import SP from "@/components/c/sP.vue";
 const store = useWidgetsStore();
 const user = useUserStore();
 const message = useAppMessage();
+const themeVars = useThemeVars();
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -305,7 +307,7 @@ onBeforeUnmount(() => {
   margin-bottom: -100lvh;
   overflow: hidden;
   transition: background 0.5s ease;
-  @include variables.sn-edge-fade;
+  @include variables.sn-edge-fade(v-bind("themeVars.bodyColor"));
 }
 
 .media {

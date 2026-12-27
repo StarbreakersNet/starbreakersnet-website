@@ -6,12 +6,26 @@ $sn-tablet: 980px;
 $sn-default-timing: cubic-bezier(0.9, 0, 0.1, 1);
 $sn-ring-timing: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-// Fond une image plein écran dans la couleur du site, sur la hauteur dont les barres du navigateur se replient.
-// Au doigt seulement : ailleurs cette hauteur est nulle, mais le masque ralentirait encore chaque image
-@mixin sn-edge-fade {
-  $height: min(1rem, 100lvh - 100svh);
+// Fond une image plein écran dans la couleur du site, en haut et en bas, sur la hauteur dont les barres du navigateur
+// se replient : nulle sur ordinateur. Pas de mask-image, qui ferait recalculer tout l'écran à chaque image
+@mixin sn-edge-fade($color) {
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    z-index: 10;
+    height: min(1rem, 100lvh - 100svh);
+    pointer-events: none;
+  }
 
-  @media (pointer: coarse) {
-    mask-image: linear-gradient(transparent, #000 $height calc(100% - $height), transparent);
+  &::before {
+    top: 0;
+    background: linear-gradient($color, transparent);
+  }
+
+  &::after {
+    bottom: 0;
+    background: linear-gradient(transparent, $color);
   }
 }
