@@ -50,19 +50,6 @@ watch(
     }
   }
 );
-
-// La page grossit et rétrécit autour du milieu de l'écran, et pas du sien : elle est souvent plus haute
-function centerScale(page: Element) {
-  const middle = window.scrollY + window.innerHeight / 2;
-
-  (page as HTMLElement).style.transformOrigin = `50% ${middle}px`;
-}
-
-// L'ancienne page a disparu : remonter plus tôt la ferait sauter pendant qu'elle part
-function handlePageEnter(page: Element) {
-  window.scrollTo(0, 0);
-  centerScale(page);
-}
 </script>
 
 <template>
@@ -75,13 +62,11 @@ function handlePageEnter(page: Element) {
       <transition name="shrink">
         <app-header v-if="route.name" />
       </transition>
-      <router-view #default="{ Component }">
-        <transition
-          mode="out-in"
-          name="scale"
-          @before-enter="handlePageEnter($event)"
-          @before-leave="centerScale($event)">
-          <component :is="Component" />
+      <router-view #default="{ Component, route: page }">
+        <transition mode="out-in" name="scale">
+          <div v-if="Component" :key="page.name" class="view">
+            <component :is="Component" />
+          </div>
         </transition>
       </router-view>
       <auth-gate />
@@ -91,12 +76,17 @@ function handlePageEnter(page: Element) {
 
 <style lang="scss" scoped>
 .app-layout {
-  display: flex;
-  flex-direction: column;
-  min-height: 100dvh;
-
   &:is(.page, .wide, .split) {
     background: v-bind("themeVars.pageColor");
   }
+
+  &.home .view {
+    scrollbar-width: none;
+  }
+}
+
+.view {
+  height: 100lvh;
+  overflow: auto;
 }
 </style>

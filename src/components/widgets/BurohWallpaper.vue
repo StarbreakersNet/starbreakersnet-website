@@ -297,9 +297,10 @@ onBeforeUnmount(() => {
 @use "@/assets/variables";
 
 .wallpaper {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  margin-bottom: -100lvh;
   overflow: hidden;
   mask-image: variables.$sn-edge-fade;
   transition: background 0.5s ease;

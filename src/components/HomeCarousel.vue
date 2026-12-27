@@ -10,11 +10,9 @@ import HomeSlide from "@/components/HomeSlide.vue";
 import type { AppItem } from "@/models/AppItem";
 import { useCatalogStore } from "@/stores/catalog";
 
-const { aimedApp, paused = false } = defineProps<{
+const { aimedApp } = defineProps<{
   /** App visée dans le menu : sa diapo recouvre le carrousel */
   aimedApp?: AppItem;
-  /** Suspend le défilement automatique, par exemple derrière le tiroir */
-  paused?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -37,7 +35,7 @@ const carouselRef = useTemplateRef<InstanceType<typeof SCarousel>>("carouselRef"
 const current = ref(0);
 const playing = ref(!reducedMotion);
 
-const isRunning = computed(() => playing.value && !paused && !aimedApp);
+const isRunning = computed(() => playing.value && !aimedApp);
 
 // Naive UI double la première et la dernière diapo pour boucler : un état porté par la diapo elle-même
 // vaut aussi pour son double, contrairement aux classes "prev" et "next" de Naive UI
@@ -117,8 +115,9 @@ defineExpose({ move });
 @use "@/assets/variables";
 
 .home-carousel {
-  position: absolute;
-  inset: 0;
+  position: sticky;
+  top: 0;
+  height: 100lvh;
   overflow: hidden;
   mask-image: variables.$sn-edge-fade;
 

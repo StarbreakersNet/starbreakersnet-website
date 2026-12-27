@@ -198,9 +198,9 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+  <buroh-wallpaper />
   <page-container class="buroh-page">
     <main :class="{ editing }" class="buroh" @contextmenu="handleContextMenu($event)">
-      <buroh-wallpaper />
       <s-theme-provider :colors="widgetColors" :theme="user.settings.theme" class="widgets">
         <widget-grid
           :key="isMobile ? 'mobile' : 'desktop'"
@@ -305,11 +305,6 @@ onBeforeUnmount(() => {
 .buroh-page {
   --page-margin: 1.75rem;
 
-  // Un parent transformé décalerait le fond d'écran, qui est fixe : simple fondu
-  &:is(.scale-enter-from, .scale-leave-to) {
-    transform: none;
-  }
-
   @media (max-width: variables.$sn-tablet) {
     --page-margin: 1.375rem;
   }
@@ -354,7 +349,8 @@ onBeforeUnmount(() => {
 
 .dock {
   position: sticky;
-  bottom: 1.25rem;
+  // lvh - svh : ce que la barre de Safari recouvre
+  bottom: calc(100lvh - 100svh + 1.25rem);
   z-index: 20;
   margin-top: auto;
   pointer-events: none;

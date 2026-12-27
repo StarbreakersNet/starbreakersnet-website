@@ -63,7 +63,7 @@ const TILE_RULES = [
   },
   {
     name: "Le menu",
-    rule: "Cinq tuiles sur une plaque de verre. À partir de la sixième, elles vont dans le tiroir",
+    rule: "Cinq tuiles sur une plaque de verre. À partir de la sixième, elles sont en dessous, sans verre, et le menu défile par-dessus le carrousel",
   },
   {
     name: "Une nouvelle app",
