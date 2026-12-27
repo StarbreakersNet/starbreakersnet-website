@@ -92,7 +92,6 @@ onBeforeUnmount(() => {
   --dock-bottom: 2.75rem;
   --slide-margin: calc((100vw - var(--dock-width)) / 2);
   --slide-bottom: calc(var(--bar-height) + var(--dock-height) + 4.875rem);
-  --dots-bottom: calc(var(--bar-height) + var(--dock-height) + 2.375rem);
 
   // Garde le carrousel, en z-index négatif, devant le fond de la page : il reste cliquable
   isolation: isolate;
@@ -109,7 +108,6 @@ onBeforeUnmount(() => {
 
   &.menu-hidden {
     --slide-bottom: calc(var(--bar-height) + 4rem);
-    --dots-bottom: calc(var(--bar-height) + 0.875rem);
   }
 
   @media (max-width: variables.$sn-phone) {
@@ -118,7 +116,6 @@ onBeforeUnmount(() => {
     --dock-bottom: 1.5rem;
     --slide-margin: 1.375rem;
     --slide-bottom: calc(var(--bar-height) + 12rem);
-    --dots-bottom: calc(var(--bar-height) + 8.875rem);
   }
 }
 </style>
