@@ -50,6 +50,19 @@ watch(
     }
   }
 );
+
+// La page grossit et rétrécit autour du milieu de l'écran, et pas du sien : elle est souvent plus haute
+function centerScale(page: Element) {
+  const middle = window.scrollY + window.innerHeight / 2;
+
+  (page as HTMLElement).style.transformOrigin = `50% ${middle}px`;
+}
+
+// L'ancienne page a disparu : remonter plus tôt la ferait sauter pendant qu'elle part
+function handlePageEnter(page: Element) {
+  window.scrollTo(0, 0);
+  centerScale(page);
+}
 </script>
 
 <template>
@@ -63,8 +76,12 @@ watch(
         <app-header v-if="route.name" />
       </transition>
       <router-view #default="{ Component, route: page }">
-        <transition mode="out-in" name="scale">
-          <div v-if="Component" :key="page.name" class="view">
+        <transition
+          mode="out-in"
+          name="scale"
+          @before-enter="handlePageEnter($event)"
+          @before-leave="centerScale($event)">
+          <div v-if="Component" :key="page.name">
             <component :is="Component" />
           </div>
         </transition>
@@ -79,14 +96,5 @@ watch(
   &:is(.page, .wide, .split) {
     background: v-bind("themeVars.pageColor");
   }
-
-  &.home .view {
-    scrollbar-width: none;
-  }
-}
-
-.view {
-  height: 100lvh;
-  overflow: auto;
 }
 </style>

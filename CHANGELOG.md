@@ -6,7 +6,7 @@ What changes on the site from one version to the next, starting with the one aft
 
 ### Added
 
-- Every Starbreakers app on the home page: scroll the menu over the carousel to see the rest. Baskul, Metrx and Miroar join the menu
+- Every Starbreakers app on the home page: scroll the menu over the carousel, row by row, to see the rest. Baskul, Metrx and Miroar join the menu
 - The Starbreakers brand guide, at `/charte` and linked from the About window: logo files to download, colors, typography, buttons, components and motion
 
 ### Changed
@@ -37,7 +37,7 @@ What changes on the site from one version to the next, starting with the one aft
 - Buroh: on an animated GIF, the widgets no longer keep the colours of its first image. With "Reduce motion", the GIF stays still
 - Buroh: when the widgets are taller than the screen, the toolbar now stays at the bottom while scrolling, instead of moving up over them
 - Home page and Buroh: the carousel and the wallpaper now fade into the Starbreakers' burgundy at the top and bottom of the screen, instead of stopping short against Safari's bars on iPhone. That colour is now the site's background in both themes
-- Safari on iPhone: the image and the apps of the home page now pass behind the bars
+- Safari on iPhone: the apps of the home page now pass behind the bottom bar
 
 ## [4.1.0] - 2026-12-24
 
