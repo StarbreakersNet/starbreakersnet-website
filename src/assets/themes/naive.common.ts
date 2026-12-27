@@ -4,6 +4,7 @@ export type ThemeColors = Partial<ThemeCommonVars & CustomThemeCommonVars> &
   Pick<
     ThemeCommonVars,
     | "baseColor"
+    | "bodyColor"
     | "borderColor"
     | "boxShadow1"
     | "buttonColor2"
@@ -73,7 +74,6 @@ const COMMON = {
   boxShadow2: `${GLASS_RIM}, 0 24px 50px -18px rgb(0 0 0 / 0.55)`,
   boxShadow3: `${GLASS_RIM}, 0 40px 90px -20px rgb(0 0 0 / 0.55)`,
   pageMargin: "max(1.375rem, 4.45vw)",
-  bodyColor: BRAND.brandDeepColor,
   ...BRAND,
 } satisfies GlobalThemeOverrides["common"];
 

@@ -40,6 +40,7 @@ const themeVars = useThemeVars();
   min-height: 35rem;
   overflow: hidden;
   background: v-bind("themeVars.brandDeepColor");
+  mask-image: variables.$sn-edge-fade;
 
   .ring {
     --ring-size: min(66dvh, 44vw);

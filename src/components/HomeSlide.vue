@@ -1,22 +1,31 @@
 <script lang="ts" setup>
+import { useThemeVars } from "naive-ui";
 import { computed, ref } from "vue";
 import SButton from "@/components/c/sButton.vue";
 import SlidePanel from "@/components/SlidePanel.vue";
 import type { SlideItem } from "@/models/SlideItem";
+import { useUserStore } from "@/stores/user";
 import { getSlideColors } from "@/utils/slideColors";
 
 const { slide } = defineProps<{
   slide: SlideItem;
 }>();
 
+const themeVars = useThemeVars();
+
+const user = useUserStore();
+
 // Certains sujets viennent du site de l'éditeur du jeu, qui peut les retirer
 const subjectFailed = ref(false);
 
 const hasSubject = computed(() => Boolean(slide.subjectSrc) && !subjectFailed.value);
 
-// Sans couleur d'action, le bouton principal garde le jaune des Starbreakers
 const colors = computed(() =>
-  slide.brand ? { bodyColor: slide.color } : getSlideColors(slide.color)
+  slide.brand ? { bodyColor: themeVars.value.bodyColor } : getSlideColors(slide.color)
+);
+const theme = computed(() => (slide.brand ? user.settings.theme : "dark"));
+const logoSrc = computed(() =>
+  theme.value === "light" ? "/logo/logo-bordeaux.svg" : "/logo/logo-jaune.svg"
 );
 </script>
 
@@ -28,12 +37,13 @@ const colors = computed(() =>
     :heading="slide.brand ? 'h1' : 'h2'"
     :layout="slide.layout"
     :narrow="hasSubject"
+    :theme
     :title="slide.title"
     class="home-slide">
     <template #background>
       <template v-if="slide.brand">
-        <img alt="" class="sky-map" src="/home/sky-map.svg" />
-        <img alt="Logo des Starbreakers" class="logo moving" src="/logo/logo-jaune.svg" />
+        <div class="sky-map" />
+        <img alt="Logo des Starbreakers" class="logo moving" :src="logoSrc" />
       </template>
       <video
         v-else-if="slide.videoSrc"
@@ -92,6 +102,8 @@ const colors = computed(() =>
     width: var(--map-size);
     height: var(--map-size);
     margin: calc(var(--map-size) / -2) 0 0 calc(var(--map-size) / -2);
+    background: light-dark(v-bind("themeVars.brandPrimaryColor"), #f4b9a0);
+    mask: url("/home/sky-map.svg") center / contain;
     opacity: 0.42;
     transform: translate(
       calc(var(--parallax-x, 0) * -0.375rem),

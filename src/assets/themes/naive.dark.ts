@@ -42,6 +42,7 @@ export const DARK_COLORS: ThemeColors = {
   inputColor: "rgba(255, 255, 255, 0.1)",
   inputColorDisabled: "rgba(255, 255, 255, 0)",
   boxShadow1: "0 18px 34px -10px rgba(0, 0, 0, 0.55)",
+  bodyColor: "#4c0404",
   pageColor: "#3a0303",
   cardColor: "rgba(255, 255, 255, 0.08)",
   tableColor: "rgba(255, 255, 255, 0.08)",

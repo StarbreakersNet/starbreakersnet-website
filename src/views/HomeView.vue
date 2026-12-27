@@ -69,6 +69,7 @@ onBeforeUnmount(() => {
     <main-menu
       v-model:hidden="isMenuHidden"
       :aimed-app="aimedApp"
+      :theme="carouselRef?.theme"
       @aimed="aim($event)"
       @released="release()" />
   </main>

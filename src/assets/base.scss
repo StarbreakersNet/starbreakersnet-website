@@ -7,7 +7,7 @@
     color-scheme: dark;
   }
 
-  // Avant que Naive UI ne pose la couleur du site (`bodyColor`)
+  // Avant que le thème ne soit connu : la couleur de l'écran de chargement
   &:not([data-theme]) {
     background: #4c0404;
   }

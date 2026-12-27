@@ -26,7 +26,7 @@ export interface SlideItem {
   videoSrc?: string;
   /** Second média, du côté opposé au texte : dispositions "left" et "right" seulement */
   subjectSrc?: string;
-  /** Diapo des Starbreakers : logo sur la carte du ciel, bouton jaune */
+  /** Diapo des Starbreakers : logo sur la carte du ciel, et les couleurs du site au lieu de `color` */
   brand?: boolean;
   actions: SlideAction[];
 }

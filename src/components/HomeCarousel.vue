@@ -9,6 +9,7 @@ import SThemeProvider from "@/components/c/sThemeProvider.vue";
 import HomeSlide from "@/components/HomeSlide.vue";
 import type { AppItem } from "@/models/AppItem";
 import { useCatalogStore } from "@/stores/catalog";
+import { useUserStore } from "@/stores/user";
 
 const { aimedApp } = defineProps<{
   /** App visée dans le menu : sa diapo recouvre le carrousel */
@@ -27,6 +28,7 @@ const SLIDE_DURATION = "1000ms";
 const SLIDE_INTERVAL = 15000;
 
 const catalog = useCatalogStore();
+const user = useUserStore();
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -36,6 +38,10 @@ const current = ref(0);
 const playing = ref(!reducedMotion);
 
 const isRunning = computed(() => playing.value && !aimedApp);
+/** Thème de la diapo affichée, pour ce qui est posé dessus */
+const theme = computed(() =>
+  !aimedApp && catalog.slides[current.value]?.brand ? user.settings.theme : "dark"
+);
 
 // Naive UI double la première et la dernière diapo pour boucler : un état porté par la diapo elle-même
 // vaut aussi pour son double, contrairement aux classes "prev" et "next" de Naive UI
@@ -61,7 +67,7 @@ function togglePlaying() {
   playing.value = !playing.value;
 }
 
-defineExpose({ move });
+defineExpose({ move, theme });
 </script>
 
 <template>
@@ -81,7 +87,7 @@ defineExpose({ move });
         :slide="slide"
         @transitionend.stop />
       <template #dots="{ to }">
-        <s-theme-provider :class="{ running: isRunning }" class="pages" theme="dark">
+        <s-theme-provider :class="{ running: isRunning }" :theme class="pages">
           <s-button
             v-for="(slide, index) in catalog.slides"
             :key="slide.id"
@@ -204,6 +210,7 @@ defineExpose({ move });
     height: 2.75rem;
     padding: 0 0.375rem;
     border-radius: 0.75rem;
+    color: inherit;
   }
 
   .toggle.n-button {
@@ -220,24 +227,24 @@ defineExpose({ move });
     height: 0.5rem;
     overflow: hidden;
     border-radius: 0.25rem;
-    background: rgb(255 255 255 / 0.5);
+    background: color-mix(in srgb, currentcolor 50%, transparent);
     transition: width 0.4s v-bind("themeVars.cubicBezierEaseOut");
   }
 
   .page:hover .dot {
-    background: #fff;
+    background: currentcolor;
   }
 
   .current .dot {
     width: 1.875rem;
-    background: rgb(255 255 255 / 0.38) !important;
+    background: color-mix(in srgb, currentcolor 38%, transparent) !important;
   }
 
   .progress {
     display: block;
     height: 100%;
     border-radius: 0.25rem;
-    background: #fff;
+    background: currentcolor;
   }
 
   // La barre suit le défilement automatique, que Naive UI arrête sous la souris et relance de zéro

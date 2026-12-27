@@ -57,15 +57,15 @@ const THEMES = [
         <div>
           <strong>Ce qui ne change jamais</strong>
           <s-p depth="3">
-            Le carrousel et ses textes blancs, les tuiles, la colonne bordeaux du compte et de la
-            connexion, la page 404, le logo.
+            Les diapos des jeux et leurs textes blancs, les tuiles, la colonne bordeaux du compte et
+            de la connexion, la page 404.
           </s-p>
         </div>
         <div>
           <strong>Ce qui change</strong>
           <s-p depth="3">
-            Le fond des pages, les surfaces, le verre et leurs textes. Le bouton principal passe de
-            l'accent au primaire.
+            Le fond du site et des pages, la diapo Starbreakers et son logo, les surfaces, le verre
+            et leurs textes. Le bouton principal passe de l'accent au primaire.
           </s-p>
         </div>
       </div>

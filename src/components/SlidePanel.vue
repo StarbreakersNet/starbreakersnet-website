@@ -6,11 +6,13 @@ import SH1 from "@/components/c/sH1.vue";
 import SH2 from "@/components/c/sH2.vue";
 import type { ThemeColors } from "@/assets/themes/naive.common";
 import type { SlideLayout } from "@/types/SlideLayout";
+import type { ThemeType } from "@/types/User";
 
 // Une diapo de l'accueil : son image, ses dégradés et son texte. Elle se place au-dessus du menu
 // grâce à --slide-bottom, que donne HomeView.
 const {
   colors,
+  theme = "dark",
   heading = "h2",
   narrow = false,
 } = defineProps<{
@@ -19,6 +21,7 @@ const {
   layout: SlideLayout;
   /** Aplat de la diapo (`bodyColor`) et couleurs de son bouton principal */
   colors: Partial<ThemeColors>;
+  theme?: ThemeType;
   heading?: "h1" | "h2";
   /** Resserre le texte pour laisser la place au sujet */
   narrow?: boolean;
@@ -35,12 +38,7 @@ const HEADINGS = { h1: SH1, h2: SH2 };
 </script>
 
 <template>
-  <s-theme-provider
-    :class="[layout, { narrow }]"
-    :colors
-    class="slide-panel"
-    tag="section"
-    theme="dark">
+  <s-theme-provider :class="[layout, { narrow }]" :colors :theme class="slide-panel" tag="section">
     <slot name="background" />
     <div class="side-shade" />
     <slot name="subject" />

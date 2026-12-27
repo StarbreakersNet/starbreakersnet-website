@@ -21,7 +21,7 @@ export const BRAND_COLORS: BrandColor[] = [
   {
     name: "Primaire profond",
     key: "brandDeepColor",
-    description: "Fond du site et des écrans Starbreakers, texte sur le jaune",
+    description: "Fond du site en thème sombre et des écrans Starbreakers, texte sur le jaune",
   },
   {
     name: "Encre",

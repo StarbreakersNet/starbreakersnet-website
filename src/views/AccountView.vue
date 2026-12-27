@@ -344,6 +344,7 @@ onMounted(() => {
     height: 100dvh;
     overflow: hidden;
     background: v-bind("themeVars.brandDeepColor");
+    mask-image: variables.$sn-edge-fade;
   }
 
   .ring {

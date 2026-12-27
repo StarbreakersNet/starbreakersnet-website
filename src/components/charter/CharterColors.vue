@@ -137,7 +137,7 @@ const contrastRows = TEXT_COLORS.map(text => ({
         </s-p>
         <s-p>
           <strong>Exception :</strong>
-          la diapo Starbreakers garde l'accent jaune et son texte bordeaux.
+          la diapo Starbreakers suit le thème du site : bouton jaune en sombre, bordeaux en clair.
         </s-p>
       </template>
       <s-ul align-text class="slides">

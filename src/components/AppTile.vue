@@ -192,7 +192,7 @@ const link = computed(() =>
   }
 
   &:focus-visible .tile {
-    outline: 3px solid #fff;
+    outline: 3px solid currentcolor;
     outline-offset: 3px;
   }
 

@@ -5,15 +5,19 @@ import AppTile from "@/components/AppTile.vue";
 import GlassPanel from "@/components/GlassPanel.vue";
 import SGrid from "@/components/c/sGrid.vue";
 import SGridItem from "@/components/c/sGridItem.vue";
+import SThemeProvider from "@/components/c/sThemeProvider.vue";
 import type { AimedApp } from "@/composables/useAimedApp";
 import type { AppItem } from "@/models/AppItem";
 import { useCatalogStore } from "@/stores/catalog";
+import type { ThemeType } from "@/types/User";
 
 /** Menu caché, pour laisser voir l'image */
 const hidden = defineModel<boolean>("hidden", { required: true });
 
-const { aimedApp } = defineProps<{
+const { aimedApp, theme = "dark" } = defineProps<{
   aimedApp?: AppItem;
+  /** Thème de la diapo derrière : les apps sous le dock sont posées dessus, sans verre */
+  theme?: ThemeType;
 }>();
 
 const emit = defineEmits<{
@@ -87,13 +91,13 @@ function handleKeydown(event: KeyboardEvent) {
         </s-grid-item>
       </s-grid>
     </div>
-    <div v-if="otherApps.length" class="others">
+    <s-theme-provider v-if="otherApps.length" :theme class="others">
       <s-grid :cols="DOCK_SIZE" :y-gap="20" x-gap="0 640:20">
         <s-grid-item v-for="app in otherApps" :key="app.id">
           <app-tile :app="app" />
         </s-grid-item>
       </s-grid>
-    </div>
+    </s-theme-provider>
   </nav>
 </template>
 
@@ -127,7 +131,6 @@ function handleKeydown(event: KeyboardEvent) {
 
   .others {
     padding: 0.625rem 1.25rem 0;
-    color: #fff;
 
     .app-tile {
       scroll-snap-align: end;

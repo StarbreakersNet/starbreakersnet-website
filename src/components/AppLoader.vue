@@ -23,7 +23,7 @@ const themeVars = useThemeVars();
   z-index: 1000;
   display: grid;
   place-items: center;
-  background: v-bind("themeVars.bodyColor");
+  background: v-bind("themeVars.brandDeepColor");
 
   .ring {
     --ring-color: v-bind("themeVars.brandAccentColor");

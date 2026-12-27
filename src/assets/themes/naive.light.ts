@@ -40,6 +40,7 @@ export const LIGHT_COLORS: ThemeColors = {
   inputColor: "#fff",
   inputColorDisabled: "rgba(255, 255, 255, 0)",
   boxShadow1: "0 18px 34px -14px rgba(76, 4, 4, 0.5)",
+  bodyColor: "#f8ece8",
   pageColor: "#f8ece8",
   cardColor: "#fff",
   tableColor: "#fff",
