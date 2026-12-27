@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { useThemeVars } from "naive-ui";
 import SThemeProvider from "@/components/c/sThemeProvider.vue";
 import SP from "@/components/c/sP.vue";
 import SH1 from "@/components/c/sH1.vue";
@@ -28,8 +27,6 @@ const emit = defineEmits<{
   textEntered: [];
   textLeft: [];
 }>();
-
-const themeVars = useThemeVars();
 
 const HEADINGS = { h1: SH1, h2: SH2 };
 </script>
