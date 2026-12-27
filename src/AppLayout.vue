@@ -94,7 +94,11 @@ function handlePageEnter(page: Element) {
 <style lang="scss" scoped>
 .app-layout {
   &:is(.page, .wide, .split) {
-    background: v-bind("themeVars.pageColor");
+    background: linear-gradient(
+      v-bind("themeVars.bodyColor"),
+      v-bind("themeVars.pageColor") 1rem calc(100% - 1rem),
+      v-bind("themeVars.bodyColor")
+    );
   }
 }
 </style>
