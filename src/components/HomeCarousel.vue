@@ -121,7 +121,7 @@ defineExpose({ move });
   z-index: -1;
   height: 100lvh;
   overflow: hidden;
-  mask-image: variables.$sn-edge-fade;
+  @include variables.sn-edge-fade;
 
   // Le texte arrive du côté d'où vient sa diapo, et repart par celui où elle va
   .home-slide :deep(.moving) {
