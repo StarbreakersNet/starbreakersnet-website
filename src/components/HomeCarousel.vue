@@ -1,11 +1,8 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
-import { computed, ref, useTemplateRef } from "vue";
-import { IconPlayerPauseFilled, IconPlayerPlayFilled } from "@tabler/icons-vue";
+import { ref, useTemplateRef } from "vue";
 import AppSlide from "@/components/AppSlide.vue";
-import SButton from "@/components/c/sButton.vue";
 import SCarousel from "@/components/c/sCarousel.vue";
-import SThemeProvider from "@/components/c/sThemeProvider.vue";
 import HomeSlide from "@/components/HomeSlide.vue";
 import type { AppItem } from "@/models/AppItem";
 import { useCatalogStore } from "@/stores/catalog";
@@ -33,9 +30,6 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
 const carouselRef = useTemplateRef<InstanceType<typeof SCarousel>>("carouselRef");
 
 const current = ref(0);
-const playing = ref(!reducedMotion);
-
-const isRunning = computed(() => playing.value && !aimedApp);
 
 // Naive UI double la première et la dernière diapo pour boucler : un état porté par la diapo elle-même
 // vaut aussi pour son double, contrairement aux classes "prev" et "next" de Naive UI
@@ -57,10 +51,6 @@ function move(step: 1 | -1) {
   }
 }
 
-function togglePlaying() {
-  playing.value = !playing.value;
-}
-
 defineExpose({ move });
 </script>
 
@@ -70,35 +60,19 @@ defineExpose({ move });
     <s-carousel
       ref="carouselRef"
       v-model:current-index="current"
-      :autoplay="isRunning"
+      :autoplay="!reducedMotion && !aimedApp"
       :interval="SLIDE_INTERVAL"
       :transition-style="{ transitionDuration: reducedMotion ? '0ms' : SLIDE_DURATION }"
-      draggable>
+      dot-placement="top"
+      dot-type="line"
+      draggable
+      keyboard>
       <home-slide
         v-for="(slide, index) in catalog.slides"
         :key="slide.id"
         :class="getSide(index)"
         :slide="slide"
         @transitionend.stop />
-      <template #dots="{ to }">
-        <s-theme-provider :class="{ running: isRunning }" class="pages" theme="dark">
-          <s-button
-            v-for="(slide, index) in catalog.slides"
-            :key="slide.id"
-            :class="{ current: index === current }"
-            class="page"
-            text
-            @click="to(index)">
-            <span class="dot">
-              <span v-if="index === current" class="progress" />
-            </span>
-          </s-button>
-          <s-button class="toggle" text @click="togglePlaying()">
-            <icon-player-pause-filled v-if="playing" />
-            <icon-player-play-filled v-else />
-          </s-button>
-        </s-theme-provider>
-      </template>
     </s-carousel>
     <transition :name="aimedApp ? 'cover' : 'fade'">
       <app-slide
@@ -187,78 +161,10 @@ defineExpose({ move });
     opacity: 0;
   }
 
-  .pages {
-    position: absolute;
-    bottom: var(--dots-bottom);
-    left: 50%;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    height: 2.75rem;
-    transform: translateX(-50%);
-    transition: bottom 0.6s v-bind("themeVars.cubicBezierEaseOut");
-  }
-
-  .page.n-button {
-    min-width: 1.5rem;
-    height: 2.75rem;
-    padding: 0 0.375rem;
-    border-radius: 0.75rem;
-  }
-
-  .toggle.n-button {
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 0.75rem;
-    font-size: 0.8125rem;
-    opacity: 0.85;
-  }
-
-  .dot {
-    display: block;
-    width: 0.5rem;
-    height: 0.5rem;
-    overflow: hidden;
-    border-radius: 0.25rem;
-    background: rgb(255 255 255 / 0.5);
-    transition: width 0.4s v-bind("themeVars.cubicBezierEaseOut");
-  }
-
-  .page:hover .dot {
-    background: #fff;
-  }
-
-  .current .dot {
-    width: 1.875rem;
-    background: rgb(255 255 255 / 0.38) !important;
-  }
-
-  .progress {
-    display: block;
-    height: 100%;
-    border-radius: 0.25rem;
-    background: #fff;
-  }
-
-  // La barre suit le défilement automatique, que Naive UI arrête sous la souris et relance de zéro
-  .running .progress {
-    animation: progress 15s linear;
-  }
-
-  .n-carousel:hover .progress {
-    animation: none;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .home-slide :deep(.moving) {
       transition: none;
     }
-  }
-}
-
-@keyframes progress {
-  from {
-    transform: translateX(-100%);
   }
 }
 </style>

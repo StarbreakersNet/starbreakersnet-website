@@ -18,7 +18,7 @@ What changes on the site from one version to the next, starting with the one aft
 - The glass of the header, the app menu and the Buroh widgets now follows the theme: it lightens what is behind it in the light theme, and darkens it in the dark one. Its edge catches the light at the top and bottom
 - New header and profile menu, and new pages for a missing address and for maintenance
 - The app menu on the home page now has large tiles that follow the mouse, and small icons on phones
-- The home carousel is redrawn: games now fill the whole screen, each with its own colour, and aiming at an app in the menu shows what it does. It can be paused, and moved by dragging it with the mouse or a finger, with the arrow keys or with its dots
+- The home carousel is redrawn: games now fill the whole screen, each with its own colour, and aiming at an app in the menu shows what it does. Move it by dragging it with the mouse or a finger, with the arrow keys or with the lines at the top
 - Logging in, signing up and forgotten passwords now open full screen, with clear steps, instead of stacked windows
 - The account page is redrawn, with your username in a large card on phones, and a bar offers to save or cancel as soon as something changes
 - Buroh has a new look: clear glass widgets, yellow accents, links as large tiles, and a green background by default. If you already chose a background, it stays

@@ -18,7 +18,7 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - Le verre de l'en-tête, du menu d'apps et des widgets de Buroh suit maintenant le thème : il éclaircit ce qu'il y a derrière en thème clair, et l'assombrit en thème sombre. Son bord accroche la lumière en haut et en bas
 - Nouvel en-tête et nouveau menu du profil, et nouvelles pages pour une adresse introuvable et pour la maintenance
 - Le menu d'apps de l'accueil a maintenant de grandes tuiles qui suivent la souris, et de petites icônes sur téléphone
-- Le carrousel de l'accueil est redessiné : les jeux occupent tout l'écran, chacun avec sa couleur, et viser une app dans le menu montre à quoi elle sert. Il se met en pause et se parcourt en le faisant glisser à la souris ou au doigt, au clavier ou avec ses points
+- Le carrousel de l'accueil est redessiné : les jeux occupent tout l'écran, chacun avec sa couleur, et viser une app dans le menu montre à quoi elle sert. Il se parcourt en le faisant glisser à la souris ou au doigt, au clavier ou avec les traits du haut
 - La connexion, l'inscription et l'oubli du mot de passe s'ouvrent en plein écran, étape par étape, au lieu de fenêtres empilées
 - La page du compte est redessinée, avec votre pseudo dans une grande carte sur téléphone, et une barre propose d'enregistrer ou d'annuler dès qu'un champ change
 - Buroh change de look : widgets en verre clair, touches de jaune, liens en grandes tuiles et fond vert par défaut. Le fond déjà choisi est conservé
