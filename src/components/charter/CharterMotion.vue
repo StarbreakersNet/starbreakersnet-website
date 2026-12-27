@@ -40,12 +40,6 @@ const ANIMATIONS = [
     easing: "Glisse",
   },
   {
-    name: "Tiroir",
-    how: "Il monte avec le défilement de la page, le carrousel devient flou derrière",
-    duration: "Suit le geste",
-    easing: "Navigateur",
-  },
-  {
     name: "Tuile visée",
     how: "Elle grossit de 13 %, et les trois morceaux de l'icône se décalent. Un ressort les ramène",
     duration: "0,4 s",
