@@ -112,7 +112,6 @@ $bottom-short: (88 0, 84 40, 74 68, 46 80, 0 94);
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    transition: bottom 0.6s v-bind("themeVars.cubicBezierEaseOut");
   }
 
   .words {

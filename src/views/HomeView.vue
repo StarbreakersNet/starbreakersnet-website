@@ -1,26 +1,18 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
+import { computed, onBeforeUnmount, onMounted, useTemplateRef } from "vue";
 import HomeCarousel from "@/components/HomeCarousel.vue";
 import MainMenu from "@/components/MainMenu.vue";
 import { useAimedApp } from "@/composables/useAimedApp";
 import { useTilt } from "@/composables/useTilt";
-import { useWheelSteps } from "@/composables/useWheelSteps";
-
-const isMenuHidden = ref(false);
 
 const homeRef = useTemplateRef<HTMLElement>("homeRef");
 const carouselRef = useTemplateRef<InstanceType<typeof HomeCarousel>>("carouselRef");
-const menuRef = useTemplateRef<InstanceType<typeof MainMenu>>("menuRef");
 
 // Et pas la page entière : les styles du menu seraient recalculés à chaque image, pour rien
 const carouselElement = computed<HTMLElement | null>(() => carouselRef.value?.$el ?? null);
 
 const { aimedApp, aim, release, hold } = useAimedApp();
 const { tilt, releaseSoftly } = useTilt(carouselElement, "parallax");
-const { handleWheel } = useWheelSteps(
-  step => menuRef.value?.move(step),
-  deltaY => menuRef.value?.canScroll(deltaY) ?? false
-);
 
 // Écouté sur le document : à l'arrivée sur la page, rien n'a encore le focus
 function handleKeydown(event: KeyboardEvent) {
@@ -28,9 +20,7 @@ function handleKeydown(event: KeyboardEvent) {
   const isHere = target === document.body || homeRef.value?.contains(target);
 
   if (isHere && !event.defaultPrevented) {
-    if (event.key === "Escape") {
-      isMenuHidden.value = false;
-    } else if (event.key === "ArrowRight") {
+    if (event.key === "ArrowRight") {
       carouselRef.value?.move(1);
     } else if (event.key === "ArrowLeft") {
       carouselRef.value?.move(-1);
@@ -51,23 +41,13 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <main
-    ref="homeRef"
-    :class="{ 'menu-hidden': isMenuHidden }"
-    class="home"
-    @pointermove="tilt($event)"
-    @wheel="handleWheel($event)">
+  <main ref="homeRef" class="home" @pointermove="tilt($event)">
     <home-carousel
       ref="carouselRef"
       :aimed-app="aimedApp"
       @text-entered="hold()"
       @text-left="release()" />
-    <main-menu
-      ref="menuRef"
-      v-model:hidden="isMenuHidden"
-      :aimed-app="aimedApp"
-      @aimed="aim($event)"
-      @released="release()" />
+    <main-menu :aimed-app="aimedApp" @aimed="aim($event)" @released="release()" />
   </main>
 </template>
 
@@ -95,8 +75,6 @@ onBeforeUnmount(() => {
 
   // Garde le carrousel, en z-index négatif, devant le fond de la page : il reste cliquable
   isolation: isolate;
-  // Caché, le menu descend sous la page : sans cela, il la rallongerait
-  overflow: clip;
 
   // Premier arrêt. Ni .home, plus haute que l'écran, ni le carrousel, en sticky, ne peuvent le porter
   &::before {
@@ -104,10 +82,6 @@ onBeforeUnmount(() => {
     position: absolute;
     height: 100svh;
     scroll-snap-align: start;
-  }
-
-  &.menu-hidden {
-    --slide-bottom: calc(var(--bar-height) + 4rem);
   }
 
   @media (max-width: variables.$sn-phone) {
