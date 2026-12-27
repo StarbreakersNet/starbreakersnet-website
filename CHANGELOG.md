@@ -36,7 +36,7 @@ What changes on the site from one version to the next, starting with the one aft
 - Buroh: the background behind the widgets is now a smooth blur, without visible blocks, on videos and animated wallpapers as well as on photos
 - Buroh: on an animated GIF, the widgets no longer keep the colours of its first image. With "Reduce motion", the GIF stays still
 - Buroh: when the widgets are taller than the screen, the toolbar now stays at the bottom while scrolling, instead of moving up over them
-- On phones, the home carousel and the Buroh wallpaper now fade into the Starbreakers' burgundy at the top and bottom, instead of stopping short against Safari's bars. The other pages fade into it at the top, and keep their colour down to the bottom. Burgundy is now the site's background in both themes
+- On phones, the home carousel and the Buroh wallpaper now fade into the Starbreakers' burgundy at the top and bottom, instead of stopping short against Safari's bars. Discord, Le Zap, the account page, the brand guidelines and the legal page keep the theme's colour over the whole height of the screen
 - Safari on iPhone: the apps of the home page now pass behind the bottom bar
 
 ## [4.1.0] - 2026-12-24

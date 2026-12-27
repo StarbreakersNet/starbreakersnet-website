@@ -36,7 +36,7 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - Buroh : le fond derrière les widgets est maintenant un flou doux, sans blocs visibles, sur une vidéo ou un fond animé comme sur une photo
 - Buroh : sur un GIF animé, les widgets ne gardent plus les couleurs de sa première image. Avec "Réduire les animations", le GIF reste fixe
 - Buroh : quand les widgets dépassent de l'écran, la barre d'outils reste en bas pendant le défilement, au lieu de remonter par-dessus
-- Sur téléphone, le carrousel de l'accueil et le fond d'écran de Buroh se fondent dans le bordeaux des Starbreakers en haut et en bas, au lieu de s'arrêter net contre les barres de Safari. Les autres pages s'y fondent en haut, et gardent leur couleur jusqu'en bas. Le bordeaux est maintenant le fond du site dans les deux thèmes
+- Sur téléphone, le carrousel de l'accueil et le fond d'écran de Buroh se fondent dans le bordeaux des Starbreakers en haut et en bas, au lieu de s'arrêter net contre les barres de Safari. Discord, Le Zap, le compte, la charte et les mentions légales gardent la couleur du thème sur toute la hauteur de l'écran
 - Safari sur iPhone : les apps de l'accueil passent derrière la barre du bas
 
 ## [4.1.0] - 2026-12-24
