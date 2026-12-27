@@ -58,7 +58,7 @@ export const APP_ITEMS: AppItem[] = [
     id: "baskul",
     name: "Baskul",
     initial: "B",
-    description: "Une application Starbreakers.",
+    description: "Un seul clavier et une seule souris pour tous vos ordinateurs.",
     actionLabel: "Ouvrir Baskul",
     externalLink: "https://baskul.starbreakers.net",
     color: "#8a4a08",
