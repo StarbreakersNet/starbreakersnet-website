@@ -100,10 +100,13 @@ function handleKeydown(event: KeyboardEvent) {
 <style lang="scss" scoped>
 @use "@/assets/variables";
 
+// Aussi large que l'écran et jusqu'en bas : un geste à côté des apps ne doit pas toucher le carrousel, dessous
 .main-menu {
-  width: var(--dock-width);
+  position: relative;
   // Remonte par-dessus le bas du carrousel
-  margin: calc(-1 * (var(--bar-height) + var(--dock-height) + var(--dock-bottom))) auto 0;
+  margin-top: calc(-1 * (var(--bar-height) + var(--dock-height) + var(--dock-bottom)));
+  // Avec la place de la barre de Safari : le carrousel, haut de 100lvh, remonterait à la fin du défilement
+  padding: 0 calc((100% - var(--dock-width)) / 2) calc(var(--bar-height) + var(--dock-bottom));
   transition: translate 0.7s v-bind("themeVars.cubicBezierEaseOut");
 
   &.hidden {
@@ -123,8 +126,7 @@ function handleKeydown(event: KeyboardEvent) {
   }
 
   .others {
-    // Avec la place de la barre de Safari : le carrousel, haut de 100lvh, remonterait à la fin du défilement
-    padding: 0.625rem 1.25rem calc(var(--bar-height) + var(--dock-bottom));
+    padding: 0.625rem 1.25rem 0;
     color: #fff;
 
     .app-tile {
