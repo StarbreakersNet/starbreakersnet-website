@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { nextTick, onMounted, ref, watch } from "vue";
+import { computed, nextTick, onMounted, ref, watch } from "vue";
+import { useRoute } from "vue-router";
 import { getNaiveOverrideTheme, getNaiveTheme } from "@/utils/naiveTheme";
 import { vKonami } from "vue-konami";
 import AppLayout from "@/AppLayout.vue";
@@ -13,8 +14,13 @@ import {
   NNotificationProvider,
 } from "naive-ui";
 import { useUserStore } from "@/stores/user";
+import type { LayoutType } from "@/types/Router";
 import type { ThemeType } from "@/types/User";
 
+/** Mises en page posées sur le fond de page du thème ; les autres restent sur le bordeaux du site */
+const PAGE_LAYOUTS: LayoutType[] = ["page", "wide", "split"];
+
+const route = useRoute();
 const user = useUserStore();
 
 const theme = ref(getNaiveTheme("dark"));
@@ -31,6 +37,14 @@ const maintenanceConfig = {
     );
   },
 };
+
+// Sur iPhone, Safari montre le fond du site sous ses barres : il prend la couleur de la page affichée
+const bodyColor = computed(() => {
+  const { pageColor, bodyColor: siteColor } = themeOverride.value.common ?? {};
+  const isPage = route.name && PAGE_LAYOUTS.includes(route.meta.layout ?? "page");
+
+  return isPage && !maintenanceMode.value ? pageColor : siteColor;
+});
 
 function setAppTheme(newTheme: ThemeType) {
   theme.value = getNaiveTheme(newTheme);
@@ -60,7 +74,9 @@ onMounted(async () => {
     :theme="theme"
     :theme-overrides="themeOverride"
     inline-theme-disabled>
-    <n-global-style />
+    <n-config-provider :theme-overrides="{ common: { bodyColor } }" abstract>
+      <n-global-style />
+    </n-config-provider>
     <n-message-provider placement="bottom">
       <n-notification-provider placement="bottom-right">
         <n-modal-provider>

@@ -20,7 +20,7 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - Le menu d'apps de l'accueil a maintenant de grandes tuiles qui suivent la souris, et de petites icônes sur téléphone
 - Le carrousel de l'accueil est redessiné : les jeux occupent tout l'écran, chacun avec sa couleur, et viser une app dans le menu montre à quoi elle sert. Il se met en pause et se parcourt en le faisant glisser à la souris ou au doigt, au clavier ou avec ses points
 - La connexion, l'inscription et l'oubli du mot de passe s'ouvrent en plein écran, étape par étape, au lieu de fenêtres empilées
-- La page du compte est redessinée, et une barre propose d'enregistrer ou d'annuler dès qu'un champ change
+- La page du compte est redessinée, avec votre pseudo dans une grande carte sur téléphone, et une barre propose d'enregistrer ou d'annuler dès qu'un champ change
 - Buroh change de look : widgets en verre clair, touches de jaune, liens en grandes tuiles et fond vert par défaut. Le fond déjà choisi est conservé
 - Buroh : la galerie de widgets s'ouvre avec le bouton "Ajouter un widget" et ne couvre plus les widgets à déplacer. Sur tablette, la page reprend la disposition du téléphone
 - Discord et Le Zap s'ouvrent dans un grand panneau, avec l'anneau qui tourne pendant le chargement. La page des mentions légales est plus lisible, et les mails du compte prennent la nouvelle identité
@@ -36,7 +36,7 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - Buroh : le fond derrière les widgets est maintenant un flou doux, sans blocs visibles, sur une vidéo ou un fond animé comme sur une photo
 - Buroh : sur un GIF animé, les widgets ne gardent plus les couleurs de sa première image. Avec "Réduire les animations", le GIF reste fixe
 - Buroh : quand les widgets dépassent de l'écran, la barre d'outils reste en bas pendant le défilement, au lieu de remonter par-dessus
-- Le carrousel de l'accueil, le fond d'écran de Buroh et les autres pages se fondent dans le bordeaux des Starbreakers en haut et en bas, au lieu de s'arrêter net contre les barres de Safari sur iPhone. Cette couleur est maintenant le fond du site dans les deux thèmes
+- Sur téléphone, le carrousel de l'accueil et le fond d'écran de Buroh se fondent dans le bordeaux des Starbreakers en haut et en bas, au lieu de s'arrêter net contre les barres de Safari. Discord, Le Zap, le compte, la charte et les mentions légales gardent la couleur du thème sur toute la hauteur de l'écran
 - Safari sur iPhone : les apps de l'accueil passent derrière la barre du bas
 
 ## [4.1.0] - 2026-12-24

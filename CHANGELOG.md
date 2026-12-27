@@ -20,7 +20,7 @@ What changes on the site from one version to the next, starting with the one aft
 - The app menu on the home page now has large tiles that follow the mouse, and small icons on phones
 - The home carousel is redrawn: games now fill the whole screen, each with its own colour, and aiming at an app in the menu shows what it does. It can be paused, and moved by dragging it with the mouse or a finger, with the arrow keys or with its dots
 - Logging in, signing up and forgotten passwords now open full screen, with clear steps, instead of stacked windows
-- The account page is redrawn, and a bar offers to save or cancel as soon as something changes
+- The account page is redrawn, with your username in a large card on phones, and a bar offers to save or cancel as soon as something changes
 - Buroh has a new look: clear glass widgets, yellow accents, links as large tiles, and a green background by default. If you already chose a background, it stays
 - Buroh: the widget gallery opens with an "Ajouter un widget" button, so it no longer covers the widgets being moved. Tablets use the two-column layout
 - Discord and Le Zap open in a full panel, with the ring turning while they load. The legal page is easier to read, and account emails carry the new brand
@@ -36,7 +36,7 @@ What changes on the site from one version to the next, starting with the one aft
 - Buroh: the background behind the widgets is now a smooth blur, without visible blocks, on videos and animated wallpapers as well as on photos
 - Buroh: on an animated GIF, the widgets no longer keep the colours of its first image. With "Reduce motion", the GIF stays still
 - Buroh: when the widgets are taller than the screen, the toolbar now stays at the bottom while scrolling, instead of moving up over them
-- The home carousel, the Buroh wallpaper and the other pages now fade into the Starbreakers' burgundy at the top and bottom, instead of stopping short against Safari's bars on iPhone. That colour is now the site's background in both themes
+- On phones, the home carousel and the Buroh wallpaper now fade into the Starbreakers' burgundy at the top and bottom, instead of stopping short against Safari's bars. Discord, Le Zap, the account page, the brand guidelines and the legal page keep the theme's colour over the whole height of the screen
 - Safari on iPhone: the apps of the home page now pass behind the bottom bar
 
 ## [4.1.0] - 2026-12-24

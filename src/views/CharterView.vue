@@ -180,5 +180,16 @@ onMounted(() => {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
+
+  @media (max-width: variables.$sn-phone) {
+    padding-top: 5rem;
+
+    .cover {
+      min-height: calc(100svh - 6.5rem);
+      margin: 0 0.875rem;
+      padding: 2rem 1.375rem;
+      border-radius: v-bind("themeVars.borderRadiusLarge");
+    }
+  }
 }
 </style>

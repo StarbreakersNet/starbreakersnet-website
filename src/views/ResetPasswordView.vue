@@ -60,11 +60,11 @@ async function handleSubmit() {
 
 <template>
   <auth-panel
-    class="reset-password"
     :greeting="content.greeting"
     :heading="content.heading"
     :loading="saving.loading"
     :subtitle="content.subtitle"
+    has-header
     step="reset">
     <template #ring>
       <icon-key-filled />
@@ -118,10 +118,3 @@ async function handleSubmit() {
     </div>
   </auth-panel>
 </template>
-
-<style lang="scss" scoped>
-// Sur téléphone, l'en-tête du site recouvre le haut de l'anneau
-.reset-password {
-  --header-space: 2.75rem;
-}
-</style>
