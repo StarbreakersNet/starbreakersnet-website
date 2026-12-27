@@ -108,7 +108,6 @@ defineExpose({ restoreFocus });
           <template #icon>
             <icon-x />
           </template>
-          <span class="tw:sr-only">Fermer</span>
         </s-button>
       </s-flex>
     </template>
