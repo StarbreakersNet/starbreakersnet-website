@@ -6,7 +6,7 @@ What changes on the site from one version to the next, starting with the one aft
 
 ### Added
 
-- Every Starbreakers app on the home page: scroll down to see the next ones below the menu. Baskul, Metrx and Miroar join the menu
+- Every Starbreakers app on the home page: scroll the menu over the carousel to see the rest. Baskul, Metrx and Miroar join the menu
 - The Starbreakers brand guide, at `/charte` and linked from the About window: logo files to download, colors, typography, buttons, components and motion
 
 ### Changed

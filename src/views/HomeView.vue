@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
 import HomeCarousel from "@/components/HomeCarousel.vue";
 import MainMenu from "@/components/MainMenu.vue";
+import PageBackdrop from "@/components/PageBackdrop.vue";
 import { useAimedApp } from "@/composables/useAimedApp";
 import { useTilt } from "@/composables/useTilt";
 import { useWheelSteps } from "@/composables/useWheelSteps";
@@ -9,16 +10,17 @@ import { useWheelSteps } from "@/composables/useWheelSteps";
 const isMenuHidden = ref(false);
 
 const homeRef = useTemplateRef<HTMLElement>("homeRef");
-const stageRef = useTemplateRef<HTMLElement>("stageRef");
 const carouselRef = useTemplateRef<InstanceType<typeof HomeCarousel>>("carouselRef");
 
 const { aimedApp, aim, release, hold } = useAimedApp();
-const { tilt, releaseSoftly } = useTilt(stageRef, "parallax");
+const { tilt, releaseSoftly } = useTilt(homeRef, "parallax");
 const { handleWheel } = useWheelSteps(moveMenu, canScroll);
 
-/** La page défile normalement ; seule la molette vers le haut, déjà en haut, cache le menu */
+/** Le menu défile normalement ; seule la molette vers le haut, quand il est déjà en bas, le cache */
 function canScroll(deltaY: number) {
-  return deltaY > 0 ? !isMenuHidden.value : window.scrollY > 0;
+  const hasScrolled = (homeRef.value?.getBoundingClientRect().top ?? 0) < 0;
+
+  return deltaY > 0 ? !isMenuHidden.value : hasScrolled;
 }
 
 function moveMenu(step: 1 | -1) {
@@ -28,7 +30,8 @@ function moveMenu(step: 1 | -1) {
 // Écouté sur le document : à l'arrivée sur la page, rien n'a encore le focus
 function handleKeydown(event: KeyboardEvent) {
   const target = event.target as HTMLElement;
-  const isHere = target === document.body || homeRef.value?.contains(target);
+  const home = homeRef.value;
+  const isHere = target.contains(home) || home?.contains(target);
 
   if (isHere && !event.defaultPrevented) {
     if (event.key === "Escape") {
@@ -55,14 +58,15 @@ onBeforeUnmount(() => {
 
 <template>
   <main ref="homeRef" class="home" @pointermove="tilt($event)" @wheel="handleWheel($event)">
-    <div ref="stageRef" :class="{ 'menu-hidden': isMenuHidden }" class="stage">
+    <page-backdrop :class="{ 'menu-hidden': isMenuHidden }" class="stage">
       <home-carousel
         ref="carouselRef"
         :aimed-app="aimedApp"
         @text-entered="hold()"
         @text-left="release()" />
-    </div>
+    </page-backdrop>
     <main-menu
+      class="menu"
       v-model:hidden="isMenuHidden"
       :aimed-app="aimedApp"
       @aimed="aim($event)"
@@ -73,13 +77,11 @@ onBeforeUnmount(() => {
 <style lang="scss" scoped>
 @use "@/assets/variables";
 
-:global(:root:has(main.home)) {
+:global(.view:has(> main.home)) {
   scrollbar-width: none;
 }
 
 .home {
-  --full-height: 100lvh;
-  --bar-height: calc(var(--full-height) - 100svh);
   --dock-width: min(91.1vw, calc(128svh + 7.5rem));
   --dock-height: calc((var(--dock-width) - 7.5rem) / 5 * 0.6 + 2.5rem);
   --dock-bottom: 2.75rem;
@@ -88,16 +90,10 @@ onBeforeUnmount(() => {
   --dots-bottom: calc(var(--bar-height) + var(--dock-height) + 2.375rem);
 
   position: relative;
-  min-height: var(--full-height);
-  // Pose le dock au bas de l'écran, au-dessus de la barre de Safari (svh)
-  padding-top: calc(100svh - var(--dock-height) - var(--dock-bottom));
+  flex: 1 0 auto;
+  padding-bottom: var(--bar-height);
   // Pas hidden : le navigateur ferait défiler le contenu du bloc pour montrer un bouton qui dépasse
   overflow: clip;
-
-  // Sur iPhone, l'écran continue sous 100lvh, derrière la barre repliée (environ 58px)
-  @supports (-webkit-touch-callout: none) {
-    --full-height: calc(100lvh + 4rem);
-  }
 
   @media (max-width: variables.$sn-phone) {
     --dock-width: calc(100vw - 1.5rem);
@@ -109,11 +105,12 @@ onBeforeUnmount(() => {
   }
 }
 
-.stage {
-  position: absolute;
-  inset: 0 0 auto;
-  height: var(--full-height);
+// Pose le dock au bas de l'écran, au-dessus de la barre de Safari (svh)
+.menu {
+  margin-top: calc(100svh - var(--dock-height) - var(--dock-bottom));
+}
 
+.stage {
   // Le carrousel gère lui-même les glissements sur le côté
   touch-action: pan-y pinch-zoom;
 

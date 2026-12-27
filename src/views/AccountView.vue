@@ -336,12 +336,12 @@ onMounted(() => {
 .account-view {
   display: grid;
   grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
-  min-height: 100dvh;
+  flex: 1 0 auto;
 
   .identity {
     position: sticky;
     top: 0;
-    height: 100dvh;
+    height: var(--full-height);
     overflow: hidden;
     background: v-bind("themeVars.brandDeepColor");
   }

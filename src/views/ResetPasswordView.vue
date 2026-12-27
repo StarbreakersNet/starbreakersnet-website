@@ -123,5 +123,8 @@ async function handleSubmit() {
 // Sur téléphone, l'en-tête du site recouvre le haut de l'anneau
 .reset-password {
   --header-space: 2.75rem;
+
+  min-height: 100%;
+  padding-bottom: var(--bar-height);
 }
 </style>

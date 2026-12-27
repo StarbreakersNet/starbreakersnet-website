@@ -198,105 +198,107 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <page-container class="buroh-page">
-    <main :class="{ editing }" class="buroh" @contextmenu="handleContextMenu($event)">
-      <buroh-wallpaper />
-      <s-theme-provider :colors="widgetColors" :theme="user.settings.theme" class="widgets">
-        <widget-grid
-          :key="isMobile ? 'mobile' : 'desktop'"
-          :class="{ mobile: isMobile }"
-          :columns="isMobile ? MOBILE_COLUMNS : GRID_COLUMNS"
-          :list="isMobile"
-          :editable="editing"
-          :gap="isMobile ? MOBILE_GAP : GAP"
-          :items="gridItems"
-          class="grid"
-          @moved="handleMoved($event)">
-          <template #item="{ id }">
-            <widget-frame
-              v-if="widgetsById.get(id)"
-              :editing="editing"
-              @configure="configuredId = id"
-              @remove="store.remove(id)">
-              <component
-                :is="WIDGET_COMPONENTS[widgetsById.get(id)!.type].view"
-                :settings="widgetsById.get(id)!.settings"
-                :size="widgetsById.get(id)!.size"
-                @fit="store.growIfCramped(id, $event)" />
-            </widget-frame>
-          </template>
-        </widget-grid>
-      </s-theme-provider>
-      <s-flex :size="12" align="center" class="dock" vertical>
-        <transition name="slide-up">
-          <widget-gallery v-if="galleryOpen" @add="addWidget($event)" />
-        </transition>
-        <glass-panel
-          :class="{ hidden: !toolbarVisible }"
-          class="toolbar"
-          thickness="thin"
-          @focusin="handleToolbarFocusIn($event)"
-          @focusout="toolbarFocused = false"
-          @pointerenter="toolbarHovered = true"
-          @pointerleave="toolbarHovered = false">
-          <s-flex :size="6">
-            <s-button quaternary @click="showWallpaper = true">
-              <template #icon>
-                <icon-photo />
-              </template>
-              <span class="label">Fond d'écran</span>
-            </s-button>
-            <s-button
-              v-if="editing"
-              :aria-expanded="galleryOpen"
-              quaternary
-              @click="galleryOpen = !galleryOpen">
-              <template #icon>
-                <component :is="galleryOpen ? IconX : IconPlus" />
-              </template>
-              <span class="label">{{ galleryLabel }}</span>
-            </s-button>
-            <s-popconfirm
-              v-if="editing"
-              negative-text="Annuler"
-              positive-text="Réinitialiser"
-              @positive-click="store.reset()">
-              <template #trigger>
-                <s-button quaternary>
-                  <template #icon>
-                    <icon-rotate2 />
-                  </template>
-                  <span class="label">Réinitialiser</span>
-                </s-button>
-              </template>
-              Remplacer vos widgets par ceux d'origine ?
-            </s-popconfirm>
-            <s-button
-              :quaternary="!editing"
-              :type="editing ? 'primary' : 'default'"
-              class="edit"
-              @click="toggleEditing()">
-              <template #icon>
-                <component :is="editing ? IconCheck : IconPencil" />
-              </template>
-              <span class="label">{{ editing ? "Terminé" : "Modifier les widgets" }}</span>
-            </s-button>
-          </s-flex>
-        </glass-panel>
-      </s-flex>
-      <widget-settings-modal :widget-id="configuredId" @close="closeSettings()" />
-      <wallpaper-modal v-model:show="showWallpaper" />
-      <s-dropdown
-        :options="menuOptions"
-        :show="menu.show"
-        :x="menu.x"
-        :y="menu.y"
-        placement="bottom-start"
-        trigger="manual"
-        @clickoutside="menu.show = false"
-        @select="handleMenuSelect($event)" />
-    </main>
-  </page-container>
+  <div class="buroh-page" @contextmenu="handleContextMenu($event)">
+    <buroh-wallpaper />
+    <page-container>
+      <main :class="{ editing }" class="buroh">
+        <s-theme-provider :colors="widgetColors" :theme="user.settings.theme" class="widgets">
+          <widget-grid
+            :key="isMobile ? 'mobile' : 'desktop'"
+            :class="{ mobile: isMobile }"
+            :columns="isMobile ? MOBILE_COLUMNS : GRID_COLUMNS"
+            :list="isMobile"
+            :editable="editing"
+            :gap="isMobile ? MOBILE_GAP : GAP"
+            :items="gridItems"
+            class="grid"
+            @moved="handleMoved($event)">
+            <template #item="{ id }">
+              <widget-frame
+                v-if="widgetsById.get(id)"
+                :editing="editing"
+                @configure="configuredId = id"
+                @remove="store.remove(id)">
+                <component
+                  :is="WIDGET_COMPONENTS[widgetsById.get(id)!.type].view"
+                  :settings="widgetsById.get(id)!.settings"
+                  :size="widgetsById.get(id)!.size"
+                  @fit="store.growIfCramped(id, $event)" />
+              </widget-frame>
+            </template>
+          </widget-grid>
+        </s-theme-provider>
+        <s-flex :size="12" align="center" class="dock" vertical>
+          <transition name="slide-up">
+            <widget-gallery v-if="galleryOpen" @add="addWidget($event)" />
+          </transition>
+          <glass-panel
+            :class="{ hidden: !toolbarVisible }"
+            class="toolbar"
+            thickness="thin"
+            @focusin="handleToolbarFocusIn($event)"
+            @focusout="toolbarFocused = false"
+            @pointerenter="toolbarHovered = true"
+            @pointerleave="toolbarHovered = false">
+            <s-flex :size="6">
+              <s-button quaternary @click="showWallpaper = true">
+                <template #icon>
+                  <icon-photo />
+                </template>
+                <span class="label">Fond d'écran</span>
+              </s-button>
+              <s-button
+                v-if="editing"
+                :aria-expanded="galleryOpen"
+                quaternary
+                @click="galleryOpen = !galleryOpen">
+                <template #icon>
+                  <component :is="galleryOpen ? IconX : IconPlus" />
+                </template>
+                <span class="label">{{ galleryLabel }}</span>
+              </s-button>
+              <s-popconfirm
+                v-if="editing"
+                negative-text="Annuler"
+                positive-text="Réinitialiser"
+                @positive-click="store.reset()">
+                <template #trigger>
+                  <s-button quaternary>
+                    <template #icon>
+                      <icon-rotate2 />
+                    </template>
+                    <span class="label">Réinitialiser</span>
+                  </s-button>
+                </template>
+                Remplacer vos widgets par ceux d'origine ?
+              </s-popconfirm>
+              <s-button
+                :quaternary="!editing"
+                :type="editing ? 'primary' : 'default'"
+                class="edit"
+                @click="toggleEditing()">
+                <template #icon>
+                  <component :is="editing ? IconCheck : IconPencil" />
+                </template>
+                <span class="label">{{ editing ? "Terminé" : "Modifier les widgets" }}</span>
+              </s-button>
+            </s-flex>
+          </glass-panel>
+        </s-flex>
+        <widget-settings-modal :widget-id="configuredId" @close="closeSettings()" />
+        <wallpaper-modal v-model:show="showWallpaper" />
+        <s-dropdown
+          :options="menuOptions"
+          :show="menu.show"
+          :x="menu.x"
+          :y="menu.y"
+          placement="bottom-start"
+          trigger="manual"
+          @clickoutside="menu.show = false"
+          @select="handleMenuSelect($event)" />
+      </main>
+    </page-container>
+  </div>
 </template>
 
 <style lang="scss" scoped>
@@ -305,10 +307,9 @@ onBeforeUnmount(() => {
 .buroh-page {
   --page-margin: 1.75rem;
 
-  // Un parent transformé décalerait le fond d'écran, qui est fixe : simple fondu
-  &:is(.scale-enter-from, .scale-leave-to) {
-    transform: none;
-  }
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
 
   @media (max-width: variables.$sn-tablet) {
     --page-margin: 1.375rem;
@@ -354,7 +355,7 @@ onBeforeUnmount(() => {
 
 .dock {
   position: sticky;
-  bottom: 1.25rem;
+  bottom: calc(var(--bar-height) + 1.25rem);
   z-index: 20;
   margin-top: auto;
   pointer-events: none;

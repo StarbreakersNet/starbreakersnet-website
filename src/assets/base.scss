@@ -2,6 +2,8 @@
 
 :root {
   color-scheme: light;
+  // La page défile dans AppLayout, jamais ici
+  overflow: hidden;
 
   &[data-theme="dark"] {
     color-scheme: dark;
@@ -21,9 +23,6 @@
 }
 
 body {
-  // Avec 100vh, plus haut que l'écran tant que la barre de Safari est déployée, une page pleine comme
-  // l'accueil défilerait et se décalerait
-  min-height: 100dvh;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
