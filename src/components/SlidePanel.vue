@@ -102,6 +102,10 @@ $bottom-short: (88 0, 84 40, 74 68, 46 80, 0 94);
   }
 
   .text {
+    // Le texte ne suit pas la souris : sans valeur à hériter, ses styles ne sont pas recalculés à chaque image
+    --parallax-x: initial;
+    --parallax-y: initial;
+
     position: absolute;
     bottom: var(--slide-bottom);
     left: var(--slide-margin);
