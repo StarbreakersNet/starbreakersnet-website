@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
 import HomeCarousel from "@/components/HomeCarousel.vue";
 import MainMenu from "@/components/MainMenu.vue";
 import { useAimedApp } from "@/composables/useAimedApp";
@@ -11,8 +11,11 @@ const isMenuHidden = ref(false);
 const homeRef = useTemplateRef<HTMLElement>("homeRef");
 const carouselRef = useTemplateRef<InstanceType<typeof HomeCarousel>>("carouselRef");
 
+// Et pas la page entière : les styles du menu seraient recalculés à chaque image, pour rien
+const carouselElement = computed<HTMLElement | null>(() => carouselRef.value?.$el ?? null);
+
 const { aimedApp, aim, release, hold } = useAimedApp();
-const { tilt, releaseSoftly } = useTilt(homeRef, "parallax");
+const { tilt, releaseSoftly } = useTilt(carouselElement, "parallax");
 const { handleWheel } = useWheelSteps(moveMenu, canScroll);
 
 /** Seule la molette vers le haut, menu tout en bas, ne défile pas : elle le cache */
