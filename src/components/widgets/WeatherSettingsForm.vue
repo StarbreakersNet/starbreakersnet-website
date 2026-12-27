@@ -22,6 +22,9 @@ const SEARCH_DELAY = 300;
 // Valeur de la liste pour la ville actuelle ; les résultats de la recherche ont leur position
 const CURRENT = "current";
 
+// La place manque pour le texte à côté du champ : l'icône seule, avec son infobulle
+const isNarrow = window.matchMedia("(max-width: 480px)").matches;
+
 const results = ref<WeatherLocation[]>([]);
 const searching = useLoader();
 const failed = ref(false);
@@ -131,7 +134,7 @@ onBeforeUnmount(() => searchLater.cancel());
           <template #icon>
             <icon-current-location />
           </template>
-          <span class="tw:max-[480px]:sr-only">Ma position</span>
+          <template v-if="!isNarrow" #default>Ma position</template>
         </s-button>
       </s-input-group>
     </s-form-item>
