@@ -1,30 +1,39 @@
 const MIN_WHEEL = 12;
-// Un seul geste de molette envoie des dizaines d'événements : les suivants sont ignorés pendant ce délai
-const WHEEL_PAUSE = 700;
+// Un geste envoie des dizaines d'événements, et l'élan du trackpad le prolonge plus d'une seconde. Seule une pause
+// entre deux événements annonce le geste suivant
+const GESTURE_PAUSE = 200;
 
 /**
- * Un geste de molette avance d'une étape : 1 vers le bas, -1 vers le haut. Là où isFree répond oui, la page
- * défile normalement.
+ * Un geste de molette avance d'une seule étape : 1 vers le bas, -1 vers le haut. S'il commence là où canScroll
+ * répond oui, il fait défiler la page normalement, jusqu'à sa fin.
  */
 export function useWheelSteps(
   move: (step: 1 | -1) => void,
-  isFree: (deltaY: number) => boolean = () => false
+  canScroll: (deltaY: number) => boolean
 ) {
   let lastWheel = 0;
+  let isScrolling = false;
+  let hasMoved = false;
+  let distance = 0;
 
   function handleWheel(event: WheelEvent) {
-    const now = Date.now();
-
     // Avec Ctrl, la molette zoome
-    if (!event.ctrlKey && isFree(event.deltaY)) {
-      // Arrivé au bout, il faudra un nouveau geste pour changer d'étape
-      lastWheel = now;
-    } else if (!event.ctrlKey) {
-      event.preventDefault();
+    if (!event.ctrlKey) {
+      if (event.timeStamp - lastWheel >= GESTURE_PAUSE) {
+        isScrolling = canScroll(event.deltaY);
+        hasMoved = false;
+        distance = 0;
+      }
+      lastWheel = event.timeStamp;
 
-      if (Math.abs(event.deltaY) >= MIN_WHEEL && now - lastWheel >= WHEEL_PAUSE) {
-        lastWheel = now;
-        move(event.deltaY > 0 ? 1 : -1);
+      if (!isScrolling) {
+        event.preventDefault();
+        distance += event.deltaY;
+
+        if (!hasMoved && Math.abs(distance) >= MIN_WHEEL) {
+          hasMoved = true;
+          move(distance > 0 ? 1 : -1);
+        }
       }
     }
   }
