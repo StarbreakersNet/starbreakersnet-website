@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { useThemeVars } from "naive-ui";
 import SThemeProvider from "@/components/c/sThemeProvider.vue";
 import SP from "@/components/c/sP.vue";
 import SH1 from "@/components/c/sH1.vue";
@@ -28,8 +27,6 @@ const emit = defineEmits<{
   textEntered: [];
   textLeft: [];
 }>();
-
-const themeVars = useThemeVars();
 
 const HEADINGS = { h1: SH1, h2: SH2 };
 </script>
@@ -112,7 +109,6 @@ $bottom-short: (88 0, 84 40, 74 68, 46 80, 0 94);
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    transition: bottom 0.6s v-bind("themeVars.cubicBezierEaseOut");
   }
 
   .words {

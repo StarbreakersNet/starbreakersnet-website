@@ -6,7 +6,7 @@ What changes on the site from one version to the next, starting with the one aft
 
 ### Added
 
-- Every Starbreakers app on the home page: scroll the menu over the carousel, row by row, to see the rest. On a computer, each wheel or trackpad gesture moves the menu by a single state: hidden, closed or open. Baskul, Metrx and Miroar join the menu
+- Every Starbreakers app on the home page: scroll the menu over the carousel, row by row, to see the rest. Baskul, Metrx and Miroar join the menu
 - The Starbreakers brand guide, at `/charte` and linked from the About window: logo files to download, colors, typography, buttons, components and motion
 
 ### Changed

@@ -9,9 +9,6 @@ import type { AimedApp } from "@/composables/useAimedApp";
 import type { AppItem } from "@/models/AppItem";
 import { useCatalogStore } from "@/stores/catalog";
 
-/** Menu caché, pour laisser voir l'image */
-const hidden = defineModel<boolean>("hidden", { required: true });
-
 const { aimedApp } = defineProps<{
   aimedApp?: AppItem;
 }>();
@@ -32,10 +29,8 @@ const ARROW_STEPS: Record<string, number> = {
 };
 
 const themeVars = useThemeVars();
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const menuRef = useTemplateRef<HTMLElement>("menuRef");
-const othersRef = useTemplateRef<HTMLElement>("othersRef");
 
 const catalog = useCatalogStore();
 
@@ -44,7 +39,7 @@ const otherApps = computed(() => catalog.apps.slice(DOCK_SIZE));
 
 // Le doigt ne vise pas : il ouvre l'app directement
 function handlePointerEnter(event: PointerEvent, app: AppItem) {
-  if (event.pointerType === "mouse" && !hidden.value) {
+  if (event.pointerType === "mouse") {
     emit("aimed", { app, source: "pointer" });
   }
 }
@@ -66,45 +61,16 @@ function handleKeydown(event: KeyboardEvent) {
     tiles[current + step]?.focus();
   }
 }
-
-/** Passe d'un état à l'autre, de haut en bas : caché, fermé, ouvert */
-function move(step: 1 | -1) {
-  const behavior = reducedMotion ? "instant" : "smooth";
-
-  if (step === 1 && hidden.value) {
-    hidden.value = false;
-  } else if (step === 1) {
-    othersRef.value?.scrollIntoView({ behavior, block: "nearest" });
-  } else if (window.scrollY > 0) {
-    window.scrollTo({ behavior, top: 0 });
-  } else {
-    hidden.value = true;
-  }
-}
-
-/** Menu ouvert, une liste plus haute que l'écran défile normalement */
-function canScroll(deltaY: number) {
-  const isListCut = (othersRef.value?.getBoundingClientRect().top ?? 0) < 0;
-
-  return window.scrollY > 0 && (deltaY > 0 || isListCut);
-}
-
-defineExpose({ move, canScroll });
 </script>
 
 <template>
-  <nav
-    ref="menuRef"
-    :class="{ hidden }"
-    class="main-menu"
-    @focusin="hidden = false"
-    @keydown="handleKeydown($event)">
+  <nav ref="menuRef" class="main-menu" @keydown="handleKeydown($event)">
     <div class="dock">
       <glass-panel class="glass" thickness="thin" />
       <s-grid :cols="DOCK_SIZE" x-gap="0 640:20">
         <s-grid-item v-for="app in dockApps" :key="app.id">
           <app-tile
-            :aimed="!hidden && app.id === aimedApp?.id"
+            :aimed="app.id === aimedApp?.id"
             :app="app"
             @blur="emit('released')"
             @focus="handleTileFocus($event, app)"
@@ -113,7 +79,7 @@ defineExpose({ move, canScroll });
         </s-grid-item>
       </s-grid>
     </div>
-    <div v-if="otherApps.length" ref="othersRef" class="others">
+    <div v-if="otherApps.length" class="others">
       <s-grid :cols="DOCK_SIZE" :y-gap="20" x-gap="0 640:20">
         <s-grid-item v-for="app in otherApps" :key="app.id">
           <app-tile :app="app" />
@@ -133,11 +99,6 @@ defineExpose({ move, canScroll });
   margin-top: calc(-1 * (var(--bar-height) + var(--dock-height) + var(--dock-bottom)));
   // Avec la place de la barre de Safari : le carrousel, haut de 100lvh, remonterait à la fin du défilement
   padding: 0 calc((100% - var(--dock-width)) / 2) calc(var(--bar-height) + var(--dock-bottom));
-  transition: translate 0.7s v-bind("themeVars.cubicBezierEaseOut");
-
-  &.hidden {
-    translate: 0 calc(var(--dock-height) + 4rem);
-  }
 
   .dock {
     position: relative;
@@ -158,7 +119,6 @@ defineExpose({ move, canScroll });
   .others {
     padding: 0.625rem 1.25rem 0;
     color: #fff;
-    scroll-margin: 6.5rem 0 var(--dock-bottom);
 
     .app-tile {
       scroll-snap-align: end;
@@ -175,10 +135,6 @@ defineExpose({ move, canScroll });
     .others {
       padding-inline: 0.375rem;
     }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
   }
 }
 </style>
