@@ -2,7 +2,6 @@
 
 :root {
   color-scheme: light;
-  // La page défile dans AppLayout, jamais ici
   overflow: hidden;
 
   &[data-theme="dark"] {

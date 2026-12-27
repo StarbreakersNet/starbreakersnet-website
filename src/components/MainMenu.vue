@@ -3,6 +3,8 @@ import { useThemeVars } from "naive-ui";
 import { computed, useTemplateRef } from "vue";
 import AppTile from "@/components/AppTile.vue";
 import GlassPanel from "@/components/GlassPanel.vue";
+import SGrid from "@/components/c/sGrid.vue";
+import SGridItem from "@/components/c/sGridItem.vue";
 import type { AimedApp } from "@/composables/useAimedApp";
 import type { AppItem } from "@/models/AppItem";
 import { useCatalogStore } from "@/stores/catalog";
@@ -71,20 +73,26 @@ function handleKeydown(event: KeyboardEvent) {
     class="main-menu"
     @focusin="hidden = false"
     @keydown="handleKeydown($event)">
-    <div class="tiles dock">
+    <div class="dock">
       <glass-panel class="glass" thickness="thin" />
-      <app-tile
-        v-for="app in dockApps"
-        :key="app.id"
-        :aimed="!hidden && app.id === aimedApp?.id"
-        :app="app"
-        @blur="emit('released')"
-        @focus="handleTileFocus($event, app)"
-        @pointerenter="handlePointerEnter($event, app)"
-        @pointerleave="emit('released')" />
+      <s-grid :cols="DOCK_SIZE" x-gap="0 640:20">
+        <s-grid-item v-for="app in dockApps" :key="app.id">
+          <app-tile
+            :aimed="!hidden && app.id === aimedApp?.id"
+            :app="app"
+            @blur="emit('released')"
+            @focus="handleTileFocus($event, app)"
+            @pointerenter="handlePointerEnter($event, app)"
+            @pointerleave="emit('released')" />
+        </s-grid-item>
+      </s-grid>
     </div>
-    <div v-if="otherApps.length" class="tiles">
-      <app-tile v-for="app in otherApps" :key="app.id" :app="app" />
+    <div v-if="otherApps.length" class="others">
+      <s-grid :cols="DOCK_SIZE" :y-gap="20" x-gap="0 640:20">
+        <s-grid-item v-for="app in otherApps" :key="app.id">
+          <app-tile :app="app" />
+        </s-grid-item>
+      </s-grid>
     </div>
   </nav>
 </template>
@@ -93,29 +101,18 @@ function handleKeydown(event: KeyboardEvent) {
 @use "@/assets/variables";
 
 .main-menu {
-  position: relative;
   width: var(--dock-width);
-  margin: 0 auto;
+  // Remonte par-dessus le bas du carrousel
+  margin: calc(-1 * (var(--dock-height) + var(--dock-bottom))) auto 0;
   transition: translate 0.7s v-bind("themeVars.cubicBezierEaseOut");
 
   &.hidden {
     translate: 0 calc(var(--dock-height) + 4rem);
   }
 
-  // Sous le dock, le fond reste sombre dans les deux thèmes
-  .tiles {
-    display: grid;
-    grid-template-columns: repeat(v-bind(DOCK_SIZE), 1fr);
-    gap: 1.25rem;
-    padding: 0.625rem 1.25rem 2.75rem;
-    color: #fff;
-  }
-
   .dock {
     position: relative;
-    height: var(--dock-height);
     padding: 1.25rem;
-    color: v-bind("themeVars.textColor1");
   }
 
   // Le verre est à part : un backdrop-filter sur .dock aplatirait la perspective des tuiles
@@ -125,18 +122,22 @@ function handleKeydown(event: KeyboardEvent) {
     border-radius: 2.5rem;
   }
 
-  @media (max-width: variables.$sn-phone) {
-    .tiles {
-      gap: 1.25rem 0;
-      padding: 0.75rem 0.375rem 1.5rem;
-    }
+  .others {
+    padding: 0.625rem 1.25rem var(--dock-bottom);
+    color: #fff;
+  }
 
+  @media (max-width: variables.$sn-phone) {
     .dock {
       padding: 0.875rem 0.375rem 0.5rem;
     }
 
     .glass {
       border-radius: 2.25rem;
+    }
+
+    .others {
+      padding: 0.75rem 0.375rem var(--dock-bottom);
     }
   }
 

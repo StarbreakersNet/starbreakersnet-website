@@ -115,8 +115,9 @@ defineExpose({ move });
 @use "@/assets/variables";
 
 .home-carousel {
-  position: absolute;
-  inset: 0;
+  position: sticky;
+  top: 0;
+  height: 100lvh;
   overflow: hidden;
   mask-image: variables.$sn-edge-fade;
 

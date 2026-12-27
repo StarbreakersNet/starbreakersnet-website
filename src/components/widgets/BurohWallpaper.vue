@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import PageBackdrop from "@/components/PageBackdrop.vue";
 import AnimatedWallpaper from "@/components/widgets/AnimatedWallpaper.vue";
 import { createStill, isAnimatedImage } from "@/utils/animatedImage";
 import { fetchRandomPhoto, withReferral } from "@/utils/unsplash";
@@ -253,7 +252,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <page-backdrop aria-hidden="true" class="wallpaper" :style="{ background: gradient }">
+  <div aria-hidden="true" class="wallpaper" :style="{ background: gradient }">
     <animated-wallpaper v-if="motion" :light="user.settings.theme === 'light'" :motion="motion" />
     <template v-if="media && !failed">
       <img
@@ -282,7 +281,7 @@ onBeforeUnmount(() => {
         @loadeddata="handleVideoLoaded()"
         @loadedmetadata="handleVideoMetadata($event)" />
     </template>
-  </page-backdrop>
+  </div>
   <s-p v-if="credit" class="credit">
     Photo :
     <s-a :href="withReferral(credit.authorUrl ?? credit.photoUrl)" rel="noopener" target="_blank">
@@ -298,6 +297,10 @@ onBeforeUnmount(() => {
 @use "@/assets/variables";
 
 .wallpaper {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  margin-bottom: -100lvh;
   overflow: hidden;
   mask-image: variables.$sn-edge-fade;
   transition: background 0.5s ease;
