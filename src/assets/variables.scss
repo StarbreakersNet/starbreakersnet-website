@@ -6,13 +6,26 @@ $sn-tablet: 980px;
 $sn-default-timing: cubic-bezier(0.9, 0, 0.1, 1);
 $sn-ring-timing: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-// Hauteur des fondus au bord de l'écran. Nulle sur ordinateur : seul un navigateur dont les barres se replient,
-// comme sur téléphone, donne deux valeurs différentes à lvh et svh
-$sn-edge-height: min(1rem, 100lvh - 100svh);
+// Fond une image plein écran dans la couleur du site, en haut et en bas, sur la hauteur dont les barres du navigateur
+// se replient : nulle sur ordinateur. Pas de mask-image, qui ferait recalculer tout l'écran à chaque image
+@mixin sn-edge-fade($color) {
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    z-index: 10;
+    height: min(1rem, 100lvh - 100svh);
+    pointer-events: none;
+  }
 
-// Masque qui fond une image plein écran dans la couleur du site, en haut et en bas
-$sn-edge-fade: linear-gradient(
-  transparent,
-  #000 $sn-edge-height calc(100% - $sn-edge-height),
-  transparent
-);
+  &::before {
+    top: 0;
+    background: linear-gradient($color, transparent);
+  }
+
+  &::after {
+    bottom: 0;
+    background: linear-gradient(transparent, $color);
+  }
+}
