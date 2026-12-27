@@ -462,24 +462,29 @@ onMounted(() => {
   }
 
   @media (max-width: variables.$sn-phone) {
+    padding: 5rem 0.875rem 0;
+
+    .identity {
+      height: auto;
+      border-radius: v-bind("themeVars.borderRadiusLarge");
+    }
+
     .ring {
       --ring-size: 11rem;
 
-      top: 11.125rem;
-    }
-
-    .identity {
-      height: 21.75rem;
+      top: 7.25rem;
     }
 
     .who {
-      top: 17.25rem;
+      position: relative;
+      top: 0;
+      padding: 13.375rem 1.75rem 2.25rem;
     }
 
     .groups {
       gap: 1.875rem;
-      padding-right: 0.875rem;
-      padding-left: 0.875rem;
+      padding-right: 0;
+      padding-left: 0;
     }
 
     .group-title {

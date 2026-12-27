@@ -12,6 +12,7 @@ const {
   step = "",
   backward = false,
   loading = false,
+  hasHeader = false,
 } = defineProps<{
   /** Étape affichée : l'anneau fait un demi-tour et le formulaire glisse quand elle change */
   step?: string;
@@ -21,6 +22,8 @@ const {
   /** Le formulaire arrive par la gauche, pour un retour en arrière */
   backward?: boolean;
   loading?: boolean;
+  /** Affiché comme une page, l'en-tête du site par-dessus : son haut lui laisse la place */
+  hasHeader?: boolean;
 }>();
 
 const themeVars = useThemeVars();
@@ -38,7 +41,7 @@ watch(
 </script>
 
 <template>
-  <div :class="{ backward }" class="auth-panel">
+  <div :class="{ backward, 'has-header': hasHeader }" class="auth-panel">
     <s-theme-provider class="welcome" tag="section" theme="dark">
       <div class="halo" />
       <app-ring :loading="loading" :subject="step" class="ring">
@@ -234,6 +237,30 @@ watch(
 
     .heading {
       margin-bottom: 1.25rem;
+    }
+
+    &.has-header {
+      --header-space: 2.75rem;
+    }
+  }
+
+  @media (max-width: variables.$sn-phone) {
+    &.has-header {
+      --header-space: 0rem;
+
+      background: none;
+
+      .welcome {
+        height: auto;
+        margin: 5rem 0.875rem 0;
+        border-radius: v-bind("themeVars.borderRadiusLarge");
+      }
+
+      .message {
+        position: relative;
+        top: 0;
+        padding: 12.75rem 2rem 1.75rem;
+      }
     }
   }
 

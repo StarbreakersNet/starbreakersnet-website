@@ -20,7 +20,7 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - Le menu d'apps de l'accueil a maintenant de grandes tuiles qui suivent la souris, et de petites icônes sur téléphone
 - Le carrousel de l'accueil est redessiné : les jeux occupent tout l'écran, chacun avec sa couleur, et viser une app dans le menu montre à quoi elle sert. Il se met en pause et se parcourt en le faisant glisser à la souris ou au doigt, au clavier ou avec ses points
 - La connexion, l'inscription et l'oubli du mot de passe s'ouvrent en plein écran, étape par étape, au lieu de fenêtres empilées
-- La page du compte est redessinée, et une barre propose d'enregistrer ou d'annuler dès qu'un champ change
+- La page du compte est redessinée, avec votre pseudo dans une grande carte sur téléphone, et une barre propose d'enregistrer ou d'annuler dès qu'un champ change
 - Buroh change de look : widgets en verre clair, touches de jaune, liens en grandes tuiles et fond vert par défaut. Le fond déjà choisi est conservé
 - Buroh : la galerie de widgets s'ouvre avec le bouton "Ajouter un widget" et ne couvre plus les widgets à déplacer. Sur tablette, la page reprend la disposition du téléphone
 - Discord et Le Zap s'ouvrent dans un grand panneau, avec l'anneau qui tourne pendant le chargement. La page des mentions légales est plus lisible, et les mails du compte prennent la nouvelle identité
