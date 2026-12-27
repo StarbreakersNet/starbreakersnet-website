@@ -10,24 +10,17 @@ const isMenuHidden = ref(false);
 
 const homeRef = useTemplateRef<HTMLElement>("homeRef");
 const carouselRef = useTemplateRef<InstanceType<typeof HomeCarousel>>("carouselRef");
+const menuRef = useTemplateRef<InstanceType<typeof MainMenu>>("menuRef");
 
 // Et pas la page entière : les styles du menu seraient recalculés à chaque image, pour rien
 const carouselElement = computed<HTMLElement | null>(() => carouselRef.value?.$el ?? null);
 
 const { aimedApp, aim, release, hold } = useAimedApp();
 const { tilt, releaseSoftly } = useTilt(carouselElement, "parallax");
-const { handleWheel } = useWheelSteps(moveMenu, canScroll);
-
-/** Seule la molette vers le haut, menu tout en bas, ne défile pas : elle le cache */
-function canScroll(deltaY: number) {
-  const hasScrolled = (homeRef.value?.getBoundingClientRect().top ?? 0) < 0;
-
-  return deltaY > 0 ? !isMenuHidden.value : hasScrolled;
-}
-
-function moveMenu(step: 1 | -1) {
-  isMenuHidden.value = step === -1;
-}
+const { handleWheel } = useWheelSteps(
+  step => menuRef.value?.move(step),
+  deltaY => menuRef.value?.canScroll(deltaY) ?? false
+);
 
 // Écouté sur le document : à l'arrivée sur la page, rien n'a encore le focus
 function handleKeydown(event: KeyboardEvent) {
@@ -70,6 +63,7 @@ onBeforeUnmount(() => {
       @text-entered="hold()"
       @text-left="release()" />
     <main-menu
+      ref="menuRef"
       v-model:hidden="isMenuHidden"
       :aimed-app="aimedApp"
       @aimed="aim($event)"

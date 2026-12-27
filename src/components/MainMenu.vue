@@ -32,8 +32,10 @@ const ARROW_STEPS: Record<string, number> = {
 };
 
 const themeVars = useThemeVars();
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const menuRef = useTemplateRef<HTMLElement>("menuRef");
+const othersRef = useTemplateRef<HTMLElement>("othersRef");
 
 const catalog = useCatalogStore();
 
@@ -64,6 +66,30 @@ function handleKeydown(event: KeyboardEvent) {
     tiles[current + step]?.focus();
   }
 }
+
+/** Passe d'un état à l'autre, de haut en bas : caché, fermé, ouvert */
+function move(step: 1 | -1) {
+  const behavior = reducedMotion ? "instant" : "smooth";
+
+  if (step === 1 && hidden.value) {
+    hidden.value = false;
+  } else if (step === 1) {
+    othersRef.value?.scrollIntoView({ behavior, block: "nearest" });
+  } else if (window.scrollY > 0) {
+    window.scrollTo({ behavior, top: 0 });
+  } else {
+    hidden.value = true;
+  }
+}
+
+/** Menu ouvert, une liste plus haute que l'écran défile normalement */
+function canScroll(deltaY: number) {
+  const isListCut = (othersRef.value?.getBoundingClientRect().top ?? 0) < 0;
+
+  return window.scrollY > 0 && (deltaY > 0 || isListCut);
+}
+
+defineExpose({ move, canScroll });
 </script>
 
 <template>
@@ -87,7 +113,7 @@ function handleKeydown(event: KeyboardEvent) {
         </s-grid-item>
       </s-grid>
     </div>
-    <div v-if="otherApps.length" class="others">
+    <div v-if="otherApps.length" ref="othersRef" class="others">
       <s-grid :cols="DOCK_SIZE" :y-gap="20" x-gap="0 640:20">
         <s-grid-item v-for="app in otherApps" :key="app.id">
           <app-tile :app="app" />
@@ -128,6 +154,7 @@ function handleKeydown(event: KeyboardEvent) {
   .others {
     padding: 0.625rem 1.25rem 0;
     color: #fff;
+    scroll-margin: 6.5rem 0 var(--dock-bottom);
 
     .app-tile {
       scroll-snap-align: end;

@@ -6,7 +6,7 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 
 ### Nouveautés
 
-- Toutes les apps des Starbreakers sur l'accueil : faites défiler le menu, ligne par ligne, par-dessus le carrousel pour voir les suivantes. Baskul, Metrx et Miroar rejoignent le menu
+- Toutes les apps des Starbreakers sur l'accueil : faites défiler le menu, ligne par ligne, par-dessus le carrousel pour voir les suivantes. Sur ordinateur, chaque geste de molette ou de trackpad change le menu d'un seul état : masqué, fermé ou ouvert. Baskul, Metrx et Miroar rejoignent le menu
 - La charte graphique des Starbreakers, sur `/charte` et depuis la fenêtre À propos : logos à télécharger, couleurs, typographie, boutons, composants et animations
 
 ### Changements
