@@ -200,7 +200,8 @@ const exampleApp = catalog.findApp("miroar")!;
       <template #intro>
         <s-p>
           Une tuile, c'est une app : sa couleur et son icône. Au fond, la même icône en aplat, très
-          grande et presque effacée. Son nom n'est écrit que sur téléphone.
+          grande et presque effacée. Son nom est en dessous sur téléphone. Sur ordinateur, il
+          n'apparaît que sous les tuiles sans diapo, quand on les vise.
         </s-p>
         <s-p>
           Devant, l'icône est découpée en trois morceaux au plus. Quand on vise la tuile, chacun se

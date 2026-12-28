@@ -6,10 +6,16 @@ import AppIcon from "@/components/AppIcon.vue";
 import { useTilt } from "@/composables/useTilt";
 import type { AppItem } from "@/models/AppItem";
 
-const { app, aimed = false } = defineProps<{
+const {
+  app,
+  aimed = false,
+  showName = false,
+} = defineProps<{
   app: AppItem;
   /** Garde l'état visé même sans la souris, tant que la diapo de l'app est affichée */
   aimed?: boolean;
+  /** Sur ordinateur, écrit le nom sous la tuile visée. Sur téléphone, il y est toujours */
+  showName?: boolean;
 }>();
 
 const themeVars = useThemeVars();
@@ -28,7 +34,7 @@ const link = computed(() =>
 <template>
   <component
     :is="app.routeName ? RouterLink : 'a'"
-    :class="{ aimed }"
+    :class="{ aimed, 'with-name': showName }"
     :data-app="app.id"
     :style="{ '--tile-color': app.color, '--tile-highlight': app.highlight }"
     class="app-tile"
@@ -140,7 +146,18 @@ const link = computed(() =>
   }
 
   .name {
-    display: none;
+    position: absolute;
+    top: calc(100% + 1.25rem);
+    right: 0;
+    left: 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.4s v-bind("themeVars.cubicBezierEaseOut");
+    // Sinon, passer la souris sous la tuile la viserait
+    pointer-events: none;
   }
 
   &:is(:hover, :focus-visible, .aimed) {
@@ -158,6 +175,10 @@ const link = computed(() =>
     .reflection::before {
       opacity: 1;
     }
+  }
+
+  &.with-name:is(:hover, :focus-visible) .name {
+    opacity: 1;
   }
 
   &:focus-visible .tile {
@@ -198,20 +219,16 @@ const link = computed(() =>
     }
 
     .name {
-      position: absolute;
       top: 4.0625rem;
-      right: 0;
-      left: 0;
-      display: block;
       font-size: 0.875rem;
       font-weight: 700;
-      line-height: 1.3;
-      text-align: center;
+      opacity: 1;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .tile,
+    .name,
     .icon :deep(.level),
     .reflection::before {
       transition: none;
