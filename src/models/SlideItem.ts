@@ -43,7 +43,7 @@ export const SLIDE_ITEMS: SlideItem[] = [
       {
         label: "Rejoindre",
         icon: IconLogin2,
-        externalLink: "https://discord.gg/starbreakers",
+        externalLink: "https://discord.gg/aVAqbsH2Ca",
         primary: true,
       },
     ],
