@@ -36,15 +36,11 @@ const link = computed(() =>
     @pointerleave="release()"
     @pointermove="tilt($event)">
     <span ref="tileRef" class="tile">
-      <span class="background" />
       <app-icon :app="app" class="shape" />
-      <span class="front">
-        <app-icon :app="app" class="icon" />
-        <span class="name">{{ app.name }}</span>
-      </span>
+      <app-icon :app="app" class="icon" />
       <span class="reflection" />
     </span>
-    <span class="name-below">{{ app.name }}</span>
+    <span class="name">{{ app.name }}</span>
   </component>
 </template>
 
@@ -59,7 +55,7 @@ const link = computed(() =>
   border-radius: 1.25rem;
   color: inherit;
   perspective: 47.5rem;
-  // Les textes et les icônes suivent la largeur de la tuile (cqw)
+  // Les icônes et leurs mouvements suivent la largeur de la tuile (cqw)
   container-type: inline-size;
   outline: none;
 
@@ -71,67 +67,39 @@ const link = computed(() =>
     inset: 0;
     overflow: hidden;
     border-radius: inherit;
-    background: var(--tile-color);
-    transform: translate3d(calc(var(--x) * 0.4375rem), calc(var(--y) * 0.375rem), 0)
-      rotateX(calc(var(--y) * -9deg)) rotateY(calc(var(--x) * 11deg));
+    background: linear-gradient(155deg, var(--tile-highlight), var(--tile-color) 62%);
+    transform: translate(calc(var(--x) * 3.3cqw), calc(var(--y) * 3.3cqw))
+      rotateX(calc(var(--y) * 4.5deg)) rotateY(calc(var(--x) * -4.5deg));
     transition:
       scale 0.4s v-bind("themeVars.cubicBezierEaseOut"),
       box-shadow 0.4s v-bind("themeVars.cubicBezierEaseOut");
-
-    > * {
-      position: absolute;
-      inset: 0;
-    }
-  }
-
-  .background {
-    inset: -12% !important;
-    background: linear-gradient(155deg, var(--tile-highlight), var(--tile-color) 62%);
-    transform: translate(calc(var(--x) * -0.75rem), calc(var(--y) * -0.5625rem));
   }
 
   .shape {
-    inset: -24% -14% auto auto !important;
+    position: absolute;
+    top: -24%;
+    right: -14%;
     font-size: 88.8cqw;
     opacity: 0.11;
-    transform: translate(calc(var(--x) * -0.3125rem), calc(var(--y) * -0.25rem));
-  }
-
-  .front {
-    color: #fff;
-    display: grid;
-    place-items: center;
-    font-size: max(0.875rem, 7.8cqw);
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-  }
-
-  .name {
-    position: absolute;
-    bottom: 5cqw;
-    opacity: 0;
-    transform: translate(calc(var(--x) * 2.2cqw), calc(var(--y) * 1.8cqw));
-    transition: opacity 0.4s v-bind("themeVars.cubicBezierEaseOut");
   }
 
   .icon {
+    position: absolute;
+    inset: 0;
+    margin: auto;
     font-size: 38cqw;
-    transition: translate 0.4s v-bind("themeVars.cubicBezierEaseOut");
 
     :deep(.level) {
       transform: translate(
-        calc(var(--x) * var(--depth) * 2.6cqw),
-        calc(var(--y) * var(--depth) * 1.9cqw)
+        calc(var(--x) * var(--depth) * -0.36cqw),
+        calc(var(--y) * var(--depth) * -0.36cqw)
       );
-      transition:
-        scale 0.4s v-bind("themeVars.cubicBezierEaseOut"),
-        filter 0.4s v-bind("themeVars.cubicBezierEaseOut");
+      transition: scale 0.4s v-bind("themeVars.cubicBezierEaseOut");
       filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.28));
     }
 
     :deep(.level-1) {
-      --depth: 1.5;
+      --depth: 1;
     }
 
     :deep(.level-2) {
@@ -139,11 +107,13 @@ const link = computed(() =>
     }
 
     :deep(.level-3) {
-      --depth: 2.5;
+      --depth: 3;
     }
   }
 
   .reflection {
+    position: absolute;
+    inset: 0;
     overflow: hidden;
     border-radius: inherit;
     box-shadow:
@@ -153,20 +123,23 @@ const link = computed(() =>
     &::before {
       content: "";
       position: absolute;
-      inset: -60%;
+      top: -65cqw;
+      left: -8cqw;
+      width: 116cqw;
+      height: 116cqw;
       background: radial-gradient(
         closest-side,
-        rgb(255 255 255 / 0.42),
-        rgb(255 255 255 / 0.12) 45%,
+        rgb(255 255 255 / 0.2),
+        rgb(255 255 255 / 0.13) 50%,
         transparent
       );
       opacity: 0;
-      transform: translate(calc(var(--x) * 34%), calc(-32% + var(--y) * 26%));
+      transform: translate(calc(var(--x) * 93cqw), calc(var(--y) * 67cqw));
       transition: opacity 0.4s;
     }
   }
 
-  .name-below {
+  .name {
     display: none;
   }
 
@@ -175,20 +148,11 @@ const link = computed(() =>
 
     .tile {
       scale: 1.13;
-      box-shadow: calc(var(--x) * -10px) calc(26px - var(--y) * 8px) 40px -6px rgb(0 0 0 / 0.5);
-    }
-
-    .icon {
-      translate: 0 -4.5cqw;
-    }
-
-    .name {
-      opacity: 1;
+      box-shadow: 0 16cqw 26cqw rgb(0 0 0 / 0.5);
     }
 
     .icon :deep(.level) {
-      scale: calc(1 + var(--depth) * 0.03);
-      filter: drop-shadow(0 calc(var(--depth) * 1.4px) calc(var(--depth) * 2px) rgb(0 0 0 / 0.34));
+      scale: calc(1 + var(--depth) * 0.024);
     }
 
     .reflection::before {
@@ -225,17 +189,15 @@ const link = computed(() =>
       box-shadow: none;
     }
 
-    .shape,
-    .name {
+    .shape {
       display: none;
     }
 
     .icon {
       font-size: min(2.5rem, 62cqw);
-      translate: none;
     }
 
-    .name-below {
+    .name {
       position: absolute;
       top: 4.0625rem;
       right: 0;
@@ -250,8 +212,6 @@ const link = computed(() =>
 
   @media (prefers-reduced-motion: reduce) {
     .tile,
-    .name,
-    .icon,
     .icon :deep(.level),
     .reflection::before {
       transition: none;
