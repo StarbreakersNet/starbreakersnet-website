@@ -67,7 +67,7 @@ const TILE_RULES = [
   },
   {
     name: "Une nouvelle app",
-    rule: "Un nom court, une couleur, et son icône en blanc, découpée en trois niveaux au plus. Sans icône : un carré et l'initiale, provisoires",
+    rule: "Un nom court, une couleur, et son icône en blanc, découpée en trois niveaux au plus",
   },
 ];
 
