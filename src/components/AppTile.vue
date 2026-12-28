@@ -99,11 +99,8 @@ const link = computed(() =>
 
   .front {
     color: #fff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1.2cqw;
+    display: grid;
+    place-items: center;
     font-size: max(0.875rem, 7.8cqw);
     font-weight: 800;
     line-height: 1.2;
@@ -111,12 +108,16 @@ const link = computed(() =>
   }
 
   .name {
+    position: absolute;
+    bottom: 5cqw;
+    opacity: 0;
     transform: translate(calc(var(--x) * 2.2cqw), calc(var(--y) * 1.8cqw));
+    transition: opacity 0.4s v-bind("themeVars.cubicBezierEaseOut");
   }
 
   .icon {
-    margin-top: -2cqw;
-    font-size: 35cqw;
+    font-size: 38cqw;
+    transition: translate 0.4s v-bind("themeVars.cubicBezierEaseOut");
 
     :deep(.level) {
       transform: translate(
@@ -130,15 +131,15 @@ const link = computed(() =>
     }
 
     :deep(.level-1) {
-      --depth: 1;
+      --depth: 1.5;
     }
 
     :deep(.level-2) {
-      --depth: 2.1;
+      --depth: 2;
     }
 
     :deep(.level-3) {
-      --depth: 3.4;
+      --depth: 2.5;
     }
   }
 
@@ -175,6 +176,14 @@ const link = computed(() =>
     .tile {
       scale: 1.13;
       box-shadow: calc(var(--x) * -10px) calc(26px - var(--y) * 8px) 40px -6px rgb(0 0 0 / 0.5);
+    }
+
+    .icon {
+      translate: 0 -4.5cqw;
+    }
+
+    .name {
+      opacity: 1;
     }
 
     .icon :deep(.level) {
@@ -222,8 +231,8 @@ const link = computed(() =>
     }
 
     .icon {
-      margin: 0;
       font-size: min(2.5rem, 62cqw);
+      translate: none;
     }
 
     .name-below {
@@ -241,6 +250,8 @@ const link = computed(() =>
 
   @media (prefers-reduced-motion: reduce) {
     .tile,
+    .name,
+    .icon,
     .icon :deep(.level),
     .reflection::before {
       transition: none;

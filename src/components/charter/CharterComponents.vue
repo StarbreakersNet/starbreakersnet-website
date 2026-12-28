@@ -199,8 +199,8 @@ const exampleApp = catalog.findApp("miroar")!;
     <charter-topic title="Tuiles et menu">
       <template #intro>
         <s-p>
-          Une tuile, c'est une app : sa couleur, son icône et son nom. Au fond, la même icône en
-          aplat, très grande et presque effacée.
+          Une tuile, c'est une app : sa couleur et son icône. Au fond, la même icône en aplat, très
+          grande et presque effacée. Son nom apparaît quand on la vise.
         </s-p>
         <s-p>
           Devant, l'icône est découpée en trois morceaux au plus. Quand on vise la tuile, chacun se
