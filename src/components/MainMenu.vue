@@ -80,9 +80,9 @@ function handleKeydown(event: KeyboardEvent) {
       </s-grid>
     </div>
     <div v-if="otherApps.length" class="others">
-      <s-grid :cols="DOCK_SIZE" :y-gap="20" x-gap="0 640:20">
+      <s-grid :cols="DOCK_SIZE" x-gap="0 640:20" y-gap="20 640:52">
         <s-grid-item v-for="app in otherApps" :key="app.id">
-          <app-tile :app="app" />
+          <app-tile :app="app" show-name />
         </s-grid-item>
       </s-grid>
     </div>

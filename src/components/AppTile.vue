@@ -6,10 +6,16 @@ import AppIcon from "@/components/AppIcon.vue";
 import { useTilt } from "@/composables/useTilt";
 import type { AppItem } from "@/models/AppItem";
 
-const { app, aimed = false } = defineProps<{
+const {
+  app,
+  aimed = false,
+  showName = false,
+} = defineProps<{
   app: AppItem;
   /** Garde l'état visé même sans la souris, tant que la diapo de l'app est affichée */
   aimed?: boolean;
+  /** Sur ordinateur, écrit le nom sous la tuile visée. Sur téléphone, il y est toujours */
+  showName?: boolean;
 }>();
 
 const themeVars = useThemeVars();
@@ -28,7 +34,7 @@ const link = computed(() =>
 <template>
   <component
     :is="app.routeName ? RouterLink : 'a'"
-    :class="{ aimed }"
+    :class="{ aimed, 'with-name': showName }"
     :data-app="app.id"
     :style="{ '--tile-color': app.color, '--tile-highlight': app.highlight }"
     class="app-tile"
@@ -36,15 +42,11 @@ const link = computed(() =>
     @pointerleave="release()"
     @pointermove="tilt($event)">
     <span ref="tileRef" class="tile">
-      <span class="background" />
       <app-icon :app="app" class="shape" />
-      <span class="front">
-        <app-icon :app="app" class="icon" />
-        <span class="name">{{ app.name }}</span>
-      </span>
+      <app-icon :app="app" class="icon" />
       <span class="reflection" />
     </span>
-    <span class="name-below">{{ app.name }}</span>
+    <span class="name">{{ app.name }}</span>
   </component>
 </template>
 
@@ -59,7 +61,7 @@ const link = computed(() =>
   border-radius: 1.25rem;
   color: inherit;
   perspective: 47.5rem;
-  // Les textes et les icônes suivent la largeur de la tuile (cqw)
+  // Les icônes et leurs mouvements suivent la largeur de la tuile (cqw)
   container-type: inline-size;
   outline: none;
 
@@ -71,65 +73,34 @@ const link = computed(() =>
     inset: 0;
     overflow: hidden;
     border-radius: inherit;
-    background: var(--tile-color);
-    transform: translate3d(calc(var(--x) * 0.4375rem), calc(var(--y) * 0.375rem), 0)
-      rotateX(calc(var(--y) * -9deg)) rotateY(calc(var(--x) * 11deg));
+    background: linear-gradient(155deg, var(--tile-highlight), var(--tile-color) 62%);
+    transform: translate(calc(var(--x) * 3.3cqw), calc(var(--y) * 3.3cqw))
+      rotateX(calc(var(--y) * 4.5deg)) rotateY(calc(var(--x) * -4.5deg));
     transition:
       scale 0.4s v-bind("themeVars.cubicBezierEaseOut"),
       box-shadow 0.4s v-bind("themeVars.cubicBezierEaseOut");
-
-    > * {
-      position: absolute;
-      inset: 0;
-    }
-  }
-
-  .background {
-    inset: -12% !important;
-    background: linear-gradient(155deg, var(--tile-highlight), var(--tile-color) 62%);
-    transform: translate(calc(var(--x) * -0.75rem), calc(var(--y) * -0.5625rem));
   }
 
   .shape {
-    inset: -24% -14% auto auto !important;
+    position: absolute;
+    top: -24%;
+    right: -14%;
     font-size: 88.8cqw;
     opacity: 0.11;
-    transform: translate(calc(var(--x) * -0.3125rem), calc(var(--y) * -0.25rem));
-
-    :deep(.level-1) {
-      display: none;
-    }
-  }
-
-  .front {
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1.2cqw;
-    font-size: max(0.875rem, 7.8cqw);
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-  }
-
-  .name {
-    transform: translate(calc(var(--x) * 2.2cqw), calc(var(--y) * 1.8cqw));
   }
 
   .icon {
-    margin-top: -2cqw;
-    font-size: 35cqw;
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    font-size: 38cqw;
 
     :deep(.level) {
       transform: translate(
-        calc(var(--x) * var(--depth) * 2.6cqw),
-        calc(var(--y) * var(--depth) * 1.9cqw)
+        calc(var(--x) * var(--depth) * -0.36cqw),
+        calc(var(--y) * var(--depth) * -0.36cqw)
       );
-      transition:
-        scale 0.4s v-bind("themeVars.cubicBezierEaseOut"),
-        filter 0.4s v-bind("themeVars.cubicBezierEaseOut");
+      transition: scale 0.4s v-bind("themeVars.cubicBezierEaseOut");
       filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.28));
     }
 
@@ -138,15 +109,17 @@ const link = computed(() =>
     }
 
     :deep(.level-2) {
-      --depth: 2.1;
+      --depth: 2;
     }
 
     :deep(.level-3) {
-      --depth: 3.4;
+      --depth: 3;
     }
   }
 
   .reflection {
+    position: absolute;
+    inset: 0;
     overflow: hidden;
     border-radius: inherit;
     box-shadow:
@@ -156,21 +129,35 @@ const link = computed(() =>
     &::before {
       content: "";
       position: absolute;
-      inset: -60%;
+      top: -65cqw;
+      left: -8cqw;
+      width: 116cqw;
+      height: 116cqw;
       background: radial-gradient(
         closest-side,
-        rgb(255 255 255 / 0.42),
-        rgb(255 255 255 / 0.12) 45%,
+        rgb(255 255 255 / 0.2),
+        rgb(255 255 255 / 0.13) 50%,
         transparent
       );
       opacity: 0;
-      transform: translate(calc(var(--x) * 34%), calc(-32% + var(--y) * 26%));
+      transform: translate(calc(var(--x) * 93cqw), calc(var(--y) * 67cqw));
       transition: opacity 0.4s;
     }
   }
 
-  .name-below {
-    display: none;
+  .name {
+    position: absolute;
+    top: calc(100% + 1.25rem);
+    right: 0;
+    left: 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.4s v-bind("themeVars.cubicBezierEaseOut");
+    // Sinon, passer la souris sous la tuile la viserait
+    pointer-events: none;
   }
 
   &:is(:hover, :focus-visible, .aimed) {
@@ -178,17 +165,20 @@ const link = computed(() =>
 
     .tile {
       scale: 1.13;
-      box-shadow: calc(var(--x) * -10px) calc(26px - var(--y) * 8px) 40px -6px rgb(0 0 0 / 0.5);
+      box-shadow: 0 16cqw 26cqw rgb(0 0 0 / 0.5);
     }
 
     .icon :deep(.level) {
-      scale: calc(1 + var(--depth) * 0.03);
-      filter: drop-shadow(0 calc(var(--depth) * 1.4px) calc(var(--depth) * 2px) rgb(0 0 0 / 0.34));
+      scale: calc(1 + var(--depth) * 0.024);
     }
 
     .reflection::before {
       opacity: 1;
     }
+  }
+
+  &.with-name:is(:hover, :focus-visible) .name {
+    opacity: 1;
   }
 
   &:focus-visible .tile {
@@ -220,31 +210,25 @@ const link = computed(() =>
       box-shadow: none;
     }
 
-    .shape,
-    .name {
+    .shape {
       display: none;
     }
 
     .icon {
-      margin: 0;
       font-size: min(2.5rem, 62cqw);
     }
 
-    .name-below {
-      position: absolute;
+    .name {
       top: 4.0625rem;
-      right: 0;
-      left: 0;
-      display: block;
       font-size: 0.875rem;
       font-weight: 700;
-      line-height: 1.3;
-      text-align: center;
+      opacity: 1;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .tile,
+    .name,
     .icon :deep(.level),
     .reflection::before {
       transition: none;

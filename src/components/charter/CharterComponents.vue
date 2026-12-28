@@ -67,7 +67,7 @@ const TILE_RULES = [
   },
   {
     name: "Une nouvelle app",
-    rule: "Un nom court, une couleur, et son icône découpée en trois niveaux. Sans icône : le carré provisoire et l'initiale",
+    rule: "Un nom court, une couleur, et son icône en blanc, découpée en trois niveaux au plus",
   },
 ];
 
@@ -141,6 +141,7 @@ const MEDIA_RULES = [
 ];
 
 const catalog = useCatalogStore();
+const exampleApp = catalog.findApp("miroar")!;
 </script>
 
 <template>
@@ -198,13 +199,13 @@ const catalog = useCatalogStore();
     <charter-topic title="Tuiles et menu">
       <template #intro>
         <s-p>
-          Une tuile, c'est une app : sa couleur, son icône et son nom. Au fond, la même icône en
-          aplat, très grande et presque effacée.
-          <strong>Les icônes montrées ici sont provisoires.</strong>
+          Une tuile, c'est une app : sa couleur et son icône. Au fond, la même icône en aplat, très
+          grande et presque effacée. Son nom est en dessous sur téléphone. Sur ordinateur, il
+          n'apparaît que sous les tuiles sans diapo, quand on les vise.
         </s-p>
         <s-p>
-          Devant, l'icône est découpée en trois morceaux. Quand on vise la tuile, chacun se décale
-          selon sa profondeur : c'est ce qui crée la perspective.
+          Devant, l'icône est découpée en trois morceaux au plus. Quand on vise la tuile, chacun se
+          décale selon sa profondeur : c'est ce qui crée la perspective.
         </s-p>
       </template>
       <div class="menu">
@@ -218,9 +219,9 @@ const catalog = useCatalogStore();
         <charter-figure
           v-for="level in ICON_LEVELS"
           :key="level.id"
-          :background="catalog.apps[0]!.color"
+          :background="exampleApp.color"
           :title="level.name">
-          <app-icon :app="catalog.apps[0]!" :class="level.id" class="split-icon" />
+          <app-icon :app="exampleApp" :class="level.id" class="split-icon" />
         </charter-figure>
       </div>
       <dl class="rules">
@@ -376,10 +377,6 @@ const catalog = useCatalogStore();
     &.middle :deep(.level:not(.level-2)),
     &.near :deep(.level:not(.level-3)) {
       display: none;
-    }
-
-    &.near :deep(.level-3) {
-      fill: #fff;
     }
   }
 
