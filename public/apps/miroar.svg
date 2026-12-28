@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g id="level-1" fill="#fff">
+    <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M11 39V15a6 6 0 0 1 6-6h30a6 6 0 0 1 6 6v24"/>
+  </g>
+  <g id="level-2" fill="#fff">
+    <path d="M19 39a13 13 0 0 1 26 0Z"/>
+  </g>
+  <g id="level-3" fill="#fff">
+    <path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" d="M5 41H59"/>
+    <path fill-opacity="0.7" d="M19.01 43.5H44.99A13 13 0 0 1 44.62 46.1H19.38A13 13 0 0 1 19.01 43.5Z"/>
+    <path fill-opacity="0.45" d="M19.84 47.6H44.16A13 13 0 0 1 43.08 49.8H20.92A13 13 0 0 1 19.84 47.6Z"/>
+    <path fill-opacity="0.25" d="M21.99 51.3H42.01A13 13 0 0 1 40.06 53.2H23.94A13 13 0 0 1 21.99 51.3Z"/>
+  </g>
+</svg>

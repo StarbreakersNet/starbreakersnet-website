@@ -1,8 +1,7 @@
 export interface AppItem {
+  /** Nomme aussi son icône, dans public/apps/ */
   id: string;
   name: string;
-  /** Lettre de l'icône provisoire, en attendant la vraie icône de l'app */
-  initial: string;
   description: string;
   actionLabel: string;
   /** Page du site, ou lien externe */
@@ -17,7 +16,6 @@ export const APP_ITEMS: AppItem[] = [
   {
     id: "buroh",
     name: "Buroh",
-    initial: "B",
     description: "Votre bureau personnel, avec vos widgets.",
     actionLabel: "Ouvrir Buroh",
     routeName: "buroh",
@@ -27,7 +25,6 @@ export const APP_ITEMS: AppItem[] = [
   {
     id: "discord",
     name: "Discord",
-    initial: "D",
     description: "Le salon de la famille. Passez quand vous voulez.",
     actionLabel: "Ouvrir Discord",
     routeName: "discord",
@@ -37,7 +34,6 @@ export const APP_ITEMS: AppItem[] = [
   {
     id: "github",
     name: "GitHub",
-    initial: "G",
     description: "Les projets des Starbreakers, code compris.",
     actionLabel: "Ouvrir GitHub",
     externalLink: "https://github.com/StarbreakersNet",
@@ -47,7 +43,6 @@ export const APP_ITEMS: AppItem[] = [
   {
     id: "youtube",
     name: "Le Zap",
-    initial: "Z",
     description: "Nos vidéos, à regarder directement ici.",
     actionLabel: "Lancer Le Zap",
     routeName: "youtube",
@@ -57,31 +52,28 @@ export const APP_ITEMS: AppItem[] = [
   {
     id: "baskul",
     name: "Baskul",
-    initial: "B",
     description: "Un seul clavier et une seule souris pour tous vos ordinateurs.",
     actionLabel: "Ouvrir Baskul",
     externalLink: "https://baskul.starbreakers.net",
-    color: "#8a4a08",
-    highlight: "#cf7f1e",
+    color: "#5532dc",
+    highlight: "#8674ff",
   },
   {
     id: "metrx",
     name: "Metrx",
-    initial: "M",
     description: "Tout ce qui se passe dans votre ordinateur, en un coup d'œil.",
     actionLabel: "Ouvrir Metrx",
     externalLink: "https://github.com/StarbreakersNet/metrx-hardware-monitor",
-    color: "#0b5a86",
-    highlight: "#2a93c9",
+    color: "#07657a",
+    highlight: "#17a6bd",
   },
   {
     id: "miroar",
     name: "Miroar",
-    initial: "M",
     description: "L'écran de votre PC sur votre Mac, presque sans délai.",
     actionLabel: "Ouvrir Miroar",
     externalLink: "https://miroar.starbreakers.net",
-    color: "#65389b",
-    highlight: "#9a67d6",
+    color: "#9a19a9",
+    highlight: "#d946ef",
   },
 ];

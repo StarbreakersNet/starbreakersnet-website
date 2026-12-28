@@ -95,10 +95,6 @@ const link = computed(() =>
     font-size: 88.8cqw;
     opacity: 0.11;
     transform: translate(calc(var(--x) * -0.3125rem), calc(var(--y) * -0.25rem));
-
-    :deep(.level-1) {
-      display: none;
-    }
   }
 
   .front {
