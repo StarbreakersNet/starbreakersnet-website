@@ -41,6 +41,8 @@ const memberActions = useMemberActions();
 const loading = useLoader();
 const saving = useLoader();
 const member = ref<Member | null>(null);
+/** Actions faites depuis cette page, pour relire l'historique après chacune */
+const changesCount = ref(0);
 
 const role = computed(() => roles.roles.find(({ id }) => id === member.value?.roleId));
 
@@ -114,6 +116,12 @@ async function changeRole(roleId: string) {
       roles.roles.find(({ id }) => id === roleId)
     )
   );
+  changesCount.value++;
+}
+
+async function toggleDisabled() {
+  await memberActions.toggleDisabled([member.value!]);
+  changesCount.value++;
 }
 
 async function removeMember() {
@@ -138,10 +146,7 @@ onMounted(() => loading.run(load));
       <member-status-tag :member="member" />
     </template>
     <template v-if="member" #actions>
-      <s-button
-        v-if="memberActions.canDisable(member)"
-        secondary
-        @click="memberActions.toggleDisabled([member])">
+      <s-button v-if="memberActions.canDisable(member)" secondary @click="toggleDisabled()">
         <template #icon>
           <icon-lock-open v-if="member.disabled" />
           <icon-lock v-else />
@@ -174,7 +179,7 @@ onMounted(() => loading.run(load));
             </s-descriptions>
           </s-card>
           <s-card v-if="user.can('log')" size="small" title="Historique">
-            <admin-log-timeline :key="saving.count" :query="{ target: memberId }" />
+            <admin-log-timeline :key="changesCount" :query="{ target: memberId }" />
           </s-card>
         </s-flex>
         <s-card size="small" title="Profil de droits">
