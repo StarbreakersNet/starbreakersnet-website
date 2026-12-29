@@ -28,10 +28,10 @@ export const useAdminSlidesStore = defineStore("adminSlides", () => {
     }
   }
 
-  async function move(index: number, step: -1 | 1) {
+  async function move(from: number, to: number) {
     const previous = slides.value;
 
-    slides.value = moveItem(previous, index, step);
+    slides.value = moveItem(previous, from, to);
     const { error } = await supabase.rpc("reorder_slides", {
       slide_ids: slides.value.map(slide => slide.id),
     });
@@ -61,29 +61,11 @@ export const useAdminSlidesStore = defineStore("adminSlides", () => {
     }
   }
 
-  async function remove(slide: AdminSlide) {
-    const { error } = await supabase
-      .from("slides")
-      .delete()
-      .eq("id", slide.id)
-      .select("id")
-      .single();
-
-    if (error) {
-      message.error("Impossible de supprimer la diapo");
-    } else {
-      slides.value = slides.value.filter(({ id }) => id !== slide.id);
-      message.success("Diapo supprimée");
-      await catalog.loadSlides();
-    }
-  }
-
   return {
     slides,
     failed,
     load,
     move,
     setPublished,
-    remove,
   };
 });
