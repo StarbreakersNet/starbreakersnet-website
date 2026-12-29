@@ -81,7 +81,7 @@ function toOption({ routeName, label, icon }: AdminModule): MenuOption {
     :theme-overrides="theme"
     class="admin-nav"
     inline-theme-disabled>
-    <router-link :class="{ collapsed }" :to="{ name: 'admin' }" class="brand">
+    <router-link :class="{ collapsed }" :to="{ name: 'admin-dashboard' }" class="brand">
       <img alt="" src="/logo/logo-jaune.svg" />
       <span v-if="!collapsed" class="name">
         <strong>StarbreakersNet</strong>
