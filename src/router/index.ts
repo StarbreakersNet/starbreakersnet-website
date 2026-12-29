@@ -4,6 +4,7 @@ import {
   type RouteLocationNormalized,
   type RouteLocationRaw,
 } from "vue-router";
+import { ADMIN_SECTIONS } from "@/models/AdminSection";
 import { useAppMessage } from "@/composables/useAppMessage";
 import HomeView from "@/views/HomeView.vue";
 import ViewerDiscord from "@/components/ViewerDiscord.vue";
@@ -58,6 +59,21 @@ const router = createRouter({
       meta: { layout: "split", requiresAuth: true },
     },
     {
+      // Sans section dans l'adresse, voir findAdminHome
+      path: "/admin",
+      name: "admin",
+      component: () => import("@/views/admin/AdminView.vue"),
+      meta: { requiresAuth: true },
+      children: [
+        {
+          path: "carrousel",
+          name: "admin-slides",
+          component: () => import("@/views/admin/AdminSlidesView.vue"),
+          meta: { permission: "slides" },
+        },
+      ],
+    },
+    {
       // Cible du lien envoyé par resetPasswordForEmail (voir stores/auth.ts)
       path: "/reset-password",
       name: "reset-password",
@@ -83,6 +99,23 @@ function handleLinkError(to: RouteLocationNormalized): RouteLocationRaw {
   return { name: "home", query: { login: "expired" }, replace: true };
 }
 
+// Garde l'adresse demandée
+function showNotFound(to: RouteLocationNormalized): RouteLocationRaw {
+  return {
+    name: "not-found",
+    params: { pathMatch: to.path.substring(1).split("/") },
+    query: to.query,
+    hash: to.hash,
+  };
+}
+
+function findAdminHome(to: RouteLocationNormalized): RouteLocationRaw {
+  const user = useUserStore();
+  const section = ADMIN_SECTIONS.find(({ permission }) => user.can(permission));
+
+  return section ? { name: section.routeName, replace: true } : showNotFound(to);
+}
+
 router.beforeEach(async to => {
   // On attend la session initiale et le contenu de l'accueil avant toute navigation (loader affiché par
   // AppLayout)
@@ -104,6 +137,14 @@ router.beforeEach(async to => {
   // route demandée une fois connecté (voir AuthGate.vue)
   if (to.meta.requiresAuth && !useUserStore().infos.connected) {
     return { name: "home", query: { login: "1", redirect: to.fullPath } };
+  }
+
+  if (to.name === "admin") {
+    return findAdminHome(to);
+  }
+
+  if (to.meta.permission && !useUserStore().can(to.meta.permission)) {
+    return showNotFound(to);
   }
 });
 

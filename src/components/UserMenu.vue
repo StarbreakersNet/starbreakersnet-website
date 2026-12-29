@@ -5,6 +5,7 @@ import {
   IconLogout,
   IconMoon,
   IconScale,
+  IconSettings,
   IconSun,
   IconUser,
   IconUserCircle,
@@ -34,6 +35,11 @@ const LOGIN_OPTION: DropdownOption = {
   key: "login",
   icon: () => renderIcon(IconLogin2),
 };
+const ADMIN_OPTION: DropdownOption = {
+  label: "Administration",
+  key: "admin",
+  icon: () => renderIcon(IconSettings),
+};
 const LOGOUT_OPTION: DropdownOption = {
   label: "Se déconnecter",
   key: "logout",
@@ -62,6 +68,7 @@ function memberOptions(): DropdownOption[] {
   return [
     { key: "identity", type: "render", render: renderIdentity },
     { label: "Mon compte", key: "account", icon: () => renderIcon(IconUser) },
+    ...(user.infos.permissions.length ? [ADMIN_OPTION] : []),
   ];
 }
 

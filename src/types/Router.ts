@@ -1,3 +1,4 @@
+import type { Permission } from "@/types/Permission";
 import "vue-router";
 
 /**
@@ -15,5 +16,7 @@ declare module "vue-router" {
     /** "page" si absent */
     layout?: LayoutType;
     requiresAuth?: boolean;
+    /** Droit du back office demandé par la page, introuvable sans lui */
+    permission?: Permission;
   }
 }

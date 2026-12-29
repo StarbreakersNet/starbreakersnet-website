@@ -1,4 +1,5 @@
 import type { SlideAction, SlideItem } from "@/models/SlideItem";
+import type { AdminSlide } from "@/types/AdminSlide";
 import type { SlideLayout } from "@/types/SlideLayout";
 
 /** Une ligne de la table `slides`, telle que l'API la renvoie */
@@ -27,4 +28,8 @@ export function toSlide(row: SlideRow): SlideItem {
     brand: row.brand,
     actions: row.actions,
   };
+}
+
+export function toAdminSlide(row: SlideRow): AdminSlide {
+  return { ...toSlide(row), published: row.published };
 }

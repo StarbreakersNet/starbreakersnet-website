@@ -1,0 +1,11 @@
+import type { Permission } from "@/types/Permission";
+
+export interface AdminSection {
+  routeName: string;
+  label: string;
+  permission: Permission;
+}
+
+export const ADMIN_SECTIONS: AdminSection[] = [
+  { routeName: "admin-slides", label: "Carrousel", permission: "slides" },
+];

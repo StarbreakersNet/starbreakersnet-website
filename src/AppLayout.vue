@@ -80,7 +80,7 @@ function handlePageEnter(page: Element) {
           name="scale"
           @before-enter="handlePageEnter($event)"
           @before-leave="centerScale($event)">
-          <div v-if="Component" :key="page.name">
+          <div v-if="Component" :key="page.matched[0]?.path">
             <component :is="Component" />
           </div>
         </transition>

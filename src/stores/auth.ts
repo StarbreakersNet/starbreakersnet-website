@@ -13,6 +13,7 @@ import { useAppMessage } from "@/composables/useAppMessage";
 import { useUserStore } from "@/stores/user";
 import { useSettingsStore } from "@/stores/settings";
 import { useWidgetsStore } from "@/stores/widgets";
+import type { Permission } from "@/types/Permission";
 import type { UserType } from "@/types/User";
 
 type ProfileUpdate = Pick<UserType, "username" | "firstName" | "lastName">;
@@ -51,6 +52,7 @@ export const useAuthStore = defineStore("auth", () => {
     passwordRecovery.value = false;
     user.infos.connected = false;
     user.infos.me = null;
+    user.infos.permissions = [];
     widgets.unload();
   }
 
@@ -69,9 +71,21 @@ export const useAuthStore = defineStore("auth", () => {
     message.warning(LOST_SESSION_TEXT);
   }
 
+  // Droits du back office. En cas d'erreur, le membre garde un site qui marche, sans le back office
+  async function fetchPermissions() {
+    const { data, error } = await supabase.rpc("my_permissions");
+
+    if (error) {
+      console.warn("Droits du back office", error);
+    }
+
+    return (data ?? []) as Permission[];
+  }
+
   async function fetchUser(authUser: User) {
-    const [{ data: profile, error }] = await Promise.all([
+    const [{ data: profile, error }, permissions] = await Promise.all([
       supabase.from("profiles").select("*").eq("id", authUser.id).single(),
+      fetchPermissions(),
       settings.load(authUser.id),
       widgets.load(authUser.id),
     ]);
@@ -80,9 +94,11 @@ export const useAuthStore = defineStore("auth", () => {
       await endLostSession();
     } else if (error) {
       user.infos.connected = true;
+      user.infos.permissions = permissions;
       message.error("Impossible de récupérer les informations du compte");
     } else {
       user.infos.connected = true;
+      user.infos.permissions = permissions;
       user.infos.me = toUser(authUser, profile);
     }
   }
@@ -347,7 +363,11 @@ export const useAuthStore = defineStore("auth", () => {
     const { error } = await supabase.rpc("delete_own_account");
 
     if (error) {
-      message.error("Impossible de supprimer le compte");
+      message.error(
+        error.hint === "last_admin"
+          ? "Vous êtes le dernier administrateur : nommez-en un autre avant de supprimer votre compte"
+          : "Impossible de supprimer le compte"
+      );
       return false;
     }
 
