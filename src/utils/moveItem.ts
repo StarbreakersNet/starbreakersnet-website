@@ -1,8 +1,8 @@
-/** Copie de la liste où l'élément a échangé sa place avec son voisin */
-export function moveItem<T>(items: T[], index: number, step: -1 | 1): T[] {
+/** Copie de la liste où l'élément est passé d'une place à une autre */
+export function moveItem<T>(items: T[], from: number, to: number): T[] {
   const moved = [...items];
 
-  moved.splice(index + step, 0, ...moved.splice(index, 1));
+  moved.splice(to, 0, ...moved.splice(from, 1));
 
   return moved;
 }

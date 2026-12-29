@@ -3,15 +3,64 @@ import type { Permission } from "@/types/Permission";
 export interface PermissionOption {
   value: Permission;
   label: string;
+  detail: string;
   /** Droit sans lequel celui-ci ne sert à rien */
   requires?: Permission;
 }
 
-export const PERMISSION_OPTIONS: PermissionOption[] = [
-  { value: "slides", label: "Gérer le carrousel" },
-  { value: "apps", label: "Gérer les apps du menu" },
-  { value: "members.read", label: "Voir les membres et leur email" },
-  { value: "members.disable", label: "Désactiver un compte", requires: "members.read" },
-  { value: "members.delete", label: "Supprimer un compte", requires: "members.read" },
-  { value: "roles", label: "Gérer les profils et les donner aux membres" },
+export interface PermissionGroup {
+  label: string;
+  options: PermissionOption[];
+}
+
+export const PERMISSION_GROUPS: PermissionGroup[] = [
+  {
+    label: "Contenu",
+    options: [
+      {
+        value: "slides",
+        label: "Carrousel",
+        detail: "Ajouter, modifier, ordonner et supprimer les diapos",
+      },
+      {
+        value: "apps",
+        label: "Apps du menu",
+        detail: "Ajouter, modifier, ordonner et supprimer les apps",
+      },
+    ],
+  },
+  {
+    label: "Communauté",
+    options: [
+      {
+        value: "members.read",
+        label: "Voir les membres",
+        detail: "Liste et fiches, avec leur email",
+      },
+      {
+        value: "members.disable",
+        label: "Désactiver un compte",
+        detail: "Bloquer la connexion d'un membre, puis la rétablir",
+        requires: "members.read",
+      },
+      {
+        value: "members.delete",
+        label: "Supprimer un compte",
+        detail: "Définitif",
+        requires: "members.read",
+      },
+    ],
+  },
+  {
+    label: "Administration",
+    options: [
+      {
+        value: "roles",
+        label: "Profils de droits",
+        detail: "Créer des profils et les donner aux membres",
+      },
+    ],
+  },
 ];
+
+export const PERMISSION_OPTIONS = PERMISSION_GROUPS.flatMap(({ options }) => options);

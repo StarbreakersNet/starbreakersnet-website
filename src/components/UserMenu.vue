@@ -68,7 +68,7 @@ function memberOptions(): DropdownOption[] {
   return [
     { key: "identity", type: "render", render: renderIdentity },
     { label: "Mon compte", key: "account", icon: () => renderIcon(IconUser) },
-    ...(user.infos.permissions.length ? [ADMIN_OPTION] : []),
+    ...(user.infos.permissions.length && route.meta.layout !== "admin" ? [ADMIN_OPTION] : []),
   ];
 }
 
