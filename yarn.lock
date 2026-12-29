@@ -1472,6 +1472,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tabler/icons@npm:^3.62.0":
+  version: 3.63.0
+  resolution: "@tabler/icons@npm:3.63.0"
+  checksum: 10c0/5a96749fed9fa65d22fc5867787380b8e6619bceaf151aefe543500f06d8e9d0d2e9b30a95cf3b88c55ca4e3fdb2ef6a0fa3775a7b9ae151c32d760b9e0b9a43
+  languageName: node
+  linkType: hard
+
 "@tailwindcss/node@npm:4.1.16":
   version: 4.1.16
   resolution: "@tailwindcss/node@npm:4.1.16"
@@ -5106,6 +5113,7 @@ __metadata:
     "@fontsource-variable/figtree": "npm:^5.3.1"
     "@prettier/plugin-oxc": "npm:^0.0.4"
     "@supabase/supabase-js": "npm:^2.112.2"
+    "@tabler/icons": "npm:^3.62.0"
     "@tabler/icons-vue": "npm:^3.62.0"
     "@tailwindcss/postcss": "npm:^4.1.16"
     "@tailwindcss/vite": "npm:^4.1.16"

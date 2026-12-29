@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { IconArrowDown, IconArrowUp, IconTrash } from "@tabler/icons-vue";
+import { IconArrowDown, IconArrowUp, IconPencil, IconTrash } from "@tabler/icons-vue";
 import { useThemeVars } from "naive-ui";
 import SButton from "@/components/c/sButton.vue";
 import SCard from "@/components/c/sCard.vue";
@@ -31,6 +31,7 @@ const {
 const emit = defineEmits<{
   moved: [step: -1 | 1];
   publishedChanged: [published: boolean];
+  edited: [];
   removed: [];
 }>();
 
@@ -84,6 +85,11 @@ const themeVars = useThemeVars();
           @click="emit('moved', 1)">
           <template #icon>
             <icon-arrow-down />
+          </template>
+        </s-button>
+        <s-button circle quaternary size="small" tooltip="Modifier" @click="emit('edited')">
+          <template #icon>
+            <icon-pencil />
           </template>
         </s-button>
         <s-popconfirm

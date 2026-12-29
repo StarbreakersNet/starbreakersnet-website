@@ -58,7 +58,7 @@ function scrollToTop() {
 <style lang="scss" scoped>
 .admin-view {
   width: 100%;
-  max-width: 68rem;
+  max-width: 76rem;
   margin: 0 auto;
 
   .head {
