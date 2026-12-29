@@ -50,7 +50,11 @@ const roleOptions = computed(() => [
   ...roles.map(({ id, name }) => ({ value: id, label: name })),
 ]);
 
-const fullName = computed(() => [member.firstName, member.lastName].filter(Boolean).join(" "));
+const contact = computed(() => {
+  const fullName = [member.firstName, member.lastName].filter(Boolean).join(" ");
+
+  return fullName ? `${member.email}, ${fullName}` : member.email;
+});
 
 const dates = computed(() => {
   const created = `Inscription le ${formatDate(member.createdAt)}`;
@@ -90,8 +94,7 @@ function formatDate(date: string) {
           </s-tag>
         </s-flex>
         <s-text class="detail" tag="p">
-          {{ member.email }}
-          <template v-if="fullName">, {{ fullName }}</template>
+          {{ contact }}
         </s-text>
         <s-text class="detail" depth="3" tag="p">{{ dates }}</s-text>
       </div>
