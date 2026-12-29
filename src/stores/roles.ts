@@ -47,9 +47,9 @@ export const useRolesStore = defineStore("roles", () => {
     }
   }
 
-  /** Enregistre un profil, nouveau si `id` est null */
-  async function save(id: string | null, draft: RoleDraft) {
-    const { error } = await supabase.rpc("save_role", {
+  /** Enregistre un profil, nouveau si `id` est null, et renvoie son identifiant si tout s'est bien passé */
+  async function save(id: string | null, draft: RoleDraft): Promise<string | null> {
+    const { data, error } = await supabase.rpc("save_role", {
       saved_role_id: id,
       role_name: draft.name,
       role_permissions: draft.permissions,
@@ -61,12 +61,12 @@ export const useRolesStore = defineStore("roles", () => {
           ? "Un profil porte déjà ce nom"
           : "Impossible d'enregistrer le profil"
       );
-    } else {
-      message.success("Profil enregistré");
-      await load();
+      return null;
     }
 
-    return !error;
+    message.success("Profil enregistré");
+    await load();
+    return data as string;
   }
 
   async function remove(role: Role) {
@@ -82,6 +82,7 @@ export const useRolesStore = defineStore("roles", () => {
       message.success("Profil supprimé");
     }
     await load();
+    return !error;
   }
 
   return {
