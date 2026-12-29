@@ -4,6 +4,8 @@ What changes on the site from one version to the next, starting with the one aft
 
 ## [Unreleased]
 
+## [5.0.0] - 2026-12-29
+
 ### Added
 
 - Every Starbreakers app on the home page: scroll the menu over the carousel, row by row, to see the rest. Baskul, Metrx and Miroar join the menu

@@ -4,6 +4,8 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 
 ## [Unreleased]
 
+## [5.0.0] - 2026-12-29
+
 ### Nouveautés
 
 - Toutes les apps des Starbreakers sur l'accueil : faites défiler le menu, ligne par ligne, par-dessus le carrousel pour voir les suivantes. Baskul, Metrx et Miroar rejoignent le menu
