@@ -66,6 +66,13 @@ function darken([hue, saturation, value]: Hsv, contrast: number) {
   return hsvToHex([hue, saturation, darkened]);
 }
 
+/** La version éclairée de la couleur d'une tuile, pour son coin en haut à gauche */
+export function getTileHighlight(color: string) {
+  const [hue, saturation, value] = hexToHsv(color);
+
+  return hsvToHex([hue, saturation * 0.75, Math.min(1, value * 1.25 + 0.15)]);
+}
+
 /** L'aplat d'une diapo d'app, tiré de la couleur de sa tuile */
 export function getPanelColor(color: string) {
   return darken(hexToHsv(color), PANEL_CONTRAST);

@@ -4,10 +4,11 @@ import _ from "lodash";
 import type { FormItemRule, FormRules } from "naive-ui";
 import { computed, onMounted, ref, useTemplateRef } from "vue";
 import { useRouter } from "vue-router";
+import HomePreview from "@/components/HomePreview.vue";
+import HomeSlide from "@/components/HomeSlide.vue";
 import MediaField from "@/components/MediaField.vue";
 import SaveBar from "@/components/SaveBar.vue";
 import SlideActionsField from "@/components/SlideActionsField.vue";
-import SlidePreview from "@/components/SlidePreview.vue";
 import SAlert from "@/components/c/sAlert.vue";
 import SButton from "@/components/c/sButton.vue";
 import SCard from "@/components/c/sCard.vue";
@@ -198,7 +199,9 @@ onMounted(async () => {
           <slide-actions-field v-model="draft.actions" />
         </s-card>
       </s-form>
-      <slide-preview :slide="preview" class="preview" />
+      <home-preview class="preview">
+        <home-slide :slide="preview" />
+      </home-preview>
     </div>
     <save-bar
       :saving="saving.loading"

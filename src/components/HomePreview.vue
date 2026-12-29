@@ -1,15 +1,17 @@
 <script lang="ts" setup>
 import { computed, ref } from "vue";
 import DevicePreview from "@/components/DevicePreview.vue";
-import HomeSlide from "@/components/HomeSlide.vue";
 import MainMenu from "@/components/MainMenu.vue";
 import SFlex from "@/components/c/sFlex.vue";
 import SRadioButton from "@/components/c/sRadioButton.vue";
 import SRadioGroup from "@/components/c/sRadioGroup.vue";
-import type { SlideItem } from "@/models/SlideItem";
+import type { AppItem } from "@/models/AppItem";
 
-const { slide } = defineProps<{
-  slide: SlideItem;
+// L'accueil sur un vrai écran, avec dans le slot la diapo à essayer
+const { apps, aimedApp } = defineProps<{
+  /** Apps du menu, celles du site si absent */
+  apps?: AppItem[];
+  aimedApp?: AppItem;
 }>();
 
 const DEVICES = {
@@ -23,7 +25,7 @@ const screen = computed(() => DEVICES[device.value]);
 </script>
 
 <template>
-  <s-flex :size="16" align="center" class="slide-preview" vertical>
+  <s-flex :size="16" align="center" class="home-preview" vertical>
     <s-radio-group v-model:value="device">
       <s-radio-button v-for="({ label }, name) in DEVICES" :key="name" :value="name">
         {{ label }}
@@ -32,9 +34,9 @@ const screen = computed(() => DEVICES[device.value]);
     <device-preview :class="device" :height="screen.height" :width="screen.width">
       <div class="preview-home">
         <div class="preview-panel">
-          <home-slide :slide="slide" />
+          <slot />
         </div>
-        <main-menu />
+        <main-menu :aimed-app="aimedApp" :apps="apps" />
       </div>
     </device-preview>
   </s-flex>
@@ -43,7 +45,7 @@ const screen = computed(() => DEVICES[device.value]);
 <style lang="scss" scoped>
 @use "@/assets/variables";
 
-.slide-preview {
+.home-preview {
   .phone {
     max-width: 17rem;
   }

@@ -9,8 +9,10 @@ import type { AimedApp } from "@/composables/useAimedApp";
 import type { AppItem } from "@/models/AppItem";
 import { useCatalogStore } from "@/stores/catalog";
 
-const { aimedApp } = defineProps<{
+const { aimedApp, apps = undefined } = defineProps<{
   aimedApp?: AppItem;
+  /** Apps à montrer à la place de celles du site */
+  apps?: AppItem[];
 }>();
 
 const emit = defineEmits<{
@@ -34,8 +36,9 @@ const menuRef = useTemplateRef<HTMLElement>("menuRef");
 
 const catalog = useCatalogStore();
 
-const dockApps = computed(() => catalog.apps.slice(0, DOCK_SIZE));
-const otherApps = computed(() => catalog.apps.slice(DOCK_SIZE));
+const shownApps = computed(() => apps ?? catalog.apps);
+const dockApps = computed(() => shownApps.value.slice(0, DOCK_SIZE));
+const otherApps = computed(() => shownApps.value.slice(DOCK_SIZE));
 
 // Le doigt ne vise pas : il ouvre l'app directement
 function handlePointerEnter(event: PointerEvent, app: AppItem) {

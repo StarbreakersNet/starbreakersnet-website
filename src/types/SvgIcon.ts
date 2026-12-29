@@ -10,3 +10,10 @@ export interface SvgIcon {
   /** Groupes level-1 à level-3, décalés pour donner la perspective ; vide si le niveau n'existe pas */
   levels: SvgNode[][];
 }
+
+export interface ImportedSvg {
+  /** SVG réduit à ses tracés, prêt à enregistrer */
+  icon: string;
+  /** Éléments du fichier qui ne seront pas affichés */
+  ignored: string[];
+}
