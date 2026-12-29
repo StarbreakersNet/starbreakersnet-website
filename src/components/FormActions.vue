@@ -24,8 +24,14 @@ const emit = defineEmits<{
 </template>
 
 <style lang="scss" scoped>
+@use "@/assets/variables";
+
 .state {
   margin-right: 0.25rem;
   font-size: 0.8125rem;
+
+  @media (max-width: variables.$sn-phone) {
+    display: none;
+  }
 }
 </style>

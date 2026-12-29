@@ -13,6 +13,7 @@ import SDescriptions from "@/components/c/sDescriptions.vue";
 import SDescriptionsItem from "@/components/c/sDescriptionsItem.vue";
 import SFlex from "@/components/c/sFlex.vue";
 import SSelect from "@/components/c/sSelect.vue";
+import STag from "@/components/c/sTag.vue";
 import SText from "@/components/c/sText.vue";
 import { useLoader } from "@/composables/useLoader";
 import { useMemberActions } from "@/composables/useMemberActions";
@@ -179,9 +180,11 @@ onMounted(() => loading.run(load));
               :value="member.roleId ?? NO_ROLE"
               @update:value="changeRole($event)" />
             <s-text v-else>{{ member.roleName ?? "Aucun profil" }}</s-text>
-            <ul v-if="permissions.length" class="permissions">
-              <li v-for="label in permissions" :key="label">{{ label }}</li>
-            </ul>
+            <s-flex v-if="permissions.length" :size="4" wrap>
+              <s-tag v-for="label in permissions" :key="label" :bordered="false" size="small">
+                {{ label }}
+              </s-tag>
+            </s-flex>
             <s-text class="hint" depth="3">{{ roleHint }}</s-text>
           </s-flex>
         </s-card>
@@ -202,10 +205,6 @@ onMounted(() => loading.run(load));
   @media (max-width: variables.$sn-tablet) {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.permissions {
-  padding-left: 1.125rem;
 }
 
 .hint {

@@ -12,7 +12,7 @@ import { useAdminLogStore } from "@/stores/adminLog";
 import type { AdminColumn } from "@/types/AdminColumn";
 import type { AdminLogEntry } from "@/types/AdminLogEntry";
 import { findAdminModule } from "@/utils/adminModules";
-import { formatDateTime } from "@/utils/dateFormat";
+import { formatDateTime, formatRelativeDate } from "@/utils/dateFormat";
 
 const COLUMNS: AdminColumn[] = [
   { key: "at", title: "Date", width: 180 },
@@ -87,6 +87,9 @@ onMounted(load);
         {{ ADMIN_LOG_ACTION_LABELS[row.action] }} :
         <s-text strong>{{ row.targetName }}</s-text>
         <s-text v-if="row.detail" class="detail" depth="3" tag="div">{{ row.detail }}</s-text>
+        <s-text class="detail phone" depth="3" tag="div">
+          {{ row.actorName }}, {{ formatRelativeDate(row.at) }}
+        </s-text>
       </template>
       <template #cell-module="{ row }">{{ findAdminModule(row.module)?.module.label }}</template>
     </admin-table>
@@ -94,11 +97,23 @@ onMounted(load);
 </template>
 
 <style lang="scss" scoped>
+@use "@/assets/variables";
+
 .module-filter {
   width: 12rem;
+
+  @media (max-width: variables.$sn-phone) {
+    width: 100%;
+  }
 }
 
 .detail {
   font-size: 0.8125rem;
+}
+
+@media (min-width: calc(variables.$sn-phone + 1px)) {
+  .phone {
+    display: none;
+  }
 }
 </style>

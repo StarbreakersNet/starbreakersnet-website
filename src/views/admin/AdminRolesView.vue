@@ -125,7 +125,10 @@ onMounted(load);
         @update:search="update({ search: $event })"
         @update:sort="update({ sort: $event })">
         <template #cell-name="{ row }">
-          <admin-record :title="row.name" :to="getLink(row)" />
+          <admin-record
+            :phone-detail="row.fullAccess ? 'Tous les droits' : getLabels(row).join(', ')"
+            :title="row.name"
+            :to="getLink(row)" />
         </template>
         <template #cell-permissions="{ row }">
           <s-text v-if="row.fullAccess" depth="3">Tous, y compris ceux des futurs modules</s-text>

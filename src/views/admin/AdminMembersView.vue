@@ -169,7 +169,7 @@ onMounted(async () => {
         <s-button secondary size="small" @click="disableSelection()">Désactiver</s-button>
       </template>
       <template #cell-username="{ row }">
-        <admin-record :title="row.username" :to="getLink(row)">
+        <admin-record :phone-detail="row.email" :title="row.username" :to="getLink(row)">
           <template #media>
             <member-avatar :name="row.username" />
           </template>
@@ -197,6 +197,10 @@ onMounted(async () => {
 
 .role-filter {
   width: 12rem;
+
+  @media (max-width: variables.$sn-phone) {
+    width: 100%;
+  }
 }
 
 .number {

@@ -3,6 +3,7 @@ import _ from "lodash";
 import type { FormItemRule, FormRules } from "naive-ui";
 import { computed, onMounted, ref, useTemplateRef } from "vue";
 import { useRouter } from "vue-router";
+import AdminEditor from "@/components/AdminEditor.vue";
 import AdminPage from "@/components/AdminPage.vue";
 import FormActions from "@/components/FormActions.vue";
 import HomePreview from "@/components/HomePreview.vue";
@@ -60,6 +61,7 @@ const isMissing = computed(() => !!slideId && !slide.value && !loading.loading);
 
 const draft = ref<SlideDraft>(createSlideDraft());
 const savedDraft = ref<SlideDraft>(createSlideDraft());
+const side = ref<"form" | "preview">("form");
 
 const hasChanges = computed(() => !_.isEqual(draft.value, savedDraft.value));
 const preview = computed(() => toDraftSlide(draft.value, slide.value));
@@ -98,6 +100,7 @@ async function isFormValid() {
     await formRef.value?.validate();
     return true;
   } catch {
+    side.value = "form";
     return false;
   }
 }
@@ -135,82 +138,82 @@ onMounted(async () => {
       <s-alert v-if="isMissing" type="warning">
         <template #default>Cette diapo n'existe pas, ou plus.</template>
       </s-alert>
-      <div v-else-if="!loading.loading" class="columns">
-        <s-form ref="formRef" :model="draft" :rules="rules" class="fields" @submit="handleSubmit()">
-          <s-card size="small" title="Contenu">
-            <s-form-item label="Titre" path="title">
-              <s-input v-model:value="draft.title" :maxlength="SLIDE_TITLE_MAX" placeholder="" />
-            </s-form-item>
-            <s-form-item label="Description" path="description">
-              <s-input
-                v-model:value="draft.description"
-                :autosize="{ minRows: 2, maxRows: 6 }"
-                :maxlength="SLIDE_DESCRIPTION_MAX"
-                placeholder=""
-                show-count
-                type="textarea" />
-            </s-form-item>
-            <s-form-item :show-feedback="false" label="En ligne">
-              <s-switch v-model:value="draft.published" />
-            </s-form-item>
-          </s-card>
-          <s-card v-if="!slide?.brand" size="small" title="Apparence">
-            <s-form-item label="Place du texte" path="layout">
-              <s-radio-group v-model:value="draft.layout">
-                <s-radio-button
-                  v-for="{ value, label } in LAYOUT_OPTIONS"
-                  :key="value"
-                  :value="value">
-                  {{ label }}
-                </s-radio-button>
-              </s-radio-group>
-            </s-form-item>
-            <s-form-item label="Couleur" path="color">
-              <s-flex :size="6" class="full" vertical>
-                <s-color-picker v-model:value="draft.color" />
-                <s-text class="hint" depth="3">
-                  Trop claire, elle est assombrie pour que le texte blanc reste lisible.
-                </s-text>
-              </s-flex>
-            </s-form-item>
-            <s-form-item label="Vidéo de fond (mp4 ou webm, 50 Mo au plus)" path="video">
-              <media-field
-                v-model="draft.video"
-                :max-size="SLIDE_FILE_MAX_SIZE"
-                :types="SLIDE_VIDEO_TYPES" />
-            </s-form-item>
-            <s-form-item
-              v-if="canHaveSubject(draft.layout)"
-              label="Image en face du texte (fond transparent de préférence)"
-              path="subject">
-              <media-field
-                v-model="draft.subject"
-                :max-size="SLIDE_FILE_MAX_SIZE"
-                :types="SLIDE_IMAGE_TYPES" />
-            </s-form-item>
-          </s-card>
-          <s-card size="small" title="Boutons">
-            <slide-actions-field v-model="draft.actions" />
-          </s-card>
-        </s-form>
-        <home-preview class="preview">
-          <home-slide :slide="preview" />
-        </home-preview>
-      </div>
+      <admin-editor v-else-if="!loading.loading" v-model:side="side">
+        <template #form>
+          <s-form
+            ref="formRef"
+            :model="draft"
+            :rules="rules"
+            class="fields"
+            @submit="handleSubmit()">
+            <s-card size="small" title="Contenu">
+              <s-form-item label="Titre" path="title">
+                <s-input v-model:value="draft.title" :maxlength="SLIDE_TITLE_MAX" placeholder="" />
+              </s-form-item>
+              <s-form-item label="Description" path="description">
+                <s-input
+                  v-model:value="draft.description"
+                  :autosize="{ minRows: 2, maxRows: 6 }"
+                  :maxlength="SLIDE_DESCRIPTION_MAX"
+                  placeholder=""
+                  show-count
+                  type="textarea" />
+              </s-form-item>
+              <s-form-item :show-feedback="false" label="En ligne">
+                <s-switch v-model:value="draft.published" />
+              </s-form-item>
+            </s-card>
+            <s-card v-if="!slide?.brand" size="small" title="Apparence">
+              <s-form-item label="Place du texte" path="layout">
+                <s-radio-group v-model:value="draft.layout">
+                  <s-radio-button
+                    v-for="{ value, label } in LAYOUT_OPTIONS"
+                    :key="value"
+                    :value="value">
+                    {{ label }}
+                  </s-radio-button>
+                </s-radio-group>
+              </s-form-item>
+              <s-form-item label="Couleur" path="color">
+                <s-flex :size="6" class="full" vertical>
+                  <s-color-picker v-model:value="draft.color" />
+                  <s-text class="hint" depth="3">
+                    Trop claire, elle est assombrie pour que le texte blanc reste lisible.
+                  </s-text>
+                </s-flex>
+              </s-form-item>
+              <s-form-item label="Vidéo de fond (mp4 ou webm, 50 Mo au plus)" path="video">
+                <media-field
+                  v-model="draft.video"
+                  :max-size="SLIDE_FILE_MAX_SIZE"
+                  :types="SLIDE_VIDEO_TYPES" />
+              </s-form-item>
+              <s-form-item
+                v-if="canHaveSubject(draft.layout)"
+                label="Image en face du texte (fond transparent de préférence)"
+                path="subject">
+                <media-field
+                  v-model="draft.subject"
+                  :max-size="SLIDE_FILE_MAX_SIZE"
+                  :types="SLIDE_IMAGE_TYPES" />
+              </s-form-item>
+            </s-card>
+            <s-card size="small" title="Boutons">
+              <slide-actions-field v-model="draft.actions" />
+            </s-card>
+          </s-form>
+        </template>
+        <template #preview>
+          <home-preview>
+            <home-slide :slide="preview" />
+          </home-preview>
+        </template>
+      </admin-editor>
     </template>
   </admin-page>
 </template>
 
 <style lang="scss" scoped>
-@use "@/assets/variables";
-
-.columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 1.25rem;
-  align-items: start;
-}
-
 .fields {
   display: flex;
   flex-direction: column;
@@ -223,21 +226,5 @@ onMounted(async () => {
 
 .hint {
   font-size: 0.8125rem;
-}
-
-.preview {
-  position: sticky;
-  top: 9.5rem;
-}
-
-@media (max-width: variables.$sn-tablet) {
-  .columns {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .preview {
-    position: static;
-    order: -1;
-  }
 }
 </style>

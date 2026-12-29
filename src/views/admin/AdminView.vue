@@ -5,13 +5,13 @@ import AdminNav from "@/components/AdminNav.vue";
 import AdminSearch from "@/components/AdminSearch.vue";
 import AdminTopBar from "@/components/AdminTopBar.vue";
 import SDrawer from "@/components/c/sDrawer.vue";
-import { useIsNarrow } from "@/composables/useIsNarrow";
+import { useMediaQuery } from "@/composables/useMediaQuery";
+import { TABLET_QUERY } from "@/models/ScreenQuery";
 
 // En pixels : largeur d'écran sous laquelle la navigation passe dans un tiroir
-const NARROW_WIDTH = 980;
 
 const themeVars = useThemeVars();
-const isNarrow = useIsNarrow(NARROW_WIDTH);
+const isNarrow = useMediaQuery(TABLET_QUERY);
 
 const collapsed = ref(false);
 const showMenu = ref(false);

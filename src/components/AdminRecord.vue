@@ -8,10 +8,13 @@ import SText from "@/components/c/sText.vue";
 const {
   title,
   detail = "",
+  phoneDetail = "",
   to,
 } = defineProps<{
   title: string;
   detail?: string;
+  /** Précision pour téléphone, où la liste perd des colonnes */
+  phoneDetail?: string;
   to?: RouteLocationRaw;
 }>();
 
@@ -34,11 +37,14 @@ const themeVars = useThemeVars();
         <slot name="extra" />
       </s-flex>
       <s-text v-if="detail" class="detail" depth="3" tag="div">{{ detail }}</s-text>
+      <s-text v-if="phoneDetail" class="detail phone" depth="3" tag="div">{{ phoneDetail }}</s-text>
     </div>
   </s-flex>
 </template>
 
 <style lang="scss" scoped>
+@use "@/assets/variables";
+
 .admin-record {
   min-width: 0;
 
@@ -65,6 +71,18 @@ const themeVars = useThemeVars();
 
   .detail {
     font-size: 0.8125rem;
+  }
+
+  @media (max-width: variables.$sn-phone) {
+    .title {
+      white-space: normal;
+    }
+  }
+
+  @media (min-width: calc(variables.$sn-phone + 1px)) {
+    .phone {
+      display: none;
+    }
   }
 }
 </style>

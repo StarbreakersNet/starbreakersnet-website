@@ -13,6 +13,8 @@ import {
   NModalProvider,
   NNotificationProvider,
 } from "naive-ui";
+import { useMediaQuery } from "@/composables/useMediaQuery";
+import { TOUCH_QUERY } from "@/models/ScreenQuery";
 import { useUserStore } from "@/stores/user";
 import type { LayoutType } from "@/types/Router";
 
@@ -22,10 +24,11 @@ const PAGE_LAYOUTS: LayoutType[] = ["page", "wide", "split", "admin"];
 const route = useRoute();
 const user = useUserStore();
 
+const isTouch = useMediaQuery(TOUCH_QUERY);
 const theme = computed(() => getNaiveTheme(user.settings.theme));
 const themeOverride = computed(() =>
   route.meta.layout === "admin"
-    ? getAdminOverrideTheme(user.settings.theme)
+    ? getAdminOverrideTheme(user.settings.theme, isTouch.value)
     : getNaiveOverrideTheme(user.settings.theme)
 );
 const maintenanceMode = ref(false);

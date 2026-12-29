@@ -181,7 +181,7 @@ onMounted(load);
           <s-button secondary size="small" @click="publishSelection(false)">Masquer</s-button>
         </template>
         <template #cell-name="{ row }">
-          <admin-record :title="row.name" :to="getLink(row)">
+          <admin-record :phone-detail="describePlace(row)" :title="row.name" :to="getLink(row)">
             <template #media>
               <div
                 :class="{ hidden: !row.published }"

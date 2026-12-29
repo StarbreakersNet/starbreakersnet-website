@@ -22,7 +22,8 @@ import SPopover from "@/components/c/sPopover.vue";
 import STabPane from "@/components/c/sTabPane.vue";
 import STabs from "@/components/c/sTabs.vue";
 import SText from "@/components/c/sText.vue";
-import { useIsNarrow } from "@/composables/useIsNarrow";
+import { useMediaQuery } from "@/composables/useMediaQuery";
+import { PHONE_QUERY } from "@/models/ScreenQuery";
 import type { AdminColumn } from "@/types/AdminColumn";
 import type { AdminListView } from "@/types/AdminListView";
 import type { AdminRowAction } from "@/types/AdminRowAction";
@@ -84,7 +85,6 @@ const slots = defineSlots<{
 }>();
 
 const SEARCH_DELAY = 250;
-const PHONE_WIDTH = 760;
 const HANDLE_WIDTH = 36;
 const SELECTION_WIDTH = 40;
 const ACTIONS_WIDTH = 52;
@@ -92,7 +92,7 @@ const INTERACTIVE = "a, button, label, input, .n-checkbox, .n-base-selection";
 
 const router = useRouter();
 const themeVars = useThemeVars();
-const isPhone = useIsNarrow(PHONE_WIDTH);
+const isPhone = useMediaQuery(PHONE_QUERY);
 
 const hiddenKeys = ref(columns.filter(({ hidden }) => hidden).map(({ key }) => key));
 const draggedIndex = ref<number | null>(null);
@@ -118,7 +118,7 @@ const tableColumns = computed<DataTableColumns<T>>(
         title,
         width,
         minWidth: isPhone.value ? undefined : minWidth,
-        ellipsis: { tooltip: false },
+        ellipsis: isPhone.value ? false : { tooltip: false },
         sorter: sortable,
         sortOrder: getSortOrder(key),
         render: (row: T, index: number) =>
@@ -328,6 +328,7 @@ onBeforeUnmount(() => searchLater.cancel());
       :row-props="getRowProps"
       :scroll-x="scrollWidth"
       remote
+      table-layout="fixed"
       @update:sorter="handleSort($event)">
       <template #empty>
         <s-empty :description="emptyText" :show-icon="false" />

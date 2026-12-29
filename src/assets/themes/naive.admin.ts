@@ -195,10 +195,36 @@ function getCompactOverrides(colors: ThemeColors): GlobalThemeOverrides {
   };
 }
 
-export function createAdminOverrides(colors: ThemeColors): GlobalThemeOverrides {
-  const site = createThemeOverrides(colors);
-  const compact = getCompactOverrides(colors);
-  const names = Object.keys({ ...site, ...compact }) as (keyof GlobalThemeOverrides)[];
+// Au doigt : de quoi viser juste. Sous 1rem, Safari zoome sur un champ dès qu'on y écrit
+const TOUCH_OVERRIDES: GlobalThemeOverrides = {
+  common: {
+    heightSmall: "2.5rem",
+    heightMedium: "2.75rem",
+    heightLarge: "3rem",
+    fontSizeSmall: "1rem",
+    fontSizeMedium: "1rem",
+    fontSizeLarge: "1rem",
+  },
+  Button: { fontSizeSmall: "0.9375rem", fontSizeMedium: "0.9375rem", fontSizeLarge: "1rem" },
+  Checkbox: { sizeMedium: "1.375rem" },
+  DataTable: { fontSizeMedium: "0.9375rem", tdPaddingMedium: "0.625rem 0.75rem" },
+  Dropdown: { optionHeightMedium: "2.75rem", fontSizeMedium: "1rem" },
+  Radio: { buttonHeightMedium: "2.25rem", fontSizeMedium: "0.9375rem" },
+};
 
-  return Object.fromEntries(names.map(name => [name, { ...site[name], ...compact[name] }]));
+/** Réunit des réglages, composant par composant. Les derniers l'emportent */
+function mergeOverrides(...themes: Record<string, object | undefined>[]): GlobalThemeOverrides {
+  const names = themes.flatMap(theme => Object.keys(theme));
+
+  return Object.fromEntries(
+    names.map(name => [name, themes.reduce((merged, theme) => ({ ...merged, ...theme[name] }), {})])
+  );
+}
+
+export function createAdminOverrides(colors: ThemeColors, isTouch: boolean): GlobalThemeOverrides {
+  return mergeOverrides(
+    { ...createThemeOverrides(colors) },
+    { ...getCompactOverrides(colors) },
+    isTouch ? { ...TOUCH_OVERRIDES } : {}
+  );
 }

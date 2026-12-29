@@ -34,11 +34,11 @@ export function getNaiveOverrideTheme(theme: ThemeChoice, colors?: Partial<Theme
 }
 
 /** Thème du back office */
-export function getAdminOverrideTheme(theme: ThemeType) {
-  return createAdminOverrides(ADMIN_COLORS[theme]);
+export function getAdminOverrideTheme(theme: ThemeType, isTouch: boolean) {
+  return createAdminOverrides(ADMIN_COLORS[theme], isTouch);
 }
 
 /** Thème de la navigation du back office, toujours écrite en clair sur du bordeaux */
-export function getAdminNavOverrideTheme(theme: ThemeType) {
-  return createAdminOverrides({ ...ADMIN_COLORS.dark, ...ADMIN_NAV_COLORS[theme] });
+export function getAdminNavOverrideTheme(theme: ThemeType, isTouch: boolean) {
+  return createAdminOverrides({ ...ADMIN_COLORS.dark, ...ADMIN_NAV_COLORS[theme] }, isTouch);
 }

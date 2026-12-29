@@ -7,6 +7,7 @@ import SRadioButton from "@/components/c/sRadioButton.vue";
 import SRadioGroup from "@/components/c/sRadioGroup.vue";
 import SThemeProvider from "@/components/c/sThemeProvider.vue";
 import { useUserStore } from "@/stores/user";
+import { PHONE_QUERY } from "@/models/ScreenQuery";
 import type { AppItem } from "@/models/AppItem";
 
 // L'accueil sur un vrai écran, avec dans le slot la diapo à essayer
@@ -23,7 +24,9 @@ const DEVICES = {
 
 const user = useUserStore();
 
-const device = ref<keyof typeof DEVICES>("computer");
+const device = ref<keyof typeof DEVICES>(
+  window.matchMedia(PHONE_QUERY).matches ? "phone" : "computer"
+);
 
 const screen = computed(() => DEVICES[device.value]);
 </script>

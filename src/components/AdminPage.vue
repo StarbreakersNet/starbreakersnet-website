@@ -62,7 +62,7 @@ const isRecord = computed(() => !!route.meta.module && route.name !== route.meta
             <s-text v-if="detail" depth="3" tag="p">{{ detail }}</s-text>
           </div>
         </s-flex>
-        <s-flex v-if="$slots.actions" :size="8" wrap>
+        <s-flex v-if="$slots.actions" :size="8" class="actions" wrap>
           <slot name="actions" />
         </s-flex>
       </s-flex>
@@ -114,6 +114,25 @@ const isRecord = computed(() => !!route.meta.module && route.name !== route.meta
       margin: 0 0 1rem;
       padding: 0;
       border: 0;
+
+      .actions {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 20;
+        padding: 0.75rem v-bind("themeVars.pageMargin") calc(0.75rem + env(safe-area-inset-bottom));
+        border-top: 1px solid v-bind("themeVars.dividerColor");
+        background: v-bind("themeVars.cardColor");
+
+        :deep(.n-button) {
+          flex: 1;
+        }
+      }
+    }
+
+    &:has(.sticky .actions) {
+      padding-bottom: 6rem;
     }
   }
 }

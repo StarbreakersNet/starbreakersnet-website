@@ -8,7 +8,9 @@ import SButton from "@/components/c/sButton.vue";
 import SFlex from "@/components/c/sFlex.vue";
 import SMenu from "@/components/c/sMenu.vue";
 import SScrollbar from "@/components/c/sScrollbar.vue";
+import { useMediaQuery } from "@/composables/useMediaQuery";
 import type { AdminModule } from "@/models/AdminModule";
+import { TOUCH_QUERY } from "@/models/ScreenQuery";
 import { useUserStore } from "@/stores/user";
 import { getAllowedGroups } from "@/utils/adminModules";
 import { renderIcon } from "@/utils/icons";
@@ -31,7 +33,9 @@ const ICON_SIZE = 19;
 const route = useRoute();
 const user = useUserStore();
 
-const theme = computed(() => getAdminNavOverrideTheme(user.settings.theme));
+const isTouch = useMediaQuery(TOUCH_QUERY);
+
+const theme = computed(() => getAdminNavOverrideTheme(user.settings.theme, isTouch.value));
 const colors = computed(() => theme.value.common!);
 
 const options = computed(() =>
@@ -46,7 +50,7 @@ const options = computed(() =>
 );
 
 const menuTheme = computed(() => ({
-  itemHeight: "2.25rem",
+  itemHeight: colors.value.heightMedium,
   borderRadius: colors.value.borderRadius,
   groupTextColor: colors.value.textColor3,
   itemTextColor: colors.value.textColor2,

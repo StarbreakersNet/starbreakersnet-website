@@ -1,11 +1,14 @@
 <script lang="ts" setup>
 import { IconPlus, IconSearch, IconUser, type Icon } from "@tabler/icons-vue";
 import _ from "lodash";
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import type { MenuOption } from "naive-ui";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { type RouteLocationRaw, useRouter } from "vue-router";
 import SCard from "@/components/c/sCard.vue";
 import SInput from "@/components/c/sInput.vue";
+import SMenu from "@/components/c/sMenu.vue";
 import SModal from "@/components/c/sModal.vue";
+import SScrollbar from "@/components/c/sScrollbar.vue";
 import SText from "@/components/c/sText.vue";
 import { useAdminAppsStore } from "@/stores/adminApps";
 import { useAdminSlidesStore } from "@/stores/adminSlides";
@@ -13,6 +16,7 @@ import { useMembersStore } from "@/stores/members";
 import { useUserStore } from "@/stores/user";
 import type { Member } from "@/types/Member";
 import { findAdminModule, getAllowedGroups } from "@/utils/adminModules";
+import { renderIcon } from "@/utils/icons";
 import { matchesSearch } from "@/utils/search";
 import { formatUserTag } from "@/utils/userTag";
 
@@ -97,6 +101,15 @@ const results = computed(() =>
     : pages.value
 );
 
+const options = computed<MenuOption[]>(() =>
+  results.value.map(({ key, label, detail, icon }) => ({
+    key,
+    label,
+    extra: detail,
+    icon: () => renderIcon(icon),
+  }))
+);
+
 async function searchMembers() {
   const found =
     search.value.trim() && user.can("members.read")
@@ -119,6 +132,10 @@ function open(result?: Result) {
     show.value = false;
     router.push(result.to);
   }
+}
+
+function openKey(key: string) {
+  open(results.value.find(result => result.key === key));
 }
 
 function handleKeydown(event: KeyboardEvent) {
@@ -144,6 +161,13 @@ function handleShortcut(event: KeyboardEvent) {
     show.value = !show.value;
   }
 }
+
+watch(activeIndex, async () => {
+  await nextTick();
+  document
+    .querySelector(".admin-search .n-menu-item-content--selected")
+    ?.scrollIntoView({ block: "nearest" });
+});
 
 watch(search, () => {
   activeIndex.value = 0;
@@ -181,20 +205,14 @@ onBeforeUnmount(() => {
           <icon-search />
         </template>
       </s-input>
-      <ul v-if="results.length" class="results">
-        <li v-for="(result, index) in results" :key="result.key">
-          <button
-            :class="{ active: index === activeIndex }"
-            class="result"
-            type="button"
-            @click="open(result)"
-            @mousemove="activeIndex = index">
-            <component :is="result.icon" />
-            <span class="label">{{ result.label }}</span>
-            <s-text class="detail" depth="3">{{ result.detail }}</s-text>
-          </button>
-        </li>
-      </ul>
+      <s-scrollbar v-if="results.length" class="results">
+        <s-menu
+          :icon-size="18"
+          :options="options"
+          :root-indent="12"
+          :value="results[activeIndex]?.key"
+          @update:value="openKey($event)" />
+      </s-scrollbar>
       <s-text v-else class="empty" depth="3" tag="p">Aucun résultat.</s-text>
     </s-card>
   </s-modal>
@@ -213,46 +231,6 @@ onBeforeUnmount(() => {
   .results {
     max-height: 50svh;
     margin-top: 0.5rem;
-    padding: 0;
-    overflow-y: auto;
-    list-style: none;
-  }
-
-  .result {
-    display: flex;
-    gap: 0.75rem;
-    align-items: center;
-    width: 100%;
-    padding: 0.5rem 0.75rem;
-    border: 0;
-    border-radius: 0.5rem;
-    background: none;
-    color: inherit;
-    font: inherit;
-    font-size: 0.875rem;
-    text-align: left;
-    cursor: pointer;
-
-    &.active {
-      background: color-mix(in srgb, currentcolor 9%, transparent);
-    }
-  }
-
-  .label {
-    flex: none;
-    max-width: 60%;
-    overflow: hidden;
-    font-weight: 500;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .detail {
-    flex: 1;
-    overflow: hidden;
-    text-align: right;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 
   .empty {

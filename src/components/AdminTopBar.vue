@@ -50,11 +50,15 @@ function openRoute(name: string) {
         <icon-menu-2 />
       </template>
     </s-button>
-    <button class="search" type="button" @click="emit('searchOpened')">
-      <icon-search />
-      <span class="label">Rechercher</span>
-      <kbd v-if="!narrow">{{ shortcut }}</kbd>
-    </button>
+    <s-button class="search" secondary @click="emit('searchOpened')">
+      <template #icon>
+        <icon-search />
+      </template>
+      <template #default>
+        <span class="label">Rechercher</span>
+        <kbd v-if="!narrow">{{ shortcut }}</kbd>
+      </template>
+    </s-button>
     <s-flex :size="8" :wrap="false" class="actions">
       <s-dropdown
         v-if="creations.length"
@@ -99,32 +103,17 @@ function openRoute(name: string) {
   background: v-bind("themeVars.cardColor");
 
   .search {
-    display: flex;
     flex: 0 1 22rem;
-    gap: 0.5rem;
-    align-items: center;
-    height: v-bind("themeVars.heightMedium");
-    padding: 0 0.5rem 0 0.75rem;
-    border: 1px solid v-bind("themeVars.dividerColor");
-    border-radius: v-bind("themeVars.borderRadius");
-    background: v-bind("themeVars.pageColor");
-    color: v-bind("themeVars.textColor3");
-    font: inherit;
-    font-size: 0.875rem;
-    cursor: pointer;
+    min-width: 0;
 
-    &:hover {
-      border-color: v-bind("themeVars.borderColor");
-    }
-
-    &:focus-visible {
-      outline: 2px solid v-bind("themeVars.primaryColor");
-      outline-offset: 1px;
+    :deep(.n-button__content) {
+      flex: 1;
     }
   }
 
   .label {
     flex: 1;
+    font-weight: 400;
     text-align: left;
   }
 
