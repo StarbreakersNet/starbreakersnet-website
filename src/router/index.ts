@@ -4,7 +4,6 @@ import {
   type RouteLocationNormalized,
   type RouteLocationRaw,
 } from "vue-router";
-import { ADMIN_SECTIONS } from "@/models/AdminSection";
 import { useAppMessage } from "@/composables/useAppMessage";
 import HomeView from "@/views/HomeView.vue";
 import ViewerDiscord from "@/components/ViewerDiscord.vue";
@@ -13,6 +12,7 @@ import AccountView from "@/views/AccountView.vue";
 import { useAuthStore } from "@/stores/auth";
 import { useCatalogStore } from "@/stores/catalog";
 import { useUserStore } from "@/stores/user";
+import { getAllowedGroups } from "@/utils/adminModules";
 import "@/types/Router";
 
 const router = createRouter({
@@ -59,42 +59,62 @@ const router = createRouter({
       meta: { layout: "split", requiresAuth: true },
     },
     {
-      // Sans section dans l'adresse, voir findAdminHome
+      // Sans module dans l'adresse, voir findAdminHome
       path: "/admin",
       name: "admin",
       component: () => import("@/views/admin/AdminView.vue"),
-      meta: { requiresAuth: true },
+      meta: { layout: "admin", requiresAuth: true },
       children: [
         {
           path: "carrousel",
           name: "admin-slides",
           component: () => import("@/views/admin/AdminSlidesView.vue"),
-          meta: { permission: "slides" },
+          meta: { module: "admin-slides", permission: "slides" },
         },
         {
           path: "carrousel/nouvelle",
           name: "admin-slide-new",
           component: () => import("@/views/admin/AdminSlideView.vue"),
-          meta: { permission: "slides" },
+          meta: { module: "admin-slides", permission: "slides" },
         },
         {
           path: "carrousel/:slideId",
           name: "admin-slide",
           component: () => import("@/views/admin/AdminSlideView.vue"),
           props: true,
-          meta: { permission: "slides" },
+          meta: { module: "admin-slides", permission: "slides" },
         },
         {
           path: "membres",
           name: "admin-members",
           component: () => import("@/views/admin/AdminMembersView.vue"),
-          meta: { permission: "members.read" },
+          meta: { module: "admin-members", permission: "members.read" },
+        },
+        {
+          path: "membres/:memberId",
+          name: "admin-member",
+          component: () => import("@/views/admin/AdminMemberView.vue"),
+          props: true,
+          meta: { module: "admin-members", permission: "members.read" },
         },
         {
           path: "profils",
           name: "admin-roles",
           component: () => import("@/views/admin/AdminRolesView.vue"),
-          meta: { permission: "roles" },
+          meta: { module: "admin-roles", permission: "roles" },
+        },
+        {
+          path: "profils/nouveau",
+          name: "admin-role-new",
+          component: () => import("@/views/admin/AdminRoleView.vue"),
+          meta: { module: "admin-roles", permission: "roles" },
+        },
+        {
+          path: "profils/:roleId",
+          name: "admin-role",
+          component: () => import("@/views/admin/AdminRoleView.vue"),
+          props: true,
+          meta: { module: "admin-roles", permission: "roles" },
         },
       ],
     },
@@ -134,11 +154,19 @@ function showNotFound(to: RouteLocationNormalized): RouteLocationRaw {
   };
 }
 
-function findAdminHome(to: RouteLocationNormalized): RouteLocationRaw {
+// /admin n'a pas de droit à lui : il suffit d'en avoir un
+function canOpen({ meta }: RouteLocationNormalized) {
   const user = useUserStore();
-  const section = ADMIN_SECTIONS.find(({ permission }) => user.can(permission));
 
-  return section ? { name: section.routeName, replace: true } : showNotFound(to);
+  return meta.permission
+    ? user.can(meta.permission)
+    : meta.layout !== "admin" || user.infos.permissions.length > 0;
+}
+
+function findAdminHome(to: RouteLocationNormalized): RouteLocationRaw {
+  const module = getAllowedGroups(useUserStore().can)[0]?.modules[0];
+
+  return module ? { name: module.routeName, replace: true } : showNotFound(to);
 }
 
 router.beforeEach(async to => {
@@ -164,12 +192,12 @@ router.beforeEach(async to => {
     return { name: "home", query: { login: "1", redirect: to.fullPath } };
   }
 
-  if (to.name === "admin") {
-    return findAdminHome(to);
+  if (!canOpen(to)) {
+    return showNotFound(to);
   }
 
-  if (to.meta.permission && !useUserStore().can(to.meta.permission)) {
-    return showNotFound(to);
+  if (to.name === "admin") {
+    return findAdminHome(to);
   }
 });
 

@@ -39,19 +39,32 @@ function toMember(row: MemberRow): Member {
   };
 }
 
+export interface MemberQuery {
+  search: string;
+  view: string;
+  /** Profil de droits, vide pour tous */
+  role: string;
+  /** Colonne, précédée d'un tiret pour l'ordre décroissant */
+  sort: string;
+  page: number;
+}
+
+export type MemberCounts = Record<"all" | "roles" | "unconfirmed" | "disabled", number>;
+
 // Membres du site, vus par le back office
 export const useMembersStore = defineStore("members", () => {
   const message = useAppMessage();
 
   const members = ref<Member[]>([]);
   const total = ref(0);
+  const counts = ref<MemberCounts>();
   const failed = ref(false);
 
   let lastRequest = 0;
 
-  async function load(search: string, page: number) {
+  async function load(query: MemberQuery) {
     const request = ++lastRequest;
-    const { data, error } = await supabase.rpc("list_members", { search, page });
+    const { data, error } = await supabase.rpc("list_members", query);
 
     // La réponse d'une recherche déjà remplacée par une autre arrive parfois après elle
     if (request === lastRequest) {
@@ -61,6 +74,25 @@ export const useMembersStore = defineStore("members", () => {
       members.value = rows.map(toMember);
       total.value = rows[0]?.total ?? 0;
     }
+  }
+
+  async function loadCounts() {
+    const { data } = await supabase.rpc("count_members");
+
+    counts.value = data ?? undefined;
+  }
+
+  /** Une recherche à part, qui ne change pas la liste affichée */
+  async function search(query: Partial<MemberQuery>): Promise<Member[]> {
+    const { data } = await supabase.rpc("list_members", query);
+
+    return ((data ?? []) as MemberRow[]).map(toMember);
+  }
+
+  async function fetchOne(memberId: string): Promise<Member | null> {
+    const { data } = await supabase.rpc("get_member", { member_id: memberId });
+
+    return data ? toMember(data as MemberRow) : null;
   }
 
   function showError(error: PostgrestError, fallback: string) {
@@ -114,8 +146,12 @@ export const useMembersStore = defineStore("members", () => {
   return {
     members,
     total,
+    counts,
     failed,
     load,
+    loadCounts,
+    search,
+    fetchOne,
     setDisabled,
     setRole,
     remove,
