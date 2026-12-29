@@ -8,8 +8,6 @@ export interface MemberStats {
   recent: number;
   /** Connectés ces 7 derniers jours */
   active: number;
-  unconfirmed: number;
-  disabled: number;
   /** Inscriptions des 12 dernières semaines, la plus ancienne en premier */
   signups: { week: string; count: number }[];
 }

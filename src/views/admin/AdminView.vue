@@ -4,11 +4,10 @@ import { ref } from "vue";
 import AdminNav from "@/components/AdminNav.vue";
 import AdminSearch from "@/components/AdminSearch.vue";
 import AdminTopBar from "@/components/AdminTopBar.vue";
+import PageTransition from "@/components/PageTransition.vue";
 import SDrawer from "@/components/c/sDrawer.vue";
 import { useMediaQuery } from "@/composables/useMediaQuery";
 import { TABLET_QUERY } from "@/models/ScreenQuery";
-
-// En pixels : largeur d'écran sous laquelle la navigation passe dans un tiroir
 
 const themeVars = useThemeVars();
 const isNarrow = useMediaQuery(TABLET_QUERY);
@@ -32,7 +31,11 @@ const showSearch = ref(false);
         @menu-opened="showMenu = true"
         @search-opened="showSearch = true" />
       <main>
-        <router-view />
+        <router-view #default="{ Component, route: page }">
+          <page-transition>
+            <component :is="Component" v-if="Component" :key="page.path" />
+          </page-transition>
+        </router-view>
       </main>
     </div>
     <admin-search v-model:show="showSearch" />

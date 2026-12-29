@@ -1,12 +1,18 @@
 <script lang="ts" setup>
+import CardSkeleton from "@/components/CardSkeleton.vue";
 import SFlex from "@/components/c/sFlex.vue";
 import SRadioButton from "@/components/c/sRadioButton.vue";
 import SRadioGroup from "@/components/c/sRadioGroup.vue";
+import SSkeleton from "@/components/c/sSkeleton.vue";
 import { useMediaQuery } from "@/composables/useMediaQuery";
 import { TABLET_QUERY } from "@/models/ScreenQuery";
 
 /** Sur petit écran, ce qui est montré : le formulaire ou l'aperçu */
 const side = defineModel<"form" | "preview">("side", { default: "form" });
+
+const { loading = false } = defineProps<{
+  loading?: boolean;
+}>();
 
 defineSlots<{
   form(): unknown;
@@ -25,10 +31,15 @@ const isNarrow = useMediaQuery(TABLET_QUERY);
       </s-radio-group>
     </s-flex>
     <div v-show="!isNarrow || side === 'form'">
-      <slot name="form" />
+      <s-flex v-if="loading" :size="16" vertical>
+        <card-skeleton :fields="2" />
+        <card-skeleton :fields="3" />
+      </s-flex>
+      <slot v-else name="form" />
     </div>
     <div v-show="!isNarrow || side === 'preview'" class="preview">
-      <slot name="preview" />
+      <s-skeleton v-if="loading" class="screen" />
+      <slot v-else name="preview" />
     </div>
   </div>
 </template>
@@ -45,6 +56,11 @@ const isNarrow = useMediaQuery(TABLET_QUERY);
   .preview {
     position: sticky;
     top: 9.5rem;
+  }
+
+  .screen {
+    height: auto;
+    aspect-ratio: 16 / 10;
   }
 
   @media (max-width: variables.$sn-tablet) {

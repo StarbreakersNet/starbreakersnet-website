@@ -9,6 +9,7 @@ import {
 } from "naive-ui";
 import { computed, h, onBeforeUnmount, ref } from "vue";
 import { type RouteLocationRaw, useRouter } from "vue-router";
+import RecordSkeleton from "@/components/RecordSkeleton.vue";
 import SAlert from "@/components/c/sAlert.vue";
 import SButton from "@/components/c/sButton.vue";
 import SCheckbox from "@/components/c/sCheckbox.vue";
@@ -19,6 +20,7 @@ import SFlex from "@/components/c/sFlex.vue";
 import SInput from "@/components/c/sInput.vue";
 import SPagination from "@/components/c/sPagination.vue";
 import SPopover from "@/components/c/sPopover.vue";
+import SSkeleton from "@/components/c/sSkeleton.vue";
 import STabPane from "@/components/c/sTabPane.vue";
 import STabs from "@/components/c/sTabs.vue";
 import SText from "@/components/c/sText.vue";
@@ -41,6 +43,7 @@ const {
   columns,
   rows,
   loading = false,
+  busy = false,
   failed = false,
   views = [],
   total = 0,
@@ -54,7 +57,10 @@ const {
 } = defineProps<{
   columns: AdminColumn[];
   rows: T[];
+  /** Les lignes ne sont pas encore connues */
   loading?: boolean;
+  /** Une action est en cours sur les lignes affichées */
+  busy?: boolean;
   failed?: boolean;
   views?: AdminListView[];
   /** Nombre de lignes de toutes les pages, sans pagination si absent */
@@ -84,6 +90,7 @@ const slots = defineSlots<{
   [cell: `cell-${string}`]: (props: { row: T; index: number }) => unknown;
 }>();
 
+const SKELETON_ROWS = 8;
 const SEARCH_DELAY = 250;
 const HANDLE_WIDTH = 36;
 const SELECTION_WIDTH = 40;
@@ -111,18 +118,20 @@ const tableColumns = computed<DataTableColumns<T>>(
         ? [{ key: "handle", width: HANDLE_WIDTH, className: "handle", render: renderHandle }]
         : []),
       ...(selectable && !isPhone.value
-        ? [{ type: "selection" as const, width: SELECTION_WIDTH }]
+        ? [{ type: "selection" as const, width: SELECTION_WIDTH, disabled: () => loading }]
         : []),
-      ...shownColumns.value.map(({ key, title, width, minWidth, sortable }) => ({
+      ...shownColumns.value.map(({ key, title, width, minWidth, sortable, media }) => ({
         key,
         title,
         width,
         minWidth: isPhone.value ? undefined : minWidth,
-        ellipsis: isPhone.value ? false : { tooltip: false },
+        ellipsis: isPhone.value || loading ? false : { tooltip: false },
         sorter: sortable,
         sortOrder: getSortOrder(key),
         render: (row: T, index: number) =>
-          slots[`cell-${key}`]?.({ row, index }) ?? String(row[key as keyof T] ?? ""),
+          loading
+            ? h(RecordSkeleton, { index, media })
+            : (slots[`cell-${key}`]?.({ row, index }) ?? String(row[key as keyof T] ?? "")),
       })),
       ...(rowActions
         ? [
@@ -135,6 +144,13 @@ const tableColumns = computed<DataTableColumns<T>>(
           ]
         : []),
     ] as DataTableColumns<T>
+);
+
+// Autant de lignes que dans la page qui part, pour que la liste garde sa hauteur
+const skeletonRows = computed(() =>
+  Array.from({ length: rows.length || SKELETON_ROWS }, (_row, index) => ({
+    id: `loading-${index}`,
+  }))
 );
 
 const scrollWidth = computed(() =>
@@ -184,7 +200,7 @@ function renderHandle() {
 }
 
 function renderActions(row: T) {
-  const options = rowActions?.(row) ?? [];
+  const options = loading ? [] : (rowActions?.(row) ?? []);
 
   return options.length
     ? h(
@@ -243,6 +259,9 @@ function getDragProps(index: number) {
 }
 
 function getRowProps(row: T, index: number) {
+  if (loading) {
+    return {};
+  }
   return {
     class: { linked: !!rowLink, dragged: draggedIndex.value === index },
     onClick: (event: MouseEvent) => handleRowClick(event, row),
@@ -259,7 +278,10 @@ onBeforeUnmount(() => searchLater.cancel());
       <s-tab-pane v-for="item in views" :key="item.value" :name="item.value">
         <template #tab>
           {{ item.label }}
-          <span v-if="item.count !== undefined" class="count">{{ item.count }}</span>
+          <span class="count">
+            <s-skeleton v-if="item.count === undefined && loading" text width="1rem" />
+            <template v-else>{{ item.count }}</template>
+          </span>
         </template>
       </s-tab-pane>
     </s-tabs>
@@ -321,8 +343,8 @@ onBeforeUnmount(() => searchLater.cancel());
       v-else
       v-model:checked-row-keys="selection"
       :columns="tableColumns"
-      :data="rows"
-      :loading="loading"
+      :data="loading ? skeletonRows : rows"
+      :loading="busy"
       :row-class-name="(_row: T, index: number) => getDropClass(index)"
       :row-key="(row: T) => row.id"
       :row-props="getRowProps"

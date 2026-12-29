@@ -155,7 +155,10 @@ onMounted(async () => {
 </script>
 
 <template>
-  <admin-page :title="appId ? (app?.name ?? 'App') : 'Nouvelle app'" sticky>
+  <admin-page
+    :title="appId ? (app?.name ?? 'App') : 'Nouvelle app'"
+    :loading="loading.loading"
+    sticky>
     <template v-if="!isMissing" #actions>
       <form-actions
         :changed="hasChanges"
@@ -167,7 +170,7 @@ onMounted(async () => {
       <s-alert v-if="isMissing" type="warning">
         <template #default>Cette app n'existe pas, ou plus.</template>
       </s-alert>
-      <admin-editor v-else-if="!loading.loading" v-model:side="side">
+      <admin-editor v-else v-model:side="side" :loading="loading.loading">
         <template #form>
           <s-form
             ref="formRef"

@@ -20,7 +20,13 @@ import { getContentActions } from "@/utils/contentActions";
 import { matchesSearch } from "@/utils/search";
 
 const COLUMNS: AdminColumn[] = [
-  { key: "title", title: "Diapo", minWidth: 280, main: true },
+  {
+    key: "title",
+    title: "Diapo",
+    minWidth: 280,
+    main: true,
+    media: { width: "4.5rem", height: "2.8125rem" },
+  },
   { key: "layout", title: "Disposition", width: 150 },
   { key: "actions", title: "Boutons", minWidth: 180 },
   { key: "published", title: "État", width: 110, main: true },
@@ -35,13 +41,24 @@ const loading = useLoader();
 const saving = useLoader();
 const selection = ref<string[]>([]);
 
+// Déjà en mémoire, la liste s'affiche tout de suite et se met à jour ensuite
+const isLoading = computed(() => loading.loading && !adminSlides.slides.length);
+
 const views = computed(() => {
   const online = adminSlides.slides.filter(({ published }) => published).length;
 
   return [
-    { value: "all", label: "Toutes", count: adminSlides.slides.length },
-    { value: "online", label: "En ligne", count: online },
-    { value: "hidden", label: "Masquées", count: adminSlides.slides.length - online },
+    {
+      value: "all",
+      label: "Toutes",
+      count: isLoading.value ? undefined : adminSlides.slides.length,
+    },
+    { value: "online", label: "En ligne", count: isLoading.value ? undefined : online },
+    {
+      value: "hidden",
+      label: "Masquées",
+      count: isLoading.value ? undefined : adminSlides.slides.length - online,
+    },
   ];
 });
 
@@ -141,7 +158,8 @@ onMounted(load);
         v-model:selection="selection"
         :columns="COLUMNS"
         :failed="adminSlides.failed"
-        :loading="loading.loading || saving.loading"
+        :busy="saving.loading"
+        :loading="isLoading"
         :reorderable="isComplete"
         :row-actions="getActions"
         :row-link="getLink"

@@ -126,7 +126,10 @@ onMounted(async () => {
 </script>
 
 <template>
-  <admin-page :title="slideId ? (slide?.title ?? 'Diapo') : 'Nouvelle diapo'" sticky>
+  <admin-page
+    :title="slideId ? (slide?.title ?? 'Diapo') : 'Nouvelle diapo'"
+    :loading="loading.loading"
+    sticky>
     <template v-if="!isMissing" #actions>
       <form-actions
         :changed="hasChanges"
@@ -138,7 +141,7 @@ onMounted(async () => {
       <s-alert v-if="isMissing" type="warning">
         <template #default>Cette diapo n'existe pas, ou plus.</template>
       </s-alert>
-      <admin-editor v-else-if="!loading.loading" v-model:side="side">
+      <admin-editor v-else v-model:side="side" :loading="loading.loading">
         <template #form>
           <s-form
             ref="formRef"

@@ -5,8 +5,10 @@ import { computed, onMounted, ref, useTemplateRef } from "vue";
 import { useRouter } from "vue-router";
 import AdminPage from "@/components/AdminPage.vue";
 import AdminRecord from "@/components/AdminRecord.vue";
+import CardSkeleton from "@/components/CardSkeleton.vue";
 import FormActions from "@/components/FormActions.vue";
 import MemberAvatar from "@/components/MemberAvatar.vue";
+import RecordSkeleton from "@/components/RecordSkeleton.vue";
 import SAlert from "@/components/c/sAlert.vue";
 import SCard from "@/components/c/sCard.vue";
 import SCheckbox from "@/components/c/sCheckbox.vue";
@@ -59,12 +61,16 @@ const loading = useLoader();
 const saving = useLoader();
 const holders = ref<Member[]>([]);
 
+const loadingHolders = useLoader();
+
+// Une mise à jour en arrière-plan n'efface pas ce qui est déjà affiché
+const isLoading = computed(() => loading.loading && !!roleId && !role.value);
 const role = computed(() => roles.roles.find(({ id }) => id === roleId));
 const isMissing = computed(() => !!roleId && !role.value && !loading.loading);
 const isLocked = computed(() => !!role.value && !role.value.editable);
 
-const draft = ref<RoleDraft>(createDraft());
-const savedDraft = ref<RoleDraft>(createDraft());
+const draft = ref<RoleDraft>(createDraft(role.value));
+const savedDraft = ref<RoleDraft>(createDraft(role.value));
 
 const hasChanges = computed(
   () =>
@@ -100,7 +106,12 @@ function togglePermission({ value, requires }: PermissionOption, checked: boolea
 
 async function load() {
   await roles.load();
-  resetDraft();
+  if (!hasChanges.value) {
+    resetDraft();
+  }
+}
+
+async function loadHolders() {
   if (roleId && user.can("members.read")) {
     holders.value = await members.search({ role: roleId });
   }
@@ -130,11 +141,14 @@ async function handleSubmit() {
 
 useUnsavedChanges(() => hasChanges.value);
 
-onMounted(() => loading.run(load));
+onMounted(() => Promise.all([loading.run(load), loadingHolders.run(loadHolders)]));
 </script>
 
 <template>
-  <admin-page :title="roleId ? (role?.name ?? 'Profil') : 'Nouveau profil de droits'" sticky>
+  <admin-page
+    :title="roleId ? (role?.name ?? 'Profil') : 'Nouveau profil de droits'"
+    :loading="isLoading"
+    sticky>
     <template v-if="!isLocked && !isMissing" #actions>
       <form-actions
         :changed="hasChanges"
@@ -147,7 +161,12 @@ onMounted(() => loading.run(load));
         <template #default>Ce profil n'existe pas, ou plus.</template>
       </s-alert>
       <div v-else class="columns">
+        <s-flex v-if="isLoading" :size="16" vertical>
+          <card-skeleton :fields="1" />
+          <card-skeleton v-for="group in PERMISSION_GROUPS" :key="group.label" />
+        </s-flex>
         <s-form
+          v-else
           ref="formRef"
           :disabled="isLocked"
           :model="draft"
@@ -191,7 +210,15 @@ onMounted(() => loading.run(load));
           </s-flex>
         </s-form>
         <s-card v-if="roleId && user.can('members.read')" size="small" title="Donné à">
-          <s-flex v-if="holders.length" :size="12" vertical>
+          <s-flex v-if="loadingHolders.loading" :size="12" vertical>
+            <record-skeleton
+              v-for="index in 3"
+              :key="index"
+              :index="index"
+              :media="{ width: '2rem', height: '2rem', round: true }"
+              detailed />
+          </s-flex>
+          <s-flex v-else-if="holders.length" :size="12" vertical>
             <admin-record
               v-for="member in holders"
               :key="member.id"

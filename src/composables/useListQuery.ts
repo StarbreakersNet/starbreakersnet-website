@@ -1,4 +1,4 @@
-import { computed } from "vue";
+import { shallowRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
 /**
@@ -9,16 +9,18 @@ export function useListQuery<T extends Record<string, string>>(defaults: T) {
   const route = useRoute();
   const router = useRouter();
 
-  const query = computed(
-    () =>
-      Object.fromEntries(
-        Object.entries(defaults).map(([key, value]) => [key, String(route.query[key] ?? value)])
-      ) as T
-  );
+  const { name } = route;
+  const query = shallowRef<T>(readQuery());
+
+  function readQuery() {
+    return Object.fromEntries(
+      Object.entries(defaults).map(([key, value]) => [key, String(route.query[key] ?? value)])
+    ) as T;
+  }
 
   function update(changes: Partial<T>) {
     // Un autre filtre ou un autre tri ramène à la première page
-    const next = { ...query.value, page: "1", ...changes };
+    const next: Record<string, string | undefined> = { ...query.value, page: "1", ...changes };
 
     return router.replace({
       query: Object.fromEntries(
@@ -26,6 +28,16 @@ export function useListQuery<T extends Record<string, string>>(defaults: T) {
       ),
     });
   }
+
+  // Pendant la transition, la liste qui part voit déjà l'adresse de la page suivante
+  watch(
+    () => route.query,
+    () => {
+      if (route.name === name) {
+        query.value = readQuery();
+      }
+    }
+  );
 
   return { query, update };
 }

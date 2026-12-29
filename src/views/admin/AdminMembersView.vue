@@ -10,6 +10,7 @@ import MemberAvatar from "@/components/MemberAvatar.vue";
 import MemberStatusTag from "@/components/MemberStatusTag.vue";
 import SButton from "@/components/c/sButton.vue";
 import SSelect from "@/components/c/sSelect.vue";
+import SSkeleton from "@/components/c/sSkeleton.vue";
 import { useListQuery } from "@/composables/useListQuery";
 import { useLoader } from "@/composables/useLoader";
 import { useMemberActions } from "@/composables/useMemberActions";
@@ -24,7 +25,14 @@ import { renderIcon } from "@/utils/icons";
 import { formatUserTag } from "@/utils/userTag";
 
 const COLUMNS: AdminColumn[] = [
-  { key: "username", title: "Membre", minWidth: 180, sortable: true, main: true },
+  {
+    key: "username",
+    title: "Membre",
+    minWidth: 180,
+    sortable: true,
+    main: true,
+    media: { width: "2rem", height: "2rem", round: true },
+  },
   { key: "email", title: "Email", minWidth: 190, sortable: true },
   { key: "fullName", title: "Nom", width: 160, hidden: true },
   { key: "roleName", title: "Profil de droits", width: 130 },
@@ -62,13 +70,15 @@ const selectedMembers = computed(() =>
   store.members.filter(({ id }) => selection.value.includes(id))
 );
 
+async function refresh() {
+  await Promise.all([
+    store.load({ ...query.value, page: Number(query.value.page) }),
+    store.loadCounts(),
+  ]);
+}
+
 async function load() {
-  await loading.run(() =>
-    Promise.all([
-      store.load({ ...query.value, page: Number(query.value.page) }),
-      store.loadCounts(),
-    ])
-  );
+  await loading.run(refresh);
 }
 
 function getLink(member: Member) {
@@ -103,11 +113,11 @@ async function handleAction({ key, row: member }: AdminRowAction<Member>) {
       break;
     case "disable":
       await memberActions.toggleDisabled([member]);
-      await load();
+      await refresh();
       break;
     case "remove":
       await memberActions.remove(member);
-      await load();
+      await refresh();
       break;
   }
 }
@@ -115,7 +125,7 @@ async function handleAction({ key, row: member }: AdminRowAction<Member>) {
 async function disableSelection() {
   await memberActions.toggleDisabled(selectedMembers.value.filter(memberActions.canDisable));
   selection.value = [];
-  await load();
+  await refresh();
 }
 
 watch(query, (value, previous) => {
@@ -164,6 +174,7 @@ onMounted(async () => {
           clearable
           placeholder="Tous les profils"
           @update:value="update({ role: $event ?? '' })" />
+        <s-skeleton v-else-if="user.can('roles')" class="role-filter" size="medium" />
       </template>
       <template #bulk>
         <s-button secondary size="small" @click="disableSelection()">Désactiver</s-button>

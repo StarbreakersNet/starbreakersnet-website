@@ -2,16 +2,20 @@
 import { DateTime } from "luxon";
 import { useThemeVars } from "naive-ui";
 import { computed } from "vue";
+import SFlex from "@/components/c/sFlex.vue";
+import SSkeleton from "@/components/c/sSkeleton.vue";
 import STooltip from "@/components/c/sTooltip.vue";
 import SText from "@/components/c/sText.vue";
 import { APP_LOCALE } from "@/utils/locale";
 
-const { weeks } = defineProps<{
+const { weeks = [], loading = false } = defineProps<{
+  loading?: boolean;
   /** De la plus ancienne à celle en cours */
-  weeks: { week: string; count: number }[];
+  weeks?: { week: string; count: number }[];
 }>();
 
 const LABEL_STEP = 4;
+const SKELETON_HEIGHTS = [40, 55, 50, 35, 45, 60, 55, 70, 60, 80, 75, 30];
 
 const themeVars = useThemeVars();
 
@@ -32,7 +36,10 @@ function hasLabel(index: number) {
 </script>
 
 <template>
-  <ol class="signups-chart">
+  <s-flex v-if="loading" :size="12" :wrap="false" align="end" class="placeholder">
+    <s-skeleton v-for="(height, index) in SKELETON_HEIGHTS" :key="index" :height="`${height}%`" />
+  </s-flex>
+  <ol v-else class="signups-chart">
     <s-tooltip v-for="({ week, count }, index) in weeks" :key="week">
       <template #trigger>
         <li class="week">
@@ -49,6 +56,11 @@ function hasLabel(index: number) {
 </template>
 
 <style lang="scss" scoped>
+// Même hauteur que le graphique et ses dates
+.placeholder {
+  height: 10.5rem;
+}
+
 .signups-chart {
   display: flex;
   padding: 0;

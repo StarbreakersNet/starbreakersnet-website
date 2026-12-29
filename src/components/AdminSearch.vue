@@ -4,12 +4,15 @@ import _ from "lodash";
 import type { MenuOption } from "naive-ui";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { type RouteLocationRaw, useRouter } from "vue-router";
+import RecordSkeleton from "@/components/RecordSkeleton.vue";
 import SCard from "@/components/c/sCard.vue";
+import SFlex from "@/components/c/sFlex.vue";
 import SInput from "@/components/c/sInput.vue";
 import SMenu from "@/components/c/sMenu.vue";
 import SModal from "@/components/c/sModal.vue";
 import SScrollbar from "@/components/c/sScrollbar.vue";
 import SText from "@/components/c/sText.vue";
+import { useLoader } from "@/composables/useLoader";
 import { useAdminAppsStore } from "@/stores/adminApps";
 import { useAdminSlidesStore } from "@/stores/adminSlides";
 import { useMembersStore } from "@/stores/members";
@@ -43,6 +46,9 @@ const members = useMembersStore();
 const search = ref("");
 const activeIndex = ref(0);
 const foundMembers = ref<Member[]>([]);
+/** Dernière recherche dont les membres sont arrivés */
+const searchedText = ref("");
+const loadingContents = useLoader();
 
 const pages = computed<Result[]>(() =>
   getAllowedGroups(user.can).flatMap(({ label: group, modules }) =>
@@ -110,13 +116,22 @@ const options = computed<MenuOption[]>(() =>
   }))
 );
 
-async function searchMembers() {
-  const found =
-    search.value.trim() && user.can("members.read")
-      ? await members.search({ search: search.value })
-      : [];
+const isSearching = computed(
+  () =>
+    !!search.value.trim() &&
+    (loadingContents.loading || (user.can("members.read") && searchedText.value !== search.value))
+);
 
-  foundMembers.value = found.slice(0, MEMBERS_MAX);
+async function searchMembers() {
+  const text = search.value;
+  const found =
+    text.trim() && user.can("members.read") ? await members.search({ search: text }) : [];
+
+  // Une réponse en retard sur ce qui est écrit maintenant est ignorée
+  if (text === search.value) {
+    foundMembers.value = found.slice(0, MEMBERS_MAX);
+    searchedText.value = text;
+  }
 }
 
 const searchMembersLater = _.debounce(searchMembers, SEARCH_DELAY);
@@ -162,6 +177,13 @@ function handleShortcut(event: KeyboardEvent) {
   }
 }
 
+async function loadContents() {
+  await Promise.all([
+    user.can("slides") && !adminSlides.slides.length && adminSlides.load(),
+    user.can("apps") && !adminApps.apps.length && adminApps.load(),
+  ]);
+}
+
 watch(activeIndex, async () => {
   await nextTick();
   document
@@ -177,10 +199,7 @@ watch(search, () => {
 watch(show, async isShown => {
   search.value = "";
   if (isShown) {
-    await Promise.all([
-      user.can("slides") && !adminSlides.slides.length && adminSlides.load(),
-      user.can("apps") && !adminApps.apps.length && adminApps.load(),
-    ]);
+    await loadingContents.run(loadContents);
   }
 });
 
@@ -213,7 +232,14 @@ onBeforeUnmount(() => {
           :value="results[activeIndex]?.key"
           @update:value="openKey($event)" />
       </s-scrollbar>
-      <s-text v-else class="empty" depth="3" tag="p">Aucun résultat.</s-text>
+      <s-flex v-if="isSearching" :size="16" class="searching" vertical>
+        <record-skeleton
+          v-for="index in 2"
+          :key="index"
+          :index="index"
+          :media="{ width: '1.125rem', height: '1.125rem', round: true }" />
+      </s-flex>
+      <s-text v-else-if="!results.length" class="empty" depth="3" tag="p">Aucun résultat.</s-text>
     </s-card>
   </s-modal>
 </template>
@@ -231,6 +257,10 @@ onBeforeUnmount(() => {
   .results {
     max-height: 50svh;
     margin-top: 0.5rem;
+  }
+
+  .searching {
+    padding: 0.75rem;
   }
 
   .empty {

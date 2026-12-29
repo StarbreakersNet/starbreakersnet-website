@@ -5,8 +5,6 @@ import { supabase } from "@/utils/supabaseClient";
 export interface AdminLogQuery {
   search?: string;
   module?: string;
-  /** Membre qui a fait l'action */
-  actor?: string;
   /** Élément concerné */
   target?: string;
   page?: number;
@@ -42,8 +40,8 @@ function toEntry(row: AdminLogRow): AdminLogEntry {
 // Journal du back office : qui a fait quoi, écrit par la base elle-même
 export const useAdminLogStore = defineStore("adminLog", () => {
   /** Renvoie null si le journal n'a pas pu être lu */
-  async function fetchEntries(query: AdminLogQuery) {
-    const { data, error } = await supabase.rpc("list_admin_log", query);
+  async function fetchEntries({ module, ...query }: AdminLogQuery) {
+    const { data, error } = await supabase.rpc("list_admin_log", { only_module: module, ...query });
     const rows = (data ?? []) as AdminLogRow[];
 
     return error ? null : { entries: rows.map(toEntry), total: rows[0]?.total ?? 0 };

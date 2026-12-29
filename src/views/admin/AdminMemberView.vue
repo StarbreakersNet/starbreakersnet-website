@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { IconLock, IconLockOpen, IconTrash } from "@tabler/icons-vue";
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import AdminLogTimeline from "@/components/AdminLogTimeline.vue";
 import AdminPage from "@/components/AdminPage.vue";
@@ -13,6 +13,7 @@ import SDescriptions from "@/components/c/sDescriptions.vue";
 import SDescriptionsItem from "@/components/c/sDescriptionsItem.vue";
 import SFlex from "@/components/c/sFlex.vue";
 import SSelect from "@/components/c/sSelect.vue";
+import SSkeleton from "@/components/c/sSkeleton.vue";
 import STag from "@/components/c/sTag.vue";
 import SText from "@/components/c/sText.vue";
 import { useLoader } from "@/composables/useLoader";
@@ -60,6 +61,28 @@ const roleOptions = computed(() => [
   })),
 ]);
 
+const infos = computed(() => {
+  const {
+    username,
+    tag = 0,
+    firstName,
+    lastName,
+    email,
+    confirmed,
+    createdAt,
+    lastSignInAt,
+  } = member.value ?? {};
+
+  return {
+    "Pseudo": `${username}${formatUserTag(tag)}`,
+    "Nom": [firstName, lastName].filter(Boolean).join(" ") || "Non renseigné",
+    "Email": email,
+    "Email confirmé": confirmed ? "Oui" : "Non",
+    "Inscription": createdAt && formatDateTime(createdAt),
+    "Dernière connexion": lastSignInAt ? formatDateTime(lastSignInAt) : "Jamais",
+  };
+});
+
 const permissions = computed(() =>
   PERMISSION_OPTIONS.filter(
     ({ value }) => role.value?.fullAccess || role.value?.permissions.includes(value)
@@ -99,19 +122,17 @@ async function removeMember() {
   }
 }
 
-watch(
-  () => memberId,
-  () => loading.run(load)
-);
 onMounted(() => loading.run(load));
 </script>
 
 <template>
   <admin-page
     :detail="member ? `Membre ${formatUserTag(member.tag)}` : ''"
+    :loading="loading.loading"
     :title="member?.username ?? 'Membre'">
-    <template v-if="member" #media>
-      <member-avatar :name="member.username" :size="44" />
+    <template #media>
+      <member-avatar v-if="member" :name="member.username" :size="44" />
+      <s-skeleton v-else-if="loading.loading" circle class="avatar" height="44px" />
     </template>
     <template v-if="member" #extra>
       <member-status-tag :member="member" />
@@ -138,7 +159,7 @@ onMounted(() => loading.run(load));
       <s-alert v-if="!member && !loading.loading" type="warning">
         <template #default>Ce membre n'existe pas, ou plus.</template>
       </s-alert>
-      <div v-else-if="member" class="columns">
+      <div v-else class="columns">
         <s-flex :size="16" vertical>
           <s-card size="small" title="Informations">
             <s-descriptions
@@ -146,23 +167,9 @@ onMounted(() => loading.run(load));
               :label-style="{ display: 'inline-block', width: '10rem', opacity: 0.65 }"
               label-placement="left"
               separator="">
-              <s-descriptions-item label="Pseudo">
-                {{ member.username }}{{ formatUserTag(member.tag) }}
-              </s-descriptions-item>
-              <s-descriptions-item label="Nom">
-                {{
-                  [member.firstName, member.lastName].filter(Boolean).join(" ") || "Non renseigné"
-                }}
-              </s-descriptions-item>
-              <s-descriptions-item label="Email">{{ member.email }}</s-descriptions-item>
-              <s-descriptions-item label="Email confirmé">
-                {{ member.confirmed ? "Oui" : "Non" }}
-              </s-descriptions-item>
-              <s-descriptions-item label="Inscription">
-                {{ formatDateTime(member.createdAt) }}
-              </s-descriptions-item>
-              <s-descriptions-item label="Dernière connexion">
-                {{ member.lastSignInAt ? formatDateTime(member.lastSignInAt) : "Jamais" }}
+              <s-descriptions-item v-for="(value, label) in infos" :key="label" :label="label">
+                <s-skeleton v-if="loading.loading" class="info" text width="9rem" />
+                <template v-else>{{ value }}</template>
               </s-descriptions-item>
             </s-descriptions>
           </s-card>
@@ -171,7 +178,8 @@ onMounted(() => loading.run(load));
           </s-card>
         </s-flex>
         <s-card size="small" title="Profil de droits">
-          <s-flex :size="10" vertical>
+          <s-skeleton v-if="loading.loading" size="medium" />
+          <s-flex v-else-if="member" :size="10" vertical>
             <s-select
               v-if="user.can('roles')"
               :disabled="!canChangeRole"
@@ -205,6 +213,14 @@ onMounted(() => loading.run(load));
   @media (max-width: variables.$sn-tablet) {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.info {
+  display: inline-block;
+}
+
+.avatar {
+  flex: none;
 }
 
 .hint {

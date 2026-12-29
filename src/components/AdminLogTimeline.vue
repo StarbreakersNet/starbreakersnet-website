@@ -1,7 +1,8 @@
 <script lang="ts" setup>
 import { computed, onMounted, ref } from "vue";
+import RecordSkeleton from "@/components/RecordSkeleton.vue";
 import SEmpty from "@/components/c/sEmpty.vue";
-import SSkeleton from "@/components/c/sSkeleton.vue";
+import SFlex from "@/components/c/sFlex.vue";
 import STimeline from "@/components/c/sTimeline.vue";
 import STimelineItem from "@/components/c/sTimelineItem.vue";
 import { useLoader } from "@/composables/useLoader";
@@ -43,7 +44,14 @@ onMounted(() => loading.run(load));
 </script>
 
 <template>
-  <s-skeleton v-if="loading.loading" :repeat="4" text />
+  <s-flex v-if="loading.loading" :size="20" vertical>
+    <record-skeleton
+      v-for="index in 4"
+      :key="index"
+      :index="index"
+      :media="{ width: '0.875rem', height: '0.875rem', round: true }"
+      detailed />
+  </s-flex>
   <s-timeline v-else-if="shown.length" class="admin-log-timeline">
     <s-timeline-item
       v-for="entry in shown"

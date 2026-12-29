@@ -26,8 +26,11 @@ const user = useUserStore();
 
 const isTouch = useMediaQuery(TOUCH_QUERY);
 const theme = computed(() => getNaiveTheme(user.settings.theme));
+// La page qui part garde son thème pendant la transition
+const shownLayout = ref<LayoutType>();
+const layout = computed(() => shownLayout.value ?? route.meta.layout);
 const themeOverride = computed(() =>
-  route.meta.layout === "admin"
+  layout.value === "admin"
     ? getAdminOverrideTheme(user.settings.theme, isTouch.value)
     : getNaiveOverrideTheme(user.settings.theme)
 );
@@ -47,7 +50,7 @@ const maintenanceConfig = {
 // Sur iPhone, Safari montre le fond du site sous ses barres : il prend la couleur de la page affichée
 const bodyColor = computed(() => {
   const { pageColor, bodyColor: siteColor } = themeOverride.value.common ?? {};
-  const isPage = route.name && PAGE_LAYOUTS.includes(route.meta.layout ?? "page");
+  const isPage = route.name && PAGE_LAYOUTS.includes(layout.value ?? "page");
 
   return isPage && !maintenanceMode.value ? pageColor : siteColor;
 });
@@ -80,7 +83,10 @@ onMounted(async () => {
     <n-message-provider placement="bottom">
       <n-notification-provider placement="bottom-right">
         <n-modal-provider>
-          <app-layout :maintenance-mode />
+          <app-layout
+            :layout="layout"
+            :maintenance-mode
+            @page-changed="shownLayout = route.meta.layout ?? 'page'" />
         </n-modal-provider>
       </n-notification-provider>
     </n-message-provider>

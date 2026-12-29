@@ -20,7 +20,13 @@ import { getContentActions } from "@/utils/contentActions";
 import { matchesSearch } from "@/utils/search";
 
 const COLUMNS: AdminColumn[] = [
-  { key: "name", title: "App", minWidth: 240, main: true },
+  {
+    key: "name",
+    title: "App",
+    minWidth: 240,
+    main: true,
+    media: { width: "2.75rem", height: "1.75rem" },
+  },
   { key: "target", title: "Ouvre", minWidth: 220 },
   { key: "place", title: "Place", width: 140 },
   { key: "published", title: "État", width: 110, main: true },
@@ -37,13 +43,20 @@ const loading = useLoader();
 const saving = useLoader();
 const selection = ref<string[]>([]);
 
+// Déjà en mémoire, la liste s'affiche tout de suite et se met à jour ensuite
+const isLoading = computed(() => loading.loading && !adminApps.apps.length);
+
 const views = computed(() => {
   const online = adminApps.apps.filter(({ published }) => published).length;
 
   return [
-    { value: "all", label: "Toutes", count: adminApps.apps.length },
-    { value: "online", label: "En ligne", count: online },
-    { value: "hidden", label: "Masquées", count: adminApps.apps.length - online },
+    { value: "all", label: "Toutes", count: isLoading.value ? undefined : adminApps.apps.length },
+    { value: "online", label: "En ligne", count: isLoading.value ? undefined : online },
+    {
+      value: "hidden",
+      label: "Masquées",
+      count: isLoading.value ? undefined : adminApps.apps.length - online,
+    },
   ];
 });
 
@@ -158,7 +171,8 @@ onMounted(load);
         v-model:selection="selection"
         :columns="COLUMNS"
         :failed="adminApps.failed"
-        :loading="loading.loading || saving.loading"
+        :busy="saving.loading"
+        :loading="isLoading"
         :reorderable="isComplete"
         :row-actions="getActions"
         :row-link="getLink"

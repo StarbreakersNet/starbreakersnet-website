@@ -34,6 +34,7 @@ const confirm = useConfirm();
 const { query, update } = useListQuery({ search: "", sort: "" });
 
 const loading = useLoader();
+const saving = useLoader();
 
 const rows = computed(() =>
   sortRows(
@@ -75,7 +76,7 @@ async function removeRole(role: Role) {
   });
 
   if (confirmed) {
-    await loading.run(() => store.remove(role));
+    await saving.run(() => store.remove(role));
   }
 }
 
@@ -112,7 +113,8 @@ onMounted(load);
       <admin-table
         :columns="COLUMNS"
         :failed="store.failed"
-        :loading="loading.loading"
+        :busy="saving.loading"
+        :loading="loading.loading && !store.roles.length"
         :row-actions="getActions"
         :row-link="getLink"
         :rows="rows"

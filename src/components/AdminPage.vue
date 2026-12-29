@@ -1,11 +1,11 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
-import { computed } from "vue";
 import { useRoute } from "vue-router";
 import SBreadcrumb from "@/components/c/sBreadcrumb.vue";
 import SBreadcrumbItem from "@/components/c/sBreadcrumbItem.vue";
 import SFlex from "@/components/c/sFlex.vue";
 import SH1 from "@/components/c/sH1.vue";
+import SSkeleton from "@/components/c/sSkeleton.vue";
 import SText from "@/components/c/sText.vue";
 import { findAdminModule } from "@/utils/adminModules";
 
@@ -14,11 +14,14 @@ const {
   title,
   detail = "",
   sticky = false,
+  loading = false,
 } = defineProps<{
   title: string;
   detail?: string;
   /** L'en-tête reste en haut, pour garder "Enregistrer" sous la main */
   sticky?: boolean;
+  /** Le titre n'est pas encore connu */
+  loading?: boolean;
 }>();
 
 defineSlots<{
@@ -30,11 +33,12 @@ defineSlots<{
   extra?(): unknown;
 }>();
 
-const route = useRoute();
 const themeVars = useThemeVars();
 
-const place = computed(() => findAdminModule(route.meta.module));
-const isRecord = computed(() => !!route.meta.module && route.name !== route.meta.module);
+// Lus une seule fois : pendant la transition, la page qui part voit déjà l'adresse de la suivante
+const { meta, name } = useRoute();
+const place = findAdminModule(meta.module);
+const isRecord = !!meta.module && name !== meta.module;
 </script>
 
 <template>
@@ -49,14 +53,20 @@ const isRecord = computed(() => !!route.meta.module && route.name !== route.meta
             {{ place.module.label }}
           </router-link>
         </s-breadcrumb-item>
-        <s-breadcrumb-item :clickable="false">{{ title }}</s-breadcrumb-item>
+        <s-breadcrumb-item :clickable="false">
+          <s-skeleton v-if="loading" class="crumb" text width="5rem" />
+          <template v-else>{{ title }}</template>
+        </s-breadcrumb-item>
       </s-breadcrumb>
       <s-flex :size="[24, 12]" justify="space-between" wrap>
         <s-flex :size="14" :wrap="false" class="heading">
           <slot name="media" />
           <div class="texts">
             <s-flex :size="10" wrap>
-              <s-h1 class="title">{{ title }}</s-h1>
+              <s-h1 class="title">
+                <s-skeleton v-if="loading" text width="10rem" />
+                <template v-else>{{ title }}</template>
+              </s-h1>
               <slot name="extra" />
             </s-flex>
             <s-text v-if="detail" depth="3" tag="p">{{ detail }}</s-text>
@@ -95,6 +105,10 @@ const isRecord = computed(() => !!route.meta.module && route.name !== route.meta
 
   .breadcrumb {
     margin-bottom: 0.375rem;
+  }
+
+  .crumb {
+    display: inline-block;
   }
 
   .heading,
