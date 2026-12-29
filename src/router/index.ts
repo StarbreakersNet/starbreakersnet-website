@@ -84,6 +84,12 @@ const router = createRouter({
           props: true,
           meta: { permission: "slides" },
         },
+        {
+          path: "membres",
+          name: "admin-members",
+          component: () => import("@/views/admin/AdminMembersView.vue"),
+          meta: { permission: "members.read" },
+        },
       ],
     },
     {
