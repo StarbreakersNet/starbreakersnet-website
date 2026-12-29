@@ -37,7 +37,7 @@ const LOGIN_OPTION: DropdownOption = {
 };
 const ADMIN_OPTION: DropdownOption = {
   label: "Administration",
-  key: "admin",
+  key: "admin-dashboard",
   icon: () => renderIcon(IconSettings),
 };
 const LOGOUT_OPTION: DropdownOption = {
@@ -68,7 +68,7 @@ function memberOptions(): DropdownOption[] {
   return [
     { key: "identity", type: "render", render: renderIdentity },
     { label: "Mon compte", key: "account", icon: () => renderIcon(IconUser) },
-    ...(user.infos.permissions.length ? [ADMIN_OPTION] : []),
+    ...(user.infos.permissions.length && route.meta.layout !== "admin" ? [ADMIN_OPTION] : []),
   ];
 }
 

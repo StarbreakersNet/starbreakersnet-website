@@ -30,10 +30,10 @@ export const useAdminAppsStore = defineStore("adminApps", () => {
     }
   }
 
-  async function move(index: number, step: -1 | 1) {
+  async function move(from: number, to: number) {
     const previous = apps.value;
 
-    apps.value = moveItem(previous, index, step);
+    apps.value = moveItem(previous, from, to);
     const { error } = await supabase.rpc("reorder_apps", {
       app_ids: apps.value.map(app => app.id),
     });

@@ -1,16 +1,15 @@
 <script lang="ts" setup>
-import { IconArrowLeft } from "@tabler/icons-vue";
 import _ from "lodash";
 import type { FormRules } from "naive-ui";
 import { computed, onMounted, ref, useTemplateRef, watch } from "vue";
 import { useRouter } from "vue-router";
+import AdminPage from "@/components/AdminPage.vue";
+import FormActions from "@/components/FormActions.vue";
 import AppIconField from "@/components/AppIconField.vue";
 import AppSlide from "@/components/AppSlide.vue";
 import AppTile from "@/components/AppTile.vue";
 import HomePreview from "@/components/HomePreview.vue";
-import SaveBar from "@/components/SaveBar.vue";
 import SAlert from "@/components/c/sAlert.vue";
-import SButton from "@/components/c/sButton.vue";
 import SCard from "@/components/c/sCard.vue";
 import SColorPicker from "@/components/c/sColorPicker.vue";
 import SFlex from "@/components/c/sFlex.vue";
@@ -18,16 +17,17 @@ import SForm from "@/components/c/sForm.vue";
 import SFormItem from "@/components/c/sFormItem.vue";
 import SFormItemGi from "@/components/c/sFormItemGi.vue";
 import SGrid from "@/components/c/sGrid.vue";
-import SH2 from "@/components/c/sH2.vue";
 import SInput from "@/components/c/sInput.vue";
 import SRadioButton from "@/components/c/sRadioButton.vue";
 import SRadioGroup from "@/components/c/sRadioGroup.vue";
 import SSelect from "@/components/c/sSelect.vue";
 import SSwitch from "@/components/c/sSwitch.vue";
+import SThemeProvider from "@/components/c/sThemeProvider.vue";
 import { useLoader } from "@/composables/useLoader";
 import { useUnsavedChanges } from "@/composables/useUnsavedChanges";
 import { APP_PAGES, APPS_WITH_FILE } from "@/models/AppPage";
 import { useAdminAppsStore } from "@/stores/adminApps";
+import { useUserStore } from "@/stores/user";
 import type { AppDraft } from "@/types/AppDraft";
 import type { SFormInst } from "@/types/components/c/sForm";
 import {
@@ -47,6 +47,7 @@ const { appId = "" } = defineProps<{
 
 const router = useRouter();
 const adminApps = useAdminAppsStore();
+const user = useUserStore();
 
 const formRef = useTemplateRef<SFormInst>("formRef");
 const iconItemRef = useTemplateRef<InstanceType<typeof SFormItem>>("iconItemRef");
@@ -116,10 +117,6 @@ async function load() {
   resetDraft();
 }
 
-function openList() {
-  router.push({ name: "admin-apps" });
-}
-
 async function isFormValid() {
   try {
     await formRef.value?.validate();
@@ -155,147 +152,132 @@ onMounted(async () => {
 </script>
 
 <template>
-  <section class="admin-app-view">
-    <s-flex :size="16" class="head">
-      <s-button circle secondary size="small" tooltip="Toutes les apps" @click="openList()">
-        <template #icon>
-          <icon-arrow-left />
-        </template>
-      </s-button>
-      <s-h2 class="title">{{ appId ? app?.name : "Nouvelle app" }}</s-h2>
-    </s-flex>
-    <s-alert v-if="isMissing" type="warning">
-      <template #default>Cette app n'existe pas, ou plus.</template>
-    </s-alert>
-    <div v-else-if="!loading.loading" class="columns">
-      <s-form ref="formRef" :model="draft" :rules="rules" class="fields" @submit="handleSubmit()">
-        <s-card title="Contenu">
-          <s-form-item label="Nom" path="name">
-            <s-input v-model:value="draft.name" :maxlength="APP_NAME_MAX" placeholder="" />
-          </s-form-item>
-          <s-form-item label="Description" path="description">
-            <s-input
-              v-model:value="draft.description"
-              :autosize="{ minRows: 2, maxRows: 5 }"
-              :maxlength="APP_DESCRIPTION_MAX"
-              placeholder=""
-              show-count
-              type="textarea" />
-          </s-form-item>
-          <s-form-item :show-feedback="false" label="En ligne">
-            <s-switch v-model:value="draft.published" />
-          </s-form-item>
-        </s-card>
-        <s-card title="Ouverture">
-          <s-form-item label="L'app ouvre">
-            <s-radio-group v-model:value="draft.target">
-              <s-radio-button value="link">Un lien</s-radio-button>
-              <s-radio-button value="page">Une page du site</s-radio-button>
-            </s-radio-group>
-          </s-form-item>
-          <s-form-item v-if="draft.target === 'link'" key="link" label="Lien" path="externalLink">
-            <s-input v-model:value="draft.externalLink" placeholder="https://…" />
-          </s-form-item>
-          <s-form-item v-else key="page" label="Page" path="routeName">
-            <s-select v-model:value="draft.routeName" :options="APP_PAGES" placeholder="" />
-          </s-form-item>
-          <s-form-item label="Texte du bouton" path="actionLabel">
-            <s-input
-              v-model:value="draft.actionLabel"
-              :maxlength="APP_ACTION_LABEL_MAX"
-              placeholder="Ouvrir Baskul" />
-          </s-form-item>
-        </s-card>
-        <s-card title="Apparence">
-          <s-form-item ref="iconItemRef" label="Icône" path="icon">
-            <app-icon-field v-model="draft.icon" :has-file="hasFile" />
-          </s-form-item>
-          <s-grid :x-gap="16" cols="1 420:2">
-            <s-form-item-gi label="Couleur" path="color">
-              <s-color-picker :value="draft.color" @update:value="handleColorChange($event)" />
-            </s-form-item-gi>
-            <s-form-item-gi label="Reflet, en haut à gauche" path="highlight">
-              <s-color-picker v-model:value="draft.highlight" />
-            </s-form-item-gi>
-          </s-grid>
-        </s-card>
-      </s-form>
-      <s-flex :size="24" align="center" class="preview" vertical>
-        <div class="tile" @click.capture.prevent.stop>
-          <app-tile :app="preview" show-name />
-        </div>
-        <home-preview :aimed-app="preview" :apps="previewApps" class="home">
-          <app-slide :app="preview" />
-        </home-preview>
-      </s-flex>
-    </div>
-    <save-bar
-      :saving="saving.loading"
-      :show="hasChanges"
-      @canceled="handleCancel()"
-      @saved="handleSubmit()" />
-  </section>
+  <admin-page :title="appId ? (app?.name ?? 'App') : 'Nouvelle app'" sticky>
+    <template v-if="!isMissing" #actions>
+      <form-actions
+        :changed="hasChanges"
+        :saving="saving.loading"
+        @canceled="handleCancel()"
+        @saved="handleSubmit()" />
+    </template>
+    <template #default>
+      <s-alert v-if="isMissing" type="warning">
+        <template #default>Cette app n'existe pas, ou plus.</template>
+      </s-alert>
+      <div v-else-if="!loading.loading" class="columns">
+        <s-form ref="formRef" :model="draft" :rules="rules" class="fields" @submit="handleSubmit()">
+          <s-card size="small" title="Contenu">
+            <s-form-item label="Nom" path="name">
+              <s-input v-model:value="draft.name" :maxlength="APP_NAME_MAX" placeholder="" />
+            </s-form-item>
+            <s-form-item label="Description" path="description">
+              <s-input
+                v-model:value="draft.description"
+                :autosize="{ minRows: 2, maxRows: 5 }"
+                :maxlength="APP_DESCRIPTION_MAX"
+                placeholder=""
+                show-count
+                type="textarea" />
+            </s-form-item>
+            <s-form-item :show-feedback="false" label="En ligne">
+              <s-switch v-model:value="draft.published" />
+            </s-form-item>
+          </s-card>
+          <s-card size="small" title="Ouverture">
+            <s-form-item label="L'app ouvre">
+              <s-radio-group v-model:value="draft.target">
+                <s-radio-button value="link">Un lien</s-radio-button>
+                <s-radio-button value="page">Une page du site</s-radio-button>
+              </s-radio-group>
+            </s-form-item>
+            <s-form-item v-if="draft.target === 'link'" key="link" label="Lien" path="externalLink">
+              <s-input v-model:value="draft.externalLink" placeholder="https://…" />
+            </s-form-item>
+            <s-form-item v-else key="page" label="Page" path="routeName">
+              <s-select v-model:value="draft.routeName" :options="APP_PAGES" placeholder="" />
+            </s-form-item>
+            <s-form-item label="Texte du bouton" path="actionLabel">
+              <s-input
+                v-model:value="draft.actionLabel"
+                :maxlength="APP_ACTION_LABEL_MAX"
+                placeholder="Ouvrir Baskul" />
+            </s-form-item>
+          </s-card>
+          <s-card size="small" title="Apparence">
+            <s-form-item ref="iconItemRef" label="Icône" path="icon">
+              <app-icon-field v-model="draft.icon" :has-file="hasFile" />
+            </s-form-item>
+            <s-grid :x-gap="16" cols="1 420:2">
+              <s-form-item-gi label="Couleur" path="color">
+                <s-color-picker :value="draft.color" @update:value="handleColorChange($event)" />
+              </s-form-item-gi>
+              <s-form-item-gi label="Reflet, en haut à gauche" path="highlight">
+                <s-color-picker v-model:value="draft.highlight" />
+              </s-form-item-gi>
+            </s-grid>
+          </s-card>
+        </s-form>
+        <s-flex :size="24" align="center" class="preview" vertical>
+          <s-theme-provider :theme="user.settings.theme">
+            <div class="tile" @click.capture.prevent.stop>
+              <app-tile :app="preview" show-name />
+            </div>
+          </s-theme-provider>
+          <home-preview :aimed-app="preview" :apps="previewApps" class="home">
+            <app-slide :app="preview" />
+          </home-preview>
+        </s-flex>
+      </div>
+    </template>
+  </admin-page>
 </template>
 
 <style lang="scss" scoped>
 @use "@/assets/variables";
 
-.admin-app-view {
-  // Le bas laisse la place à la barre d'enregistrement
-  padding-bottom: 5rem;
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 1.25rem;
+  align-items: start;
+}
 
-  .head {
-    margin-bottom: 1.25rem;
-  }
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
 
-  .title {
-    margin: 0;
-  }
+.preview {
+  position: sticky;
+  top: 9.5rem;
+}
 
+// La place du nom, écrit sous la tuile
+.tile {
+  width: 12rem;
+  padding-bottom: 2.5rem;
+}
+
+.home {
+  width: 100%;
+}
+
+@media (max-width: variables.$sn-tablet) {
   .columns {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: 2rem;
-    align-items: start;
-  }
-
-  .fields {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .preview {
-    position: sticky;
-    top: 6.5rem;
+    position: static;
+    order: -1;
   }
+}
 
-  // La place du nom, écrit sous la tuile
+@media (max-width: variables.$sn-phone) {
   .tile {
-    width: 12rem;
-    padding-bottom: 2.5rem;
-  }
-
-  .home {
-    width: 100%;
-  }
-
-  @media (max-width: variables.$sn-tablet) {
-    .columns {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .preview {
-      position: static;
-      order: -1;
-    }
-  }
-
-  @media (max-width: variables.$sn-phone) {
-    .tile {
-      width: 4rem;
-      padding: 0;
-    }
+    width: 4rem;
+    padding: 0;
   }
 }
 </style>

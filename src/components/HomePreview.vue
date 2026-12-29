@@ -5,6 +5,8 @@ import MainMenu from "@/components/MainMenu.vue";
 import SFlex from "@/components/c/sFlex.vue";
 import SRadioButton from "@/components/c/sRadioButton.vue";
 import SRadioGroup from "@/components/c/sRadioGroup.vue";
+import SThemeProvider from "@/components/c/sThemeProvider.vue";
+import { useUserStore } from "@/stores/user";
 import type { AppItem } from "@/models/AppItem";
 
 // L'accueil sur un vrai écran, avec dans le slot la diapo à essayer
@@ -19,6 +21,8 @@ const DEVICES = {
   phone: { label: "Téléphone", width: 390, height: 844 },
 };
 
+const user = useUserStore();
+
 const device = ref<keyof typeof DEVICES>("computer");
 
 const screen = computed(() => DEVICES[device.value]);
@@ -32,12 +36,14 @@ const screen = computed(() => DEVICES[device.value]);
       </s-radio-button>
     </s-radio-group>
     <device-preview :class="device" :height="screen.height" :width="screen.width">
-      <div class="preview-home">
-        <div class="preview-panel">
-          <slot />
+      <s-theme-provider :theme="user.settings.theme">
+        <div class="preview-home">
+          <div class="preview-panel">
+            <slot />
+          </div>
+          <main-menu :aimed-app="aimedApp" :apps="apps" />
         </div>
-        <main-menu :aimed-app="aimedApp" :apps="apps" />
-      </div>
+      </s-theme-provider>
     </device-preview>
   </s-flex>
 </template>
@@ -55,6 +61,7 @@ const screen = computed(() => DEVICES[device.value]);
   @include variables.sn-home-measures;
 
   height: 100svh;
+  font-size: 1.0625rem;
   overflow: hidden;
 }
 

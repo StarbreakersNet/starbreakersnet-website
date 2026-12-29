@@ -4,7 +4,6 @@ import {
   type RouteLocationNormalized,
   type RouteLocationRaw,
 } from "vue-router";
-import { ADMIN_SECTIONS } from "@/models/AdminSection";
 import { useAppMessage } from "@/composables/useAppMessage";
 import HomeView from "@/views/HomeView.vue";
 import ViewerDiscord from "@/components/ViewerDiscord.vue";
@@ -59,61 +58,91 @@ const router = createRouter({
       meta: { layout: "split", requiresAuth: true },
     },
     {
-      // Sans section dans l'adresse, voir findAdminHome
       path: "/admin",
-      name: "admin",
       component: () => import("@/views/admin/AdminView.vue"),
-      meta: { requiresAuth: true },
+      meta: { layout: "admin", requiresAuth: true },
       children: [
+        {
+          path: "",
+          name: "admin-dashboard",
+          component: () => import("@/views/admin/AdminDashboardView.vue"),
+          meta: { module: "admin-dashboard" },
+        },
         {
           path: "carrousel",
           name: "admin-slides",
           component: () => import("@/views/admin/AdminSlidesView.vue"),
-          meta: { permission: "slides" },
+          meta: { module: "admin-slides", permission: "slides" },
         },
         {
           path: "carrousel/nouvelle",
           name: "admin-slide-new",
           component: () => import("@/views/admin/AdminSlideView.vue"),
-          meta: { permission: "slides" },
+          meta: { module: "admin-slides", permission: "slides" },
         },
         {
           path: "carrousel/:slideId",
           name: "admin-slide",
           component: () => import("@/views/admin/AdminSlideView.vue"),
           props: true,
-          meta: { permission: "slides" },
+          meta: { module: "admin-slides", permission: "slides" },
         },
         {
           path: "apps",
           name: "admin-apps",
           component: () => import("@/views/admin/AdminAppsView.vue"),
-          meta: { permission: "apps" },
+          meta: { module: "admin-apps", permission: "apps" },
         },
         {
           path: "apps/nouvelle",
           name: "admin-app-new",
           component: () => import("@/views/admin/AdminAppView.vue"),
-          meta: { permission: "apps" },
+          meta: { module: "admin-apps", permission: "apps" },
         },
         {
           path: "apps/:appId",
           name: "admin-app",
           component: () => import("@/views/admin/AdminAppView.vue"),
           props: true,
-          meta: { permission: "apps" },
+          meta: { module: "admin-apps", permission: "apps" },
         },
         {
           path: "membres",
           name: "admin-members",
           component: () => import("@/views/admin/AdminMembersView.vue"),
-          meta: { permission: "members.read" },
+          meta: { module: "admin-members", permission: "members.read" },
+        },
+        {
+          path: "membres/:memberId",
+          name: "admin-member",
+          component: () => import("@/views/admin/AdminMemberView.vue"),
+          props: true,
+          meta: { module: "admin-members", permission: "members.read" },
         },
         {
           path: "profils",
           name: "admin-roles",
           component: () => import("@/views/admin/AdminRolesView.vue"),
-          meta: { permission: "roles" },
+          meta: { module: "admin-roles", permission: "roles" },
+        },
+        {
+          path: "profils/nouveau",
+          name: "admin-role-new",
+          component: () => import("@/views/admin/AdminRoleView.vue"),
+          meta: { module: "admin-roles", permission: "roles" },
+        },
+        {
+          path: "profils/:roleId",
+          name: "admin-role",
+          component: () => import("@/views/admin/AdminRoleView.vue"),
+          props: true,
+          meta: { module: "admin-roles", permission: "roles" },
+        },
+        {
+          path: "journal",
+          name: "admin-log",
+          component: () => import("@/views/admin/AdminLogView.vue"),
+          meta: { module: "admin-log", permission: "log" },
         },
       ],
     },
@@ -153,11 +182,13 @@ function showNotFound(to: RouteLocationNormalized): RouteLocationRaw {
   };
 }
 
-function findAdminHome(to: RouteLocationNormalized): RouteLocationRaw {
+// Le tableau de bord n'a pas de droit à lui : il suffit d'en avoir un
+function canOpen({ meta }: RouteLocationNormalized) {
   const user = useUserStore();
-  const section = ADMIN_SECTIONS.find(({ permission }) => user.can(permission));
 
-  return section ? { name: section.routeName, replace: true } : showNotFound(to);
+  return meta.permission
+    ? user.can(meta.permission)
+    : meta.layout !== "admin" || user.infos.permissions.length > 0;
 }
 
 router.beforeEach(async to => {
@@ -183,11 +214,7 @@ router.beforeEach(async to => {
     return { name: "home", query: { login: "1", redirect: to.fullPath } };
   }
 
-  if (to.name === "admin") {
-    return findAdminHome(to);
-  }
-
-  if (to.meta.permission && !useUserStore().can(to.meta.permission)) {
+  if (!canOpen(to)) {
     return showNotFound(to);
   }
 });

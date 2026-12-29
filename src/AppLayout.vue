@@ -72,7 +72,7 @@ function handlePageEnter(page: Element) {
     <maintenance-view v-if="maintenanceMode" />
     <div v-else>
       <transition name="shrink">
-        <app-header v-if="route.name" />
+        <app-header v-if="route.name && route.meta.layout !== 'admin'" />
       </transition>
       <router-view #default="{ Component, route: page }">
         <transition

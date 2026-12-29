@@ -5,4 +5,5 @@ export type Permission =
   | "members.read"
   | "members.disable"
   | "members.delete"
-  | "roles";
+  | "roles"
+  | "log";

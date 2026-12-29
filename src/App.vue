@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
-import { getNaiveOverrideTheme, getNaiveTheme } from "@/utils/naiveTheme";
+import { getAdminOverrideTheme, getNaiveOverrideTheme, getNaiveTheme } from "@/utils/naiveTheme";
 import { vKonami } from "vue-konami";
 import AppLayout from "@/AppLayout.vue";
 import {
@@ -15,16 +15,19 @@ import {
 } from "naive-ui";
 import { useUserStore } from "@/stores/user";
 import type { LayoutType } from "@/types/Router";
-import type { ThemeType } from "@/types/User";
 
 /** Mises en page posées sur le fond de page du thème ; les autres restent sur le bordeaux du site */
-const PAGE_LAYOUTS: LayoutType[] = ["page", "wide", "split"];
+const PAGE_LAYOUTS: LayoutType[] = ["page", "wide", "split", "admin"];
 
 const route = useRoute();
 const user = useUserStore();
 
-const theme = ref(getNaiveTheme("dark"));
-const themeOverride = ref(getNaiveOverrideTheme("dark"));
+const theme = computed(() => getNaiveTheme(user.settings.theme));
+const themeOverride = computed(() =>
+  route.meta.layout === "admin"
+    ? getAdminOverrideTheme(user.settings.theme)
+    : getNaiveOverrideTheme(user.settings.theme)
+);
 const maintenanceMode = ref(false);
 const maintenanceConfig = {
   timeout: 500,
@@ -46,15 +49,9 @@ const bodyColor = computed(() => {
   return isPage && !maintenanceMode.value ? pageColor : siteColor;
 });
 
-function setAppTheme(newTheme: ThemeType) {
-  theme.value = getNaiveTheme(newTheme);
-  themeOverride.value = getNaiveOverrideTheme(newTheme);
-}
-
 watch(
   () => user.settings.theme,
   value => {
-    setAppTheme(value);
     // Pour base.scss : barres de défilement et champs natifs du navigateur
     document.documentElement.dataset.theme = value;
   },
