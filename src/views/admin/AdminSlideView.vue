@@ -89,7 +89,8 @@ function handleCancel() {
 }
 
 async function load() {
-  if (slideId && !slide.value) {
+  // Pour une nouvelle diapo aussi : elle se range après les autres
+  if (!slide.value) {
     await adminSlides.load();
   }
   resetDraft();
