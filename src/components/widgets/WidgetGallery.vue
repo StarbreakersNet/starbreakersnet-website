@@ -12,7 +12,7 @@ import SCard from "@/components/c/sCard.vue";
 import SRadioButton from "@/components/c/sRadioButton.vue";
 import SRadioGroup from "@/components/c/sRadioGroup.vue";
 import STooltip from "@/components/c/sTooltip.vue";
-import { APP_ITEMS } from "@/models/AppItem";
+import { BUILT_IN_APPS } from "@/models/AppItem";
 import { WIDGET_DEFINITIONS, WIDGET_TYPES } from "@/models/WidgetDefinition";
 import { WIDGET_SIZES } from "@/models/WidgetSize";
 import type { NewWidget, WidgetSize, WidgetType } from "@/types/Widget";
@@ -25,7 +25,7 @@ const emit = defineEmits<{
 
 const themeVars = useThemeVars();
 
-const burohApp = APP_ITEMS.find(app => app.id === "buroh")!;
+const burohApp = BUILT_IN_APPS.find(app => app.id === "buroh")!;
 
 // Une carte par colonne sur mobile, jusqu'à trois sur un grand écran
 const COLUMNS = "1 620:2 900:3";

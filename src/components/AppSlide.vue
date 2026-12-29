@@ -39,7 +39,7 @@ const colors = computed(() => getSlideColors(getPanelColor(app.color)));
       </router-link>
       <s-button
         v-else
-        :href="app.externalLink"
+        :href="app.externalLink ?? undefined"
         rel="noopener"
         tag="a"
         target="_blank"

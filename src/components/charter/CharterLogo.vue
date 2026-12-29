@@ -13,7 +13,7 @@ import SLi from "@/components/c/sLi.vue";
 import SP from "@/components/c/sP.vue";
 import SText from "@/components/c/sText.vue";
 import SUl from "@/components/c/sUl.vue";
-import { APP_ITEMS } from "@/models/AppItem";
+import { BUILT_IN_APPS } from "@/models/AppItem";
 import { LOGO_VERSIONS } from "@/models/LogoVersion";
 import { getPanelColor } from "@/utils/slideColors";
 
@@ -75,7 +75,7 @@ const WORDINGS = [
   },
 ];
 
-const exampleApp = APP_ITEMS.find(app => app.id === "discord") ?? APP_ITEMS[0]!;
+const exampleApp = BUILT_IN_APPS.find(app => app.id === "discord") ?? BUILT_IN_APPS[0]!;
 </script>
 
 <template>

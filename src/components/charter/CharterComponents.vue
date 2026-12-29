@@ -33,6 +33,7 @@ import SFormItem from "@/components/c/sFormItem.vue";
 import SInput from "@/components/c/sInput.vue";
 import CharterPanel from "@/components/charter/CharterPanel.vue";
 import SP from "@/components/c/sP.vue";
+import type { AppItem } from "@/models/AppItem";
 import { useCatalogStore } from "@/stores/catalog";
 
 const themeVars = useThemeVars();
@@ -77,6 +78,19 @@ const ICON_LEVELS = [
   { id: "near", name: "Niveau 3 : le plus près" },
   { id: "all", name: "Ensemble" },
 ];
+
+// Ses trois niveaux se voient sur sa propre couleur
+const EXAMPLE_APP: AppItem = {
+  id: "miroar",
+  name: "Miroar",
+  description: "",
+  actionLabel: "",
+  routeName: null,
+  externalLink: null,
+  color: "#9a19a9",
+  highlight: "#d946ef",
+  icon: null,
+};
 
 const GLASSES = [
   {
@@ -141,7 +155,6 @@ const MEDIA_RULES = [
 ];
 
 const catalog = useCatalogStore();
-const exampleApp = catalog.findApp("miroar")!;
 </script>
 
 <template>
@@ -219,9 +232,9 @@ const exampleApp = catalog.findApp("miroar")!;
         <charter-figure
           v-for="level in ICON_LEVELS"
           :key="level.id"
-          :background="exampleApp.color"
+          :background="EXAMPLE_APP.color"
           :title="level.name">
-          <app-icon :app="exampleApp" :class="level.id" class="split-icon" />
+          <app-icon :app="EXAMPLE_APP" :class="level.id" class="split-icon" />
         </charter-figure>
       </div>
       <dl class="rules">

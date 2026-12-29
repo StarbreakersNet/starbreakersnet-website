@@ -21,7 +21,7 @@ import CharterPanel from "@/components/charter/CharterPanel.vue";
 import SLi from "@/components/c/sLi.vue";
 import SP from "@/components/c/sP.vue";
 import SUl from "@/components/c/sUl.vue";
-import { APP_ITEMS } from "@/models/AppItem";
+import { BUILT_IN_APPS } from "@/models/AppItem";
 import type { ThemeType } from "@/types/User";
 import { getThemeColors } from "@/utils/naiveTheme";
 import { getPanelColor, getSlideColors } from "@/utils/slideColors";
@@ -59,7 +59,7 @@ const STATE_ROWS: StateRow[] = [
   },
 ];
 
-const exampleApp = APP_ITEMS.find(app => app.id === "discord")!;
+const exampleApp = BUILT_IN_APPS.find(app => app.id === "discord")!;
 
 const BRAND_COLORS = { bodyColor: BRAND.brandDeepColor };
 const GAME_COLORS = getSlideColors("#4a3929");
