@@ -5,6 +5,12 @@
   backdrop-filter: blur(22px) saturate(1.15);
 }
 
+// Le back office garde la page lisible derrière ses fenêtres
+body:has(.admin-view) .n-modal-mask {
+  background-color: rgb(0 0 0 / 0.55);
+  backdrop-filter: none;
+}
+
 .n-modal:is(.n-dialog, .n-card) {
   backdrop-filter: blur(30px) saturate(1.4);
 }

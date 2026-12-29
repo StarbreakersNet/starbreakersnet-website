@@ -36,10 +36,10 @@ export const useAdminSlidesStore = defineStore("adminSlides", () => {
     }
   }
 
-  async function move(index: number, step: -1 | 1) {
+  async function move(from: number, to: number) {
     const previous = slides.value;
 
-    slides.value = moveItem(previous, index, step);
+    slides.value = moveItem(previous, from, to);
     const { error } = await supabase.rpc("reorder_slides", {
       slide_ids: slides.value.map(slide => slide.id),
     });
