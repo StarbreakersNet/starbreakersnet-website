@@ -1,4 +1,11 @@
-import { IconApps, IconShieldLock, IconSlideshow, IconUsers, type Icon } from "@tabler/icons-vue";
+import {
+  IconApps,
+  IconHistory,
+  IconShieldLock,
+  IconSlideshow,
+  IconUsers,
+  type Icon,
+} from "@tabler/icons-vue";
 import type { Permission } from "@/types/Permission";
 
 export interface AdminModule {
@@ -60,6 +67,7 @@ export const ADMIN_MODULE_GROUPS: AdminModuleGroup[] = [
         permission: "roles",
         creation: { routeName: "admin-role-new", label: "Profil de droits" },
       },
+      { routeName: "admin-log", label: "Journal", icon: IconHistory, permission: "log" },
     ],
   },
 ];

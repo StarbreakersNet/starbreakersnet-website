@@ -135,6 +135,12 @@ const router = createRouter({
           props: true,
           meta: { module: "admin-roles", permission: "roles" },
         },
+        {
+          path: "journal",
+          name: "admin-log",
+          component: () => import("@/views/admin/AdminLogView.vue"),
+          meta: { module: "admin-log", permission: "log" },
+        },
       ],
     },
     {
