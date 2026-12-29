@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
-import { getNaiveOverrideTheme, getNaiveTheme } from "@/utils/naiveTheme";
+import { getAdminOverrideTheme, getNaiveOverrideTheme, getNaiveTheme } from "@/utils/naiveTheme";
 import { vKonami } from "vue-konami";
 import AppLayout from "@/AppLayout.vue";
 import {
@@ -13,18 +13,27 @@ import {
   NModalProvider,
   NNotificationProvider,
 } from "naive-ui";
+import { useMediaQuery } from "@/composables/useMediaQuery";
+import { TOUCH_QUERY } from "@/models/ScreenQuery";
 import { useUserStore } from "@/stores/user";
 import type { LayoutType } from "@/types/Router";
-import type { ThemeType } from "@/types/User";
 
 /** Mises en page posées sur le fond de page du thème ; les autres restent sur le bordeaux du site */
-const PAGE_LAYOUTS: LayoutType[] = ["page", "wide", "split"];
+const PAGE_LAYOUTS: LayoutType[] = ["page", "wide", "split", "admin"];
 
 const route = useRoute();
 const user = useUserStore();
 
-const theme = ref(getNaiveTheme("dark"));
-const themeOverride = ref(getNaiveOverrideTheme("dark"));
+const isTouch = useMediaQuery(TOUCH_QUERY);
+const theme = computed(() => getNaiveTheme(user.settings.theme));
+// La page qui part garde son thème pendant la transition
+const shownLayout = ref<LayoutType>();
+const layout = computed(() => shownLayout.value ?? route.meta.layout);
+const themeOverride = computed(() =>
+  layout.value === "admin"
+    ? getAdminOverrideTheme(user.settings.theme, isTouch.value)
+    : getNaiveOverrideTheme(user.settings.theme)
+);
 const maintenanceMode = ref(false);
 const maintenanceConfig = {
   timeout: 500,
@@ -41,20 +50,14 @@ const maintenanceConfig = {
 // Sur iPhone, Safari montre le fond du site sous ses barres : il prend la couleur de la page affichée
 const bodyColor = computed(() => {
   const { pageColor, bodyColor: siteColor } = themeOverride.value.common ?? {};
-  const isPage = route.name && PAGE_LAYOUTS.includes(route.meta.layout ?? "page");
+  const isPage = route.name && PAGE_LAYOUTS.includes(layout.value ?? "page");
 
   return isPage && !maintenanceMode.value ? pageColor : siteColor;
 });
 
-function setAppTheme(newTheme: ThemeType) {
-  theme.value = getNaiveTheme(newTheme);
-  themeOverride.value = getNaiveOverrideTheme(newTheme);
-}
-
 watch(
   () => user.settings.theme,
   value => {
-    setAppTheme(value);
     // Pour base.scss : barres de défilement et champs natifs du navigateur
     document.documentElement.dataset.theme = value;
   },
@@ -80,7 +83,10 @@ onMounted(async () => {
     <n-message-provider placement="bottom">
       <n-notification-provider placement="bottom-right">
         <n-modal-provider>
-          <app-layout :maintenance-mode />
+          <app-layout
+            :layout="layout"
+            :maintenance-mode
+            @page-changed="shownLayout = route.meta.layout ?? 'page'" />
         </n-modal-provider>
       </n-notification-provider>
     </n-message-provider>

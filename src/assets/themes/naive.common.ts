@@ -161,6 +161,12 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
       closeSize: "2.75rem",
       closeIconSize: "1.5rem",
     },
+    Checkbox: {
+      sizeMedium: "1.25rem",
+      borderRadius: "0.375rem",
+      checkMarkColor: colors.baseColor,
+      checkMarkColorDisabledChecked: colors.textColor3,
+    },
     Dialog: {
       border: NO_BORDER,
       borderRadius: "2.5rem",
@@ -255,6 +261,9 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
       tabBorderRadius: COMMON.borderRadius,
       tabFontSizeMedium: "1rem",
       tabPaddingMediumSegment: "0.5625rem 0",
+    },
+    Tag: {
+      color: colors.buttonColor2,
     },
     Tooltip: {
       color: mix(colors.modalColor, 60, colors.pageColor),
