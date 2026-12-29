@@ -9,4 +9,5 @@ export interface AdminSection {
 export const ADMIN_SECTIONS: AdminSection[] = [
   { routeName: "admin-slides", label: "Carrousel", permission: "slides" },
   { routeName: "admin-members", label: "Membres", permission: "members.read" },
+  { routeName: "admin-roles", label: "Profils", permission: "roles" },
 ];

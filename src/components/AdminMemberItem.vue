@@ -6,25 +6,49 @@ import SButton from "@/components/c/sButton.vue";
 import SCard from "@/components/c/sCard.vue";
 import SFlex from "@/components/c/sFlex.vue";
 import SPopconfirm from "@/components/c/sPopconfirm.vue";
+import SSelect from "@/components/c/sSelect.vue";
 import STag from "@/components/c/sTag.vue";
 import SText from "@/components/c/sText.vue";
 import { useUserStore } from "@/stores/user";
 import type { Member } from "@/types/Member";
+import type { Role } from "@/types/Role";
 import { APP_LOCALE } from "@/utils/locale";
 import { formatUserTag } from "@/utils/userTag";
 
-const { member, busy = false } = defineProps<{
+const {
+  member,
+  roles,
+  busy = false,
+} = defineProps<{
   member: Member;
+  /** Profils que le membre connecté peut donner */
+  roles: Role[];
   /** Une action est en cours sur la liste */
   busy?: boolean;
 }>();
 
 const emit = defineEmits<{
   disabledChanged: [disabled: boolean];
+  roleChanged: [roleId: string | null];
   removed: [];
 }>();
 
+const NO_ROLE = "";
+
 const user = useUserStore();
+
+const isMe = computed(() => member.id === user.infos.me?.id);
+
+const canChangeRole = computed(() => {
+  const isGrantable = !member.roleId || roles.some(({ id }) => id === member.roleId);
+
+  return user.can("roles") && !isMe.value && !member.disabled && isGrantable;
+});
+
+const roleOptions = computed(() => [
+  { value: NO_ROLE, label: "Aucun profil" },
+  ...roles.map(({ id, name }) => ({ value: id, label: name })),
+]);
 
 const fullName = computed(() => [member.firstName, member.lastName].filter(Boolean).join(" "));
 
@@ -50,7 +74,12 @@ function formatDate(date: string) {
             {{ member.username }}
             <s-text class="number" depth="3">{{ formatUserTag(member.tag) }}</s-text>
           </s-text>
-          <s-tag v-if="member.roleName" :bordered="false" round size="small" type="info">
+          <s-tag
+            v-if="member.roleName && !canChangeRole"
+            :bordered="false"
+            round
+            size="small"
+            type="info">
             {{ member.roleName }}
           </s-tag>
           <s-tag v-if="member.disabled" :bordered="false" round size="small" type="error">
@@ -66,8 +95,16 @@ function formatDate(date: string) {
         </s-text>
         <s-text class="detail" depth="3" tag="p">{{ dates }}</s-text>
       </div>
-      <s-flex v-if="!member.roleId" :size="8" wrap>
-        <template v-if="user.can('members.disable')">
+      <s-flex :size="8" wrap>
+        <s-select
+          v-if="canChangeRole"
+          :disabled="busy"
+          :options="roleOptions"
+          :value="member.roleId ?? NO_ROLE"
+          class="role"
+          size="small"
+          @update:value="emit('roleChanged', $event || null)" />
+        <template v-if="!member.roleId && user.can('members.disable')">
           <s-button
             v-if="member.disabled"
             :disabled="busy"
@@ -99,7 +136,7 @@ function formatDate(date: string) {
           </s-popconfirm>
         </template>
         <s-popconfirm
-          v-if="user.can('members.delete')"
+          v-if="!member.roleId && user.can('members.delete')"
           :positive-button-props="{ type: 'error' }"
           negative-text="Annuler"
           positive-text="Supprimer définitivement"
@@ -134,6 +171,10 @@ function formatDate(date: string) {
 
   .number {
     font-weight: 400;
+  }
+
+  .role {
+    width: 13rem;
   }
 
   .detail {

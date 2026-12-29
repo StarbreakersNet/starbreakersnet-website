@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { IconSearch } from "@tabler/icons-vue";
 import _ from "lodash";
-import { onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import AdminList from "@/components/AdminList.vue";
 import AdminMemberItem from "@/components/AdminMemberItem.vue";
 import SFlex from "@/components/c/sFlex.vue";
@@ -10,6 +10,8 @@ import SPagination from "@/components/c/sPagination.vue";
 import SText from "@/components/c/sText.vue";
 import { useLoader } from "@/composables/useLoader";
 import { useMembersStore } from "@/stores/members";
+import { useRolesStore } from "@/stores/roles";
+import { useUserStore } from "@/stores/user";
 import type { Member } from "@/types/Member";
 
 // Alignée avec public.list_members (supabase/migrations)
@@ -17,11 +19,15 @@ const PAGE_SIZE = 20;
 const SEARCH_DELAY = 300;
 
 const store = useMembersStore();
+const roles = useRolesStore();
+const user = useUserStore();
 
 const loading = useLoader();
 const saving = useLoader();
 const search = ref("");
 const page = ref(1);
+
+const grantableRoles = computed(() => roles.roles.filter(({ grantable }) => grantable));
 
 async function load() {
   await loading.run(() => store.load(search.value, page.value));
@@ -40,6 +46,12 @@ async function handlePageChange(newPage: number) {
   window.scrollTo(0, 0);
 }
 
+async function changeRole(member: Member, roleId: string | null) {
+  const role = roles.roles.find(({ id }) => id === roleId);
+
+  await saving.run(() => store.setRole(member, role));
+}
+
 async function removeMember(member: Member) {
   if (await saving.run(() => store.remove(member))) {
     // Le dernier de sa page : la précédente prend sa place
@@ -50,7 +62,9 @@ async function removeMember(member: Member) {
   }
 }
 
-onMounted(load);
+onMounted(async () => {
+  await Promise.all([load(), user.can("roles") && roles.load()]);
+});
 onBeforeUnmount(() => searchLater.cancel());
 </script>
 
@@ -83,7 +97,9 @@ onBeforeUnmount(() => searchLater.cancel());
         :key="member.id"
         :busy="saving.loading"
         :member="member"
+        :roles="grantableRoles"
         @disabled-changed="saving.run(() => store.setDisabled(member, $event))"
+        @role-changed="changeRole(member, $event)"
         @removed="removeMember(member)" />
     </admin-list>
     <s-pagination

@@ -90,6 +90,12 @@ const router = createRouter({
           component: () => import("@/views/admin/AdminMembersView.vue"),
           meta: { permission: "members.read" },
         },
+        {
+          path: "profils",
+          name: "admin-roles",
+          component: () => import("@/views/admin/AdminRolesView.vue"),
+          meta: { permission: "roles" },
+        },
       ],
     },
     {
