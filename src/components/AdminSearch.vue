@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import { IconPlus, IconSearch, IconUser, type Icon } from "@tabler/icons-vue";
 import _ from "lodash";
-import { useThemeVars } from "naive-ui";
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { type RouteLocationRaw, useRouter } from "vue-router";
+import SCard from "@/components/c/sCard.vue";
 import SInput from "@/components/c/sInput.vue";
 import SModal from "@/components/c/sModal.vue";
 import SText from "@/components/c/sText.vue";
@@ -35,7 +35,6 @@ const user = useUserStore();
 const adminSlides = useAdminSlidesStore();
 const adminApps = useAdminAppsStore();
 const members = useMembersStore();
-const themeVars = useThemeVars();
 
 const search = ref("");
 const activeIndex = ref(0);
@@ -170,7 +169,7 @@ onBeforeUnmount(() => {
 
 <template>
   <s-modal v-model:show="show" transform-origin="center">
-    <div class="admin-search">
+    <s-card :bordered="false" class="admin-search" content-style="padding: 0.5rem">
       <s-input
         v-model:value="search"
         autofocus
@@ -197,7 +196,7 @@ onBeforeUnmount(() => {
         </li>
       </ul>
       <s-text v-else class="empty" depth="3" tag="p">Aucun résultat.</s-text>
-    </div>
+    </s-card>
   </s-modal>
 </template>
 
@@ -206,10 +205,6 @@ onBeforeUnmount(() => {
   align-self: flex-start;
   width: min(38rem, calc(100vw - 2rem));
   margin-top: 12svh;
-  padding: 0.5rem;
-  border-radius: 0.875rem;
-  background: v-bind("themeVars.modalColor");
-  box-shadow: v-bind("themeVars.boxShadow3");
 
   .field {
     scale: none;
@@ -230,16 +225,16 @@ onBeforeUnmount(() => {
     width: 100%;
     padding: 0.5rem 0.75rem;
     border: 0;
-    border-radius: v-bind("themeVars.borderRadius");
+    border-radius: 0.5rem;
     background: none;
-    color: v-bind("themeVars.textColor2");
+    color: inherit;
     font: inherit;
     font-size: 0.875rem;
     text-align: left;
     cursor: pointer;
 
     &.active {
-      background: v-bind("themeVars.buttonColor2");
+      background: color-mix(in srgb, currentcolor 9%, transparent);
     }
   }
 

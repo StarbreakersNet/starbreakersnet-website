@@ -35,11 +35,14 @@ const theme = computed(() => getAdminNavOverrideTheme(user.settings.theme));
 const colors = computed(() => theme.value.common!);
 
 const options = computed(() =>
-  getAllowedGroups(user.can).flatMap<MenuOption>(({ label, modules }) =>
-    label
-      ? [{ type: "group", key: label, label, children: modules.map(toOption) }]
-      : modules.map(toOption)
-  )
+  getAllowedGroups(user.can).flatMap<MenuOption>(({ label, modules }) => {
+    if (!label) {
+      return modules.map(toOption);
+    }
+    return collapsed.value
+      ? [{ type: "divider", key: label }, ...modules.map(toOption)]
+      : [{ type: "group", key: label, label, children: modules.map(toOption) }];
+  })
 );
 
 const menuTheme = computed(() => ({

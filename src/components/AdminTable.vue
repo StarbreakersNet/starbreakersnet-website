@@ -85,8 +85,9 @@ const slots = defineSlots<{
 
 const SEARCH_DELAY = 250;
 const PHONE_WIDTH = 760;
-// Poignée, case à cocher et menu
-const FIXED_COLUMNS_WIDTH = 128;
+const HANDLE_WIDTH = 36;
+const SELECTION_WIDTH = 40;
+const ACTIONS_WIDTH = 52;
 const INTERACTIVE = "a, button, label, input, .n-checkbox, .n-base-selection";
 
 const router = useRouter();
@@ -107,13 +108,15 @@ const tableColumns = computed<DataTableColumns<T>>(
   () =>
     [
       ...(reorderable && !isPhone.value
-        ? [{ key: "handle", width: 36, className: "handle", render: renderHandle }]
+        ? [{ key: "handle", width: HANDLE_WIDTH, className: "handle", render: renderHandle }]
         : []),
-      ...(selectable ? [{ type: "selection" as const, width: 40 }] : []),
+      ...(selectable && !isPhone.value
+        ? [{ type: "selection" as const, width: SELECTION_WIDTH }]
+        : []),
       ...shownColumns.value.map(({ key, title, width, minWidth, sortable }) => ({
         key,
         title,
-        width: isPhone.value ? undefined : width,
+        width,
         minWidth: isPhone.value ? undefined : minWidth,
         ellipsis: { tooltip: false },
         sorter: sortable,
@@ -121,7 +124,16 @@ const tableColumns = computed<DataTableColumns<T>>(
         render: (row: T, index: number) =>
           slots[`cell-${key}`]?.({ row, index }) ?? String(row[key as keyof T] ?? ""),
       })),
-      ...(rowActions ? [{ key: "actions", width: 52, render: renderActions }] : []),
+      ...(rowActions
+        ? [
+            {
+              key: "actions",
+              width: ACTIONS_WIDTH,
+              fixed: isPhone.value ? undefined : "right",
+              render: renderActions,
+            },
+          ]
+        : []),
     ] as DataTableColumns<T>
 );
 
@@ -130,7 +142,9 @@ const scrollWidth = computed(() =>
     ? undefined
     : shownColumns.value.reduce(
         (sum, { width, minWidth }) => sum + (width ?? minWidth ?? 0),
-        FIXED_COLUMNS_WIDTH
+        (reorderable ? HANDLE_WIDTH : 0) +
+          (selectable ? SELECTION_WIDTH : 0) +
+          (rowActions ? ACTIONS_WIDTH : 0)
       )
 );
 

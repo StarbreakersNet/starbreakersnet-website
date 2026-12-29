@@ -25,7 +25,7 @@ import { sortRows } from "@/utils/sortRows";
 const COLUMNS: AdminColumn[] = [
   { key: "name", title: "Profil", minWidth: 180, sortable: true, main: true },
   { key: "permissions", title: "Droits", minWidth: 380 },
-  { key: "members", title: "Membres", width: 120, sortable: true, main: true },
+  { key: "members", title: "Membres", width: 125, sortable: true, main: true },
 ];
 
 const router = useRouter();

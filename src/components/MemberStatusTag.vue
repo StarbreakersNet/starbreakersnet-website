@@ -13,7 +13,7 @@ const status = computed(() => {
   }
   return member.confirmed
     ? ({ type: "success", label: "Actif" } as const)
-    : ({ type: "warning", label: "Email non confirmé" } as const);
+    : ({ type: "warning", label: "Non confirmé" } as const);
 });
 </script>
 

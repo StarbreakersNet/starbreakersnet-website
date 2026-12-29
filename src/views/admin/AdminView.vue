@@ -23,7 +23,7 @@ const showSearch = ref(false);
     <aside v-if="!isNarrow" class="side">
       <admin-nav v-model:collapsed="collapsed" collapsible />
     </aside>
-    <s-drawer v-else v-model:show="showMenu" :width="272" placement="left">
+    <s-drawer :auto-focus="false" v-else v-model:show="showMenu" :width="272" placement="left">
       <admin-nav @navigated="showMenu = false" />
     </s-drawer>
     <div class="content">

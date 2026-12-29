@@ -24,13 +24,13 @@ import { renderIcon } from "@/utils/icons";
 import { formatUserTag } from "@/utils/userTag";
 
 const COLUMNS: AdminColumn[] = [
-  { key: "username", title: "Membre", minWidth: 200, sortable: true, main: true },
-  { key: "email", title: "Email", minWidth: 210, sortable: true },
+  { key: "username", title: "Membre", minWidth: 180, sortable: true, main: true },
+  { key: "email", title: "Email", minWidth: 190, sortable: true },
   { key: "fullName", title: "Nom", width: 160, hidden: true },
-  { key: "roleName", title: "Profil de droits", width: 160 },
-  { key: "status", title: "État", width: 160, main: true },
+  { key: "roleName", title: "Profil de droits", width: 130 },
+  { key: "status", title: "État", width: 130, main: true },
   { key: "createdAt", title: "Inscription", width: 140, sortable: true },
-  { key: "lastSignInAt", title: "Dernière connexion", width: 180, sortable: true },
+  { key: "lastSignInAt", title: "Connexion", width: 130, sortable: true },
 ];
 
 const router = useRouter();
@@ -193,11 +193,17 @@ onMounted(async () => {
 </template>
 
 <style lang="scss" scoped>
+@use "@/assets/variables";
+
 .role-filter {
   width: 12rem;
 }
 
 .number {
+  @media (max-width: variables.$sn-phone) {
+    display: none;
+  }
+
   opacity: 0.6;
   font-variant-numeric: tabular-nums;
 }

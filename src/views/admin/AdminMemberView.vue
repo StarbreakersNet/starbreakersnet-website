@@ -126,11 +126,7 @@ onMounted(() => loading.run(load));
         </template>
         {{ member.disabled ? "Réactiver" : "Désactiver" }}
       </s-button>
-      <s-button
-        v-if="memberActions.canRemove(member)"
-        secondary
-        type="error"
-        @click="removeMember()">
+      <s-button v-if="memberActions.canRemove(member)" secondary @click="removeMember()">
         <template #icon>
           <icon-trash />
         </template>
@@ -144,7 +140,11 @@ onMounted(() => loading.run(load));
       <div v-else-if="member" class="columns">
         <s-flex :size="16" vertical>
           <s-card size="small" title="Informations">
-            <s-descriptions :column="1" class="infos" label-placement="left">
+            <s-descriptions
+              :column="1"
+              :label-style="{ display: 'inline-block', width: '10rem', opacity: 0.65 }"
+              label-placement="left"
+              separator="">
               <s-descriptions-item label="Pseudo">
                 {{ member.username }}{{ formatUserTag(member.tag) }}
               </s-descriptions-item>

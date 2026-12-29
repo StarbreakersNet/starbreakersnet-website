@@ -185,6 +185,8 @@ onMounted(load);
 </template>
 
 <style lang="scss" scoped>
+@use "@/assets/variables";
+
 .thumbnail {
   position: relative;
   flex: none;
@@ -195,6 +197,10 @@ onMounted(load);
 
   &.hidden {
     opacity: 0.45;
+  }
+
+  @media (max-width: variables.$sn-phone) {
+    width: 3rem;
   }
 }
 </style>
