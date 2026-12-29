@@ -9,6 +9,7 @@ import { useMessage, useNotification } from "naive-ui";
 import { registerMessageApi } from "@/composables/useAppMessage";
 import { registerNotificationApi } from "@/composables/useAppNotification";
 import { useAuthStore } from "@/stores/auth";
+import { useCatalogStore } from "@/stores/catalog";
 import { useUserStore } from "@/stores/user";
 
 const { maintenanceMode = false } = defineProps<{
@@ -22,6 +23,7 @@ const route = useRoute();
 const router = useRouter();
 const auth = useAuthStore();
 const user = useUserStore();
+const catalog = useCatalogStore();
 
 // Déconnexion (bouton, session expirée ou autre onglet) depuis une route protégée : retour à l'accueil
 watch(
@@ -64,7 +66,7 @@ function handlePageEnter(page: Element) {
 
 <template>
   <transition>
-    <app-loader v-if="!auth.isReady" />
+    <app-loader v-if="!auth.isReady || !catalog.isReady" />
   </transition>
   <transition mode="out-in" name="scale">
     <maintenance-view v-if="maintenanceMode" />

@@ -2,6 +2,7 @@
 import { computed, ref } from "vue";
 import SButton from "@/components/c/sButton.vue";
 import SlidePanel from "@/components/SlidePanel.vue";
+import TablerIcon from "@/components/TablerIcon.vue";
 import type { SlideItem } from "@/models/SlideItem";
 import { getSlideColors } from "@/utils/slideColors";
 
@@ -45,20 +46,24 @@ const colors = computed(() =>
         playsinline />
     </template>
     <template v-if="hasSubject" #subject>
-      <img :src="slide.subjectSrc" alt="" class="subject moving" @error="subjectFailed = true" />
+      <img
+        :src="slide.subjectSrc ?? undefined"
+        alt=""
+        class="subject moving"
+        @error="subjectFailed = true" />
     </template>
     <template #actions>
       <s-button
         v-for="action in slide.actions"
         :key="action.label"
-        :href="action.externalLink"
+        :href="action.link"
         :secondary="!action.primary"
         :type="action.primary ? 'primary' : 'default'"
         rel="noopener"
         tag="a"
         target="_blank">
         <template #icon>
-          <component :is="action.icon" />
+          <tabler-icon :icon="action.icon" />
         </template>
         {{ action.label }}
       </s-button>

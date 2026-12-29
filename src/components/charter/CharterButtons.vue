@@ -22,7 +22,6 @@ import SLi from "@/components/c/sLi.vue";
 import SP from "@/components/c/sP.vue";
 import SUl from "@/components/c/sUl.vue";
 import { APP_ITEMS } from "@/models/AppItem";
-import { SLIDE_ITEMS } from "@/models/SlideItem";
 import type { ThemeType } from "@/types/User";
 import { getThemeColors } from "@/utils/naiveTheme";
 import { getPanelColor, getSlideColors } from "@/utils/slideColors";
@@ -60,11 +59,10 @@ const STATE_ROWS: StateRow[] = [
   },
 ];
 
-const exampleGame = SLIDE_ITEMS.find(slide => slide.id === "gta-online")!;
 const exampleApp = APP_ITEMS.find(app => app.id === "discord")!;
 
 const BRAND_COLORS = { bodyColor: BRAND.brandDeepColor };
-const GAME_COLORS = getSlideColors(exampleGame.color);
+const GAME_COLORS = getSlideColors("#4a3929");
 const APP_COLORS = getSlideColors(getPanelColor(exampleApp.color));
 </script>
 

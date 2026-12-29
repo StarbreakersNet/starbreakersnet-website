@@ -10,6 +10,7 @@ import ViewerDiscord from "@/components/ViewerDiscord.vue";
 import ViewerYoutube from "@/components/ViewerYoutube.vue";
 import AccountView from "@/views/AccountView.vue";
 import { useAuthStore } from "@/stores/auth";
+import { useCatalogStore } from "@/stores/catalog";
 import { useUserStore } from "@/stores/user";
 import "@/types/Router";
 
@@ -83,8 +84,9 @@ function handleLinkError(to: RouteLocationNormalized): RouteLocationRaw {
 }
 
 router.beforeEach(async to => {
-  // On attend de connaître la session initiale avant toute navigation (loader affiché par AppLayout)
-  await useAuthStore().whenReady();
+  // On attend la session initiale et le contenu de l'accueil avant toute navigation (loader affiché par
+  // AppLayout)
+  await Promise.all([useAuthStore().whenReady(), useCatalogStore().whenReady()]);
 
   // Lien reçu par mail : Supabase a déjà lu la session dans l'adresse. Sans ce nettoyage, vue-router
   // l'y remettrait, et copier l'adresse donnerait accès au compte

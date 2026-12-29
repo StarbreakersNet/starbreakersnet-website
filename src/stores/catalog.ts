@@ -1,14 +1,45 @@
 import { defineStore } from "pinia";
-import { ref, shallowRef } from "vue";
+import { ref } from "vue";
 import { APP_ITEMS, type AppItem } from "@/models/AppItem";
-import { SLIDE_ITEMS, type SlideItem } from "@/models/SlideItem";
+import { BRAND_SLIDE, type SlideItem } from "@/models/SlideItem";
+import { type SlideRow, toSlide } from "@/utils/slideRow";
+import { supabase } from "@/utils/supabaseClient";
 
-// Ce que l'accueil propose. Tout vient de models/ pour l'instant ; ce store sera le seul fichier à
-// changer quand ces listes viendront de la base.
+// Au-delà, l'accueil s'affiche sans attendre la base
+const LOAD_TIMEOUT = 5000;
+
+// Ce que l'accueil propose
 export const useCatalogStore = defineStore("catalog", () => {
   const apps = ref<AppItem[]>(APP_ITEMS);
-  // shallowRef : les icônes des boutons sont des composants, à ne pas rendre réactifs
-  const slides = shallowRef<SlideItem[]>(SLIDE_ITEMS);
+  const slides = ref<SlideItem[]>([BRAND_SLIDE]);
+  const isReady = ref(false);
+
+  async function loadSlides() {
+    const { data, error } = await supabase
+      .from("slides")
+      .select("*")
+      .eq("published", true)
+      .order("position")
+      .abortSignal(AbortSignal.timeout(LOAD_TIMEOUT))
+      .overrideTypes<SlideRow[]>();
+
+    if (error) {
+      console.warn("Diapos de l'accueil", error);
+    } else {
+      slides.value = data.length ? data.map(toSlide) : [BRAND_SLIDE];
+    }
+  }
+
+  async function load() {
+    await loadSlides();
+    isReady.value = true;
+  }
+
+  const firstLoad = load();
+
+  function whenReady() {
+    return firstLoad;
+  }
 
   function findApp(id: string) {
     return apps.value.find(app => app.id === id);
@@ -17,6 +48,9 @@ export const useCatalogStore = defineStore("catalog", () => {
   return {
     apps,
     slides,
+    isReady,
+    whenReady,
+    loadSlides,
     findApp,
   };
 });
