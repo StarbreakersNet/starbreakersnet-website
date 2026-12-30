@@ -82,6 +82,11 @@ function handleAccountClick() {
           </s-li>
           <s-li>vos inscriptions aux événements, avec leur date ;</s-li>
           <s-li>
+            vos envois à la galerie, avec leur titre et leur date. Une capture est réencodée par
+            votre navigateur avant l'envoi, ce qui retire les informations ajoutées par votre
+            appareil, comme la position GPS ;
+          </s-li>
+          <s-li>
             des données techniques de connexion (adresse IP, date, navigateur), conservées dans les
             journaux du serveur pour la sécurité des comptes.
           </s-li>
@@ -92,9 +97,10 @@ function handleAccountClick() {
         <s-p>
           Ces données servent uniquement à faire fonctionner votre compte : vous connecter, vous
           envoyer les emails liés au compte (confirmation d'inscription, mot de passe oublié,
-          changement d'adresse), tenir la liste des inscrits aux événements et protéger le site
-          contre les abus. Elles ne sont ni vendues, ni utilisées à des fins publicitaires. Ce
-          traitement repose sur l'exécution du service que vous demandez en créant un compte.
+          changement d'adresse), tenir la liste des inscrits aux événements, publier vos envois à la
+          galerie et protéger le site contre les abus. Elles ne sont ni vendues, ni utilisées à des
+          fins publicitaires. Ce traitement repose sur l'exécution du service que vous demandez en
+          créant un compte.
         </s-p>
       </legal-section>
 
@@ -102,18 +108,22 @@ function handleAccountClick() {
         <s-p>
           Les données sont stockées sur un serveur loué chez {{ HOST.name }}, que nous administrons
           nous-mêmes, sans service d'analyse ni de publicité. Seuls les administrateurs du site y
-          ont accès. Une exception : si vous vous inscrivez à un événement, votre pseudo et son
-          numéro sont visibles des autres membres connectés, sur la page de cet événement. Les
-          emails liés au compte sont envoyés par le service de messagerie d'OVHcloud.
+          ont accès. Deux exceptions. Si vous vous inscrivez à un événement, votre pseudo et son
+          numéro sont visibles des autres membres connectés, sur la page de cet événement. Si l'un
+          de vos envois à la galerie est validé, tout le monde peut le voir, avec votre pseudo et
+          son numéro. Les emails liés au compte sont envoyés par le service de messagerie
+          d'OVHcloud.
         </s-p>
       </legal-section>
 
       <legal-section title="Durée de conservation">
         <s-p>
           Vos données sont conservées tant que votre compte existe. Une inscription à un événement
-          est effacée quand vous l'annulez, ou quand l'événement est supprimé. Lorsque vous le
-          supprimez, votre compte, votre profil et vos préférences sont effacés immédiatement ; les
-          copies de sauvegarde du serveur disparaissent ensuite au fil de leur renouvellement.
+          est effacée quand vous l'annulez, ou quand l'événement est supprimé. Vous pouvez supprimer
+          un envoi à la galerie à tout moment ; le fichier d'un envoi refusé est supprimé aussitôt.
+          Lorsque vous le supprimez, votre compte, votre profil, vos préférences et vos envois à la
+          galerie sont effacés immédiatement ; les copies de sauvegarde du serveur disparaissent
+          ensuite au fil de leur renouvellement.
         </s-p>
       </legal-section>
 

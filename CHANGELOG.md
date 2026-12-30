@@ -9,6 +9,7 @@ What changes on the site from one version to the next, starting with the one aft
 - Starbreakers announcements at the top of the home page. Once closed, an announcement does not come back
 - The Starbreakers event calendar, at `/evenements`: date and time where you are, game, place and seats left. With an account, sign up in one click, join a waiting list when it is full, and add it to your calendar
 - The Starbreakers gallery, at `/galerie`: screenshots and clips, to filter by game and view full size
+- Members can send their screenshots and their YouTube or Twitch clips to the gallery, and follow their review
 
 ### Changed
 

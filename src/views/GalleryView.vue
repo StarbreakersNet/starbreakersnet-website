@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { IconPhotoUp } from "@tabler/icons-vue";
 import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import GalleryTile from "@/components/GalleryTile.vue";
@@ -58,6 +59,10 @@ async function openMedia(id: string) {
   }
 }
 
+function openMyGallery() {
+  router.push({ name: "my-gallery" });
+}
+
 function closeMedia() {
   router.replace({ query: { ...route.query, media: undefined } });
 }
@@ -78,12 +83,20 @@ watch(() => query.value.media, openMedia, { immediate: true });
           <s-h1 class="title">Galerie</s-h1>
           <s-p depth="3">Les captures et les clips des Starbreakers.</s-p>
         </s-flex>
-        <s-select
-          v-if="gallery.games.length"
-          :options="gameOptions"
-          :value="query.jeu"
-          class="games"
-          @update:value="update({ jeu: $event })" />
+        <s-flex :size="12" class="tools" wrap>
+          <s-select
+            v-if="gallery.games.length"
+            :options="gameOptions"
+            :value="query.jeu"
+            class="games"
+            @update:value="update({ jeu: $event })" />
+          <s-button type="primary" @click="openMyGallery()">
+            <template #icon>
+              <icon-photo-up />
+            </template>
+            Envoyer un média
+          </s-button>
+        </s-flex>
       </s-flex>
 
       <div v-if="isLoading" class="grid">
@@ -160,6 +173,7 @@ watch(() => query.value.media, openMedia, { immediate: true });
       padding: 1rem 0.5rem 2rem;
     }
 
+    .tools,
     .games {
       width: 100%;
     }

@@ -59,6 +59,12 @@ const router = createRouter({
       component: () => import("@/views/GalleryView.vue"),
     },
     {
+      path: "/galerie/mes-envois",
+      name: "my-gallery",
+      component: () => import("@/views/MyGalleryView.vue"),
+      meta: { requiresAuth: true },
+    },
+    {
       path: "/mentions-legales",
       name: "legal",
       component: () => import("@/views/LegalView.vue"),
