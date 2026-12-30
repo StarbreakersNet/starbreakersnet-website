@@ -13,6 +13,7 @@ import SModal from "@/components/c/sModal.vue";
 import SScrollbar from "@/components/c/sScrollbar.vue";
 import SText from "@/components/c/sText.vue";
 import { useLoader } from "@/composables/useLoader";
+import { useAdminAnnouncementsStore } from "@/stores/adminAnnouncements";
 import { useAdminAppsStore } from "@/stores/adminApps";
 import { useAdminSlidesStore } from "@/stores/adminSlides";
 import { useMembersStore } from "@/stores/members";
@@ -41,6 +42,7 @@ const router = useRouter();
 const user = useUserStore();
 const adminSlides = useAdminSlidesStore();
 const adminApps = useAdminAppsStore();
+const adminAnnouncements = useAdminAnnouncementsStore();
 const members = useMembersStore();
 
 const search = ref("");
@@ -83,6 +85,13 @@ const contents = computed<Result[]>(() => [
     detail: "App",
     icon: findAdminModule("admin-apps")!.module.icon,
     to: { name: "admin-app", params: { appId: id } },
+  })),
+  ...adminAnnouncements.announcements.map(({ id, text }) => ({
+    key: id,
+    label: text,
+    detail: "Annonce",
+    icon: findAdminModule("admin-announcements")!.module.icon,
+    to: { name: "admin-announcement", params: { announcementId: id } },
   })),
 ]);
 
@@ -181,6 +190,9 @@ async function loadContents() {
   await Promise.all([
     user.can("slides") && !adminSlides.slides.length && adminSlides.load(),
     user.can("apps") && !adminApps.apps.length && adminApps.load(),
+    user.can("announcements") &&
+      !adminAnnouncements.announcements.length &&
+      adminAnnouncements.load(),
   ]);
 }
 
@@ -217,7 +229,7 @@ onBeforeUnmount(() => {
         v-model:value="search"
         autofocus
         class="field"
-        placeholder="Une page, une diapo, une app, un membre…"
+        placeholder="Une page, une diapo, une annonce, un membre…"
         size="large"
         @keydown="handleKeydown($event)">
         <template #prefix>
