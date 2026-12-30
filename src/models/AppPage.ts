@@ -4,6 +4,7 @@ export const APP_PAGES = [
   { value: "discord", label: "Discord" },
   { value: "youtube", label: "Le Zap" },
   { value: "events", label: "Les événements" },
+  { value: "gallery", label: "La galerie" },
   { value: "charter", label: "La charte graphique" },
 ];
 
@@ -17,4 +18,5 @@ export const APPS_WITH_FILE = [
   "metrx",
   "miroar",
   "events",
+  "gallery",
 ];

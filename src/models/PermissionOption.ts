@@ -37,6 +37,11 @@ export const PERMISSION_GROUPS: PermissionGroup[] = [
         label: "Événements",
         detail: "Créer, modifier, annuler et supprimer les événements",
       },
+      {
+        value: "gallery",
+        label: "Galerie",
+        detail: "Valider, refuser et retirer les captures et les clips des membres",
+      },
     ],
   },
   {

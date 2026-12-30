@@ -10,4 +10,5 @@ export const ADMIN_LOG_ACTION_LABELS: Record<AdminLogAction, string> = {
   disabled: "Désactivation",
   enabled: "Réactivation",
   role_changed: "Changement de profil",
+  refused: "Refus",
 };
