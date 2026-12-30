@@ -1,4 +1,4 @@
-import { IconSlideshow, type Icon } from "@tabler/icons-vue";
+import { IconSlideshow, IconUsers, type Icon } from "@tabler/icons-vue";
 import type { Permission } from "@/types/Permission";
 
 export interface AdminModule {
@@ -29,6 +29,17 @@ export const ADMIN_MODULE_GROUPS: AdminModuleGroup[] = [
         icon: IconSlideshow,
         permission: "slides",
         creation: { routeName: "admin-slide-new", label: "Diapo" },
+      },
+    ],
+  },
+  {
+    label: "Communauté",
+    modules: [
+      {
+        routeName: "admin-members",
+        label: "Membres",
+        icon: IconUsers,
+        permission: "members.read",
       },
     ],
   },

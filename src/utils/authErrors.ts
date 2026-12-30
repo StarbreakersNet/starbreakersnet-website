@@ -20,6 +20,8 @@ export function getAuthErrorMessage(error: AuthError, fallback: string): string 
       return "Email ou mot de passe incorrect";
     case "email_not_confirmed":
       return "Adresse email non confirmée : cliquez sur le lien reçu par email";
+    case "user_banned":
+      return "Ce compte est désactivé, contactez-nous si c'est une erreur";
     case "email_address_invalid":
       return "Adresse email invalide";
     case "signup_disabled":

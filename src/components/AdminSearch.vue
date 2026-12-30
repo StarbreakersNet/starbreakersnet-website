@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-import { IconPlus, IconSearch, type Icon } from "@tabler/icons-vue";
+import { IconPlus, IconSearch, IconUser, type Icon } from "@tabler/icons-vue";
+import _ from "lodash";
 import type { MenuOption } from "naive-ui";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { type RouteLocationRaw, useRouter } from "vue-router";
@@ -13,10 +14,13 @@ import SScrollbar from "@/components/c/sScrollbar.vue";
 import SText from "@/components/c/sText.vue";
 import { useLoader } from "@/composables/useLoader";
 import { useAdminSlidesStore } from "@/stores/adminSlides";
+import { useMembersStore } from "@/stores/members";
 import { useUserStore } from "@/stores/user";
+import type { Member } from "@/types/Member";
 import { findAdminModule, getAllowedGroups } from "@/utils/adminModules";
 import { renderIcon } from "@/utils/icons";
 import { matchesSearch } from "@/utils/search";
+import { formatUserTag } from "@/utils/userTag";
 
 interface Result {
   key: string;
@@ -29,12 +33,19 @@ interface Result {
 
 const show = defineModel<boolean>("show", { required: true });
 
+const SEARCH_DELAY = 200;
+const MEMBERS_MAX = 5;
+
 const router = useRouter();
 const user = useUserStore();
 const adminSlides = useAdminSlidesStore();
+const members = useMembersStore();
 
 const search = ref("");
 const activeIndex = ref(0);
+const foundMembers = ref<Member[]>([]);
+/** Dernière recherche dont les membres sont arrivés */
+const searchedText = ref("");
 const loadingContents = useLoader();
 
 const pages = computed<Result[]>(() =>
@@ -66,9 +77,24 @@ const contents = computed<Result[]>(() =>
   }))
 );
 
+const memberResults = computed<Result[]>(() =>
+  foundMembers.value.map(({ id, username, tag, email }) => ({
+    key: id,
+    label: `${username} ${formatUserTag(tag)}`,
+    detail: email,
+    icon: IconUser,
+    to: { name: "admin-member", params: { memberId: id } },
+  }))
+);
+
 const results = computed(() =>
   search.value.trim()
-    ? [...pages.value, ...contents.value].filter(({ label }) => matchesSearch(label, search.value))
+    ? [
+        ...[...pages.value, ...contents.value].filter(({ label }) =>
+          matchesSearch(label, search.value)
+        ),
+        ...memberResults.value,
+      ]
     : pages.value
 );
 
@@ -81,7 +107,25 @@ const options = computed<MenuOption[]>(() =>
   }))
 );
 
-const isSearching = computed(() => !!search.value.trim() && loadingContents.loading);
+const isSearching = computed(
+  () =>
+    !!search.value.trim() &&
+    (loadingContents.loading || (user.can("members.read") && searchedText.value !== search.value))
+);
+
+async function searchMembers() {
+  const text = search.value;
+  const found =
+    text.trim() && user.can("members.read") ? await members.search({ search: text }) : [];
+
+  // Une réponse en retard sur ce qui est écrit maintenant est ignorée
+  if (text === search.value) {
+    foundMembers.value = found.slice(0, MEMBERS_MAX);
+    searchedText.value = text;
+  }
+}
+
+const searchMembersLater = _.debounce(searchMembers, SEARCH_DELAY);
 
 function moveActive(step: number) {
   const count = results.value.length;
@@ -139,6 +183,7 @@ watch(activeIndex, async () => {
 
 watch(search, () => {
   activeIndex.value = 0;
+  searchMembersLater();
 });
 
 watch(show, async isShown => {
@@ -151,6 +196,7 @@ watch(show, async isShown => {
 onMounted(() => window.addEventListener("keydown", handleShortcut));
 onBeforeUnmount(() => {
   window.removeEventListener("keydown", handleShortcut);
+  searchMembersLater.cancel();
 });
 </script>
 
@@ -161,7 +207,7 @@ onBeforeUnmount(() => {
         v-model:value="search"
         autofocus
         class="field"
-        placeholder="Une page, une diapo…"
+        placeholder="Une page, une diapo, un membre…"
         size="large"
         @keydown="handleKeydown($event)">
         <template #prefix>
