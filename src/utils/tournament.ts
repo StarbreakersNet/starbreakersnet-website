@@ -10,14 +10,14 @@ export function describeFormat(tournament: Tournament) {
   return isSolo(tournament) ? "En 1 contre 1" : `Par équipes de ${tournament.teamSize}`;
 }
 
-/** "Complet, 8 équipes", "3 équipes inscrites sur 8" ou, une fois le tournoi passé, "8 équipes" */
+/** "Complet, 8 équipes", "3 équipes inscrites sur 8" ou, une fois l'arbre créé, "8 équipes" */
 export function describeTeams(tournament: Tournament, state: EventState) {
   const { teamCount, teamsMax } = tournament;
   const unit = isSolo(tournament) ? "joueur" : "équipe";
   const plural = teamCount > 1 ? "s" : "";
   const teams = `${teamCount} ${unit}${plural}`;
 
-  if (state === "ended" || state === "cancelled") {
+  if (tournament.drawn || state === "ended" || state === "cancelled") {
     return teams;
   }
   return teamCount < teamsMax

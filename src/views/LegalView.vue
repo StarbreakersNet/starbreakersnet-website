@@ -112,9 +112,9 @@ function handleAccountClick() {
           nous-mêmes, sans service d'analyse ni de publicité. Seuls les administrateurs du site y
           ont accès. Deux exceptions. Si vous vous inscrivez à un événement, votre pseudo et son
           numéro sont visibles des autres membres connectés, sur la page de cet événement ; pour un
-          tournoi en 1 contre 1, tout le monde peut les voir. Si l'un de vos envois à la galerie est
-          validé, tout le monde peut le voir, avec votre pseudo et son numéro. Les emails liés au
-          compte sont envoyés par le service de messagerie d'OVHcloud.
+          tournoi en 1 contre 1, tout le monde peut les voir, résultats compris. Si l'un de vos
+          envois à la galerie est validé, tout le monde peut le voir, avec votre pseudo et son
+          numéro. Les emails liés au compte sont envoyés par le service de messagerie d'OVHcloud.
         </s-p>
       </legal-section>
 

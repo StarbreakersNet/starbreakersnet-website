@@ -82,6 +82,7 @@ const preview = computed(() => {
       ...toTournamentRow(draft.value.tournament),
       team_count: event.value?.tournament?.teamCount ?? 0,
       drawn: event.value?.tournament?.drawn ?? false,
+      winner: event.value?.tournament?.winner ?? null,
     },
     ...toEventRow(draft.value, draft.value.image.src),
   });

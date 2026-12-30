@@ -4,6 +4,7 @@ import {
   IconDeviceGamepad2,
   IconMapPin,
   IconTournament,
+  IconTrophy,
   IconUsers,
   type Icon,
 } from "@tabler/icons-vue";
@@ -41,6 +42,8 @@ defineSlots<{
   actions?(): unknown;
   /** Sous la description */
   members?(): unknown;
+  /** En bas, sur toute la largeur */
+  wide?(): unknown;
 }>();
 
 const themeVars = useThemeVars();
@@ -55,6 +58,9 @@ const facts = computed<Fact[]>(() => [
   ...(event.game ? [{ key: "game", icon: IconDeviceGamepad2, text: event.game }] : []),
   ...(event.tournament
     ? [{ key: "format", icon: IconTournament, text: describeFormat(event.tournament) }]
+    : []),
+  ...(event.tournament?.winner
+    ? [{ key: "winner", icon: IconTrophy, text: `Vainqueur : ${event.tournament.winner}` }]
     : []),
   ...(event.place ? [{ key: "place", icon: IconMapPin, text: event.place }] : []),
   {
@@ -97,6 +103,9 @@ const facts = computed<Fact[]>(() => [
       <s-p v-if="event.description" class="description">{{ event.description }}</s-p>
       <slot name="members" />
     </s-flex>
+    <div v-if="$slots.wide" class="wide">
+      <slot name="wide" />
+    </div>
   </article>
 </template>
 
@@ -108,8 +117,9 @@ const facts = computed<Fact[]>(() => [
   grid-template-areas:
     "image image"
     "head facts"
-    "content facts";
-  grid-template-rows: auto auto 1fr;
+    "content facts"
+    "wide wide";
+  grid-template-rows: auto auto 1fr auto;
   grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
   gap: 1.5rem 3rem;
   width: 100%;
@@ -148,6 +158,11 @@ const facts = computed<Fact[]>(() => [
     grid-area: content;
   }
 
+  .wide {
+    grid-area: wide;
+    padding-top: 1rem;
+  }
+
   .description {
     max-width: 44rem;
     white-space: pre-line;
@@ -156,7 +171,7 @@ const facts = computed<Fact[]>(() => [
   }
 
   @media (max-width: variables.$sn-tablet) {
-    grid-template-areas: "image" "head" "facts" "content";
+    grid-template-areas: "image" "head" "facts" "content" "wide";
     grid-template-rows: none;
     grid-template-columns: minmax(0, 1fr);
 
@@ -165,7 +180,8 @@ const facts = computed<Fact[]>(() => [
     }
 
     .head,
-    .content {
+    .content,
+    .wide {
       padding-inline: 0.5rem;
     }
   }

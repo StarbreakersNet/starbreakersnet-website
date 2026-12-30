@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { IconTrophy } from "@tabler/icons-vue";
+import { useThemeVars } from "naive-ui";
 import { computed } from "vue";
 import EventImage from "@/components/EventImage.vue";
 import EventStateTag from "@/components/EventStateTag.vue";
@@ -14,6 +16,8 @@ const { event, state } = defineProps<{
   event: AgendaEvent;
   state: EventState;
 }>();
+
+const themeVars = useThemeVars();
 
 const dates = computed(() => formatDateRange(event.startsAt, event.endsAt));
 const detail = computed(() => [event.game, event.place].filter(Boolean).join(", "));
@@ -34,6 +38,10 @@ const detail = computed(() => [event.game, event.place].filter(Boolean).join(", 
           <s-h3 class="title">{{ event.title }}</s-h3>
           <s-text v-if="detail">{{ detail }}</s-text>
           <s-text v-if="state === 'upcoming'" depth="3">{{ describeSeats(event, state) }}</s-text>
+          <s-flex v-if="event.tournament?.winner" :size="8" :wrap="false" class="winner">
+            <icon-trophy class="trophy" />
+            {{ event.tournament.winner }}
+          </s-flex>
         </s-flex>
       </template>
     </s-card>
@@ -61,6 +69,16 @@ const detail = computed(() => [event.game, event.place].filter(Boolean).join(", 
 
   .title {
     margin: 0;
+  }
+
+  .winner {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .trophy {
+    flex: none;
+    color: v-bind("themeVars.primaryColor");
   }
 }
 </style>
