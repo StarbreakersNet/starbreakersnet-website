@@ -1,4 +1,5 @@
 import {
+  IconAdjustments,
   IconApps,
   IconHistory,
   IconLayoutDashboard,
@@ -74,6 +75,12 @@ export const ADMIN_MODULE_GROUPS: AdminModuleGroup[] = [
         creation: { routeName: "admin-role-new", label: "Profil de droits" },
       },
       { routeName: "admin-log", label: "Journal", icon: IconHistory, permission: "log" },
+      {
+        routeName: "admin-settings",
+        label: "Réglages du site",
+        icon: IconAdjustments,
+        permission: "settings",
+      },
     ],
   },
 ];
