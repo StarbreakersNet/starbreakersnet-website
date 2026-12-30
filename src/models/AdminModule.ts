@@ -1,6 +1,7 @@
 import {
   IconApps,
   IconHistory,
+  IconLayoutDashboard,
   IconShieldLock,
   IconSlideshow,
   IconUsers,
@@ -27,6 +28,11 @@ export interface AdminModuleGroup {
 
 /** Un module ajouté ici apparaît dans la navigation, la recherche et le bouton "Créer" */
 export const ADMIN_MODULE_GROUPS: AdminModuleGroup[] = [
+  {
+    modules: [
+      { routeName: "admin-dashboard", label: "Tableau de bord", icon: IconLayoutDashboard },
+    ],
+  },
   {
     label: "Contenu",
     modules: [

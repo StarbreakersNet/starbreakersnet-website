@@ -12,7 +12,6 @@ import AccountView from "@/views/AccountView.vue";
 import { useAuthStore } from "@/stores/auth";
 import { useCatalogStore } from "@/stores/catalog";
 import { useUserStore } from "@/stores/user";
-import { getAllowedGroups } from "@/utils/adminModules";
 import "@/types/Router";
 
 const router = createRouter({
@@ -59,12 +58,16 @@ const router = createRouter({
       meta: { layout: "split", requiresAuth: true },
     },
     {
-      // Sans module dans l'adresse, voir findAdminHome
       path: "/admin",
-      name: "admin",
       component: () => import("@/views/admin/AdminView.vue"),
       meta: { layout: "admin", requiresAuth: true },
       children: [
+        {
+          path: "",
+          name: "admin-dashboard",
+          component: () => import("@/views/admin/AdminDashboardView.vue"),
+          meta: { module: "admin-dashboard" },
+        },
         {
           path: "carrousel",
           name: "admin-slides",
@@ -179,19 +182,13 @@ function showNotFound(to: RouteLocationNormalized): RouteLocationRaw {
   };
 }
 
-// /admin n'a pas de droit à lui : il suffit d'en avoir un
+// Le tableau de bord n'a pas de droit à lui : il suffit d'en avoir un
 function canOpen({ meta }: RouteLocationNormalized) {
   const user = useUserStore();
 
   return meta.permission
     ? user.can(meta.permission)
     : meta.layout !== "admin" || user.infos.permissions.length > 0;
-}
-
-function findAdminHome(to: RouteLocationNormalized): RouteLocationRaw {
-  const module = getAllowedGroups(useUserStore().can)[0]?.modules[0];
-
-  return module ? { name: module.routeName, replace: true } : showNotFound(to);
 }
 
 router.beforeEach(async to => {
@@ -219,10 +216,6 @@ router.beforeEach(async to => {
 
   if (!canOpen(to)) {
     return showNotFound(to);
-  }
-
-  if (to.name === "admin") {
-    return findAdminHome(to);
   }
 });
 

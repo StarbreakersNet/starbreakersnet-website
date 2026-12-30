@@ -37,7 +37,7 @@ const LOGIN_OPTION: DropdownOption = {
 };
 const ADMIN_OPTION: DropdownOption = {
   label: "Administration",
-  key: "admin",
+  key: "admin-dashboard",
   icon: () => renderIcon(IconSettings),
 };
 const LOGOUT_OPTION: DropdownOption = {
