@@ -6,6 +6,8 @@ export interface Tournament {
   /** Fin des inscriptions, ou null si c'est le début de l'événement */
   closesAt: string | null;
   teamCount: number;
+  /** L'arbre existe : les équipes ne changent plus */
+  drawn: boolean;
 }
 
 export interface TournamentPlayer {
@@ -25,4 +27,22 @@ export interface TournamentTeam {
   mine: boolean;
   /** Le capitaine d'abord. Null pour un visiteur, qui ne voit pas les joueurs */
   players: TournamentPlayer[] | null;
+}
+
+export type MatchSide = "a" | "b";
+
+export interface TournamentMatch {
+  id: string;
+  /** 1 pour le premier tour */
+  round: number;
+  /** De haut en bas, à partir de 0 */
+  position: number;
+  /** Identifiant de l'équipe, null tant qu'elle n'est pas connue */
+  teamA: string | null;
+  teamB: string | null;
+  scoreA: number | null;
+  scoreB: number | null;
+  winner: MatchSide | null;
+  /** L'équipe A n'a pas d'adversaire et passe au tour suivant */
+  bye: boolean;
 }

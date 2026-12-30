@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { IconTournament } from "@tabler/icons-vue";
 import _ from "lodash";
 import type { FormItemRule, FormRules } from "naive-ui";
 import { computed, onMounted, ref, useTemplateRef } from "vue";
@@ -13,7 +14,9 @@ import MediaField from "@/components/MediaField.vue";
 import PageBackdrop from "@/components/PageBackdrop.vue";
 import PageContainer from "@/components/PageContainer.vue";
 import ScreenPreview from "@/components/ScreenPreview.vue";
+import TournamentFields from "@/components/TournamentFields.vue";
 import SAlert from "@/components/c/sAlert.vue";
+import SButton from "@/components/c/sButton.vue";
 import SCard from "@/components/c/sCard.vue";
 import SDatePicker from "@/components/c/sDatePicker.vue";
 import SForm from "@/components/c/sForm.vue";
@@ -38,6 +41,7 @@ import {
   EVENT_SEATS_MAX,
   EVENT_TITLE_MAX,
   toEventRow,
+  toTournamentRow,
 } from "@/utils/eventDraft";
 import { toEvent } from "@/utils/eventRow";
 import { getEventState } from "@/utils/eventState";
@@ -74,7 +78,11 @@ const preview = computed(() => {
   const content = toEvent({
     id: "draft",
     registered_count: event.value?.registeredCount ?? 0,
-    tournament: null,
+    tournament: draft.value.tournament && {
+      ...toTournamentRow(draft.value.tournament),
+      team_count: event.value?.tournament?.teamCount ?? 0,
+      drawn: event.value?.tournament?.drawn ?? false,
+    },
     ...toEventRow(draft.value, draft.value.image.src),
   });
 
@@ -111,6 +119,10 @@ function handleCancel() {
 function moveStart(startsAt: number) {
   draft.value.endsAt += startsAt - draft.value.startsAt;
   draft.value.startsAt = startsAt;
+}
+
+function openTournament() {
+  router.push({ name: "admin-tournament", params: { eventId } });
 }
 
 async function load() {
@@ -162,6 +174,12 @@ onMounted(async () => {
       <event-state-tag :state="getEventState(event, now)" />
     </template>
     <template v-if="!isMissing" #actions>
+      <s-button v-if="event?.tournament" secondary @click="openTournament()">
+        <template #icon>
+          <icon-tournament />
+        </template>
+        Équipes et arbre
+      </s-button>
       <form-actions
         :changed="hasChanges"
         :saving="saving.loading"
@@ -224,7 +242,10 @@ onMounted(async () => {
                   :maxlength="EVENT_PLACE_MAX"
                   placeholder="Un salon vocal, un serveur, une adresse…" />
               </s-form-item>
-              <s-form-item label="Nombre de places (au-delà, une liste d'attente)" path="seats">
+              <s-form-item
+                v-if="!draft.tournament"
+                label="Nombre de places (au-delà, une liste d'attente)"
+                path="seats">
                 <s-input-number
                   v-model:value="draft.seats"
                   :max="EVENT_SEATS_MAX"
@@ -235,6 +256,12 @@ onMounted(async () => {
                   placeholder="Illimité" />
               </s-form-item>
             </s-card>
+            <s-card size="small" title="Tournoi">
+              <tournament-fields
+                v-model="draft.tournament"
+                :date-format="DATE_FORMAT"
+                :event="event" />
+            </s-card>
             <s-card size="small" title="Diffusion">
               <s-form-item label="En ligne">
                 <s-switch v-model:value="draft.published" />
@@ -244,7 +271,7 @@ onMounted(async () => {
               </s-form-item>
             </s-card>
           </s-form>
-          <admin-event-members v-if="event" :event="event" class="members" />
+          <admin-event-members v-if="event && !event.tournament" :event="event" class="members" />
         </template>
         <template #preview>
           <screen-preview tall>

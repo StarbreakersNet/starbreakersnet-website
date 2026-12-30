@@ -106,7 +106,7 @@ watch(
         <template v-if="event.tournament || user.infos.connected" #members>
           <tournament-teams
             v-if="event.tournament"
-            :editable="getEventState(event, now) === 'upcoming'"
+            :editable="getEventState(event, now) === 'upcoming' && !event.tournament.drawn"
             :teams="teams"
             :tournament="event.tournament"
             @player-removed="changeRegistration(() => tournaments.removePlayer($event))" />

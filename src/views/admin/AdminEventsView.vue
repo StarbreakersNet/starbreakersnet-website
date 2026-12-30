@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { IconBan, IconCopy, IconPlus, IconRestore } from "@tabler/icons-vue";
+import { IconBan, IconCopy, IconPlus, IconRestore, IconTournament } from "@tabler/icons-vue";
 import { computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import AdminPage from "@/components/AdminPage.vue";
@@ -78,15 +78,27 @@ function getLink({ id }: AgendaEvent) {
   return { name: "admin-event", params: { eventId: id } };
 }
 
-function describeRegistered({ registeredCount, seats }: AgendaEvent) {
+function describeRegistered({ registeredCount, seats, tournament }: AgendaEvent) {
+  if (tournament) {
+    return `${tournament.teamCount} / ${tournament.teamsMax}`;
+  }
   return seats === null ? registeredCount : `${registeredCount} / ${seats}`;
 }
 
-function getActions({ published, cancelled }: AgendaEvent) {
+function getActions({ published, cancelled, tournament }: AgendaEvent) {
   return getContentActions({
     published,
     removable: true,
     extra: [
+      ...(tournament
+        ? [
+            {
+              key: "tournament",
+              label: "Équipes et arbre",
+              icon: () => renderIcon(IconTournament),
+            },
+          ]
+        : []),
       { key: "copy", label: "Dupliquer", icon: () => renderIcon(IconCopy) },
       {
         key: "cancel",
@@ -139,6 +151,9 @@ async function handleAction({ key, row: event }: AdminRowAction<AgendaEvent>) {
       break;
     case "publish":
       await saving.run(() => adminEvents.updateEvent(event, { published: !event.published }));
+      break;
+    case "tournament":
+      await router.push({ name: "admin-tournament", params: { eventId: event.id } });
       break;
     case "copy":
       await router.push({ name: "admin-event-new", query: { copie: event.id } });

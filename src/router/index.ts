@@ -171,6 +171,13 @@ const router = createRouter({
           meta: { module: "admin-events", permission: "events" },
         },
         {
+          path: "evenements/:eventId/tournoi",
+          name: "admin-tournament",
+          component: () => import("@/views/admin/AdminTournamentView.vue"),
+          props: true,
+          meta: { module: "admin-events", permission: "events" },
+        },
+        {
           path: "galerie",
           name: "admin-gallery",
           component: () => import("@/views/admin/AdminGalleryView.vue"),

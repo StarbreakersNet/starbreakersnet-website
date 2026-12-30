@@ -1,7 +1,8 @@
 import { DateTime } from "luxon";
 import type { AgendaEvent } from "@/types/AgendaEvent";
-import type { EventDraft } from "@/types/EventDraft";
-import type { EventRow } from "@/utils/eventRow";
+import type { EventDraft, TournamentDraft } from "@/types/EventDraft";
+import type { Tournament } from "@/types/Tournament";
+import type { EventRow, TournamentRow } from "@/utils/eventRow";
 
 // Alignés avec les contraintes de la table events (supabase/migrations)
 export const EVENT_TITLE_MAX = 80;
@@ -21,6 +22,10 @@ function getNextWeek(date: string) {
   return start.plus({ weeks: Math.max(weeks, 1) });
 }
 
+function toTournamentDraft({ teamSize, teamsMax, closesAt }: Tournament): TournamentDraft {
+  return { teamSize, teamsMax, closesAt: closesAt ? Date.parse(closesAt) : null };
+}
+
 export function createEventDraft(event?: AgendaEvent): EventDraft {
   const start = DateTime.now().plus({ days: 7 }).startOf("day").set({ hour: START_HOUR });
 
@@ -35,6 +40,7 @@ export function createEventDraft(event?: AgendaEvent): EventDraft {
     startsAt: event ? Date.parse(event.startsAt) : start.toMillis(),
     endsAt: event ? Date.parse(event.endsAt) : start.plus({ hours: DURATION_HOURS }).toMillis(),
     seats: event?.seats ?? null,
+    tournament: event?.tournament ? toTournamentDraft(event.tournament) : null,
   };
 }
 
@@ -42,9 +48,14 @@ export function createEventDraft(event?: AgendaEvent): EventDraft {
 export function copyToDraft(event: AgendaEvent): EventDraft {
   const startsAt = getNextWeek(event.startsAt).toMillis();
   const duration = Date.parse(event.endsAt) - Date.parse(event.startsAt);
+  const draft = createEventDraft(event);
+
+  if (draft.tournament?.closesAt) {
+    draft.tournament.closesAt += startsAt - Date.parse(event.startsAt);
+  }
 
   return {
-    ...createEventDraft(event),
+    ...draft,
     published: false,
     cancelled: false,
     startsAt,
@@ -66,6 +77,18 @@ export function toEventRow(
     place: draft.place.trim(),
     starts_at: new Date(draft.startsAt).toISOString(),
     ends_at: new Date(draft.endsAt).toISOString(),
-    seats: draft.seats,
+    seats: draft.tournament ? null : draft.seats,
+  };
+}
+
+export function toTournamentRow({
+  teamSize,
+  teamsMax,
+  closesAt,
+}: TournamentDraft): Pick<TournamentRow, "team_size" | "teams_max" | "closes_at"> {
+  return {
+    team_size: teamSize,
+    teams_max: teamsMax,
+    closes_at: closesAt === null ? null : new Date(closesAt).toISOString(),
   };
 }

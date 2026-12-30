@@ -1,5 +1,5 @@
 import type { AgendaEvent, EventState } from "@/types/AgendaEvent";
-import type { Tournament, TournamentTeam } from "@/types/Tournament";
+import type { MatchSide, Tournament, TournamentMatch, TournamentTeam } from "@/types/Tournament";
 
 export function isSolo({ teamSize }: Tournament) {
   return teamSize === 1;
@@ -32,4 +32,60 @@ export function getClosingDate({ startsAt, tournament }: AgendaEvent) {
 
 export function isComplete({ players }: TournamentTeam, { teamSize }: Tournament) {
   return !!players && players.length >= teamSize;
+}
+
+/** Du dernier tour au premier */
+const ROUND_NAMES = [
+  "Finale",
+  "Demi-finales",
+  "Quarts de finale",
+  "Huitièmes de finale",
+  "Seizièmes de finale",
+];
+
+export interface TournamentRound {
+  name: string;
+  matches: TournamentMatch[];
+}
+
+/** Les matchs regroupés par tour, du premier à la finale */
+export function groupByRound(matches: TournamentMatch[]): TournamentRound[] {
+  const roundCount = Math.max(0, ...matches.map(({ round }) => round));
+
+  return Array.from({ length: roundCount }, (_round, index) => ({
+    name: ROUND_NAMES[roundCount - 1 - index]!,
+    matches: matches.filter(({ round }) => round === index + 1),
+  }));
+}
+
+export interface MatchSideContent {
+  side: MatchSide;
+  name: string;
+  /** L'équipe est déjà connue */
+  known: boolean;
+  mine: boolean;
+  score: number | null;
+  won: boolean;
+  lost: boolean;
+}
+
+/** Les deux adversaires d'un match, prêts à afficher */
+export function getMatchSides(match: TournamentMatch, teams: TournamentTeam[]): MatchSideContent[] {
+  const { teamA, teamB, scoreA, scoreB, winner, bye } = match;
+
+  function describe(side: MatchSide, teamId: string | null, score: number | null) {
+    const team = teams.find(({ id }) => id === teamId);
+
+    return {
+      side,
+      name: team?.name ?? (bye ? "Exempt" : "À venir"),
+      known: !!team,
+      mine: !!team?.mine,
+      score,
+      won: winner === side && !bye,
+      lost: !!winner && winner !== side,
+    };
+  }
+
+  return [describe("a", teamA, scoreA), describe("b", teamB, scoreB)];
 }
