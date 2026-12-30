@@ -85,6 +85,25 @@ const router = createRouter({
           meta: { module: "admin-slides", permission: "slides" },
         },
         {
+          path: "apps",
+          name: "admin-apps",
+          component: () => import("@/views/admin/AdminAppsView.vue"),
+          meta: { module: "admin-apps", permission: "apps" },
+        },
+        {
+          path: "apps/nouvelle",
+          name: "admin-app-new",
+          component: () => import("@/views/admin/AdminAppView.vue"),
+          meta: { module: "admin-apps", permission: "apps" },
+        },
+        {
+          path: "apps/:appId",
+          name: "admin-app",
+          component: () => import("@/views/admin/AdminAppView.vue"),
+          props: true,
+          meta: { module: "admin-apps", permission: "apps" },
+        },
+        {
           path: "membres",
           name: "admin-members",
           component: () => import("@/views/admin/AdminMembersView.vue"),

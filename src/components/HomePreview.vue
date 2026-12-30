@@ -8,8 +8,15 @@ import SRadioGroup from "@/components/c/sRadioGroup.vue";
 import SThemeProvider from "@/components/c/sThemeProvider.vue";
 import { useUserStore } from "@/stores/user";
 import { PHONE_QUERY } from "@/models/ScreenQuery";
+import type { AppItem } from "@/models/AppItem";
 
 // L'accueil sur un vrai écran, avec dans le slot la diapo à essayer
+const { apps, aimedApp } = defineProps<{
+  /** Apps du menu, celles du site si absent */
+  apps?: AppItem[];
+  aimedApp?: AppItem;
+}>();
+
 const DEVICES = {
   computer: { label: "Ordinateur", width: 1440, height: 900 },
   phone: { label: "Téléphone", width: 390, height: 844 },
@@ -37,7 +44,7 @@ const screen = computed(() => DEVICES[device.value]);
           <div class="preview-panel">
             <slot />
           </div>
-          <main-menu />
+          <main-menu :aimed-app="aimedApp" :apps="apps" />
         </div>
       </s-theme-provider>
     </device-preview>

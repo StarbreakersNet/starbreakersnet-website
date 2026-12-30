@@ -1,4 +1,5 @@
 import type { AppItem } from "@/models/AppItem";
+import type { AdminApp } from "@/types/AdminApp";
 
 /** Une ligne de la table `apps`, telle que l'API la renvoie */
 export interface AppRow {
@@ -27,4 +28,8 @@ export function toApp(row: AppRow): AppItem {
     highlight: row.highlight,
     icon: row.icon,
   };
+}
+
+export function toAdminApp(row: AppRow): AdminApp {
+  return { ...toApp(row), published: row.published, builtIn: row.built_in };
 }

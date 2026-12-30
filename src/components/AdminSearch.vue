@@ -13,6 +13,7 @@ import SModal from "@/components/c/sModal.vue";
 import SScrollbar from "@/components/c/sScrollbar.vue";
 import SText from "@/components/c/sText.vue";
 import { useLoader } from "@/composables/useLoader";
+import { useAdminAppsStore } from "@/stores/adminApps";
 import { useAdminSlidesStore } from "@/stores/adminSlides";
 import { useMembersStore } from "@/stores/members";
 import { useUserStore } from "@/stores/user";
@@ -39,6 +40,7 @@ const MEMBERS_MAX = 5;
 const router = useRouter();
 const user = useUserStore();
 const adminSlides = useAdminSlidesStore();
+const adminApps = useAdminAppsStore();
 const members = useMembersStore();
 
 const search = ref("");
@@ -67,15 +69,22 @@ const pages = computed<Result[]>(() =>
   )
 );
 
-const contents = computed<Result[]>(() =>
-  adminSlides.slides.map(({ id, title }) => ({
+const contents = computed<Result[]>(() => [
+  ...adminSlides.slides.map(({ id, title }) => ({
     key: id,
     label: title,
     detail: "Diapo",
     icon: findAdminModule("admin-slides")!.module.icon,
     to: { name: "admin-slide", params: { slideId: id } },
-  }))
-);
+  })),
+  ...adminApps.apps.map(({ id, name }) => ({
+    key: id,
+    label: name,
+    detail: "App",
+    icon: findAdminModule("admin-apps")!.module.icon,
+    to: { name: "admin-app", params: { appId: id } },
+  })),
+]);
 
 const memberResults = computed<Result[]>(() =>
   foundMembers.value.map(({ id, username, tag, email }) => ({
@@ -169,9 +178,10 @@ function handleShortcut(event: KeyboardEvent) {
 }
 
 async function loadContents() {
-  if (user.can("slides") && !adminSlides.slides.length) {
-    await adminSlides.load();
-  }
+  await Promise.all([
+    user.can("slides") && !adminSlides.slides.length && adminSlides.load(),
+    user.can("apps") && !adminApps.apps.length && adminApps.load(),
+  ]);
 }
 
 watch(activeIndex, async () => {
@@ -207,7 +217,7 @@ onBeforeUnmount(() => {
         v-model:value="search"
         autofocus
         class="field"
-        placeholder="Une page, une diapo, un membre…"
+        placeholder="Une page, une diapo, une app, un membre…"
         size="large"
         @keydown="handleKeydown($event)">
         <template #prefix>
