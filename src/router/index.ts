@@ -12,6 +12,7 @@ import AccountView from "@/views/AccountView.vue";
 import { useAuthStore } from "@/stores/auth";
 import { useCatalogStore } from "@/stores/catalog";
 import { useUserStore } from "@/stores/user";
+import { getAllowedGroups } from "@/utils/adminModules";
 import "@/types/Router";
 
 const router = createRouter({
@@ -58,6 +59,21 @@ const router = createRouter({
       meta: { layout: "split", requiresAuth: true },
     },
     {
+      // Sans module dans l'adresse, voir findAdminHome
+      path: "/admin",
+      name: "admin",
+      component: () => import("@/views/admin/AdminView.vue"),
+      meta: { layout: "admin", requiresAuth: true },
+      children: [
+        {
+          path: "carrousel",
+          name: "admin-slides",
+          component: () => import("@/views/admin/AdminSlidesView.vue"),
+          meta: { module: "admin-slides", permission: "slides" },
+        },
+      ],
+    },
+    {
       // Cible du lien envoyé par resetPasswordForEmail (voir stores/auth.ts)
       path: "/reset-password",
       name: "reset-password",
@@ -83,6 +99,31 @@ function handleLinkError(to: RouteLocationNormalized): RouteLocationRaw {
   return { name: "home", query: { login: "expired" }, replace: true };
 }
 
+// Garde l'adresse demandée
+function showNotFound(to: RouteLocationNormalized): RouteLocationRaw {
+  return {
+    name: "not-found",
+    params: { pathMatch: to.path.substring(1).split("/") },
+    query: to.query,
+    hash: to.hash,
+  };
+}
+
+// /admin n'a pas de droit à lui : il suffit d'en avoir un
+function canOpen({ meta }: RouteLocationNormalized) {
+  const user = useUserStore();
+
+  return meta.permission
+    ? user.can(meta.permission)
+    : meta.layout !== "admin" || user.infos.permissions.length > 0;
+}
+
+function findAdminHome(to: RouteLocationNormalized): RouteLocationRaw {
+  const module = getAllowedGroups(useUserStore().can)[0]?.modules[0];
+
+  return module ? { name: module.routeName, replace: true } : showNotFound(to);
+}
+
 router.beforeEach(async to => {
   // On attend la session initiale et le contenu de l'accueil avant toute navigation (loader affiché par
   // AppLayout)
@@ -104,6 +145,14 @@ router.beforeEach(async to => {
   // route demandée une fois connecté (voir AuthGate.vue)
   if (to.meta.requiresAuth && !useUserStore().infos.connected) {
     return { name: "home", query: { login: "1", redirect: to.fullPath } };
+  }
+
+  if (!canOpen(to)) {
+    return showNotFound(to);
+  }
+
+  if (to.name === "admin") {
+    return findAdminHome(to);
   }
 });
 

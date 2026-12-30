@@ -3,6 +3,7 @@ import { RouterView, useRoute, useRouter } from "vue-router";
 import AppLoader from "@/components/AppLoader.vue";
 import AppHeader from "@/components/AppHeader.vue";
 import AuthGate from "@/components/AuthGate.vue";
+import PageTransition from "@/components/PageTransition.vue";
 import { watch } from "vue";
 import MaintenanceView from "@/views/MaintenanceView.vue";
 import { useMessage, useNotification } from "naive-ui";
@@ -11,9 +12,17 @@ import { registerNotificationApi } from "@/composables/useAppNotification";
 import { useAuthStore } from "@/stores/auth";
 import { useCatalogStore } from "@/stores/catalog";
 import { useUserStore } from "@/stores/user";
+import type { LayoutType } from "@/types/Router";
 
-const { maintenanceMode = false } = defineProps<{
+const { layout, maintenanceMode = false } = defineProps<{
+  /** Mise en page de la page affichée */
+  layout?: LayoutType;
   maintenanceMode?: boolean;
+}>();
+
+const emit = defineEmits<{
+  /** Une autre page est affichée, une fois la précédente partie */
+  pageChanged: [];
 }>();
 
 registerMessageApi(useMessage());
@@ -49,19 +58,6 @@ watch(
     }
   }
 );
-
-// La page grossit et rétrécit autour du milieu de l'écran, et pas du sien : elle est souvent plus haute
-function centerScale(page: Element) {
-  const middle = window.scrollY + window.innerHeight / 2;
-
-  (page as HTMLElement).style.transformOrigin = `50% ${middle}px`;
-}
-
-// L'ancienne page a disparu : remonter plus tôt la ferait sauter pendant qu'elle part
-function handlePageEnter(page: Element) {
-  window.scrollTo(0, 0);
-  centerScale(page);
-}
 </script>
 
 <template>
@@ -72,18 +68,14 @@ function handlePageEnter(page: Element) {
     <maintenance-view v-if="maintenanceMode" />
     <div v-else>
       <transition name="shrink">
-        <app-header v-if="route.name" />
+        <app-header v-if="route.name && layout !== 'admin'" />
       </transition>
       <router-view #default="{ Component, route: page }">
-        <transition
-          mode="out-in"
-          name="scale"
-          @before-enter="handlePageEnter($event)"
-          @before-leave="centerScale($event)">
-          <div v-if="Component" :key="page.name">
+        <page-transition @changed="emit('pageChanged')">
+          <div v-if="Component" :key="page.matched[0]?.path">
             <component :is="Component" />
           </div>
-        </transition>
+        </page-transition>
       </router-view>
       <auth-gate />
     </div>
