@@ -1,11 +1,16 @@
 <script lang="ts" setup>
+import { computed } from "vue";
+import SvgNodes from "@/components/SvgNodes.vue";
 import type { AppItem } from "@/models/AppItem";
+import { parseSvgIcon } from "@/utils/svgIcon";
 
-// Chaque icône de public/apps/ est découpée en trois niveaux au plus, qu'AppTile décale pour donner la
+// Chaque icône est découpée en trois niveaux au plus, qu'AppTile décale pour donner la
 // perspective. Ses parties en currentColor prennent la couleur de l'app
 const { app } = defineProps<{
   app: AppItem;
 }>();
+
+const drawing = computed(() => (app.icon ? parseSvgIcon(app.icon) : null));
 </script>
 
 <template>
@@ -15,8 +20,9 @@ const { app } = defineProps<{
       :key="level"
       :class="`level-${level}`"
       class="level"
-      viewBox="0 0 64 64">
-      <use :href="`/apps/${app.id}.svg#level-${level}`" />
+      :viewBox="drawing?.viewBox ?? '0 0 64 64'">
+      <svg-nodes v-if="drawing" :nodes="drawing.levels[level - 1]!" />
+      <use v-else-if="!app.icon" :href="`/apps/${app.id}.svg#level-${level}`" />
     </svg>
   </span>
 </template>
