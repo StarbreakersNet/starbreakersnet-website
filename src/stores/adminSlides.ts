@@ -2,23 +2,19 @@ import { defineStore } from "pinia";
 import { ref } from "vue";
 import { useAppMessage } from "@/composables/useAppMessage";
 import { useCatalogStore } from "@/stores/catalog";
+import { useFilesStore } from "@/stores/files";
 import type { AdminSlide } from "@/types/AdminSlide";
-import type { MediaValue } from "@/types/MediaValue";
 import type { SlideDraft } from "@/types/SlideDraft";
-import { createId } from "@/utils/id";
 import { moveItem } from "@/utils/moveItem";
 import { toDraftSlide } from "@/utils/slideDraft";
 import { type SlideRow, toAdminSlide } from "@/utils/slideRow";
 import { supabase } from "@/utils/supabaseClient";
 
-const ONE_YEAR = "31536000";
-
 // Diapos du carrousel vues par le back office, masquées comprises
 export const useAdminSlidesStore = defineStore("adminSlides", () => {
   const message = useAppMessage();
   const catalog = useCatalogStore();
-
-  const files = supabase.storage.from("slides");
+  const files = useFilesStore();
 
   const slides = ref<AdminSlide[]>([]);
   const failed = ref(false);
@@ -69,42 +65,6 @@ export const useAdminSlidesStore = defineStore("adminSlides", () => {
     }
   }
 
-  // Sous un nom jamais réutilisé : le navigateur des visiteurs peut garder le fichier un an
-  async function uploadMedia({ src, file }: MediaValue) {
-    if (!file) {
-      return src;
-    }
-
-    const path = `${createId()}.${file.type.split("/")[1]}`;
-    const { error } = await files.upload(path, file, {
-      cacheControl: ONE_YEAR,
-      contentType: file.type,
-    });
-
-    if (error) {
-      throw error;
-    }
-
-    return files.getPublicUrl(path).data.publicUrl;
-  }
-
-  /** Supprime les fichiers envoyés depuis /admin ; les autres adresses sont ignorées */
-  async function removeFiles(sources: (string | null)[]) {
-    const folder = files.getPublicUrl("").data.publicUrl;
-    const paths = sources
-      .filter(source => source !== null)
-      .filter(source => source.startsWith(folder))
-      .map(source => source.slice(folder.length).replace(/^\//, ""));
-
-    if (paths.length) {
-      const { error } = await files.remove(paths);
-
-      if (error) {
-        console.warn("Fichiers de diapo non supprimés", error);
-      }
-    }
-  }
-
   async function remove(slide: AdminSlide) {
     const { error } = await supabase
       .from("slides")
@@ -118,14 +78,17 @@ export const useAdminSlidesStore = defineStore("adminSlides", () => {
     } else {
       slides.value = slides.value.filter(({ id }) => id !== slide.id);
       message.success("Diapo supprimée");
-      await Promise.all([removeFiles([slide.videoSrc, slide.subjectSrc]), catalog.loadSlides()]);
+      await Promise.all([
+        files.remove("slides", [slide.videoSrc, slide.subjectSrc]),
+        catalog.loadSlides(),
+      ]);
     }
   }
 
   async function uploadDraft(draft: SlideDraft) {
     const [video, subject] = await Promise.allSettled([
-      uploadMedia(draft.video),
-      uploadMedia(draft.subject),
+      files.upload("slides", draft.video),
+      files.upload("slides", draft.subject),
     ]);
 
     if (video.status === "fulfilled" && subject.status === "fulfilled") {
@@ -137,7 +100,7 @@ export const useAdminSlidesStore = defineStore("adminSlides", () => {
       draft.subject.file && subject.status === "fulfilled" ? subject.value : null,
     ];
 
-    await removeFiles(sent);
+    await files.remove("slides", sent);
     return null;
   }
 
@@ -180,13 +143,19 @@ export const useAdminSlidesStore = defineStore("adminSlides", () => {
 
     if (error) {
       message.error("Impossible d'enregistrer la diapo");
-      await removeFiles(newSources.filter(source => !previousSources.includes(source)));
+      await files.remove(
+        "slides",
+        newSources.filter(source => !previousSources.includes(source))
+      );
       return null;
     }
 
     message.success("Diapo enregistrée");
     await Promise.all([
-      removeFiles(previousSources.filter(source => !newSources.includes(source))),
+      files.remove(
+        "slides",
+        previousSources.filter(source => !newSources.includes(source))
+      ),
       load(),
       catalog.loadSlides(),
     ]);
