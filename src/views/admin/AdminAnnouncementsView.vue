@@ -160,10 +160,7 @@ onMounted(load);
         @update:search="update({ search: $event })"
         @update:view="update({ view: $event })">
         <template #cell-text="{ row }">
-          <admin-record
-            :phone-detail="describeOnPhone(row)"
-            :title="row.text"
-            :to="getLink(row)">
+          <admin-record :phone-detail="describeOnPhone(row)" :title="row.text" :to="getLink(row)">
             <template v-if="row.important && !isPhone" #extra>
               <s-tag :bordered="false" size="small" type="warning">Importante</s-tag>
             </template>
