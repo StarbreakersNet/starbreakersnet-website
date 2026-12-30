@@ -1,14 +1,13 @@
 <script lang="ts" setup>
 import { IconChevronLeft, IconChevronRight, IconFlag } from "@tabler/icons-vue";
 import { computed, onBeforeUnmount, onMounted } from "vue";
+import GalleryMedia from "@/components/GalleryMedia.vue";
 import SButton from "@/components/c/sButton.vue";
 import SCard from "@/components/c/sCard.vue";
 import SFlex from "@/components/c/sFlex.vue";
 import SModal from "@/components/c/sModal.vue";
 import SText from "@/components/c/sText.vue";
-import { useGalleryStore } from "@/stores/gallery";
 import type { GalleryItem } from "@/types/GalleryItem";
-import { getClipPlayerUrl } from "@/utils/clips";
 import { CONTACT_EMAIL } from "@/utils/contact";
 import { formatDate } from "@/utils/dateFormat";
 import { formatUserTag } from "@/utils/userTag";
@@ -32,8 +31,6 @@ const emit = defineEmits<{
   /** -1 pour le précédent, 1 pour le suivant */
   moved: [step: number];
 }>();
-
-const gallery = useGalleryStore();
 
 const detail = computed(() => {
   if (!item) {
@@ -77,22 +74,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", handleKeydown));
       size="small"
       @close="emit('closed')">
       <s-flex :size="16" vertical>
-        <img
-          v-if="item.capture"
-          :key="item.id"
-          :alt="item.title"
-          :height="item.capture.height"
-          :src="gallery.getCaptureUrl(item.capture)"
-          :width="item.capture.width"
-          class="picture" />
-        <iframe
-          v-else-if="item.clip"
-          :key="item.id"
-          :src="getClipPlayerUrl(item.clip)"
-          :title="item.title"
-          allow="autoplay; encrypted-media; picture-in-picture"
-          allowfullscreen
-          class="player" />
+        <gallery-media :key="item.id" :item="item" autoplay />
         <s-flex justify="space-between" wrap>
           <s-text depth="3">{{ detail }}</s-text>
           <s-flex :size="8">
@@ -134,22 +116,5 @@ onBeforeUnmount(() => window.removeEventListener("keydown", handleKeydown));
   // Assez étroite pour que l'image, en 16/9, tienne en hauteur avec le titre et les boutons
   width: min(100vw - 1.5rem, 90rem, (100svh - 13rem) * 16 / 9);
   min-width: min(100vw - 1.5rem, 30rem);
-
-  .picture,
-  .player {
-    width: 100%;
-    border: none;
-    border-radius: 1rem;
-  }
-
-  .picture {
-    height: auto;
-    max-height: calc(100svh - 13rem);
-    object-fit: contain;
-  }
-
-  .player {
-    aspect-ratio: 16 / 9;
-  }
 }
 </style>

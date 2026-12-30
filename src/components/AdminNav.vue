@@ -2,15 +2,17 @@
 import { IconLayoutSidebarLeftCollapse, IconLayoutSidebarLeftExpand } from "@tabler/icons-vue";
 import type { MenuOption } from "naive-ui";
 import { NConfigProvider } from "naive-ui";
-import { computed, h } from "vue";
+import { computed, h, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
 import SButton from "@/components/c/sButton.vue";
 import SFlex from "@/components/c/sFlex.vue";
 import SMenu from "@/components/c/sMenu.vue";
 import SScrollbar from "@/components/c/sScrollbar.vue";
+import STag from "@/components/c/sTag.vue";
 import { useMediaQuery } from "@/composables/useMediaQuery";
 import type { AdminModule } from "@/models/AdminModule";
 import { TOUCH_QUERY } from "@/models/ScreenQuery";
+import { useAdminGalleryStore } from "@/stores/adminGallery";
 import { useUserStore } from "@/stores/user";
 import { getAllowedGroups } from "@/utils/adminModules";
 import { renderIcon } from "@/utils/icons";
@@ -32,6 +34,7 @@ const ICON_SIZE = 19;
 
 const route = useRoute();
 const user = useUserStore();
+const adminGallery = useAdminGalleryStore();
 
 const isTouch = useMediaQuery(TOUCH_QUERY);
 
@@ -48,6 +51,11 @@ const options = computed(() =>
       : [{ type: "group", key: label, label, children: modules.map(toOption) }];
   })
 );
+
+/** Ce qui attend une décision, par module */
+const waitingCounts = computed<Record<string, number | undefined>>(() => ({
+  "admin-gallery": adminGallery.counts?.pending,
+}));
 
 const menuTheme = computed(() => ({
   itemHeight: colors.value.heightMedium,
@@ -67,12 +75,24 @@ const menuTheme = computed(() => ({
 }));
 
 function toOption({ routeName, label, icon }: AdminModule): MenuOption {
+  const waiting = waitingCounts.value[routeName];
+
   return {
     key: routeName,
     label: () => h(RouterLink, { to: { name: routeName } }, () => label),
     icon: () => renderIcon(icon),
+    extra: waiting
+      ? () =>
+          h(STag, { bordered: false, round: true, size: "small", type: "warning" }, () => waiting)
+      : undefined,
   };
 }
+
+watch(
+  () => user.can("gallery"),
+  isAllowed => isAllowed && adminGallery.loadCounts(),
+  { immediate: true }
+);
 </script>
 
 <template>

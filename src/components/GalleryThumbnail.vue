@@ -2,30 +2,30 @@
 import { IconBrandTwitch, IconPhotoOff, IconPlayerPlayFilled } from "@tabler/icons-vue";
 import { useThemeVars } from "naive-ui";
 import { computed, ref, watch } from "vue";
+import { usePendingCapture } from "@/composables/usePendingCapture";
 import { useGalleryStore } from "@/stores/gallery";
 import type { GalleryItem } from "@/types/GalleryItem";
 import { getClipThumbnailUrl } from "@/utils/clips";
 
-const { item, src = "" } = defineProps<{
+const { item } = defineProps<{
   item: GalleryItem;
-  /** Adresse de la capture, pour un média qui n'est pas publié */
-  src?: string;
 }>();
 
 const themeVars = useThemeVars();
 const gallery = useGalleryStore();
 
+const pendingUrl = usePendingCapture(() => item, true);
 const failures = ref(0);
 
 // La vignette puis, si elle ne se charge pas, l'original
 const sources = computed(() => {
   const { capture, clip } = item;
 
-  if (src) {
-    return [src];
+  if (pendingUrl.value) {
+    return [pendingUrl.value];
   }
   if (capture && item.status === "published") {
-    return [gallery.getThumbnailUrl(capture), gallery.getCaptureUrl(capture)];
+    return [gallery.getCaptureUrl(capture, true), gallery.getCaptureUrl(capture)];
   }
   return clip ? [getClipThumbnailUrl(clip)].filter(url => url !== null) : [];
 });
@@ -46,7 +46,9 @@ watch(sources, (next, previous) => {
       class="picture"
       loading="lazy"
       @error="failures++" />
-    <icon-photo-off v-else-if="!item.clip" class="mark" />
+    <icon-photo-off
+      v-else-if="!item.clip && (item.status !== 'pending' || pendingUrl === '')"
+      class="mark" />
     <span v-if="item.clip" class="play">
       <icon-brand-twitch v-if="item.clip.provider === 'twitch'" />
       <icon-player-play-filled v-else />

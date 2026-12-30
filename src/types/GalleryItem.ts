@@ -26,6 +26,8 @@ export interface GalleryItem {
   /** Null pour une capture */
   clip: Clip | null;
   author: { username: string; tag: number };
+  /** Motif du refus */
+  refusal: string | null;
   createdAt: string;
   /** Null tant qu'il attend */
   reviewedAt: string | null;

@@ -8,6 +8,8 @@ const PAGE_SIZE = 24;
 /** Code de Postgres pour un identifiant mal formé */
 const INVALID_ID = "22P02";
 const THUMBNAIL_WIDTH = 720;
+/** En secondes */
+const PENDING_URL_DURATION = 3600;
 
 // Médias publiés, vus par les visiteurs
 export const useGalleryStore = defineStore("gallery", () => {
@@ -87,19 +89,28 @@ export const useGalleryStore = defineStore("gallery", () => {
     return data ? toGalleryItem(data) : null;
   }
 
-  function getCaptureUrl({ path }: Capture) {
-    return files.getPublicUrl(path).data.publicUrl;
+  function getThumbnailSize({ width, height }: Capture) {
+    const thumbnailWidth = Math.min(width, THUMBNAIL_WIDTH);
+
+    // Sans la hauteur, Supabase garde celle de l'original et rogne l'image
+    return { width: thumbnailWidth, height: Math.round((height * thumbnailWidth) / width) };
   }
 
-  function getThumbnailUrl({ path, width, height }: Capture) {
-    // Sans la hauteur, Supabase garde celle de l'original et rogne l'image
-    const thumbnailWidth = Math.min(width, THUMBNAIL_WIDTH);
-    const transform = {
-      width: thumbnailWidth,
-      height: Math.round((height * thumbnailWidth) / width),
-    };
+  /** Adresse d'une capture publiée */
+  function getCaptureUrl(capture: Capture, thumbnail = false) {
+    const transform = thumbnail ? getThumbnailSize(capture) : undefined;
 
-    return files.getPublicUrl(path, { transform }).data.publicUrl;
+    return files.getPublicUrl(capture.path, { transform }).data.publicUrl;
+  }
+
+  /** Adresse provisoire d'une capture en attente, pour son auteur et la modération */
+  async function fetchPendingUrl(capture: Capture, thumbnail = false) {
+    const transform = thumbnail ? getThumbnailSize(capture) : undefined;
+    const { data } = await supabase.storage
+      .from("gallery-pending")
+      .createSignedUrl(capture.path, PENDING_URL_DURATION, { transform });
+
+    return data?.signedUrl ?? "";
   }
 
   return {
@@ -113,6 +124,6 @@ export const useGalleryStore = defineStore("gallery", () => {
     loadMore,
     fetchOne,
     getCaptureUrl,
-    getThumbnailUrl,
+    fetchPendingUrl,
   };
 });
