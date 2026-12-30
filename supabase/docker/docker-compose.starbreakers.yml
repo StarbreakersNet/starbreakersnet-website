@@ -112,6 +112,9 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      # Crée les tables du schéma storage, où une migration ajoute un espace de fichiers
+      storage:
+        condition: service_healthy
     volumes:
       - ../config.toml:/project/supabase/config.toml:ro,z
       - ../migrations:/project/supabase/migrations:ro,z
