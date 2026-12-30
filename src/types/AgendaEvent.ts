@@ -13,6 +13,8 @@ export interface AgendaEvent {
   endsAt: string;
   /** Null si les places sont illimitées */
   seats: number | null;
+  /** Liste d'attente comprise */
+  registeredCount: number;
 }
 
 export type EventState = "draft" | "cancelled" | "upcoming" | "ongoing" | "ended";

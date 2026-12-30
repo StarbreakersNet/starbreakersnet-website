@@ -4,6 +4,7 @@ import type { FormItemRule, FormRules } from "naive-ui";
 import { computed, onMounted, ref, useTemplateRef } from "vue";
 import { useRouter } from "vue-router";
 import AdminEditor from "@/components/AdminEditor.vue";
+import AdminEventMembers from "@/components/AdminEventMembers.vue";
 import AdminPage from "@/components/AdminPage.vue";
 import EventSheet from "@/components/EventSheet.vue";
 import EventStateTag from "@/components/EventStateTag.vue";
@@ -70,7 +71,11 @@ const side = ref<"form" | "preview">("form");
 const hasChanges = computed(() => !_.isEqual(draft.value, savedDraft.value));
 
 const preview = computed(() => {
-  const content = toEvent({ id: "draft", ...toEventRow(draft.value, draft.value.image.src) });
+  const content = toEvent({
+    id: "draft",
+    registered_count: event.value?.registeredCount ?? 0,
+    ...toEventRow(draft.value, draft.value.image.src),
+  });
 
   return { ...content, published: true, title: content.title || "Votre événement" };
 });
@@ -218,7 +223,7 @@ onMounted(async () => {
                   :maxlength="EVENT_PLACE_MAX"
                   placeholder="Un salon vocal, un serveur, une adresse…" />
               </s-form-item>
-              <s-form-item label="Nombre de places" path="seats">
+              <s-form-item label="Nombre de places (au-delà, une liste d'attente)" path="seats">
                 <s-input-number
                   v-model:value="draft.seats"
                   :max="EVENT_SEATS_MAX"
@@ -238,6 +243,7 @@ onMounted(async () => {
               </s-form-item>
             </s-card>
           </s-form>
+          <admin-event-members v-if="event" :event="event" class="members" />
         </template>
         <template #preview>
           <screen-preview tall>
@@ -258,6 +264,10 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+}
+
+.members {
+  margin-top: 1.25rem;
 }
 
 .full {
