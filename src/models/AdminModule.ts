@@ -28,6 +28,7 @@ export const ADMIN_MODULE_GROUPS: AdminModuleGroup[] = [
         label: "Carrousel",
         icon: IconSlideshow,
         permission: "slides",
+        creation: { routeName: "admin-slide-new", label: "Diapo" },
       },
     ],
   },

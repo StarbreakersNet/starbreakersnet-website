@@ -1,18 +1,32 @@
-import { IconArrowDown, IconArrowUp, IconEye, IconEyeOff } from "@tabler/icons-vue";
+import {
+  IconArrowDown,
+  IconArrowUp,
+  IconEye,
+  IconEyeOff,
+  IconPencil,
+  IconTrash,
+} from "@tabler/icons-vue";
 import type { DropdownOption } from "naive-ui";
 import { renderIcon } from "@/utils/icons";
 
 interface ContentState {
   published: boolean;
+  removable: boolean;
   /** Ne peut pas monter */
   first: boolean;
   /** Ne peut pas descendre */
   last: boolean;
 }
 
-/** Menu d'une ligne de contenu (diapo, app) : publier, déplacer */
-export function getContentActions({ published, first, last }: ContentState): DropdownOption[] {
+/** Menu d'une ligne de contenu (diapo, app) : modifier, publier, déplacer, supprimer */
+export function getContentActions({
+  published,
+  removable,
+  first,
+  last,
+}: ContentState): DropdownOption[] {
   return [
+    { key: "edit", label: "Modifier", icon: () => renderIcon(IconPencil) },
     {
       key: "publish",
       label: published ? "Masquer" : "Mettre en ligne",
@@ -20,5 +34,11 @@ export function getContentActions({ published, first, last }: ContentState): Dro
     },
     { key: "up", label: "Monter", icon: () => renderIcon(IconArrowUp), disabled: first },
     { key: "down", label: "Descendre", icon: () => renderIcon(IconArrowDown), disabled: last },
+    ...(removable
+      ? [
+          { key: "divider", type: "divider" },
+          { key: "remove", label: "Supprimer", icon: () => renderIcon(IconTrash) },
+        ]
+      : []),
   ];
 }

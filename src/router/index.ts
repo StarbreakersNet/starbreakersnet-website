@@ -71,6 +71,19 @@ const router = createRouter({
           component: () => import("@/views/admin/AdminSlidesView.vue"),
           meta: { module: "admin-slides", permission: "slides" },
         },
+        {
+          path: "carrousel/nouvelle",
+          name: "admin-slide-new",
+          component: () => import("@/views/admin/AdminSlideView.vue"),
+          meta: { module: "admin-slides", permission: "slides" },
+        },
+        {
+          path: "carrousel/:slideId",
+          name: "admin-slide",
+          component: () => import("@/views/admin/AdminSlideView.vue"),
+          props: true,
+          meta: { module: "admin-slides", permission: "slides" },
+        },
       ],
     },
     {

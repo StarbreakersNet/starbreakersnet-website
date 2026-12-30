@@ -1,11 +1,14 @@
 <script lang="ts" setup>
+import { IconPlus } from "@tabler/icons-vue";
 import { computed, onMounted, ref } from "vue";
+import { useRouter } from "vue-router";
 import AdminPage from "@/components/AdminPage.vue";
 import AdminRecord from "@/components/AdminRecord.vue";
 import AdminTable from "@/components/AdminTable.vue";
 import PublishedTag from "@/components/PublishedTag.vue";
 import SlideThumbnail from "@/components/SlideThumbnail.vue";
 import SButton from "@/components/c/sButton.vue";
+import { useConfirm } from "@/composables/useConfirm";
 import { useListQuery } from "@/composables/useListQuery";
 import { useLoader } from "@/composables/useLoader";
 import { SLIDE_LAYOUT_LABELS } from "@/models/SlideLayoutLabel";
@@ -29,7 +32,9 @@ const COLUMNS: AdminColumn[] = [
   { key: "published", title: "État", width: 110, main: true },
 ];
 
+const router = useRouter();
 const adminSlides = useAdminSlidesStore();
+const confirm = useConfirm();
 const { query, update } = useListQuery({ search: "", view: "all" });
 
 const loading = useLoader();
@@ -68,20 +73,41 @@ const rows = computed(() =>
 // Déplacer une ligne n'a de sens que dans la liste complète
 const isComplete = computed(() => rows.value.length === adminSlides.slides.length);
 
+function getLink(slide: AdminSlide) {
+  return { name: "admin-slide", params: { slideId: slide.id } };
+}
+
 function getActions(slide: AdminSlide) {
   const index = adminSlides.slides.indexOf(slide);
 
   return getContentActions({
     published: slide.published,
+    removable: !slide.brand,
     first: index === 0 || !isComplete.value,
     last: index === adminSlides.slides.length - 1 || !isComplete.value,
   });
+}
+
+async function removeSlide(slide: AdminSlide) {
+  const confirmed = await confirm({
+    title: `Supprimer "${slide.title}" ?`,
+    content: "La diapo et ses fichiers seront supprimés définitivement.",
+    action: "Supprimer",
+    danger: true,
+  });
+
+  if (confirmed) {
+    await saving.run(() => adminSlides.remove(slide));
+  }
 }
 
 async function handleAction({ key, row: slide }: AdminRowAction<AdminSlide>) {
   const index = adminSlides.slides.indexOf(slide);
 
   switch (key) {
+    case "edit":
+      await router.push(getLink(slide));
+      break;
     case "publish":
       await saving.run(() => adminSlides.setPublished(slide, !slide.published));
       break;
@@ -90,6 +116,9 @@ async function handleAction({ key, row: slide }: AdminRowAction<AdminSlide>) {
       break;
     case "down":
       await adminSlides.move(index, index + 1);
+      break;
+    case "remove":
+      await removeSlide(slide);
       break;
   }
 }
@@ -103,6 +132,10 @@ async function publishSelection(published: boolean) {
   selection.value = [];
 }
 
+function createSlide() {
+  router.push({ name: "admin-slide-new" });
+}
+
 async function load() {
   await loading.run(adminSlides.load);
 }
@@ -112,6 +145,14 @@ onMounted(load);
 
 <template>
   <admin-page detail="Les diapos de l'accueil, dans l'ordre où elles défilent." title="Carrousel">
+    <template #actions>
+      <s-button type="primary" @click="createSlide()">
+        <template #icon>
+          <icon-plus />
+        </template>
+        Ajouter une diapo
+      </s-button>
+    </template>
     <template #default>
       <admin-table
         v-model:selection="selection"
@@ -121,6 +162,7 @@ onMounted(load);
         :loading="isLoading"
         :reorderable="isComplete"
         :row-actions="getActions"
+        :row-link="getLink"
         :rows="rows"
         :search="query.search"
         :view="query.view"
@@ -140,7 +182,10 @@ onMounted(load);
           <s-button secondary size="small" @click="publishSelection(false)">Masquer</s-button>
         </template>
         <template #cell-title="{ row }">
-          <admin-record :phone-detail="SLIDE_LAYOUT_LABELS[row.layout]" :title="row.title">
+          <admin-record
+            :phone-detail="SLIDE_LAYOUT_LABELS[row.layout]"
+            :title="row.title"
+            :to="getLink(row)">
             <template #media>
               <div :class="{ hidden: !row.published }" class="thumbnail">
                 <slide-thumbnail :slide="row" />

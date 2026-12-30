@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
 import { IconTrash, IconUserFilled } from "@tabler/icons-vue";
-import GlassPanel from "@/components/GlassPanel.vue";
 import AppRing from "@/components/AppRing.vue";
 import DeleteAccountModal from "@/components/DeleteAccountModal.vue";
+import SaveBar from "@/components/SaveBar.vue";
 import SForm from "@/components/c/sForm.vue";
 import SInput from "@/components/c/sInput.vue";
 import SAlert from "@/components/c/sAlert.vue";
@@ -315,17 +315,11 @@ onMounted(() => {
         </s-card>
       </section>
     </div>
-    <transition name="save-bar">
-      <glass-panel v-if="hasChanges" class="save-bar" role="status" thickness="thick">
-        <s-flex>
-          <span class="state">Modifications non enregistrées</span>
-          <s-button :disabled="saving.loading" secondary @click="handleCancel()">Annuler</s-button>
-          <s-button :loading="saving.loading" type="primary" @click="handleSubmit()">
-            Enregistrer
-          </s-button>
-        </s-flex>
-      </glass-panel>
-    </transition>
+    <save-bar
+      :saving="saving.loading"
+      :show="hasChanges"
+      @canceled="handleCancel()"
+      @saved="handleSubmit()" />
     <delete-account-modal v-model:show="showDeleteModal" />
   </main>
 </template>
@@ -401,34 +395,6 @@ onMounted(() => {
     overflow-wrap: anywhere;
   }
 
-  .save-bar {
-    position: fixed;
-    right: v-bind("themeVars.pageMargin");
-    bottom: 1.5rem;
-    z-index: 30;
-    padding: 0.5rem 0.5rem 0.5rem 1.625rem;
-    border-radius: 2.125rem;
-    font-weight: 600;
-    box-shadow: v-bind("themeVars.boxShadow2");
-  }
-
-  .state {
-    margin-right: 0.625rem;
-  }
-
-  .save-bar-enter-active,
-  .save-bar-leave-active {
-    transition:
-      opacity 0.4s v-bind("themeVars.cubicBezierEaseOut"),
-      translate 0.5s v-bind("themeVars.cubicBezierEaseOut");
-  }
-
-  .save-bar-enter-from,
-  .save-bar-leave-to {
-    opacity: 0;
-    translate: 0 3.75rem;
-  }
-
   @media (max-width: variables.$sn-tablet) {
     display: block;
 
@@ -489,31 +455,6 @@ onMounted(() => {
 
     .group-title {
       padding: 0 0.5rem;
-    }
-
-    .save-bar {
-      right: 0.75rem;
-      bottom: 0.75rem;
-      left: 0.75rem;
-      padding-left: 1.25rem;
-
-      .n-button {
-        padding: 0 1rem;
-      }
-    }
-
-    .state {
-      flex: 1;
-      margin: 0;
-      font-size: 0.9375rem;
-      line-height: 1.25;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .save-bar-enter-active,
-    .save-bar-leave-active {
-      transition: none;
     }
   }
 }

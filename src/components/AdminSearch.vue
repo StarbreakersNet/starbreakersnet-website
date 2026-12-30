@@ -3,14 +3,18 @@ import { IconPlus, IconSearch, type Icon } from "@tabler/icons-vue";
 import type { MenuOption } from "naive-ui";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { type RouteLocationRaw, useRouter } from "vue-router";
+import RecordSkeleton from "@/components/RecordSkeleton.vue";
 import SCard from "@/components/c/sCard.vue";
+import SFlex from "@/components/c/sFlex.vue";
 import SInput from "@/components/c/sInput.vue";
 import SMenu from "@/components/c/sMenu.vue";
 import SModal from "@/components/c/sModal.vue";
 import SScrollbar from "@/components/c/sScrollbar.vue";
 import SText from "@/components/c/sText.vue";
+import { useLoader } from "@/composables/useLoader";
+import { useAdminSlidesStore } from "@/stores/adminSlides";
 import { useUserStore } from "@/stores/user";
-import { getAllowedGroups } from "@/utils/adminModules";
+import { findAdminModule, getAllowedGroups } from "@/utils/adminModules";
 import { renderIcon } from "@/utils/icons";
 import { matchesSearch } from "@/utils/search";
 
@@ -27,9 +31,11 @@ const show = defineModel<boolean>("show", { required: true });
 
 const router = useRouter();
 const user = useUserStore();
+const adminSlides = useAdminSlidesStore();
 
 const search = ref("");
 const activeIndex = ref(0);
+const loadingContents = useLoader();
 
 const pages = computed<Result[]>(() =>
   getAllowedGroups(user.can).flatMap(({ label: group, modules }) =>
@@ -50,9 +56,19 @@ const pages = computed<Result[]>(() =>
   )
 );
 
+const contents = computed<Result[]>(() =>
+  adminSlides.slides.map(({ id, title }) => ({
+    key: id,
+    label: title,
+    detail: "Diapo",
+    icon: findAdminModule("admin-slides")!.module.icon,
+    to: { name: "admin-slide", params: { slideId: id } },
+  }))
+);
+
 const results = computed(() =>
   search.value.trim()
-    ? pages.value.filter(({ label }) => matchesSearch(label, search.value))
+    ? [...pages.value, ...contents.value].filter(({ label }) => matchesSearch(label, search.value))
     : pages.value
 );
 
@@ -64,6 +80,8 @@ const options = computed<MenuOption[]>(() =>
     icon: () => renderIcon(icon),
   }))
 );
+
+const isSearching = computed(() => !!search.value.trim() && loadingContents.loading);
 
 function moveActive(step: number) {
   const count = results.value.length;
@@ -106,6 +124,12 @@ function handleShortcut(event: KeyboardEvent) {
   }
 }
 
+async function loadContents() {
+  if (user.can("slides") && !adminSlides.slides.length) {
+    await adminSlides.load();
+  }
+}
+
 watch(activeIndex, async () => {
   await nextTick();
   document
@@ -117,8 +141,11 @@ watch(search, () => {
   activeIndex.value = 0;
 });
 
-watch(show, () => {
+watch(show, async isShown => {
   search.value = "";
+  if (isShown) {
+    await loadingContents.run(loadContents);
+  }
 });
 
 onMounted(() => window.addEventListener("keydown", handleShortcut));
@@ -134,7 +161,7 @@ onBeforeUnmount(() => {
         v-model:value="search"
         autofocus
         class="field"
-        placeholder="Une page…"
+        placeholder="Une page, une diapo…"
         size="large"
         @keydown="handleKeydown($event)">
         <template #prefix>
@@ -149,7 +176,14 @@ onBeforeUnmount(() => {
           :value="results[activeIndex]?.key"
           @update:value="openKey($event)" />
       </s-scrollbar>
-      <s-text v-else class="empty" depth="3" tag="p">Aucun résultat.</s-text>
+      <s-flex v-if="isSearching" :size="16" class="searching" vertical>
+        <record-skeleton
+          v-for="index in 2"
+          :key="index"
+          :index="index"
+          :media="{ width: '1.125rem', height: '1.125rem', round: true }" />
+      </s-flex>
+      <s-text v-else-if="!results.length" class="empty" depth="3" tag="p">Aucun résultat.</s-text>
     </s-card>
   </s-modal>
 </template>
@@ -167,6 +201,10 @@ onBeforeUnmount(() => {
   .results {
     max-height: 50svh;
     margin-top: 0.5rem;
+  }
+
+  .searching {
+    padding: 0.75rem;
   }
 
   .empty {
