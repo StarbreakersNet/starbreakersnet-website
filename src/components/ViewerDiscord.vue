@@ -1,7 +1,10 @@
 <script lang="ts" setup>
 import { ref } from "vue";
-import { DISCORD_WIDGET_URL } from "@/utils/embeds";
 import AppContainer from "@/components/AppContainer.vue";
+import { useSiteSettingsStore } from "@/stores/siteSettings";
+import { getDiscordWidgetUrl } from "@/utils/embeds";
+
+const siteSettings = useSiteSettingsStore();
 
 const isIframeLoaded = ref(false);
 </script>
@@ -9,7 +12,7 @@ const isIframeLoaded = ref(false);
 <template>
   <app-container :loaded="isIframeLoaded" app-id="discord">
     <iframe
-      :src="DISCORD_WIDGET_URL"
+      :src="getDiscordWidgetUrl(siteSettings.settings.discordServerId)"
       title="Salon Discord des Starbreakers"
       allowtransparency="true"
       @load="isIframeLoaded = true" />

@@ -4,13 +4,14 @@ import AppLoader from "@/components/AppLoader.vue";
 import AppHeader from "@/components/AppHeader.vue";
 import AuthGate from "@/components/AuthGate.vue";
 import PageTransition from "@/components/PageTransition.vue";
-import { watch } from "vue";
+import { computed, watch } from "vue";
 import MaintenanceView from "@/views/MaintenanceView.vue";
 import { useMessage, useNotification } from "naive-ui";
 import { registerMessageApi } from "@/composables/useAppMessage";
 import { registerNotificationApi } from "@/composables/useAppNotification";
 import { useAuthStore } from "@/stores/auth";
 import { useCatalogStore } from "@/stores/catalog";
+import { useSiteSettingsStore } from "@/stores/siteSettings";
 import { useUserStore } from "@/stores/user";
 import type { LayoutType } from "@/types/Router";
 
@@ -33,6 +34,9 @@ const router = useRouter();
 const auth = useAuthStore();
 const user = useUserStore();
 const catalog = useCatalogStore();
+const siteSettings = useSiteSettingsStore();
+
+const isLoading = computed(() => !auth.isReady || !catalog.isReady || !siteSettings.isReady);
 
 // Déconnexion (bouton, session expirée ou autre onglet) depuis une route protégée : retour à l'accueil
 watch(
@@ -62,7 +66,7 @@ watch(
 
 <template>
   <transition>
-    <app-loader v-if="!auth.isReady || !catalog.isReady" />
+    <app-loader v-if="isLoading" />
   </transition>
   <transition mode="out-in" name="scale">
     <maintenance-view v-if="maintenanceMode" />
@@ -77,7 +81,7 @@ watch(
           </div>
         </page-transition>
       </router-view>
-      <auth-gate />
     </div>
   </transition>
+  <auth-gate />
 </template>
