@@ -1,4 +1,4 @@
-import { IconSlideshow, IconUsers, type Icon } from "@tabler/icons-vue";
+import { IconShieldLock, IconSlideshow, IconUsers, type Icon } from "@tabler/icons-vue";
 import type { Permission } from "@/types/Permission";
 
 export interface AdminModule {
@@ -40,6 +40,18 @@ export const ADMIN_MODULE_GROUPS: AdminModuleGroup[] = [
         label: "Membres",
         icon: IconUsers,
         permission: "members.read",
+      },
+    ],
+  },
+  {
+    label: "Administration",
+    modules: [
+      {
+        routeName: "admin-roles",
+        label: "Profils de droits",
+        icon: IconShieldLock,
+        permission: "roles",
+        creation: { routeName: "admin-role-new", label: "Profil de droits" },
       },
     ],
   },

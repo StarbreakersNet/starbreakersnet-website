@@ -3,6 +3,7 @@ import { defineStore } from "pinia";
 import { ref } from "vue";
 import { useAppMessage } from "@/composables/useAppMessage";
 import type { Member } from "@/types/Member";
+import type { Role } from "@/types/Role";
 import { supabase } from "@/utils/supabaseClient";
 
 interface MemberRow {
@@ -126,6 +127,22 @@ export const useMembersStore = defineStore("members", () => {
     return !error;
   }
 
+  /** Donne un profil de droits au membre, ou le lui retire si `role` est absent */
+  async function setRole(member: Member, role?: Role) {
+    const { error } = await supabase.rpc("set_member_role", {
+      member_id: member.id,
+      new_role_id: role?.id ?? null,
+    });
+
+    if (error) {
+      message.error("Impossible de changer le profil de ce membre");
+    } else {
+      member.roleId = role?.id ?? null;
+      member.roleName = role?.name ?? null;
+      message.success(role ? `Profil "${role.name}" donné` : "Profil retiré");
+    }
+  }
+
   return {
     members,
     total,
@@ -136,6 +153,7 @@ export const useMembersStore = defineStore("members", () => {
     search,
     fetchOne,
     setDisabled,
+    setRole,
     remove,
   };
 });

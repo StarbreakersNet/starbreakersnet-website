@@ -97,6 +97,25 @@ const router = createRouter({
           props: true,
           meta: { module: "admin-members", permission: "members.read" },
         },
+        {
+          path: "profils",
+          name: "admin-roles",
+          component: () => import("@/views/admin/AdminRolesView.vue"),
+          meta: { module: "admin-roles", permission: "roles" },
+        },
+        {
+          path: "profils/nouveau",
+          name: "admin-role-new",
+          component: () => import("@/views/admin/AdminRoleView.vue"),
+          meta: { module: "admin-roles", permission: "roles" },
+        },
+        {
+          path: "profils/:roleId",
+          name: "admin-role",
+          component: () => import("@/views/admin/AdminRoleView.vue"),
+          props: true,
+          meta: { module: "admin-roles", permission: "roles" },
+        },
       ],
     },
     {

@@ -9,10 +9,13 @@ import AdminTable from "@/components/AdminTable.vue";
 import MemberAvatar from "@/components/MemberAvatar.vue";
 import MemberStatusTag from "@/components/MemberStatusTag.vue";
 import SButton from "@/components/c/sButton.vue";
+import SSelect from "@/components/c/sSelect.vue";
+import SSkeleton from "@/components/c/sSkeleton.vue";
 import { useListQuery } from "@/composables/useListQuery";
 import { useLoader } from "@/composables/useLoader";
 import { useMemberActions } from "@/composables/useMemberActions";
 import { useMembersStore } from "@/stores/members";
+import { useRolesStore } from "@/stores/roles";
 import { useUserStore } from "@/stores/user";
 import type { AdminColumn } from "@/types/AdminColumn";
 import type { AdminRowAction } from "@/types/AdminRowAction";
@@ -40,6 +43,7 @@ const COLUMNS: AdminColumn[] = [
 
 const router = useRouter();
 const store = useMembersStore();
+const roles = useRolesStore();
 const user = useUserStore();
 const memberActions = useMemberActions();
 const { query, update } = useListQuery({
@@ -59,6 +63,8 @@ const views = computed(() => [
   { value: "unconfirmed", label: "Email non confirmé", count: store.counts?.unconfirmed },
   { value: "disabled", label: "Désactivés", count: store.counts?.disabled },
 ]);
+
+const roleOptions = computed(() => roles.roles.map(({ id, name }) => ({ value: id, label: name })));
 
 const selectedMembers = computed(() =>
   store.members.filter(({ id }) => selection.value.includes(id))
@@ -129,7 +135,9 @@ watch(query, (value, previous) => {
   }
 });
 
-onMounted(load);
+onMounted(async () => {
+  await Promise.all([load(), user.can("roles") && roles.load()]);
+});
 </script>
 
 <template>
@@ -157,6 +165,17 @@ onMounted(load);
       @update:search="update({ search: $event })"
       @update:sort="update({ sort: $event })"
       @update:view="update({ view: $event })">
+      <template #filters>
+        <s-select
+          v-if="roleOptions.length"
+          :options="roleOptions"
+          :value="query.role || null"
+          class="role-filter"
+          clearable
+          placeholder="Tous les profils"
+          @update:value="update({ role: $event ?? '' })" />
+        <s-skeleton v-else-if="user.can('roles')" class="role-filter" size="medium" />
+      </template>
       <template #bulk>
         <s-button secondary size="small" @click="disableSelection()">Désactiver</s-button>
       </template>
@@ -186,6 +205,14 @@ onMounted(load);
 
 <style lang="scss" scoped>
 @use "@/assets/variables";
+
+.role-filter {
+  width: 12rem;
+
+  @media (max-width: variables.$sn-phone) {
+    width: 100%;
+  }
+}
 
 .number {
   @media (max-width: variables.$sn-phone) {

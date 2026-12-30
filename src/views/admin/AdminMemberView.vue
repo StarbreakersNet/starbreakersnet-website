@@ -11,11 +11,16 @@ import SCard from "@/components/c/sCard.vue";
 import SDescriptions from "@/components/c/sDescriptions.vue";
 import SDescriptionsItem from "@/components/c/sDescriptionsItem.vue";
 import SFlex from "@/components/c/sFlex.vue";
+import SSelect from "@/components/c/sSelect.vue";
 import SSkeleton from "@/components/c/sSkeleton.vue";
+import STag from "@/components/c/sTag.vue";
 import SText from "@/components/c/sText.vue";
 import { useLoader } from "@/composables/useLoader";
 import { useMemberActions } from "@/composables/useMemberActions";
+import { PERMISSION_OPTIONS } from "@/models/PermissionOption";
 import { useMembersStore } from "@/stores/members";
+import { useRolesStore } from "@/stores/roles";
+import { useUserStore } from "@/stores/user";
 import type { Member } from "@/types/Member";
 import { formatDateTime } from "@/utils/dateFormat";
 import { formatUserTag } from "@/utils/userTag";
@@ -24,12 +29,36 @@ const { memberId } = defineProps<{
   memberId: string;
 }>();
 
+const NO_ROLE = "";
+
 const router = useRouter();
 const members = useMembersStore();
+const roles = useRolesStore();
+const user = useUserStore();
 const memberActions = useMemberActions();
 
 const loading = useLoader();
+const saving = useLoader();
 const member = ref<Member | null>(null);
+
+const role = computed(() => roles.roles.find(({ id }) => id === member.value?.roleId));
+
+const canChangeRole = computed(
+  () =>
+    user.can("roles") &&
+    memberId !== user.infos.me?.id &&
+    !member.value?.disabled &&
+    (!role.value || role.value.grantable)
+);
+
+const roleOptions = computed(() => [
+  { value: NO_ROLE, label: "Aucun profil" },
+  ...roles.roles.map(({ id, name, grantable }) => ({
+    value: id,
+    label: name,
+    disabled: !grantable,
+  })),
+]);
 
 const infos = computed(() => {
   const {
@@ -53,14 +82,37 @@ const infos = computed(() => {
   };
 });
 
-const roleHint = computed(() =>
-  member.value?.roleId
-    ? "Un compte avec un profil ne peut être ni désactivé ni supprimé."
-    : "Sans profil, ce membre n'a pas accès à l'administration."
+const permissions = computed(() =>
+  PERMISSION_OPTIONS.filter(
+    ({ value }) => role.value?.fullAccess || role.value?.permissions.includes(value)
+  ).map(({ label }) => label)
 );
 
+const roleHint = computed(() => {
+  if (memberId === user.infos.me?.id) {
+    return "Personne ne change son propre profil.";
+  }
+  return member.value?.roleId
+    ? "Retirez ce profil pour pouvoir désactiver ou supprimer le compte."
+    : "Sans profil, ce membre n'a pas accès à l'administration.";
+});
+
 async function load() {
-  member.value = await members.fetchOne(memberId);
+  const [found] = await Promise.all([
+    members.fetchOne(memberId),
+    user.can("roles") && !roles.roles.length && roles.load(),
+  ]);
+
+  member.value = found;
+}
+
+async function changeRole(roleId: string) {
+  await saving.run(() =>
+    members.setRole(
+      member.value!,
+      roles.roles.find(({ id }) => id === roleId)
+    )
+  );
 }
 
 async function removeMember() {
@@ -122,7 +174,19 @@ onMounted(() => loading.run(load));
         <s-card size="small" title="Profil de droits">
           <s-skeleton v-if="loading.loading" size="medium" />
           <s-flex v-else-if="member" :size="10" vertical>
-            <s-text>{{ member.roleName ?? "Aucun profil" }}</s-text>
+            <s-select
+              v-if="user.can('roles')"
+              :disabled="!canChangeRole"
+              :loading="saving.loading"
+              :options="roleOptions"
+              :value="member.roleId ?? NO_ROLE"
+              @update:value="changeRole($event)" />
+            <s-text v-else>{{ member.roleName ?? "Aucun profil" }}</s-text>
+            <s-flex v-if="permissions.length" :size="4" wrap>
+              <s-tag v-for="label in permissions" :key="label" :bordered="false" size="small">
+                {{ label }}
+              </s-tag>
+            </s-flex>
             <s-text class="hint" depth="3">{{ roleHint }}</s-text>
           </s-flex>
         </s-card>
