@@ -27,6 +27,11 @@ export const PERMISSION_GROUPS: PermissionGroup[] = [
         label: "Apps du menu",
         detail: "Ajouter, modifier, ordonner et supprimer les apps",
       },
+      {
+        value: "announcements",
+        label: "Annonces",
+        detail: "Écrire, programmer et supprimer les annonces de l'accueil",
+      },
     ],
   },
   {

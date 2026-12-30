@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, useTemplateRef } from "vue";
+import HomeAnnouncement from "@/components/HomeAnnouncement.vue";
 import HomeCarousel from "@/components/HomeCarousel.vue";
 import MainMenu from "@/components/MainMenu.vue";
 import { useAimedApp } from "@/composables/useAimedApp";
@@ -47,6 +48,7 @@ onBeforeUnmount(() => {
       :aimed-app="aimedApp"
       @text-entered="hold()"
       @text-left="release()" />
+    <home-announcement />
     <main-menu :aimed-app="aimedApp" @aimed="aim($event)" @released="release()" />
   </main>
 </template>
