@@ -5,6 +5,7 @@ import { useRouter } from "vue-router";
 import AdminPage from "@/components/AdminPage.vue";
 import AdminTournamentTeams from "@/components/AdminTournamentTeams.vue";
 import CardSkeleton from "@/components/CardSkeleton.vue";
+import MatchResultModal from "@/components/MatchResultModal.vue";
 import TournamentBracket from "@/components/TournamentBracket.vue";
 import SAlert from "@/components/c/sAlert.vue";
 import SButton from "@/components/c/sButton.vue";
@@ -13,8 +14,8 @@ import { useLoader } from "@/composables/useLoader";
 import { useAdminEventsStore } from "@/stores/adminEvents";
 import { useAdminTournamentsStore } from "@/stores/adminTournaments";
 import { useTournamentsStore } from "@/stores/tournaments";
-import type { TournamentMatch, TournamentTeam } from "@/types/Tournament";
-import { describeFormat, describeTeams } from "@/utils/tournament";
+import type { MatchResult, TournamentMatch, TournamentTeam } from "@/types/Tournament";
+import { describeFormat, describeTeams, isResultEditable } from "@/utils/tournament";
 
 const { eventId } = defineProps<{
   eventId: string;
@@ -31,6 +32,8 @@ const saving = useLoader();
 
 const teams = ref<TournamentTeam[]>([]);
 const matches = ref<TournamentMatch[]>([]);
+const openedMatch = ref<TournamentMatch>();
+const showResultModal = ref(false);
 
 const event = computed(() => adminEvents.events.find(({ id }) => id === eventId));
 const tournament = computed(() => event.value?.tournament);
@@ -98,6 +101,20 @@ async function removeTeam({ id, name }: TournamentTeam) {
   }
 }
 
+function openMatch(match: TournamentMatch) {
+  openedMatch.value = match;
+  showResultModal.value = true;
+}
+
+async function saveResult({ id }: TournamentMatch, result: MatchResult) {
+  await saving.run(async () => {
+    if (await adminTournaments.setResult(id, result)) {
+      showResultModal.value = false;
+      matches.value = await tournaments.fetchMatches(eventId);
+    }
+  });
+}
+
 function openEvent() {
   router.push({ name: "admin-event", params: { eventId } });
 }
@@ -129,7 +146,20 @@ onMounted(() => loading.run(load));
       <s-alert v-else-if="!tournament" type="warning">
         <template #default>Ce tournoi n'existe pas, ou plus.</template>
       </s-alert>
-      <tournament-bracket v-else-if="matches.length" :matches="matches" :teams="teams" />
+      <tournament-bracket v-else-if="matches.length" :matches="matches" :teams="teams">
+        <template #action="{ match }">
+          <s-button
+            v-if="isResultEditable(match, matches)"
+            :tooltip="match.winner ? 'Modifier le résultat' : 'Saisir le résultat'"
+            quaternary
+            size="small"
+            @click="openMatch(match)">
+            <template #icon>
+              <icon-pencil />
+            </template>
+          </s-button>
+        </template>
+      </tournament-bracket>
       <admin-tournament-teams
         v-else
         :busy="saving.loading"
@@ -139,6 +169,13 @@ onMounted(() => loading.run(load));
         @drawn="draw($event)"
         @player-removed="change(() => tournaments.removePlayer($event))"
         @team-removed="removeTeam($event)" />
+      <match-result-modal
+        v-if="openedMatch"
+        v-model:show="showResultModal"
+        :loading="saving.loading"
+        :match="openedMatch"
+        :teams="teams"
+        @saved="saveResult(openedMatch, $event)" />
     </template>
   </admin-page>
 </template>

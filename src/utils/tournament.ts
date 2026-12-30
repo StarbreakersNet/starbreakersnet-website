@@ -67,6 +67,7 @@ export interface MatchSideContent {
   score: number | null;
   won: boolean;
   lost: boolean;
+  forfeited: boolean;
 }
 
 /** Les deux adversaires d'un match, prêts à afficher */
@@ -75,6 +76,7 @@ export function getMatchSides(match: TournamentMatch, teams: TournamentTeam[]): 
 
   function describe(side: MatchSide, teamId: string | null, score: number | null) {
     const team = teams.find(({ id }) => id === teamId);
+    const lost = !!winner && winner !== side;
 
     return {
       side,
@@ -83,9 +85,20 @@ export function getMatchSides(match: TournamentMatch, teams: TournamentTeam[]): 
       mine: !!team?.mine,
       score,
       won: winner === side && !bye,
-      lost: !!winner && winner !== side,
+      lost,
+      forfeited: lost && !bye && score === null,
     };
   }
 
   return [describe("a", teamA, scoreA), describe("b", teamB, scoreB)];
+}
+
+/** Un résultat se saisit, ou se corrige, tant que le match suivant n'est pas joué */
+export function isResultEditable(match: TournamentMatch, matches: TournamentMatch[]) {
+  const next = matches.find(
+    ({ round, position }) =>
+      round === match.round + 1 && position === Math.floor(match.position / 2)
+  );
+
+  return !match.bye && !!match.teamA && !!match.teamB && !next?.winner;
 }
