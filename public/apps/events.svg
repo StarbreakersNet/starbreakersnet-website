@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g id="level-1" fill="#fff">
+    <rect x="17" y="4" width="7" height="16" rx="3.5"/>
+    <rect x="40" y="4" width="7" height="16" rx="3.5"/>
+  </g>
+  <g id="level-2" fill="#fff">
+    <rect x="6" y="11" width="52" height="48" rx="11"/>
+  </g>
+  <g id="level-3" fill="currentColor">
+    <rect x="13" y="25" width="38" height="3.5" rx="1.75"/>
+    <rect x="14" y="35" width="8" height="7" rx="2.5"/>
+    <rect x="28" y="35" width="8" height="7" rx="2.5"/>
+    <rect x="42" y="35" width="8" height="7" rx="2.5"/>
+    <rect x="14" y="46" width="8" height="7" rx="2.5"/>
+    <rect x="28" y="46" width="8" height="7" rx="2.5"/>
+  </g>
+</svg>

@@ -42,6 +42,17 @@ const router = createRouter({
       component: ViewerYoutube,
     },
     {
+      path: "/evenements",
+      name: "events",
+      component: () => import("@/views/EventsView.vue"),
+    },
+    {
+      path: "/evenements/:eventId",
+      name: "event",
+      component: () => import("@/views/EventView.vue"),
+      props: true,
+    },
+    {
       path: "/mentions-legales",
       name: "legal",
       component: () => import("@/views/LegalView.vue"),

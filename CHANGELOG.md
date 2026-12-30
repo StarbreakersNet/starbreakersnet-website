@@ -7,6 +7,7 @@ What changes on the site from one version to the next, starting with the one aft
 ### Added
 
 - Starbreakers announcements at the top of the home page. Once closed, an announcement does not come back
+- The Starbreakers event calendar, at `/evenements`: date and time where you are, game, place and number of seats
 
 ### Changed
 
