@@ -59,6 +59,7 @@ export const PERMISSION_GROUPS: PermissionGroup[] = [
         label: "Profils de droits",
         detail: "Créer des profils et les donner aux membres",
       },
+      { value: "log", label: "Journal", detail: "Voir qui a fait quoi dans le back office" },
     ],
   },
 ];

@@ -2,6 +2,7 @@
 import { IconLock, IconLockOpen, IconTrash } from "@tabler/icons-vue";
 import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
+import AdminLogTimeline from "@/components/AdminLogTimeline.vue";
 import AdminPage from "@/components/AdminPage.vue";
 import MemberAvatar from "@/components/MemberAvatar.vue";
 import MemberStatusTag from "@/components/MemberStatusTag.vue";
@@ -40,6 +41,8 @@ const memberActions = useMemberActions();
 const loading = useLoader();
 const saving = useLoader();
 const member = ref<Member | null>(null);
+/** Actions faites depuis cette page, pour relire l'historique après chacune */
+const changesCount = ref(0);
 
 const role = computed(() => roles.roles.find(({ id }) => id === member.value?.roleId));
 
@@ -113,6 +116,12 @@ async function changeRole(roleId: string) {
       roles.roles.find(({ id }) => id === roleId)
     )
   );
+  changesCount.value++;
+}
+
+async function toggleDisabled() {
+  await memberActions.toggleDisabled([member.value!]);
+  changesCount.value++;
 }
 
 async function removeMember() {
@@ -137,10 +146,7 @@ onMounted(() => loading.run(load));
       <member-status-tag :member="member" />
     </template>
     <template v-if="member" #actions>
-      <s-button
-        v-if="memberActions.canDisable(member)"
-        secondary
-        @click="memberActions.toggleDisabled([member])">
+      <s-button v-if="memberActions.canDisable(member)" secondary @click="toggleDisabled()">
         <template #icon>
           <icon-lock-open v-if="member.disabled" />
           <icon-lock v-else />
@@ -159,18 +165,23 @@ onMounted(() => loading.run(load));
         <template #default>Ce membre n'existe pas, ou plus.</template>
       </s-alert>
       <div v-else class="columns">
-        <s-card size="small" title="Informations">
-          <s-descriptions
-            :column="1"
-            :label-style="{ display: 'inline-block', width: '10rem', opacity: 0.65 }"
-            label-placement="left"
-            separator="">
-            <s-descriptions-item v-for="(value, label) in infos" :key="label" :label="label">
-              <s-skeleton v-if="loading.loading" class="info" text width="9rem" />
-              <template v-else>{{ value }}</template>
-            </s-descriptions-item>
-          </s-descriptions>
-        </s-card>
+        <s-flex :size="16" vertical>
+          <s-card size="small" title="Informations">
+            <s-descriptions
+              :column="1"
+              :label-style="{ display: 'inline-block', width: '10rem', opacity: 0.65 }"
+              label-placement="left"
+              separator="">
+              <s-descriptions-item v-for="(value, label) in infos" :key="label" :label="label">
+                <s-skeleton v-if="loading.loading" class="info" text width="9rem" />
+                <template v-else>{{ value }}</template>
+              </s-descriptions-item>
+            </s-descriptions>
+          </s-card>
+          <s-card v-if="user.can('log')" size="small" title="Historique">
+            <admin-log-timeline :key="changesCount" :query="{ target: memberId }" />
+          </s-card>
+        </s-flex>
         <s-card size="small" title="Profil de droits">
           <s-skeleton v-if="loading.loading" size="medium" />
           <s-flex v-else-if="member" :size="10" vertical>
