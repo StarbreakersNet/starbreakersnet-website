@@ -10,6 +10,7 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - L'agenda des événements des Starbreakers, sur `/evenements` : date et heure de chez vous, jeu, lieu et places restantes. Avec un compte, inscription en un clic, liste d'attente quand c'est complet, et ajout à votre agenda
 - La galerie des Starbreakers, sur `/galerie` : captures et clips, à filtrer par jeu et à voir en grand
 - Les membres envoient leurs captures et leurs clips YouTube ou Twitch à la galerie, et suivent leur validation
+- Des tournois dans l'agenda : créer une équipe et y inviter ses amis par un lien, ou s'inscrire en 1 contre 1
 
 ### Changements
 

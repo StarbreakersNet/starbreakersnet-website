@@ -1,3 +1,5 @@
+import type { Tournament } from "@/types/Tournament";
+
 /** Un événement de l'agenda. "Event" est déjà le nom d'un type du navigateur */
 export interface AgendaEvent {
   id: string;
@@ -15,6 +17,8 @@ export interface AgendaEvent {
   seats: number | null;
   /** Liste d'attente comprise */
   registeredCount: number;
+  /** Null pour un événement ordinaire */
+  tournament: Tournament | null;
 }
 
 export type EventState = "draft" | "cancelled" | "upcoming" | "ongoing" | "ended";

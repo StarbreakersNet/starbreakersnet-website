@@ -55,7 +55,7 @@ export function copyToDraft(event: AgendaEvent): EventDraft {
 export function toEventRow(
   draft: EventDraft,
   imageSrc: string | null
-): Omit<EventRow, "id" | "registered_count"> {
+): Omit<EventRow, "id" | "registered_count" | "tournament"> {
   return {
     published: draft.published,
     cancelled: draft.cancelled,

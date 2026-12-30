@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-import { IconCalendarPlus } from "@tabler/icons-vue";
 import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import CalendarButton from "@/components/CalendarButton.vue";
 import SButton from "@/components/c/sButton.vue";
 import SFlex from "@/components/c/sFlex.vue";
 import SSkeleton from "@/components/c/sSkeleton.vue";
@@ -9,9 +9,7 @@ import SText from "@/components/c/sText.vue";
 import { useUserStore } from "@/stores/user";
 import type { AgendaEvent, EventState } from "@/types/AgendaEvent";
 import type { EventMember } from "@/types/EventMember";
-import { createCalendarFile } from "@/utils/calendarFile";
 import { isFull } from "@/utils/eventSeats";
-import { saveFile } from "@/utils/saveFile";
 
 const {
   event,
@@ -50,10 +48,6 @@ const status = computed(() => {
 function openLogin() {
   router.push({ query: { ...route.query, login: "1" } });
 }
-
-function addToCalendar() {
-  saveFile(createCalendarFile(event, `${window.location.origin}${route.path}`));
-}
 </script>
 
 <template>
@@ -73,11 +67,6 @@ function addToCalendar() {
         {{ isFull(event) ? "Rejoindre la liste d'attente" : "S'inscrire" }}
       </s-button>
     </template>
-    <s-button block quaternary @click="addToCalendar()">
-      <template #icon>
-        <icon-calendar-plus />
-      </template>
-      Ajouter à mon agenda
-    </s-button>
+    <calendar-button :event="event" />
   </s-flex>
 </template>

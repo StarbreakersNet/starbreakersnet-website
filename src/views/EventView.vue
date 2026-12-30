@@ -7,14 +7,18 @@ import EventRegistration from "@/components/EventRegistration.vue";
 import EventSheet from "@/components/EventSheet.vue";
 import EventSheetSkeleton from "@/components/EventSheetSkeleton.vue";
 import PageContainer from "@/components/PageContainer.vue";
+import TournamentRegistration from "@/components/TournamentRegistration.vue";
+import TournamentTeams from "@/components/TournamentTeams.vue";
 import SButton from "@/components/c/sButton.vue";
 import SEmpty from "@/components/c/sEmpty.vue";
 import SFlex from "@/components/c/sFlex.vue";
 import { useCurrentTime } from "@/composables/useCurrentTime";
 import { useLoader } from "@/composables/useLoader";
 import { useEventsStore } from "@/stores/events";
+import { useTournamentsStore } from "@/stores/tournaments";
 import { useUserStore } from "@/stores/user";
 import type { EventMember } from "@/types/EventMember";
+import type { TournamentTeam } from "@/types/Tournament";
 import { getEventState } from "@/utils/eventState";
 
 const { eventId } = defineProps<{
@@ -23,6 +27,7 @@ const { eventId } = defineProps<{
 
 const router = useRouter();
 const agenda = useEventsStore();
+const tournaments = useTournamentsStore();
 const user = useUserStore();
 const now = useCurrentTime();
 
@@ -31,21 +36,25 @@ const saving = useLoader();
 
 const event = computed(() => agenda.events.find(({ id }) => id === eventId));
 const members = ref<EventMember[]>();
+const teams = ref<TournamentTeam[]>();
 
 async function load() {
   await loading.run(() => agenda.loadOne(eventId));
 }
 
-async function loadMembers() {
-  if (user.infos.connected) {
+/** Les inscrits d'un événement ordinaire, ou les équipes d'un tournoi */
+async function loadRegistered() {
+  if (event.value?.tournament) {
+    teams.value = (await tournaments.fetchTeams(eventId)) ?? [];
+  } else if (event.value && user.infos.connected) {
     members.value = (await agenda.fetchMembers(eventId)) ?? [];
   }
 }
 
-async function changeRegistration(change: (eventId: string) => Promise<void>) {
+async function changeRegistration(change: () => Promise<void>) {
   await saving.run(async () => {
-    await change(eventId);
-    await Promise.all([agenda.loadOne(eventId), loadMembers()]);
+    await change();
+    await Promise.all([agenda.loadOne(eventId), loadRegistered()]);
   });
 }
 
@@ -54,7 +63,11 @@ function openAgenda() {
 }
 
 watch(() => eventId, load, { immediate: true });
-watch([() => eventId, () => user.infos.connected], loadMembers, { immediate: true });
+watch(
+  [() => event.value?.id, () => !!event.value?.tournament, () => user.infos.connected],
+  loadRegistered,
+  { immediate: true }
+);
 </script>
 
 <template>
@@ -70,16 +83,34 @@ watch([() => eventId, () => user.infos.connected], loadMembers, { immediate: tru
       </s-flex>
       <event-sheet v-if="event" :event="event" :state="getEventState(event, now)">
         <template #actions>
+          <tournament-registration
+            v-if="event.tournament"
+            :event="event"
+            :now="now"
+            :saving="saving.loading"
+            :state="getEventState(event, now)"
+            :teams="teams"
+            :tournament="event.tournament"
+            @player-removed="changeRegistration(() => tournaments.removePlayer($event))"
+            @team-created="changeRegistration(() => tournaments.createTeam(eventId, $event))"
+            @team-joined="changeRegistration(() => tournaments.joinTeam(eventId, $event))" />
           <event-registration
+            v-else
             :event="event"
             :members="members"
             :saving="saving.loading"
             :state="getEventState(event, now)"
-            @registered="changeRegistration(agenda.register)"
-            @unregistered="changeRegistration(agenda.unregister)" />
+            @registered="changeRegistration(() => agenda.register(eventId))"
+            @unregistered="changeRegistration(() => agenda.unregister(eventId))" />
         </template>
-        <template v-if="user.infos.connected" #members>
-          <event-members :members="members" />
+        <template v-if="event.tournament || user.infos.connected" #members>
+          <tournament-teams
+            v-if="event.tournament"
+            :editable="getEventState(event, now) === 'upcoming'"
+            :teams="teams"
+            :tournament="event.tournament"
+            @player-removed="changeRegistration(() => tournaments.removePlayer($event))" />
+          <event-members v-else :members="members" />
         </template>
       </event-sheet>
       <event-sheet-skeleton v-else-if="loading.loading" />
