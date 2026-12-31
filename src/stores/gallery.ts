@@ -121,6 +121,7 @@ export const useGalleryStore = defineStore("gallery", () => {
     failed,
     isLoaded,
     load,
+    loadGames,
     loadMore,
     fetchOne,
     getCaptureUrl,

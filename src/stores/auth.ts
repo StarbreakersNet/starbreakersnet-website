@@ -12,6 +12,7 @@ import { APP_LOCALE } from "@/utils/locale";
 import { useAppMessage } from "@/composables/useAppMessage";
 import { useUserStore } from "@/stores/user";
 import { useSettingsStore } from "@/stores/settings";
+import { useMyGalleryStore } from "@/stores/myGallery";
 import { useWidgetsStore } from "@/stores/widgets";
 import type { Permission } from "@/types/Permission";
 import type { UserType } from "@/types/User";
@@ -29,6 +30,7 @@ export const useAuthStore = defineStore("auth", () => {
   const user = useUserStore();
   const settings = useSettingsStore();
   const widgets = useWidgetsStore();
+  const myGallery = useMyGalleryStore();
   const message = useAppMessage();
 
   // Passe à true quand on sait s'il y a une session (et que le profil est chargé s'il y en a une)
@@ -360,14 +362,24 @@ export const useAuthStore = defineStore("auth", () => {
       return false;
     }
 
-    const { error } = await supabase.rpc("delete_own_account");
+    const { data: canDelete, error: checkError } = await supabase.rpc("can_delete_own_account");
+
+    if (!checkError && !canDelete) {
+      message.error(
+        "Vous êtes le dernier administrateur : nommez-en un autre avant de supprimer votre compte"
+      );
+      return false;
+    }
+
+    // La base supprime le reste avec le compte, mais ne peut pas supprimer des fichiers
+    const isCleared = !checkError && (await myGallery.clear());
+    const { error } = isCleared
+      ? await supabase.rpc("delete_own_account")
+      : { error: new Error("Fichiers de la galerie non supprimés") };
 
     if (error) {
-      message.error(
-        error.hint === "last_admin"
-          ? "Vous êtes le dernier administrateur : nommez-en un autre avant de supprimer votre compte"
-          : "Impossible de supprimer le compte"
-      );
+      console.warn("Suppression du compte", checkError ?? error);
+      message.error("Impossible de supprimer le compte");
       return false;
     }
 
