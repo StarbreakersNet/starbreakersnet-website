@@ -49,7 +49,7 @@ export type RingSide = 1 | 2;
 export type SceneMask =
   | {
       shape: "cutout";
-      size: number;
+      around: "star" | "spark";
       at?: MotionPoint;
       tracks?: MotionTracks;
       /** S'ajoute à `tracks.rotate` : un anneau qui se trace peut aussi tourner */

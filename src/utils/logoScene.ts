@@ -1,4 +1,5 @@
 import type { Component } from "vue";
+import { RING_RADIUS, SPARK_POINTS, SPARK_SIZE, STAR_SIZE } from "@/models/LogoShape";
 import type {
   LogoMotion,
   MotionKey,
@@ -15,17 +16,7 @@ import type {
 import { reverseKeys } from "@/utils/logoMotion";
 import { sparkBursts } from "@/utils/logoGestures";
 
-// Tout se mesure sur la grille du logo : 1024, avec le point 0,0 au centre
-const STAR_SIZE = 1024;
 const RAY_SIZE = 512;
-const RING_RADIUS = 377.5;
-const STAR_CUTOUT_SIZE = STAR_SIZE * 1.2;
-const SPARK_SIZE = 121.8;
-const SPARK_CUTOUT_SIZE = SPARK_SIZE * 2;
-const SPARK_POINTS: Record<RingSide, MotionPoint> = {
-  1: [328.1, -189.4],
-  2: [-325.1, 187.7],
-};
 
 export function drawGroup(
   children: SceneNode[],
@@ -45,25 +36,40 @@ export function drawIcon(
   return { shape: "icon", icon, size: 330, ...options };
 }
 
-interface CutoutRotations {
-  chase?: MotionKey[];
-  ring?: MotionKey[];
+function toPoint(value: number | MotionPoint): MotionPoint {
+  const [width, height = width] = [value].flat() as [number, number?];
+
+  return [width, height];
 }
 
-function cutSpark(side: RingSide, node: SceneNode, { chase, ring }: CutoutRotations = {}) {
+// En dessous de 1, le vide ne cacherait plus la jonction des deux lignes
+function getSparkCutoutScale(value: number | MotionPoint) {
+  return toPoint(value).map(size => 1 + Math.max(size - 1, 0) / 2) as MotionPoint;
+}
+
+function cutSpark(side: RingSide, node: SceneNode, motion: RingMotion) {
+  const spark = side === 1 ? motion.firstSpark : motion.secondSpark;
+
   return drawGroup([node], {
     mask: {
       shape: "cutout",
-      size: SPARK_CUTOUT_SIZE,
+      around: "spark",
       at: SPARK_POINTS[side],
-      tracks: { rotate: reverseKeys(chase) },
-      ringRotate: reverseKeys(ring),
+      tracks: {
+        rotate: reverseKeys(motion.chase),
+        scale: spark?.scale?.map(([time, value, easing]) => [
+          time,
+          getSparkCutoutScale(value),
+          easing,
+        ]),
+      },
+      ringRotate: reverseKeys(motion.ring?.rotate),
     },
   });
 }
 
-function cutSparks(node: SceneNode, rotations?: CutoutRotations) {
-  return cutSpark(1, cutSpark(2, node, rotations), rotations);
+function cutSparks(node: SceneNode, motion: RingMotion = {}) {
+  return cutSpark(1, cutSpark(2, node, motion), motion);
 }
 
 export function drawEmptyRing(options: Omit<SceneGroup, "shape" | "children" | "mask"> = {}) {
@@ -74,10 +80,10 @@ export function drawGhostRing() {
   return drawEmptyRing({ opacity: 0.25 });
 }
 
-function drawTrail(side: RingSide, chase: MotionKey[], ring?: MotionKey[]) {
-  const line = cutSparks({ shape: "trail", side }, { chase, ring });
+function drawTrail(side: RingSide, motion: RingMotion) {
+  const line = cutSparks({ shape: "trail", side }, motion);
 
-  return drawGroup([drawGroup([line], { tracks: { rotate: chase } })], {
+  return drawGroup([drawGroup([line], { tracks: { rotate: motion.chase } })], {
     mask: { shape: "half", side },
   });
 }
@@ -91,7 +97,9 @@ function drawSpark(side: RingSide, turn?: MotionKey[], tracks?: MotionTracks) {
   });
 }
 
-export function drawRing({ chase, ring, firstSpark, secondSpark }: RingMotion = {}) {
+export function drawRing(motion: RingMotion = {}) {
+  const { chase, ring, firstSpark, secondSpark } = motion;
+
   // Deux rotations à annuler, chacune sur son groupe : leurs instants ne sont pas les mêmes
   function drawChasingSpark(side: RingSide, spark?: MotionTracks) {
     const point = SPARK_POINTS[side];
@@ -106,8 +114,8 @@ export function drawRing({ chase, ring, firstSpark, secondSpark }: RingMotion = 
   return chase
     ? drawGroup(
         [
-          drawTrail(1, chase, ring?.rotate),
-          drawTrail(2, chase, ring?.rotate),
+          drawTrail(1, motion),
+          drawTrail(2, motion),
           drawGroup([drawChasingSpark(1, firstSpark), drawChasingSpark(2, secondSpark)], {
             tracks: { rotate: chase },
           }),
@@ -116,7 +124,7 @@ export function drawRing({ chase, ring, firstSpark, secondSpark }: RingMotion = 
       )
     : drawGroup(
         [
-          cutSparks({ shape: "ring" }, { ring: ring?.rotate }),
+          cutSparks({ shape: "ring" }, motion),
           drawSpark(1, ring?.rotate, firstSpark),
           drawSpark(2, ring?.rotate, secondSpark),
         ],
@@ -125,10 +133,8 @@ export function drawRing({ chase, ring, firstSpark, secondSpark }: RingMotion = 
 }
 
 // En dessous de 0,3, le vide autour de l'étoile fermée en trait ne se verrait plus
-function limitScale(value: number | MotionPoint): MotionPoint {
-  const [width, height = width] = [value].flat() as [number, number?];
-
-  return [Math.max(width, 0.3), Math.max(height, 0.3)];
+function limitScale(value: number | MotionPoint) {
+  return toPoint(value).map(size => Math.max(size, 0.3)) as MotionPoint;
 }
 
 function getCutoutTracks(star?: MotionTracks): MotionTracks {
@@ -151,7 +157,7 @@ export function drawLogo(
   return drawGroup(
     [
       drawGroup([drawRays(rays), drawRing(ring)], {
-        mask: { shape: "cutout", size: STAR_CUTOUT_SIZE, tracks: getCutoutTracks(star) },
+        mask: { shape: "cutout", around: "star", tracks: getCutoutTracks(star) },
       }),
       drawStar({ tracks: star }),
     ],
@@ -230,7 +236,7 @@ export function drawComet({
             ],
           },
         },
-        { ring: rotate }
+        { ring: { rotate } }
       ),
       drawStar({
         size: SPARK_SIZE * zoom,
@@ -301,7 +307,7 @@ export function drawTitle(text: string, size: number, at: MotionPoint, tracks: M
 export function drawRaysBehindStar(tracks: MotionTracks) {
   return drawGroup([
     drawGroup([drawRays(tracks)], {
-      mask: { shape: "cutout", size: STAR_CUTOUT_SIZE },
+      mask: { shape: "cutout", around: "star" },
     }),
     drawStar({ opacity: 0.3 }),
   ]);

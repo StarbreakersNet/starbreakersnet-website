@@ -68,15 +68,21 @@
       #splash .hole {
         animation:
           splash-chase-back 0.72s cubic-bezier(0.3, 0.2, 0.3, 1) both,
-          splash-upright 1.3s linear 1.02s infinite;
+          splash-upright 1.3s linear 1.02s infinite,
+          splash-hole 0.36s,
+          splash-hole-shine 0.252s 0.672s;
       }
 
-      #splash .first-hole {
-        translate: 328.1px -189.4px;
+      #splash .first-point {
+        translate: %FIRST_SPARK%;
       }
 
-      #splash .second-hole {
-        translate: -325.1px 187.7px;
+      #splash .second-point {
+        translate: %SECOND_SPARK%;
+      }
+
+      #splash .hole.second-point {
+        animation-delay: 0s, 1.02s, 0s, 0.756s;
       }
 
       #splash.reload * {
@@ -213,6 +219,34 @@
         }
       }
 
+      @keyframes splash-hole {
+        0% {
+          scale: 1;
+          animation-timing-function: cubic-bezier(0.1, 0.6, 0.3, 1);
+        }
+        58.333% {
+          scale: 1.175;
+          animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+        }
+        100% {
+          scale: 1;
+        }
+      }
+
+      @keyframes splash-hole-shine {
+        0% {
+          scale: 1;
+          animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+        }
+        38.095% {
+          scale: 1.35;
+          animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+        }
+        100% {
+          scale: 1;
+        }
+      }
+
       @keyframes splash-turn {
         100% {
           rotate: 360deg;
@@ -230,18 +264,18 @@
     <div id="splash">
       <svg viewBox="-512 -512 1024 1024" fill="#fcee00">
         <defs>
-          <path id="splash-star" d="M0 -512L90.51 -90.51L412 0L90.51 90.51L0 512L-90.51 90.51L-412 0L-90.51 -90.51Z" />
+          <path id="splash-star" d="%LOGO_STAR%" />
           <clipPath id="splash-cutout">
-            <path class="cutout" clip-rule="evenodd" d="M-1720-1720H1720V1720H-1720ZM 0  -614.4L 108.61  -108.61L 494.4  0L 108.61  108.61L 0  614.4L -108.61  108.61L -494.4  0L -108.61  -108.61Z" />
+            <path class="cutout" clip-rule="evenodd" d="%STAR_CUTOUT%" />
           </clipPath>
           <clipPath id="splash-hole-first">
-            <path class="hole first-hole" clip-rule="evenodd" d="M-1720-1720H1720V1720H-1720ZM0 -121.8L21.53 -21.53L98.01 0L21.53 21.53L0 121.8L-21.53 21.53L-98.01 0L-21.53 -21.53Z" />
+            <path class="hole first-point" clip-rule="evenodd" d="%SPARK_CUTOUT%" />
           </clipPath>
           <clipPath id="splash-hole-second">
-            <path class="hole second-hole" clip-rule="evenodd" d="M-1720-1720H1720V1720H-1720ZM0 -121.8L21.53 -21.53L98.01 0L21.53 21.53L0 121.8L-21.53 21.53L-98.01 0L-21.53 -21.53Z" />
+            <path class="hole second-point" clip-rule="evenodd" d="%SPARK_CUTOUT%" />
           </clipPath>
-          <clipPath id="splash-top"><path d="M-1732 1000 1732-1000 732-2732-2732-732Z" /></clipPath>
-          <clipPath id="splash-bottom"><path d="M-1732 1000 1732-1000 2732 732-732 2732Z" /></clipPath>
+          <clipPath id="splash-top"><path d="%RING_TOP_HALF%" /></clipPath>
+          <clipPath id="splash-bottom"><path d="%RING_BOTTOM_HALF%" /></clipPath>
         </defs>
         <g clip-path="url(#splash-cutout)">
           <g class="rays">
@@ -253,7 +287,7 @@
               <g class="chase">
                 <g clip-path="url(#splash-hole-first)">
                   <g clip-path="url(#splash-hole-second)">
-                    <path transform="scale(0.9742) translate(-396.24 -393.4)" d="M721.12 168.58C731.23 183.05 736.86 196.61 735.02 197.71C735.02 197.71 735.02 197.71 735.01 197.71C732.89 198.93 730.77 200.16 728.65 201.38C728.65 201.39 728.64 201.39 728.64 201.39C726.71 202.41 718.35 191.06 708.78 177.1C655.83 98.91 572.28 42.16 479.86 21.21C387.57 -0.36 287.33 14.29 204.88 61.85C162.41 86.06 124.59 118.43 94.27 156.85C63.91 195.24 41.05 239.57 27.23 286.62C13.38 333.65 8.57 383.39 13.3 432.29C17.99 481.18 32.28 529.16 55.05 572.79C58.93 580.26 61.58 586.51 60.66 587.05C59.74 587.59 55.54 582.16 51.54 574.64C28.13 530.78 13.19 482.36 7.97 432.83C2.7 383.3 7.09 332.73 20.74 284.74C34.34 236.74 57.21 191.33 87.85 151.83C118.45 112.29 156.83 78.79 200.1 53.57C242.16 28.99 288.82 12.26 337.02 4.72C385.21 -2.86 434.84 -1.28 482.55 9.24C578.11 29.95 665.3 87.83 721.12 168.58Z" />
+                    <path d="%RING_TOP_LINE%" />
                   </g>
                 </g>
               </g>
@@ -262,17 +296,17 @@
               <g class="chase">
                 <g clip-path="url(#splash-hole-first)">
                   <g clip-path="url(#splash-hole-second)">
-                    <path transform="scale(0.9742) translate(-396.24 -393.4)" d="M71.38 618.01C61.26 603.53 55.62 589.96 57.48 588.88C59.6 587.66 61.72 586.43 63.84 585.21C65.77 584.17 74.13 595.52 83.71 609.5C136.67 687.68 220.21 744.43 312.63 765.38C404.92 786.95 505.15 772.3 587.6 724.74C630.08 700.53 667.89 668.16 698.21 629.74C728.57 591.35 751.43 547.02 765.25 499.98C779.1 452.94 783.91 403.2 779.18 354.31C774.49 305.41 760.2 257.44 737.43 213.81C733.55 206.34 730.9 200.09 731.82 199.55C732.74 199.01 736.94 204.44 740.94 211.96C764.35 255.82 779.29 304.24 784.51 353.77C789.78 403.3 785.39 453.86 771.74 501.85C758.14 549.85 735.27 595.27 704.63 634.77C674.04 674.3 635.66 707.81 592.38 733.02C550.33 757.6 503.66 774.33 455.47 781.87C407.28 789.45 357.64 787.87 309.93 777.35C214.38 756.64 127.19 698.77 71.38 618.01Z" />
+                    <path d="%RING_BOTTOM_LINE%" />
                   </g>
                 </g>
               </g>
             </g>
             <g class="chase">
-              <g transform="translate(328.1 -189.4)">
-                <g class="upright"><g class="spark"><use href="#splash-star" transform="scale(0.119)" /></g></g>
+              <g class="first-point">
+                <g class="upright"><g class="spark"><use href="#splash-star" transform="scale(%SPARK_SCALE%)" /></g></g>
               </g>
-              <g transform="translate(-325.1 187.7)">
-                <g class="upright"><g class="spark second"><use href="#splash-star" transform="scale(0.119)" /></g></g>
+              <g class="second-point">
+                <g class="upright"><g class="spark second"><use href="#splash-star" transform="scale(%SPARK_SCALE%)" /></g></g>
               </g>
             </g>
           </g>
