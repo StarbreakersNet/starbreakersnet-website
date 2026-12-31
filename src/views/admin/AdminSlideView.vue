@@ -25,6 +25,7 @@ import { useLoader } from "@/composables/useLoader";
 import { useUnsavedChanges } from "@/composables/useUnsavedChanges";
 import { SLIDE_FILE_MAX_SIZE, SLIDE_IMAGE_TYPES, SLIDE_VIDEO_TYPES } from "@/models/SlideFile";
 import { useAdminSlidesStore } from "@/stores/adminSlides";
+import { useSiteSettingsStore } from "@/stores/siteSettings";
 import type { SFormInst } from "@/types/components/c/sForm";
 import type { MediaValue } from "@/types/MediaValue";
 import type { SlideDraft } from "@/types/SlideDraft";
@@ -35,6 +36,7 @@ import {
   SLIDE_TITLE_MAX,
   toDraftSlide,
 } from "@/utils/slideDraft";
+import { withInvite } from "@/utils/slideInvite";
 
 const { slideId = "" } = defineProps<{
   /** Absent pour une nouvelle diapo */
@@ -50,13 +52,18 @@ const LAYOUT_OPTIONS = [
 
 const router = useRouter();
 const adminSlides = useAdminSlidesStore();
+const siteSettings = useSiteSettingsStore();
 
 const formRef = useTemplateRef<SFormInst>("formRef");
 
 const loading = useLoader();
 const saving = useLoader();
 
-const slide = computed(() => adminSlides.slides.find(({ id }) => id === slideId));
+const slide = computed(() => {
+  const found = adminSlides.slides.find(({ id }) => id === slideId);
+
+  return found && withInvite(found, siteSettings.settings.discordInvite);
+});
 const isMissing = computed(() => !!slideId && !slide.value && !loading.loading);
 
 const draft = ref<SlideDraft>(createSlideDraft());
@@ -203,7 +210,9 @@ onMounted(async () => {
               </s-form-item>
             </s-card>
             <s-card size="small" title="Boutons">
-              <slide-actions-field v-model="draft.actions" />
+              <slide-actions-field
+                v-model="draft.actions"
+                :invite-link="slide?.brand ? siteSettings.settings.discordInvite : ''" />
             </s-card>
           </s-form>
         </template>

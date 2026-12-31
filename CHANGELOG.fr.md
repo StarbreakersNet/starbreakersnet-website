@@ -4,6 +4,10 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 
 ## [Unreleased]
 
+### Changements
+
+- La page de maintenance peut expliquer pourquoi le site est fermé et quand il revient
+
 ## [5.0.0] - 2026-12-29
 
 ### Nouveautés

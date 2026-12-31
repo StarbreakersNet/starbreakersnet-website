@@ -15,6 +15,8 @@ import {
 } from "naive-ui";
 import { useMediaQuery } from "@/composables/useMediaQuery";
 import { TOUCH_QUERY } from "@/models/ScreenQuery";
+import { useAuthStore } from "@/stores/auth";
+import { useSiteSettingsStore } from "@/stores/siteSettings";
 import { useUserStore } from "@/stores/user";
 import type { LayoutType } from "@/types/Router";
 
@@ -22,6 +24,8 @@ import type { LayoutType } from "@/types/Router";
 const PAGE_LAYOUTS: LayoutType[] = ["page", "wide", "split", "admin"];
 
 const route = useRoute();
+const auth = useAuthStore();
+const siteSettings = useSiteSettingsStore();
 const user = useUserStore();
 
 const isTouch = useMediaQuery(TOUCH_QUERY);
@@ -34,15 +38,20 @@ const themeOverride = computed(() =>
     ? getAdminOverrideTheme(user.settings.theme, isTouch.value)
     : getNaiveOverrideTheme(user.settings.theme)
 );
-const maintenanceMode = ref(false);
+const konamiMaintenance = ref(false);
+// Avant que la session soit lue, on ne sait pas encore si le site est ouvert à ce visiteur
+const isClosed = computed(
+  () => auth.isReady && siteSettings.settings.maintenance && !user.can("settings")
+);
+const maintenanceMode = computed(() => konamiMaintenance.value || isClosed.value);
 const maintenanceConfig = {
   timeout: 500,
   chain: ["h", "a", "c", "k", "e", "r", "m", "a", "n"],
   callback() {
-    maintenanceMode.value = !maintenanceMode.value;
+    konamiMaintenance.value = !konamiMaintenance.value;
     // eslint-disable-next-line no-console -- message voulu, pour qui trouve le code Konami
     console.log(
-      `Maintenance mode ${maintenanceMode.value ? "enabled" : "disabled"}. You are a hacker!`
+      `Maintenance mode ${konamiMaintenance.value ? "enabled" : "disabled"}. You are a hacker!`
     );
   },
 };

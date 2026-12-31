@@ -1,19 +1,25 @@
 import { defineStore } from "pinia";
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { type AppItem, BUILT_IN_APPS } from "@/models/AppItem";
 import { BRAND_SLIDE, type SlideItem } from "@/models/SlideItem";
+import { useSiteSettingsStore } from "@/stores/siteSettings";
 import { type AppRow, toApp } from "@/utils/appRow";
+import { LOAD_TIMEOUT } from "@/utils/loadTimeout";
+import { withInvite } from "@/utils/slideInvite";
 import { type SlideRow, toSlide } from "@/utils/slideRow";
 import { supabase } from "@/utils/supabaseClient";
 
-// Au-delà, l'accueil s'affiche sans attendre la base
-const LOAD_TIMEOUT = 5000;
-
 // Ce que l'accueil propose
 export const useCatalogStore = defineStore("catalog", () => {
+  const siteSettings = useSiteSettingsStore();
+
   const apps = ref<AppItem[]>(BUILT_IN_APPS);
-  const slides = ref<SlideItem[]>([BRAND_SLIDE]);
+  const publishedSlides = ref<SlideItem[]>([BRAND_SLIDE]);
   const isReady = ref(false);
+
+  const slides = computed(() =>
+    publishedSlides.value.map(slide => withInvite(slide, siteSettings.settings.discordInvite))
+  );
 
   async function loadSlides() {
     const { data, error } = await supabase
@@ -27,7 +33,7 @@ export const useCatalogStore = defineStore("catalog", () => {
     if (error) {
       console.warn("Diapos de l'accueil", error);
     } else {
-      slides.value = data.length ? data.map(toSlide) : [BRAND_SLIDE];
+      publishedSlides.value = data.length ? data.map(toSlide) : [BRAND_SLIDE];
     }
   }
 

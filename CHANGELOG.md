@@ -4,6 +4,10 @@ What changes on the site from one version to the next, starting with the one aft
 
 ## [Unreleased]
 
+### Changed
+
+- The maintenance page can now say why the site is closed and when it will be back
+
 ## [5.0.0] - 2026-12-29
 
 ### Added

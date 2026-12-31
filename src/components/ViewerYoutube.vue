@@ -1,7 +1,10 @@
 <script lang="ts" setup>
 import { ref } from "vue";
-import { YOUTUBE_ZAP_URL } from "@/utils/embeds";
 import AppContainer from "@/components/AppContainer.vue";
+import { useSiteSettingsStore } from "@/stores/siteSettings";
+import { getPlaylistUrl } from "@/utils/embeds";
+
+const siteSettings = useSiteSettingsStore();
 
 const isIframeLoaded = ref(false);
 </script>
@@ -9,7 +12,7 @@ const isIframeLoaded = ref(false);
 <template>
   <app-container :loaded="isIframeLoaded" app-id="youtube">
     <iframe
-      :src="YOUTUBE_ZAP_URL"
+      :src="getPlaylistUrl(siteSettings.settings.youtubePlaylistId)"
       allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
       allowfullscreen
       title="Le Zap, sur YouTube"

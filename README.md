@@ -345,6 +345,7 @@ Studio n'a pas de connexion à lui : le navigateur garde les identifiants jusqu'
 | Logs d'un service | `docker compose logs -f auth` |
 | Redémarrer un service | `docker compose restart auth` |
 | Donner tous les droits du back office à un premier membre | Dans l'éditeur SQL de Studio : `insert into public.user_roles (user_id, role_id) select u.id, r.id from auth.users u, public.roles r where u.email = '<email>' and r.full_access;` |
+| Terminer une maintenance sans passer par le back office | Dans l'éditeur SQL de Studio : `update public.site_settings set maintenance = false;` |
 | Sauvegarde ponctuelle de la base | `docker compose exec db pg_dump -U postgres postgres > sauvegarde.sql` |
 | Sauvegardes régulières | Volume Backups de Dokploy sur `db-data` et `storage-data` |
 | Changer le mot de passe Postgres | `sh utils/db-passwd.sh` (script officiel) |

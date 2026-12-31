@@ -1,4 +1,4 @@
-/** Droits du back office, alignés avec public.is_valid_permissions (supabase/migrations) */
+/** Droits du back office, alignés avec public.all_permissions (supabase/migrations) */
 export type Permission =
   | "slides"
   | "apps"
@@ -6,4 +6,5 @@ export type Permission =
   | "members.disable"
   | "members.delete"
   | "roles"
-  | "log";
+  | "log"
+  | "settings";

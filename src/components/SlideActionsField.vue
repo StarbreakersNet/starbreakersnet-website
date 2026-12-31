@@ -15,6 +15,11 @@ import { normalizeUrl } from "@/utils/url";
 
 const actions = defineModel<SlideAction[]>({ required: true });
 
+const { inviteLink = "" } = defineProps<{
+  /** Lien imposé au premier bouton, qui ne peut alors pas être retiré */
+  inviteLink?: string;
+}>();
+
 const labelRule: FormItemRule = {
   required: true,
   whitespace: true,
@@ -30,7 +35,9 @@ const linkRule: FormItemRule = {
 };
 
 function addAction() {
-  actions.value = [...actions.value, createSlideAction()];
+  const link = actions.value.length ? "" : inviteLink;
+
+  actions.value = [...actions.value, { ...createSlideAction(), link }];
 }
 
 function removeAction(index: number) {
@@ -44,6 +51,7 @@ function removeAction(index: number) {
       <s-flex class="head" justify="space-between">
         <s-text strong>{{ index === 0 ? "Bouton principal" : "Second bouton" }}</s-text>
         <s-button
+          v-if="!inviteLink || index > 0"
           circle
           quaternary
           size="small"
@@ -69,10 +77,16 @@ function removeAction(index: number) {
           :rule="linkRule"
           label="Lien"
           span="1 420:2">
-          <s-input v-model:value="action.link" placeholder="https://…" />
+          <s-input
+            v-model:value="action.link"
+            :disabled="!!inviteLink && index === 0"
+            placeholder="https://…" />
         </s-form-item-gi>
       </s-grid>
     </div>
+    <s-text v-if="inviteLink && actions.length" class="hint" depth="3">
+      Le lien du bouton principal est l'invitation Discord des réglages du site.
+    </s-text>
     <s-text v-if="actions.length" class="hint" depth="3">
       Tapez dans "Icône" le nom de n'importe quelle icône de tabler.io, en anglais.
     </s-text>
