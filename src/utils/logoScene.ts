@@ -43,7 +43,6 @@ export function drawIcon(
   return { shape: "icon", icon, size: 330, ...options };
 }
 
-/** L'anneau en transparence, derrière celui qui se remplit */
 export function drawGhostRing(): SceneNode {
   return { shape: "ring", opacity: 0.25 };
 }
@@ -54,7 +53,7 @@ function drawTrail(side: RingSide, chase: MotionKey[]) {
   });
 }
 
-/** Elle tourne avec l'anneau, et en sens inverse sur elle-même pour rester droite */
+/** Tourne en sens inverse de l'anneau, pour rester droite */
 function drawSpark(side: RingSide, turn?: MotionKey[], tracks?: MotionTracks) {
   return drawStar({
     size: SPARK_SIZE,
@@ -109,7 +108,6 @@ function getCutoutTracks(star?: MotionTracks): MotionTracks {
   };
 }
 
-/** L'étoile arrière : deux étoiles en diagonale, dont seules les pointes dépassent */
 export function drawRays(tracks?: MotionTracks) {
   return drawGroup(
     [drawStar({ size: RAY_SIZE, turn: 45 }), drawStar({ size: RAY_SIZE, turn: -45 })],
@@ -134,13 +132,11 @@ export function drawLogo(
 
 interface BurstOptions {
   count: number;
-  /** Distance parcourue par les éclats */
   radius: number;
   size: number;
   start?: number;
-  /** Direction du premier éclat, en radians. Vers le haut par défaut */
+  /** En radians */
   angle?: number;
-  /** Écrase la couronne, pour entourer un bouton */
   flatten?: number;
 }
 
@@ -164,10 +160,9 @@ export function drawBurst({
 }
 
 interface CometOptions {
-  /** Centre et rayon du cercle suivi */
   at: MotionPoint;
   radius: number;
-  /** Angles de départ et d'arrivée */
+  /** En degrés */
   from: number;
   to: number;
   start: number;
@@ -176,7 +171,6 @@ interface CometOptions {
   zoom?: number;
 }
 
-/** Une étoile filante : sa traînée naît et s'éteint avec elle */
 export function drawComet({
   at,
   radius,
@@ -251,7 +245,6 @@ interface PillOptions {
   tracks?: MotionTracks;
 }
 
-/** Un bouton ou une carte en pilule, avec son texte au centre */
 export function drawPill(
   text: string,
   size: number,
@@ -274,7 +267,6 @@ export function drawTitle(text: string, size: number, at: MotionPoint, tracks: M
   });
 }
 
-/** L'étoile arrière, et la grande en transparence pour situer ce qui dépasse */
 export function drawRaysBehindStar(tracks: MotionTracks) {
   return drawGroup([
     drawGroup([drawRays(tracks)], { mask: { shape: "cutout" } }),
@@ -282,7 +274,6 @@ export function drawRaysBehindStar(tracks: MotionTracks) {
   ]);
 }
 
-/** Les deux petites étoiles, agrandies sur un anneau en transparence */
 export function drawSparks(first: MotionTracks, second = first) {
   return drawGroup([
     drawGhostRing(),

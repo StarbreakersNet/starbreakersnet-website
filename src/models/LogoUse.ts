@@ -62,7 +62,6 @@ interface LogoUse {
   usage: string;
   description: string;
   animation: LogoAnimation;
-  /** Un écran entier, montré deux fois plus large */
   isWide?: boolean;
   isOnSite?: boolean;
 }
@@ -81,7 +80,6 @@ const VIEW_BOXES = {
   small: "-540 -540 1080 1080",
 };
 
-/** Une animation par usage, montée avec les gestes de `LogoGesture` */
 export const LOGO_USES: LogoUseGroup[] = [
   {
     title: "Arriver",

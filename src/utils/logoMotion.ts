@@ -7,7 +7,7 @@ function moveKeys<T>(keys: MotionKey<T>[] | undefined, start: number, pace: numb
   return keys?.map(([time, value, easing]): MotionKey<T> => [start + time * pace, value, easing]);
 }
 
-/** Le même geste, à partir de `start` ; un `pace` de 0,5 le joue deux fois plus vite */
+/** Un `pace` de 0,5 joue le geste deux fois plus vite */
 export function moveTracks(tracks: MotionTracks, start: number, pace = 1): MotionTracks {
   return {
     move: moveKeys(tracks.move, start, pace),
@@ -27,7 +27,6 @@ function joinKeys<T>(parts: (MotionKey<T>[] | undefined)[]) {
   }, undefined);
 }
 
-/** Des gestes l'un après l'autre sur le même morceau */
 export function joinTracks(...tracks: MotionTracks[]): MotionTracks {
   return {
     move: joinKeys(tracks.map(({ move }) => move)),
@@ -37,7 +36,7 @@ export function joinTracks(...tracks: MotionTracks[]): MotionTracks {
   };
 }
 
-/** Une courbe donnée par une formule, dont `progress` va de 0 à 1 */
+/** `progress` va de 0 à 1 */
 export function sampleKeys<T>(duration: number, steps: number, getValue: (progress: number) => T) {
   return Array.from(
     { length: steps + 1 },
@@ -49,7 +48,6 @@ export function reverseKeys(keys?: MotionKey[]) {
   return keys?.map(([time, value, easing]): MotionKey => [time, -value, easing]);
 }
 
-/** Durée d'un passage de l'animation, pauses comprises */
 export function getCycle({ duration, lead = 0, hold = 0 }: LogoAnimation) {
   return lead + duration + hold;
 }
@@ -80,7 +78,6 @@ function animateProperty<T>(
   }
 }
 
-/** Anime un élément du SVG. Il tourne et grandit autour du point 0,0 du dessin */
 export function animateTracks(element: Element, tracks: MotionTracks, animation: LogoAnimation) {
   animateProperty(element, "translate", tracks.move, animation, ([x, y]) => `${x}px ${y}px`);
   animateProperty(element, "rotate", tracks.rotate, animation, value => `${value}deg`);

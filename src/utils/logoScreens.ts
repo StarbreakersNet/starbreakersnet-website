@@ -64,7 +64,7 @@ import {
   drawTitle,
 } from "@/utils/logoScene";
 
-// Les scènes à plusieurs acteurs. Un écran mesure 1920 par 1080, avec le point 0,0 au centre
+// Un écran mesure 1920 par 1080, avec le point 0,0 au centre
 const WIDTH = 1920;
 const HEIGHT = 1080;
 
@@ -72,7 +72,6 @@ function drawBackdrop(color: SceneColor): SceneNode {
   return { shape: "rect", width: WIDTH, height: HEIGHT, color };
 }
 
-/** Une photo de profil */
 function drawAvatar(size = 600, icon: Component = IconUser) {
   return drawGroup([
     { shape: "circle", size, color: "deep" },
@@ -80,7 +79,6 @@ function drawAvatar(size = 600, icon: Component = IconUser) {
   ]);
 }
 
-/** Le jeu ou la caméra, derrière l'habillage d'un stream */
 function drawFootage(color: "game" | "camera", options: { scale?: number; opacity?: number } = {}) {
   return drawGroup(
     [
@@ -315,7 +313,6 @@ interface DuoOptions {
   turn?: MotionKey[];
 }
 
-/** Le chargement en petit : deux petites étoiles tournent autour de la grande */
 export function drawDuo({
   starSize = 700,
   sparkSize = 200,

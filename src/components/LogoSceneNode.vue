@@ -22,9 +22,7 @@ const ICON_SIZE = 24;
 /** Largeur du tracé de l'anneau dans `LogoShape`, et dans le logo */
 const LINES_SIZE = 775;
 const RING_SIZE = 755;
-/** L'étoile, agrandie, à l'intérieur d'un grand carré */
 const CUTOUT = `M-1720 -1720H1720V1720H-1720Z${LOGO_STAR.replace(/-?\d+(\.\d+)?/g, value => ` ${Number(value) * 1.2}`)}`;
-/** Moitiés du disque, séparées sur la ligne des deux petites étoiles */
 const HALVES = {
   1: "M-1732 1000 1732-1000 732-2732-2732-732Z",
   2: "M-1732 1000 1732-1000 2732 732-732 2732Z",
