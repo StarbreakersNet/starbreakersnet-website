@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
-import { onMounted, shallowRef, useTemplateRef, watch } from "vue";
+import { onMounted, ref, shallowRef, useTemplateRef, watch } from "vue";
 import LogoScene from "@/components/LogoScene.vue";
 import type { LogoAnimation, LogoMotion } from "@/types/LogoMotion";
 import {
@@ -35,9 +35,11 @@ type Phase = "arriving" | "waiting" | "opening" | "leaving";
 const ARRIVING_PACE = 0.6;
 const ARRIVING_DURATION = 1.7 * ARRIVING_PACE;
 const LEAVING_PACE = 0.5;
+const RELOAD_LOGO_DELAY = 0.3;
 
 const themeVars = useThemeVars();
 
+const stageRef = useTemplateRef<HTMLElement>("stageRef");
 const logoRef = useTemplateRef<InstanceType<typeof LogoScene>>("logoRef");
 
 const isReload = hasOpenedSite();
@@ -52,6 +54,7 @@ const animation = shallowRef(
     ? animate(ringTurns(), FAST_TURN, false)
     : animate(logoArrives(0, ARRIVING_PACE), ARRIVING_DURATION)
 );
+const isLogoSkipped = ref(false);
 const start = shallowRef(isTurning ? turningTime % FAST_TURN : splashTime);
 
 function animate(motion: LogoMotion, duration: number, once = true): LogoAnimation {
@@ -74,6 +77,9 @@ function leave() {
   const from = (logoRef.value?.getAngle() ?? 0) % 180;
 
   if (isReload) {
+    isLogoSkipped.value =
+      stageRef.value !== null && getComputedStyle(stageRef.value).opacity === "0";
+
     const motion = {
       ...ringLeaves(0, LEAVING_PACE),
       rays: raysLeave(0, LEAVING_PACE),
@@ -115,16 +121,18 @@ onMounted(removeSplash);
 </script>
 
 <template>
-  <div :class="['app-loader', phase]">
+  <div :class="['app-loader', phase, { reload: isReload }]">
     <div class="shutter left" />
     <div class="shutter right" />
-    <logo-scene
-      :key="phase"
-      ref="logoRef"
-      :animation
-      :start
-      class="logo"
-      @finished="handleFinished()" />
+    <div ref="stageRef" :class="{ skipped: isLogoSkipped }" class="stage">
+      <logo-scene
+        :key="phase"
+        ref="logoRef"
+        :animation
+        :start
+        class="logo"
+        @finished="handleFinished()" />
+    </div>
   </div>
 </template>
 
@@ -140,10 +148,21 @@ onMounted(removeSplash);
   place-items: center;
   overflow: clip;
 
-  > .logo {
+  .stage {
+    position: relative;
+
+    &.skipped {
+      visibility: hidden;
+    }
+  }
+
+  &.reload .stage {
+    animation: logo-appear 0.2s v-bind("`${RELOAD_LOGO_DELAY - splashTime}s`") both;
+  }
+
+  .logo {
     --scene-accent: v-bind("themeVars.brandAccentColor");
 
-    position: relative;
     width: min(47dvh, 62vw);
     overflow: visible;
   }
@@ -206,6 +225,12 @@ onMounted(removeSplash);
   &.leaving .shutter {
     opacity: 0;
     transition: opacity 0.5s ease;
+  }
+}
+
+@keyframes logo-appear {
+  from {
+    opacity: 0;
   }
 }
 
