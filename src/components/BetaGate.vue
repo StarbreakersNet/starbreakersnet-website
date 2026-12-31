@@ -53,8 +53,12 @@ onMounted(() => inputRef.value?.focus());
       <s-button :href="SITE_URL" link>le site public</s-button>
     </s-p>
     <s-form :model="form" @submit="handleSubmit()">
-      <s-form-item :feedback :show-label="false" :validation-status="isWrong ? 'error' : undefined">
-        <s-flex :size="12" :wrap="false" class="fields">
+      <s-flex :size="12" :wrap="false" align="start">
+        <s-form-item
+          :feedback
+          :show-label="false"
+          :validation-status="isWrong ? 'error' : undefined"
+          class="field">
           <s-input
             ref="inputRef"
             v-model:value="form.password"
@@ -63,9 +67,9 @@ onMounted(() => inputRef.value?.focus());
             show-password-on="click"
             type="password"
             @update:value="isWrong = false" />
-          <s-button :loading="unlocking.loading" attr-type="submit" type="primary">Entrer</s-button>
-        </s-flex>
-      </s-form-item>
+        </s-form-item>
+        <s-button :loading="unlocking.loading" attr-type="submit" type="primary">Entrer</s-button>
+      </s-flex>
     </s-form>
   </s-theme-provider>
 </template>
@@ -83,8 +87,8 @@ onMounted(() => inputRef.value?.focus());
     margin: 0.5rem 0 1.5rem;
   }
 
-  .fields {
-    width: 100%;
+  .field {
+    flex: 1;
     text-align: start;
   }
 }
