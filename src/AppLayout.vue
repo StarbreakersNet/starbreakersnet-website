@@ -3,7 +3,6 @@ import { RouterView, useRoute, useRouter } from "vue-router";
 import AppLoader from "@/components/AppLoader.vue";
 import AppHeader from "@/components/AppHeader.vue";
 import AuthGate from "@/components/AuthGate.vue";
-import BetaMarker from "@/components/BetaMarker.vue";
 import PageTransition from "@/components/PageTransition.vue";
 import { computed, ref, watch } from "vue";
 import MaintenanceView from "@/views/MaintenanceView.vue";
@@ -14,7 +13,6 @@ import { useAuthStore } from "@/stores/auth";
 import { useCatalogStore } from "@/stores/catalog";
 import { useSiteSettingsStore } from "@/stores/siteSettings";
 import { useUserStore } from "@/stores/user";
-import { IS_BETA } from "@/utils/environment";
 import type { LayoutType } from "@/types/Router";
 
 const { layout, maintenanceMode = false } = defineProps<{
@@ -110,5 +108,4 @@ waitForPage();
     </div>
   </transition>
   <auth-gate />
-  <beta-marker v-if="IS_BETA" />
 </template>

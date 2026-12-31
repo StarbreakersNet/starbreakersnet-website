@@ -3,6 +3,7 @@ import { IconMenu2, IconPlus, IconSearch, IconWorld } from "@tabler/icons-vue";
 import { useThemeVars } from "naive-ui";
 import { computed } from "vue";
 import { useRouter } from "vue-router";
+import BetaTag from "@/components/BetaTag.vue";
 import MaintenanceButton from "@/components/MaintenanceButton.vue";
 import UserMenu from "@/components/UserMenu.vue";
 import SButton from "@/components/c/sButton.vue";
@@ -61,6 +62,7 @@ function openRoute(name: string) {
       </template>
     </s-button>
     <s-flex :size="8" :wrap="false" class="actions">
+      <beta-tag />
       <maintenance-button />
       <s-dropdown
         v-if="creations.length"
