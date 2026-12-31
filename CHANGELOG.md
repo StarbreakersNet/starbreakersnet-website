@@ -28,6 +28,7 @@ What changes on the site from one version to the next, starting with the one aft
 ### Fixed
 
 - The site opens even when your account does not respond: you stay logged in, and it loads as soon as possible
+- In Safari, the header now slides into place when you go to Buroh, instead of jumping
 
 ## [5.0.0] - 2026-12-29
 
