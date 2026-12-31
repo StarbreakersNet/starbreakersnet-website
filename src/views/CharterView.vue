@@ -13,6 +13,7 @@ import CharterButtons from "@/components/charter/CharterButtons.vue";
 import CharterCarousel from "@/components/charter/CharterCarousel.vue";
 import CharterColors from "@/components/charter/CharterColors.vue";
 import CharterComponents from "@/components/charter/CharterComponents.vue";
+import CharterGestures from "@/components/charter/CharterGestures.vue";
 import CharterLogo from "@/components/charter/CharterLogo.vue";
 import CharterMotion from "@/components/charter/CharterMotion.vue";
 import CharterThemes from "@/components/charter/CharterThemes.vue";
@@ -28,6 +29,7 @@ const CHAPTERS = [
   { id: "composants", title: "Composants", component: CharterComponents },
   { id: "carrousel", title: "Carrousel", component: CharterCarousel },
   { id: "mouvement", title: "Mouvement", component: CharterMotion },
+  { id: "gestes", title: "Gestes du logo", component: CharterGestures },
   { id: "themes", title: "Thèmes", component: CharterThemes },
 ];
 
@@ -68,7 +70,7 @@ onMounted(() => {
         <s-p class="lead">
           Une grande image, un menu d'apps comme sur une télé, et peu de choses autour.
         </s-p>
-        <s-p class="edition" depth="3">Starbreakers, version 1.0, décembre 2026</s-p>
+        <s-p class="edition" depth="3">Starbreakers, version 1.1, décembre 2026</s-p>
       </div>
       <img alt="Logo des Starbreakers" class="logo" src="/logo/logo-jaune.svg" />
       <s-anchor :show-background="false" :show-rail="false" class="chapters">
