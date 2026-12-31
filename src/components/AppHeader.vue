@@ -50,7 +50,10 @@ function handleHomeClick() {
   z-index: 100;
   display: flex;
   align-items: center;
-  transition: inset-inline 0.4s v-bind("themeVars.cubicBezierEaseInOut");
+  // Safari n'anime pas `inset-inline`
+  transition:
+    left 0.4s v-bind("themeVars.cubicBezierEaseInOut"),
+    right 0.4s v-bind("themeVars.cubicBezierEaseInOut");
   pointer-events: none;
 
   > * {

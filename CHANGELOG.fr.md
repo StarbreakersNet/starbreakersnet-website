@@ -26,6 +26,7 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 ### Corrections
 
 - Le site s'ouvre même si votre compte ne répond pas : vous restez connecté, et il se charge dès que possible
+- Dans Safari, l'en-tête glisse vers sa place quand vous allez sur Buroh, au lieu de sauter
 
 ## [5.0.0] - 2026-12-29
 
