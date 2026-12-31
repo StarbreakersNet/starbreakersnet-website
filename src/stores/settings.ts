@@ -17,7 +17,6 @@ export const useSettingsStore = defineStore("settings", () => {
     writeLocalTheme(theme);
   }
 
-  /** Renvoie false si la base ne répond pas */
   async function load(userId: string, signal: AbortSignal) {
     const { data, error, status } = await supabase
       .from("user_settings")

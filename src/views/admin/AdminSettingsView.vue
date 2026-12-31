@@ -109,7 +109,7 @@ async function handleSubmit() {
   }
 }
 
-// Réglages arrivés en retard : le brouillon partirait sinon des valeurs par défaut
+// Les réglages peuvent arriver après l'affichage du formulaire
 watch(() => siteSettings.settings, resetDraft);
 
 useUnsavedChanges(() => hasChanges.value);

@@ -26,7 +26,6 @@ export type LoginResult = "ok" | "unconfirmed" | "error";
 
 // Code de PostgREST quand la ligne demandée n'existe pas
 const NO_ROW_CODE = "PGRST116";
-// Délai avant un nouvel essai quand le compte ne répond pas, doublé à chaque échec
 const RETRY_DELAY = 2000;
 const MAX_RETRY_DELAY = 30000;
 const LOST_SESSION_TEXT = "Votre session a pris fin, reconnectez-vous pour continuer";
@@ -106,8 +105,7 @@ export const useAuthStore = defineStore("auth", () => {
     message.warning(LOST_SESSION_TEXT);
   }
 
-  // Droits du back office, null si la base ne répond pas. En cas d'erreur, le membre garde un site qui
-  // marche, sans le back office
+  // Droits du back office. En cas d'erreur, le membre garde un site qui marche, sans le back office
   async function fetchPermissions(signal: AbortSignal) {
     const { data, error, status } = await supabase.rpc("my_permissions").abortSignal(signal);
 

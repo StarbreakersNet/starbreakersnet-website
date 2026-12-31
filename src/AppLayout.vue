@@ -77,7 +77,7 @@ watch(
   }
 );
 
-// Droits arrivés après l'ouverture, d'un compte lent à répondre : la page demandée existe peut-être
+// Droits arrivés après l'ouverture : la page demandée existe peut-être
 watch(
   () => user.infos.permissions,
   permissions => {

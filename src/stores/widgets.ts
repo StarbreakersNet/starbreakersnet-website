@@ -190,7 +190,6 @@ export const useWidgetsStore = defineStore("widgets", () => {
     writeLocal(widgets.value, wallpaper.value, unsplashKey.value);
   }
 
-  /** Renvoie false si la base ne répond pas */
   async function load(userId: string, signal: AbortSignal) {
     if (ownerId.value && ownerId.value !== userId) {
       restoreDefaults();
