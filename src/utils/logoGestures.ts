@@ -325,6 +325,16 @@ export function ringRefuses(start = 0, pace = 1): RingMotion {
   };
 }
 
+/** Un envoi type, pour les exemples : l'avancée s'arrête deux fois en chemin */
+export const UPLOAD_STEPS: MotionKey[] = [
+  [0, -180],
+  [0.8, -125, "glide"],
+  [1.1, -125],
+  [1.9, -60, "glide"],
+  [2.3, -48],
+  [3, 0, "glide"],
+];
+
 /** L'anneau montre une avancée, dont `keys` donne les angles */
 export function ringMeasures(keys: MotionKey[]): RingMotion {
   return { chase: keys, firstSpark: sparkArrives(), secondSpark: sparkArrives() };
@@ -445,5 +455,39 @@ export function logoLeaves(start = 0, pace = 1): LogoMotion {
     ...ringLeaves(start + 0.1 * pace, pace),
     star: starLeaves(start + 0.6 * pace, pace),
     rays: raysLeave(start, pace),
+  };
+}
+
+/** L'icône du serveur Discord : elle ralentit quand le logo est complet, sans jamais s'arrêter */
+export function logoChases(turn = 3): LogoMotion {
+  function getAngle(progress: number) {
+    return 360 * progress - (0.72 * 180 * Math.sin(2 * Math.PI * progress)) / Math.PI;
+  }
+
+  function getSpeed(progress: number) {
+    return Math.sin(Math.PI * progress) ** 2;
+  }
+
+  const spark: MotionTracks = {
+    scale: sampleKeys(turn, 48, progress => 1 + 0.7 * getSpeed(progress)),
+  };
+
+  return {
+    // L'anneau effacé, à 180, et l'anneau à tracer, à -180, se ressemblent : le saut ne se voit pas
+    chase: [
+      ...sampleKeys(turn / 2, 24, progress => getAngle(progress / 2)),
+      ...sampleKeys(turn / 2, 24, progress => getAngle(0.5 + progress / 2) - 360).map(
+        ([time, angle]): MotionKey => [turn / 2 + time, angle]
+      ),
+    ],
+    firstSpark: spark,
+    secondSpark: spark,
+    star: {
+      scale: sampleKeys(turn, 48, progress => 1 - 0.11 * Math.sin(2 * Math.PI * (progress - 0.12))),
+    },
+    rays: {
+      scale: sampleKeys(turn, 48, progress => 1.1 - 0.85 * getSpeed(progress)),
+      rotate: sampleKeys(turn, 48, progress => getAngle(progress) / 4),
+    },
   };
 }

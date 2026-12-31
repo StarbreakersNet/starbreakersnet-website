@@ -1,5 +1,5 @@
 import { IconCheck, IconTrophy } from "@tabler/icons-vue";
-import type { LogoAnimation, MotionKey } from "@/types/LogoMotion";
+import type { LogoAnimation } from "@/types/LogoMotion";
 import {
   cardArrives,
   cardBeats,
@@ -29,6 +29,7 @@ import {
   starWaits,
   titleArrives,
   titleLeaves,
+  UPLOAD_STEPS,
 } from "@/utils/logoGestures";
 import {
   drawBurst,
@@ -58,15 +59,6 @@ export interface LogoPiece {
   description: string;
   gestures: LogoGesture[];
 }
-
-const UPLOAD_STEPS: MotionKey[] = [
-  [0, -180],
-  [0.8, -125, "glide"],
-  [1.1, -125],
-  [1.9, -60, "glide"],
-  [2.3, -48],
-  [3, 0, "glide"],
-];
 
 /** Un geste par morceau et par état. Toutes les animations du logo sont montées avec ceux-là */
 export const LOGO_PIECES: LogoPiece[] = [

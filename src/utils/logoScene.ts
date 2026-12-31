@@ -6,6 +6,7 @@ import type {
   MotionTracks,
   RingMotion,
   RingSide,
+  SceneColor,
   SceneGroup,
   SceneIcon,
   SceneNode,
@@ -213,30 +214,53 @@ export function drawComet({
   );
 }
 
+interface TextOptions {
+  at?: MotionPoint;
+  anchor?: "start" | "middle";
+  color?: SceneColor;
+  tracks?: MotionTracks;
+}
+
+/** `at` donne le milieu du texte en hauteur, pas sa ligne de base */
+export function drawText(
+  text: string,
+  size: number,
+  { at, anchor, color = "white", tracks }: TextOptions = {}
+) {
+  return drawGroup([{ shape: "text", text, size, anchor, at: [0, size * 0.35], color }], {
+    at,
+    tracks,
+  });
+}
+
+interface PillOptions {
+  width?: number;
+  height?: number;
+  at?: MotionPoint;
+  tracks?: MotionTracks;
+}
+
 /** Un bouton ou une carte en pilule, avec son texte au centre */
 export function drawPill(
   text: string,
   size: number,
-  { tracks, at }: { tracks?: MotionTracks; at?: MotionPoint } = {}
+  { width = size * 7, height = size * 2.4, at, tracks }: PillOptions = {}
 ) {
   return drawGroup(
     [
-      { shape: "rect", width: size * 7, height: size * 2.4, radius: size * 1.2, color: "accent" },
-      { shape: "text", text, size, at: [0, size * 0.35], color: "primary" },
+      { shape: "rect", width, height, radius: height / 2, color: "accent" },
+      drawText(text, size, { color: "primary" }),
     ],
-    { tracks, at }
+    { at, tracks }
   );
 }
 
 /** Un titre caché à gauche de `at` : placé contre l'étoile, il sort de derrière elle */
 export function drawTitle(text: string, size: number, at: MotionPoint, tracks: MotionTracks) {
-  return drawGroup(
-    [{ shape: "text", text, size, anchor: "start", at: [0, size * 0.36], color: "white", tracks }],
-    {
-      at,
-      mask: { shape: "rect", x: 0, y: -size * 1.5, width: size * 8, height: size * 3 },
-    }
-  );
+  return drawGroup([drawText(text, size, { anchor: "start", tracks })], {
+    at,
+    mask: { shape: "rect", x: 0, y: -size * 1.5, width: size * 8, height: size * 3 },
+  });
 }
 
 /** L'étoile arrière, et la grande en transparence pour situer ce qui dépasse */
