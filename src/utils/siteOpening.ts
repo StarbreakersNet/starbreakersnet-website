@@ -17,9 +17,10 @@ export function rememberSiteOpened() {
 }
 
 export function getSplashTime() {
-  const time = document.querySelector("#splash .ring")?.getAnimations()[0]?.currentTime;
+  const animations = document.querySelector("#splash svg")?.getAnimations({ subtree: true }) ?? [];
 
-  return typeof time === "number" ? time / 1000 : 0;
+  // Le temps d'une animation finie n'avance plus : seule la plus avancée donne l'heure
+  return Math.max(0, ...animations.map(({ currentTime }) => Number(currentTime))) / 1000;
 }
 
 export function removeSplash() {

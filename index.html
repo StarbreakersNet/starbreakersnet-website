@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="/src/assets/base.scss">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StarbreakersNet</title>
-    <!-- AppLoader.vue reprend cette animation en cours : garder les mêmes instants que dans utils/logoGestures.ts -->
+    <!-- AppLoader.vue reprend cette animation en cours : garder les mêmes instants que dans ce composant et dans utils/logoGestures.ts -->
     <style>
       #splash {
         position: fixed;
@@ -89,6 +89,10 @@
         animation: none;
       }
 
+      #splash.reload svg {
+        animation: splash-fade 0.2s 0.3s both;
+      }
+
       #splash.reload .ring {
         animation: splash-turn 1.3s linear infinite;
       }
@@ -102,8 +106,8 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        #splash *,
-        #splash.reload * {
+        #splash svg *,
+        #splash.reload svg * {
           animation: none !important;
         }
       }
