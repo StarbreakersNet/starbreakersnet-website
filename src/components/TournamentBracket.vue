@@ -12,6 +12,11 @@ const { matches, teams } = defineProps<{
   teams: TournamentTeam[];
 }>();
 
+defineSlots<{
+  /** À droite des deux équipes d'un match */
+  action?: (props: { match: TournamentMatch }) => unknown;
+}>();
+
 const themeVars = useThemeVars();
 
 const rounds = computed(() =>
@@ -30,14 +35,18 @@ const rounds = computed(() =>
         <div class="matches">
           <div v-for="{ match, sides } in round.matches" :key="match.id" class="slot">
             <div class="match">
-              <div
-                v-for="{ side, name, known, mine, score, won, lost } in sides"
-                :key="side"
-                :class="{ unknown: !known, mine, won, lost }"
-                class="side">
-                <span class="team">{{ name }}</span>
-                <span v-if="score !== null" class="score">{{ score }}</span>
+              <div class="sides">
+                <div
+                  v-for="{ side, name, known, mine, score, won, lost, forfeited } in sides"
+                  :key="side"
+                  :class="{ unknown: !known, mine, won, lost }"
+                  class="side">
+                  <span class="team">{{ name }}</span>
+                  <span v-if="score !== null" class="score">{{ score }}</span>
+                  <span v-else-if="forfeited" class="forfeit">Forfait</span>
+                </div>
               </div>
+              <slot :match="match" name="action" />
             </div>
           </div>
         </div>
@@ -117,11 +126,18 @@ $gap: 2.5rem;
   }
 
   .match {
+    display: flex;
+    align-items: center;
     width: 100%;
     overflow: hidden;
     border: 1px solid v-bind("themeVars.borderColor");
     border-radius: 0.75rem;
     background: v-bind("themeVars.cardColor");
+  }
+
+  .sides {
+    flex: 1;
+    min-width: 0;
   }
 
   .side {
@@ -143,6 +159,10 @@ $gap: 2.5rem;
 
   .score {
     font-variant-numeric: tabular-nums;
+  }
+
+  .forfeit {
+    font-size: 0.8125rem;
   }
 
   .won {

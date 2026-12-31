@@ -46,3 +46,6 @@ export interface TournamentMatch {
   /** L'équipe A n'a pas d'adversaire et passe au tour suivant */
   bye: boolean;
 }
+
+/** Un gagnant sans score a gagné par forfait. Tout à null efface le résultat */
+export type MatchResult = Pick<TournamentMatch, "scoreA" | "scoreB" | "winner">;

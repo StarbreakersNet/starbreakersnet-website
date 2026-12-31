@@ -1,9 +1,14 @@
 import type { PostgrestError } from "@supabase/supabase-js";
 import { defineStore } from "pinia";
 import { useAppMessage } from "@/composables/useAppMessage";
+import type { MatchResult } from "@/types/Tournament";
 import { supabase } from "@/utils/supabaseClient";
 
-const DRAWN_TEXT = "L'arbre est déjà créé : supprimez-le pour changer les équipes";
+/** Refus de la base, par leur "hint" */
+const REFUSALS: Record<string, string> = {
+  drawn: "L'arbre est déjà créé : supprimez-le pour changer les équipes",
+  next_played: "Le match suivant est déjà joué : effacez d'abord son résultat",
+};
 
 // Tournois vus par les organisateurs
 export const useAdminTournamentsStore = defineStore("adminTournaments", () => {
@@ -11,7 +16,7 @@ export const useAdminTournamentsStore = defineStore("adminTournaments", () => {
 
   function showResult(error: PostgrestError | null, success: string, failure: string) {
     if (error) {
-      message.error(error.hint === "drawn" ? DRAWN_TEXT : failure);
+      message.error(REFUSALS[error.hint ?? ""] ?? failure);
     } else {
       message.success(success);
     }
@@ -39,9 +44,23 @@ export const useAdminTournamentsStore = defineStore("adminTournaments", () => {
     showResult(error, "Équipe supprimée", "Impossible de supprimer cette équipe");
   }
 
+  async function setResult(matchId: string, { scoreA, scoreB, winner }: MatchResult) {
+    const { error } = await supabase.rpc("set_match_result", {
+      of_match: matchId,
+      new_score_a: scoreA,
+      new_score_b: scoreB,
+      new_winner: winner,
+    });
+
+    showResult(error, "Résultat enregistré", "Impossible d'enregistrer ce résultat");
+
+    return !error;
+  }
+
   return {
     draw,
     clearDraw,
     removeTeam,
+    setResult,
   };
 });
