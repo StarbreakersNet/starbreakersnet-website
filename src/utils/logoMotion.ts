@@ -1,7 +1,7 @@
 import { MOTION_EASINGS } from "@/models/MotionEasing";
 import type { LogoAnimation, MotionKey, MotionTracks } from "@/types/LogoMotion";
 
-type Property = "opacity" | "rotate" | "scale" | "translate";
+type Property = "opacity" | "rotate" | "scale" | "transform" | "translate";
 
 function moveKeys<T>(keys: MotionKey<T>[] | undefined, start: number, pace: number) {
   return keys?.map(([time, value, easing]): MotionKey<T> => [start + time * pace, value, easing]);
@@ -83,4 +83,12 @@ export function animateTracks(element: Element, tracks: MotionTracks, animation:
   animateProperty(element, "rotate", tracks.rotate, animation, value => `${value}deg`);
   animateProperty(element, "scale", tracks.scale, animation, value => [value].flat().join(" "));
   animateProperty(element, "opacity", tracks.opacity, animation, value => String(value));
+}
+
+export function animateTransformRotate(
+  element: Element,
+  keys: MotionKey[] | undefined,
+  animation: LogoAnimation
+) {
+  animateProperty(element, "transform", keys, animation, value => `rotate(${value}deg)`);
 }

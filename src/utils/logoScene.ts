@@ -18,8 +18,10 @@ import { sparkBursts } from "@/utils/logoGestures";
 // Tout se mesure sur la grille du logo : 1024, avec le point 0,0 au centre
 const STAR_SIZE = 1024;
 const RAY_SIZE = 512;
-const RING_SIZE = 755;
+const RING_RADIUS = 377.5;
+const STAR_CUTOUT_SIZE = STAR_SIZE * 1.2;
 const SPARK_SIZE = 121.8;
+const SPARK_CUTOUT_SIZE = SPARK_SIZE * 2;
 const SPARK_POINTS: Record<RingSide, MotionPoint> = {
   1: [328.1, -189.4],
   2: [-325.1, 187.7],
@@ -43,12 +45,39 @@ export function drawIcon(
   return { shape: "icon", icon, size: 330, ...options };
 }
 
-export function drawGhostRing(): SceneNode {
-  return { shape: "ring", opacity: 0.25 };
+interface CutoutRotations {
+  chase?: MotionKey[];
+  ring?: MotionKey[];
 }
 
-function drawTrail(side: RingSide, chase: MotionKey[]) {
-  return drawGroup([{ shape: "trail", side, size: RING_SIZE, tracks: { rotate: chase } }], {
+function cutSpark(side: RingSide, node: SceneNode, { chase, ring }: CutoutRotations = {}) {
+  return drawGroup([node], {
+    mask: {
+      shape: "cutout",
+      size: SPARK_CUTOUT_SIZE,
+      at: SPARK_POINTS[side],
+      tracks: { rotate: reverseKeys(chase) },
+      ringRotate: reverseKeys(ring),
+    },
+  });
+}
+
+function cutSparks(node: SceneNode, rotations?: CutoutRotations) {
+  return cutSpark(1, cutSpark(2, node, rotations), rotations);
+}
+
+export function drawEmptyRing(options: Omit<SceneGroup, "shape" | "children" | "mask"> = {}) {
+  return drawGroup([cutSparks({ shape: "ring" })], options);
+}
+
+export function drawGhostRing() {
+  return drawEmptyRing({ opacity: 0.25 });
+}
+
+function drawTrail(side: RingSide, chase: MotionKey[], ring?: MotionKey[]) {
+  const line = cutSparks({ shape: "trail", side }, { chase, ring });
+
+  return drawGroup([drawGroup([line], { tracks: { rotate: chase } })], {
     mask: { shape: "half", side },
   });
 }
@@ -77,8 +106,8 @@ export function drawRing({ chase, ring, firstSpark, secondSpark }: RingMotion = 
   return chase
     ? drawGroup(
         [
-          drawTrail(1, chase),
-          drawTrail(2, chase),
+          drawTrail(1, chase, ring?.rotate),
+          drawTrail(2, chase, ring?.rotate),
           drawGroup([drawChasingSpark(1, firstSpark), drawChasingSpark(2, secondSpark)], {
             tracks: { rotate: chase },
           }),
@@ -87,7 +116,7 @@ export function drawRing({ chase, ring, firstSpark, secondSpark }: RingMotion = 
       )
     : drawGroup(
         [
-          { shape: "ring" },
+          cutSparks({ shape: "ring" }, { ring: ring?.rotate }),
           drawSpark(1, ring?.rotate, firstSpark),
           drawSpark(2, ring?.rotate, secondSpark),
         ],
@@ -122,7 +151,7 @@ export function drawLogo(
   return drawGroup(
     [
       drawGroup([drawRays(rays), drawRing(ring)], {
-        mask: { shape: "cutout", tracks: getCutoutTracks(star) },
+        mask: { shape: "cutout", size: STAR_CUTOUT_SIZE, tracks: getCutoutTracks(star) },
       }),
       drawStar({ tracks: star }),
     ],
@@ -180,7 +209,6 @@ export function drawComet({
   duration,
   zoom = 1,
 }: CometOptions): SceneNode {
-  const ratio = radius / (RING_SIZE / 2);
   const rotate: MotionKey[] = [
     [start, from],
     [start + duration, to, "swing"],
@@ -188,22 +216,25 @@ export function drawComet({
 
   return drawGroup(
     [
-      {
-        shape: "trail",
-        side: 1,
-        size: RING_SIZE * ratio,
-        tracks: {
-          opacity: [
-            [start, 0],
-            [start + duration * 0.3, 1, "sine"],
-            [start + duration * 0.6, 1],
-            [start + duration * 0.93, 0, "sine"],
-          ],
+      cutSpark(
+        1,
+        {
+          shape: "trail",
+          side: 1,
+          tracks: {
+            opacity: [
+              [start, 0],
+              [start + duration * 0.3, 1, "sine"],
+              [start + duration * 0.6, 1],
+              [start + duration * 0.93, 0, "sine"],
+            ],
+          },
         },
-      },
+        { ring: rotate }
+      ),
       drawStar({
-        size: SPARK_SIZE * ratio * zoom,
-        at: [SPARK_POINTS[1][0] * ratio, SPARK_POINTS[1][1] * ratio],
+        size: SPARK_SIZE * zoom,
+        at: SPARK_POINTS[1],
         tracks: {
           rotate: reverseKeys(rotate),
           scale: [
@@ -215,7 +246,7 @@ export function drawComet({
         },
       }),
     ],
-    { at, tracks: { rotate } }
+    { at, scale: radius / RING_RADIUS, tracks: { rotate } }
   );
 }
 
@@ -269,7 +300,9 @@ export function drawTitle(text: string, size: number, at: MotionPoint, tracks: M
 
 export function drawRaysBehindStar(tracks: MotionTracks) {
   return drawGroup([
-    drawGroup([drawRays(tracks)], { mask: { shape: "cutout" } }),
+    drawGroup([drawRays(tracks)], {
+      mask: { shape: "cutout", size: STAR_CUTOUT_SIZE },
+    }),
     drawStar({ opacity: 0.3 }),
   ]);
 }

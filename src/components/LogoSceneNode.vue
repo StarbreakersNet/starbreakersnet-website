@@ -8,7 +8,7 @@ import {
   RING_TOP_LINE,
 } from "@/models/LogoShape";
 import type { LogoAnimation, SceneNode } from "@/types/LogoMotion";
-import { animateTracks } from "@/utils/logoMotion";
+import { animateTracks, animateTransformRotate } from "@/utils/logoMotion";
 
 defineOptions({ name: "LogoSceneNode" });
 
@@ -22,11 +22,19 @@ const ICON_SIZE = 24;
 /** Largeur du tracé de l'anneau dans `LogoShape`, et dans le logo */
 const LINES_SIZE = 775;
 const RING_SIZE = 755;
-const CUTOUT = `M-1720 -1720H1720V1720H-1720Z${LOGO_STAR.replace(/-?\d+(\.\d+)?/g, value => ` ${Number(value) * 1.2}`)}`;
 const HALVES = {
   1: "M-1732 1000 1732-1000 732-2732-2732-732Z",
   2: "M-1732 1000 1732-1000 2732 732-732 2732Z",
 };
+
+function getCutout(size: number) {
+  const star = LOGO_STAR.replace(
+    /-?\d+(\.\d+)?/g,
+    value => ` ${(Number(value) * size) / STAR_SIZE}`
+  );
+
+  return `M-1720 -1720H1720V1720H-1720Z${star}`;
+}
 
 const clipId = useId();
 
@@ -46,6 +54,10 @@ onMounted(() => {
   if (maskRef.value && maskTracks.value) {
     animateTracks(maskRef.value, maskTracks.value, animation);
   }
+
+  if (maskRef.value && mask.value?.shape === "cutout") {
+    animateTransformRotate(maskRef.value, mask.value.ringRotate, animation);
+  }
 });
 </script>
 
@@ -57,7 +69,8 @@ onMounted(() => {
           <path
             v-if="mask.shape === 'cutout'"
             ref="maskRef"
-            :d="CUTOUT"
+            :d="getCutout(mask.size)"
+            :style="{ translate: mask.at?.map(value => `${value}px`).join(' ') }"
             class="moving"
             clip-rule="evenodd" />
           <path v-else-if="mask.shape === 'half'" :d="HALVES[mask.side]" />
@@ -93,7 +106,7 @@ onMounted(() => {
       <g v-else-if="node.shape === 'ring'" :transform="`scale(${RING_SIZE / LINES_SIZE})`">
         <path :d="RING_LINES" :transform="RING_LINES_OFFSET" class="accent" />
       </g>
-      <g v-else-if="node.shape === 'trail'" :transform="`scale(${node.size / LINES_SIZE})`">
+      <g v-else-if="node.shape === 'trail'" :transform="`scale(${RING_SIZE / LINES_SIZE})`">
         <path
           :d="node.side === 1 ? RING_TOP_LINE : RING_BOTTOM_LINE"
           :transform="RING_LINES_OFFSET"

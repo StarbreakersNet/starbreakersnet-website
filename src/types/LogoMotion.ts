@@ -47,7 +47,14 @@ export type SceneColor = "accent" | "primary" | "deep" | "white" | "game" | "cam
 export type RingSide = 1 | 2;
 
 export type SceneMask =
-  | { shape: "cutout"; tracks?: MotionTracks }
+  | {
+      shape: "cutout";
+      size: number;
+      at?: MotionPoint;
+      tracks?: MotionTracks;
+      /** S'ajoute à `tracks.rotate` : un anneau qui se trace peut aussi tourner */
+      ringRotate?: MotionKey[];
+    }
   | { shape: "half"; side: RingSide }
   | { shape: "circle"; size: number; tracks?: MotionTracks }
   | {
@@ -86,7 +93,6 @@ export interface SceneRing extends SceneItem {
 export interface SceneTrail extends SceneItem {
   shape: "trail";
   side: RingSide;
-  size: number;
 }
 
 export interface SceneCircle extends SceneItem {
