@@ -21,7 +21,7 @@ import CharterPanel from "@/components/charter/CharterPanel.vue";
 import SLi from "@/components/c/sLi.vue";
 import SP from "@/components/c/sP.vue";
 import SUl from "@/components/c/sUl.vue";
-import { BUILT_IN_APPS } from "@/models/AppItem";
+import { EXAMPLE_APP } from "@/models/CharterExample";
 import type { ThemeType } from "@/types/User";
 import { getThemeColors } from "@/utils/naiveTheme";
 import { getPanelColor, getSlideColors } from "@/utils/slideColors";
@@ -59,11 +59,9 @@ const STATE_ROWS: StateRow[] = [
   },
 ];
 
-const exampleApp = BUILT_IN_APPS.find(app => app.id === "discord")!;
-
 const BRAND_COLORS = { bodyColor: BRAND.brandDeepColor };
-const GAME_COLORS = getSlideColors("#4a3929");
-const APP_COLORS = getSlideColors(getPanelColor(exampleApp.color));
+const SLIDE_COLORS = getSlideColors(getPanelColor("#a34a12"));
+const APP_COLORS = getSlideColors(getPanelColor(EXAMPLE_APP.color));
 </script>
 
 <template>
@@ -75,7 +73,7 @@ const APP_COLORS = getSlideColors(getPanelColor(exampleApp.color));
           <strong>Un seul bouton principal par écran.</strong>
           S'il y en a deux, c'est qu'il faut en rétrograder un.
         </s-p>
-        <s-p>Un bouton commence par un verbe : Rejoindre, Enregistrer, Ouvrir Discord.</s-p>
+        <s-p>Un bouton commence par un verbe : Rejoindre, Enregistrer, Annuler.</s-p>
         <s-p>Hauteur : 50 px, 44 px au minimum. Coins entièrement ronds.</s-p>
       </template>
       <s-ul align-text class="families">
@@ -149,10 +147,10 @@ const APP_COLORS = getSlideColors(getPanelColor(exampleApp.color));
             </s-flex>
           </s-flex>
         </charter-panel>
-        <charter-panel :colors="GAME_COLORS" class="context" tag="li" theme="dark">
+        <charter-panel :colors="SLIDE_COLORS" class="context" tag="li" theme="dark">
           <s-flex :size="[28, 16]" justify="space-between" wrap>
             <span>
-              <strong>Diapo d'un jeu</strong>
+              <strong>Autre diapo</strong>
               Couleur vive de la diapo, texte blanc
             </span>
             <s-flex :size="12" wrap>
@@ -172,7 +170,7 @@ const APP_COLORS = getSlideColors(getPanelColor(exampleApp.color));
             </span>
             <s-button type="primary">
               <template #icon><icon-external-link /></template>
-              Ouvrir Discord
+              Ouvrir l'app
             </s-button>
           </s-flex>
         </charter-panel>
@@ -285,7 +283,7 @@ const APP_COLORS = getSlideColors(getPanelColor(exampleApp.color));
 
     &.photo {
       border-radius: v-bind("themeVars.borderRadiusLarge");
-      background: #6f3d2c url("/games/gta/gta_characters.png") center 20% / cover;
+      background: url("/charter/landscape.svg") center 92% / cover;
       color: #fff;
       text-shadow: 0 1px 8px rgb(0 0 0 / 0.8);
     }

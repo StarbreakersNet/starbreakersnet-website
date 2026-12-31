@@ -7,15 +7,11 @@ import CharterTopic from "@/components/charter/CharterTopic.vue";
 import SAlert from "@/components/c/sAlert.vue";
 import CharterPanel from "@/components/charter/CharterPanel.vue";
 import SFlex from "@/components/c/sFlex.vue";
-import SLi from "@/components/c/sLi.vue";
 import SP from "@/components/c/sP.vue";
 import SText from "@/components/c/sText.vue";
-import SUl from "@/components/c/sUl.vue";
 import { BACKGROUND_COLORS, BRAND_COLORS, COLOR_ROLES, TEXT_COLORS } from "@/models/CharterColor";
-import { useCatalogStore } from "@/stores/catalog";
 import { getColorNotations, getContrast } from "@/utils/colorFormat";
 import { getThemeColors } from "@/utils/naiveTheme";
-import { getPanelColor, getSlideColors } from "@/utils/slideColors";
 
 const READABLE_CONTRAST = 4.5;
 const STRONG_CONTRAST = 7;
@@ -32,15 +28,7 @@ const THEMES = [
   { id: "light", name: "Thème clair" },
 ] as const;
 
-const catalog = useCatalogStore();
 const themeVars = useThemeVars();
-
-const slideRows = [
-  ...catalog.slides
-    .filter(slide => !slide.brand)
-    .map(({ id, title, color }) => ({ id, title, color })),
-  ...catalog.apps.map(({ id, name, color }) => ({ id, title: name, color: getPanelColor(color) })),
-].map(row => ({ ...row, action: getSlideColors(row.color).primaryColor }));
 
 const contrastRows = TEXT_COLORS.map(text => ({
   ...text,
@@ -120,39 +108,6 @@ const contrastRows = TEXT_COLORS.map(text => ({
           </td>
         </tr>
       </charter-table>
-    </charter-topic>
-
-    <charter-topic title="Les couleurs du carrousel">
-      <template #intro>
-        <s-p>Chaque diapo apporte sa couleur. Le site en calcule le reste.</s-p>
-        <s-p>
-          <strong>L'aplat</strong>
-          prend la teinte dominante de l'image, ou la couleur de l'app, assombrie jusqu'à ce que le
-          blanc y soit à 11:1.
-        </s-p>
-        <s-p>
-          <strong>Le bouton principal</strong>
-          garde cette teinte, plus vive, avec un texte blanc à 5,8:1. Il s'éclaircit au survol et
-          s'assombrit quand on appuie, sans jamais passer sous 4,6:1.
-        </s-p>
-        <s-p>
-          <strong>Exception :</strong>
-          la diapo Starbreakers garde l'accent jaune et son texte bordeaux.
-        </s-p>
-      </template>
-      <s-ul align-text class="slides">
-        <s-li
-          v-for="row in slideRows"
-          :key="row.id"
-          :style="{ background: row.color }"
-          class="slide">
-          <strong>{{ row.title }}</strong>
-          <span class="value">{{ row.color.toUpperCase() }}</span>
-          <span :style="{ background: row.action }" class="value action">
-            {{ row.action?.toUpperCase() }}
-          </span>
-        </s-li>
-      </s-ul>
     </charter-topic>
 
     <charter-topic title="Les états">
@@ -265,34 +220,6 @@ const contrastRows = TEXT_COLORS.map(text => ({
 
     dt {
       font-weight: 600;
-    }
-  }
-
-  .slides {
-    display: grid;
-    gap: 0.75rem;
-    list-style: none;
-  }
-
-  .slide {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    align-items: center;
-    gap: 1.5rem;
-    margin: 0;
-    padding: 0.875rem 0.875rem 0.875rem 1.5rem;
-    border-radius: 1.5625rem;
-    color: #fff;
-  }
-
-  .value {
-    font-size: 1rem;
-    font-variant-numeric: tabular-nums;
-
-    &.action {
-      padding: 0.625rem 1.25rem;
-      border-radius: 999px;
-      font-weight: 700;
     }
   }
 

@@ -57,7 +57,7 @@ const themeVars = useThemeVars();
   }
 
   .scene {
-    max-width: 13.75rem;
+    height: 100%;
   }
 }
 </style>

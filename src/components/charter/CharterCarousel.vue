@@ -1,10 +1,15 @@
 <script lang="ts" setup>
 import CharterChapter from "@/components/charter/CharterChapter.vue";
+import CharterSwatch from "@/components/charter/CharterSwatch.vue";
+import CharterTable from "@/components/charter/CharterTable.vue";
 import CharterTopic from "@/components/charter/CharterTopic.vue";
 import type { SlideLayout } from "@/types/SlideLayout";
 import SLi from "@/components/c/sLi.vue";
 import SP from "@/components/c/sP.vue";
 import SUl from "@/components/c/sUl.vue";
+import { EXAMPLE_COLOR } from "@/models/CharterExample";
+import { getContrast } from "@/utils/colorFormat";
+import { getPanelColor, getSlideColors } from "@/utils/slideColors";
 
 interface LayoutExample {
   id: string;
@@ -50,6 +55,21 @@ const LAYOUTS: LayoutExample[] = [
     hasSubject: true,
   },
 ];
+
+const panelColor = getPanelColor(EXAMPLE_COLOR);
+const { primaryColor, primaryColorHover, primaryColorPressed } = getSlideColors(panelColor);
+
+const COLOR_ROWS = [
+  { name: "Couleur de départ", color: EXAMPLE_COLOR },
+  { name: "Aplat", color: panelColor },
+  { name: "Bouton principal", color: primaryColor },
+  { name: "Bouton, au survol", color: primaryColorHover },
+  { name: "Bouton, appuyé", color: primaryColorPressed },
+].map(({ name, color = "" }) => ({
+  name,
+  color,
+  contrast: getContrast("#ffffff", color).toLocaleString("fr", { maximumFractionDigits: 1 }),
+}));
 </script>
 
 <template>
@@ -74,7 +94,7 @@ const LAYOUTS: LayoutExample[] = [
               alt=""
               class="subject"
               loading="lazy"
-              src="/games/gta/gta_characters.png" />
+              src="/charter/subject.svg" />
             <span class="shade" />
             <span class="text">
               <span class="heading">Titre</span>
@@ -86,6 +106,33 @@ const LAYOUTS: LayoutExample[] = [
           <s-p depth="3">{{ example.description }}</s-p>
         </s-li>
       </s-ul>
+    </charter-topic>
+
+    <charter-topic title="La couleur d'une diapo">
+      <template #intro>
+        <s-p>Chaque diapo apporte sa couleur. Le site en calcule le reste.</s-p>
+        <s-p>
+          <strong>L'aplat</strong>
+          prend la teinte dominante de l'image, ou la couleur de l'app, assombrie jusqu'à ce que le
+          blanc y soit à 11:1.
+        </s-p>
+        <s-p>
+          <strong>Le bouton principal</strong>
+          garde cette teinte, plus vive, avec un texte blanc à 5,8:1. Il s'éclaircit au survol et
+          s'assombrit quand on appuie, sans jamais passer sous 4,6:1.
+        </s-p>
+        <s-p>
+          <strong>Exception :</strong>
+          la diapo Starbreakers garde l'accent jaune et son texte bordeaux.
+        </s-p>
+      </template>
+      <charter-table :columns="['Exemple avec un bleu', 'Couleur', 'Contraste avec le blanc']">
+        <tr v-for="{ name, color, contrast } in COLOR_ROWS" :key="name">
+          <td>{{ name }}</td>
+          <td><charter-swatch :color theme="dark" /></td>
+          <td>{{ contrast }}:1</td>
+        </tr>
+      </charter-table>
     </charter-topic>
   </charter-chapter>
 </template>
@@ -104,7 +151,7 @@ const LAYOUTS: LayoutExample[] = [
   }
 
   .screen {
-    --panel: #4a3929;
+    --panel: v-bind(panelColor);
 
     position: relative;
     aspect-ratio: 16 / 10;
@@ -121,9 +168,7 @@ const LAYOUTS: LayoutExample[] = [
 
   .picture {
     inset: 0;
-    background:
-      radial-gradient(circle at 74% 26%, #ffe3a6 0 7%, transparent 7.5%),
-      linear-gradient(200deg, #f3a45c, #c9643f 46%, #6f3d2c 47%, #4a3929);
+    background: url("/charter/landscape.svg") center / cover;
   }
 
   .shade {
@@ -149,7 +194,7 @@ const LAYOUTS: LayoutExample[] = [
     width: 3.875rem;
     height: 1rem;
     border-radius: 0.5rem;
-    background: #a35a1b;
+    background: v-bind(primaryColor);
   }
 
   .dock {

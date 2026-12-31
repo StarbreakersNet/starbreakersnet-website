@@ -13,7 +13,7 @@ import SLi from "@/components/c/sLi.vue";
 import SP from "@/components/c/sP.vue";
 import SText from "@/components/c/sText.vue";
 import SUl from "@/components/c/sUl.vue";
-import { BUILT_IN_APPS } from "@/models/AppItem";
+import { EXAMPLE_APP } from "@/models/CharterExample";
 import { LOGO_VERSIONS } from "@/models/LogoVersion";
 import { getPanelColor } from "@/utils/slideColors";
 
@@ -74,8 +74,6 @@ const WORDINGS = [
     reason: 'Pas de "Oups", pas de jargon',
   },
 ];
-
-const exampleApp = BUILT_IN_APPS.find(app => app.id === "discord") ?? BUILT_IN_APPS[0]!;
 </script>
 
 <template>
@@ -141,7 +139,7 @@ const exampleApp = BUILT_IN_APPS.find(app => app.id === "discord") ?? BUILT_IN_A
         </s-p>
         <s-p>
           Les autres existent pour des cas précis, et il n'y en a pas d'autres. Pour un avatar, on
-          garde le fond bordeaux : carré sur GitHub, rond sur Discord.
+          garde le fond bordeaux, carré ou rond selon le service.
         </s-p>
         <s-button class="download-all" download href="/logo/logo-starbreakers.zip" type="primary">
           <template #icon>
@@ -204,11 +202,11 @@ const exampleApp = BUILT_IN_APPS.find(app => app.id === "discord") ?? BUILT_IN_A
       </template>
       <div class="figures">
         <charter-figure
-          :background="getPanelColor(exampleApp.color)"
+          :background="getPanelColor(EXAMPLE_APP.color)"
           description="Blanc, sur sa diapo"
           title="Une app">
           <app-ring class="example-ring white">
-            <app-icon :app="exampleApp" />
+            <app-icon :app="EXAMPLE_APP" />
           </app-ring>
         </charter-figure>
         <charter-figure
@@ -422,7 +420,7 @@ const exampleApp = BUILT_IN_APPS.find(app => app.id === "discord") ?? BUILT_IN_A
     }
 
     &.crowded :deep(.frame) {
-      background: #6f3d2c url("/games/gta/gta_characters.png") center / cover !important;
+      background: url("/charter/landscape.svg") center / cover !important;
     }
 
     &.closed .ring {
