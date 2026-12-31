@@ -21,6 +21,7 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - Sur une connexion lente, le logo s'affiche dès les premiers instants, et le site attend que la page soit arrivée pour s'ouvrir
 - Le logo s'anime dans tout le site : il respire sur l'accueil, son anneau fait non à un mauvais mot de passe et bat quand c'est enregistré, et une étoile filante traverse la page introuvable
 - Connexion réussie : l'anneau se referme sur une coche pendant que la page s'affiche derrière
+- La charte graphique prend des exemples neutres, qui ne dépendent plus des jeux et des apps du moment
 - Nouveau chargement dans les boutons, des étoiles qui scintillent sur les pages vides, et une gerbe d'étoiles quand vous vous inscrivez à un événement ou à un tournoi
 
 ### Corrections

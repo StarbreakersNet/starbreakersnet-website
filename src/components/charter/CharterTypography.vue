@@ -23,7 +23,7 @@ const SIZES = [
   { usage: "Titre de section", example: "Informations", size: 26, phone: 24, weight: 700 },
   {
     usage: "Phrase de diapo",
-    example: "Le salon de la famille.",
+    example: "Une phrase courte, sous le titre.",
     size: 19,
     phone: 17,
     weight: 400,

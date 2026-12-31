@@ -33,8 +33,7 @@ import SFormItem from "@/components/c/sFormItem.vue";
 import SInput from "@/components/c/sInput.vue";
 import CharterPanel from "@/components/charter/CharterPanel.vue";
 import SP from "@/components/c/sP.vue";
-import type { AppItem } from "@/models/AppItem";
-import { useCatalogStore } from "@/stores/catalog";
+import { EXAMPLE_APP, EXAMPLE_APPS } from "@/models/CharterExample";
 
 const themeVars = useThemeVars();
 
@@ -78,19 +77,6 @@ const ICON_LEVELS = [
   { id: "near", name: "Niveau 3 : le plus près" },
   { id: "all", name: "Ensemble" },
 ];
-
-// Ses trois niveaux se voient sur sa propre couleur
-const EXAMPLE_APP: AppItem = {
-  id: "miroar",
-  name: "Miroar",
-  description: "",
-  actionLabel: "",
-  routeName: null,
-  externalLink: null,
-  color: "#9a19a9",
-  highlight: "#d946ef",
-  icon: null,
-};
 
 const GLASSES = [
   {
@@ -153,8 +139,6 @@ const MEDIA_RULES = [
     rule: "Même cadrage, sans son, en boucle, 10 à 20 s. Une image fixe la remplace si les animations sont réduites",
   },
 ];
-
-const catalog = useCatalogStore();
 </script>
 
 <template>
@@ -224,7 +208,7 @@ const catalog = useCatalogStore();
       <div class="menu">
         <glass-panel class="tiles" thickness="thin">
           <s-flex :size="14" justify="space-between">
-            <app-tile v-for="app in catalog.apps.slice(0, 5)" :key="app.id" :app />
+            <app-tile v-for="app in EXAMPLE_APPS" :key="app.id" :app />
           </s-flex>
         </glass-panel>
       </div>
@@ -258,7 +242,7 @@ const catalog = useCatalogStore();
         <s-p>Le bord est éclairé par le haut et par le bas. Pas de contour gris.</s-p>
       </template>
       <div class="glasses">
-        <img alt="" class="picture" src="/games/gta/gta_characters.png" />
+        <img alt="" class="picture" src="/charter/landscape.svg" />
         <glass-panel v-for="{ id, name, usage } in GLASSES" :key="id" :thickness="id" class="pane">
           <strong>{{ name }}</strong>
           <span>{{ usage }}</span>
@@ -400,7 +384,6 @@ const catalog = useCatalogStore();
     gap: 1rem;
     padding: 1.75rem;
     border-radius: v-bind("themeVars.borderRadiusLarge");
-    background: #6f3d2c;
   }
 
   .picture {

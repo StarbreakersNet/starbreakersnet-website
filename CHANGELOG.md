@@ -21,6 +21,7 @@ What changes on the site from one version to the next, starting with the one aft
 - On a slow connection, the logo shows up right away, and the site waits for the page to arrive before opening
 - The logo comes alive across the site: it breathes on the home page, its ring says no to a wrong password and beats when something is saved, and a shooting star crosses the missing address page
 - When you log in, the ring settles around a check mark while the page appears behind it
+- The brand guide now uses neutral examples, which no longer depend on the games and apps of the moment
 - New loading animation in buttons, twinkling stars on empty pages, and a burst of stars when you sign up for an event or a tournament
 
 ### Fixed
