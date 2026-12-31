@@ -55,7 +55,8 @@ defineExpose({ move });
 </script>
 
 <template>
-  <div class="home-carousel">
+  <div class="home-carousel" @mouseenter.capture.stop @mouseleave.capture.stop>
+    <!-- mouseenter.stop : Naive UI met le défilement en pause au survol, sans prop pour l'éviter -->
     <!-- transitionend.stop : Naive UI prendrait la fin d'une transition du contenu pour celle du panneau -->
     <s-carousel
       ref="carouselRef"

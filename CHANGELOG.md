@@ -22,6 +22,7 @@ What changes on the site from one version to the next, starting with the one aft
 - The logo comes alive across the site: it breathes on the home page, its ring says no to a wrong password and beats when something is saved, and a shooting star crosses the missing address page
 - When you log in, the ring settles around a check mark while the page appears behind it
 - New loading animation in buttons, twinkling stars on empty pages, and a burst of stars when you sign up for an event or a tournament
+- The home carousel keeps moving when the mouse is over it
 
 ### Fixed
 
