@@ -18,7 +18,6 @@ COPY --from=build-stage /app/dist /usr/share/nginx/html
 COPY ./nginx.conf /etc/nginx/templates/default.conf.template
 # Valeur de X-Robots-Tag : vide par défaut (prod, en-tête absent), remplacée par docker-compose.front.yml
 ENV ROBOTS_TAG=""
-# ${SITE_PASSWORD} est remplacé au démarrage du conteneur, comme les variables de nginx.conf
-ENV SITE_LOCK=""
-RUN echo 'beta:{PLAIN}${SITE_PASSWORD}' > /etc/nginx/templates/site.htpasswd.template
+# Sans valeur par défaut, nginx refuserait de démarrer sur une variable inconnue
+ENV SITE_PASSWORD=""
 CMD ["nginx", "-g", "daemon off;"]

@@ -19,8 +19,7 @@ services:
       # En-tête X-Robots-Tag : « noindex, nofollow » sur la beta pour qu'elle ne soit pas indexée,
       # vide en prod (voir nginx.conf)
       ROBOTS_TAG: ${ROBOTS_TAG:-}
-      # Laisser vide en prod : un mot de passe fermerait le site entier
+      # Mot de passe demandé à l'ouverture de la beta (voir nginx.conf), vide : beta ouverte à tous
       SITE_PASSWORD: ${SITE_PASSWORD:-}
-      SITE_LOCK: ${SITE_PASSWORD:+on}
     ports:
       - "${DOCKER_BRIDGE_IP:-172.17.0.1}:${FRONT_HTTP_PORT:?FRONT_HTTP_PORT doit être défini (port propre à l'environnement)}:80"

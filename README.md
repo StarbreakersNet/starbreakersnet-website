@@ -282,9 +282,11 @@ Le dossier du code étant re-cloné à chaque déploiement, les conteneurs déj�
 
 #### Mot de passe de la beta
 
-`SITE_PASSWORD`, dans l'Environment de l'application Front de staging, fait demander un mot de passe par le navigateur à l'ouverture du site, avec l'utilisateur `beta`. Lettres et chiffres seulement : Docker Compose interprète les `$`. Pour le changer ou le retirer (valeur vide), modifier la variable puis redéployer le front. **Ne pas la définir en production** : le site entier serait fermé.
+`SITE_PASSWORD`, dans l'Environment de l'application Front de staging, fait demander ce mot de passe à l'ouverture de la beta. Lettres et chiffres seulement : Docker Compose et nginx interprètent les `$`. Le navigateur le retient un an. Pour le changer ou le retirer (valeur vide), modifier la variable puis redéployer le front.
 
-C'est un simple barrage pour les curieux, pas une protection : seules les pages sont fermées. Les fichiers (`/version.json`, scripts, images, vidéos) et l'API de la beta restent accessibles.
+L'écran n'existe que sur une adresse qui commence par `beta.` : en production, la variable n'a aucun effet. nginx vérifie le mot de passe sur `/beta-access`, il n'est donc pas dans le code du site.
+
+C'est un simple barrage pour les curieux, pas une protection : les fichiers du site et l'API de la beta restent accessibles à qui sait les demander.
 
 ### Suivi des déploiements sur GitHub
 
