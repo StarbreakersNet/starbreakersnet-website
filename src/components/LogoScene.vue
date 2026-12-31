@@ -7,8 +7,10 @@ import { useMediaQuery } from "@/composables/useMediaQuery";
 import type { LogoAnimation } from "@/types/LogoMotion";
 
 // Joue une animation du logo, seulement tant qu'elle est à l'écran. Pour en changer, changer aussi la `key`
-const { animation } = defineProps<{
+const { animation, start = 0 } = defineProps<{
   animation: LogoAnimation;
+  /** Instant d'où elle part, en secondes, pour en reprendre une déjà commencée */
+  start?: number;
 }>();
 
 const emit = defineEmits<{
@@ -66,7 +68,14 @@ function getAngle() {
 watch([isInView, prefersReducedMotion], updatePlayback);
 
 onMounted(() => {
-  const motion = getMotions()[0];
+  const motions = getMotions();
+  const motion = motions[0];
+
+  if (start) {
+    for (const started of motions) {
+      started.currentTime = start * 1000;
+    }
+  }
 
   if (motion && animation.once) {
     motion.onfinish = () => emit("finished");

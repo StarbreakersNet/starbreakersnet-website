@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
-import { shallowRef, useTemplateRef, watch } from "vue";
+import { onMounted, shallowRef, useTemplateRef, watch } from "vue";
 import LogoScene from "@/components/LogoScene.vue";
 import type { LogoAnimation, LogoMotion } from "@/types/LogoMotion";
 import {
@@ -15,10 +15,16 @@ import {
   starLeaves,
 } from "@/utils/logoGestures";
 import { drawLogo } from "@/utils/logoScene";
-import { hasOpenedSite, rememberSiteOpened } from "@/utils/siteOpening";
+import {
+  getSplashTime,
+  hasOpenedSite,
+  rememberSiteOpened,
+  removeSplash,
+} from "@/utils/siteOpening";
 
 // Le logo arrive, tourne tant que le site n'est pas prêt, puis le trait de l'étoile ouvre l'écran.
-// Quand on recharge la page, un simple chargement, pour ne pas faire attendre
+// Quand on recharge la page, un simple chargement, pour ne pas faire attendre.
+// index.html montre le même logo avant que le script soit chargé : l'animation en reprend le cours
 const { ready = false } = defineProps<{
   ready?: boolean;
 }>();
@@ -31,6 +37,7 @@ const emit = defineEmits<{
 type Phase = "arriving" | "waiting" | "opening" | "leaving";
 
 const ARRIVING_PACE = 0.6;
+const ARRIVING_DURATION = 1.7 * ARRIVING_PACE;
 const LEAVING_PACE = 0.5;
 
 const themeVars = useThemeVars();
@@ -38,13 +45,17 @@ const themeVars = useThemeVars();
 const logoRef = useTemplateRef<InstanceType<typeof LogoScene>>("logoRef");
 
 const isReload = hasOpenedSite();
+const splashTime = getSplashTime();
+const turningTime = isReload ? splashTime : splashTime - ARRIVING_DURATION;
+const isTurning = isReload || turningTime >= 0;
 
-const phase = shallowRef<Phase>(isReload ? "waiting" : "arriving");
+const phase = shallowRef<Phase>(isTurning ? "waiting" : "arriving");
 const animation = shallowRef(
-  isReload
+  isTurning
     ? animate(ringTurns(), FAST_TURN, false)
-    : animate(logoArrives(0, ARRIVING_PACE), 1.7 * ARRIVING_PACE)
+    : animate(logoArrives(0, ARRIVING_PACE), ARRIVING_DURATION)
 );
+const start = shallowRef(isTurning ? turningTime % FAST_TURN : splashTime);
 
 function animate(motion: LogoMotion, duration: number, once = true): LogoAnimation {
   return { scene: drawLogo(motion), duration, once, viewBox: "-512 -512 1024 1024" };
@@ -52,6 +63,7 @@ function animate(motion: LogoMotion, duration: number, once = true): LogoAnimati
 
 function play(next: Phase, nextAnimation: LogoAnimation) {
   phase.value = next;
+  start.value = 0;
   animation.value = nextAnimation;
 }
 
@@ -102,13 +114,21 @@ watch(
     }
   }
 );
+
+onMounted(removeSplash);
 </script>
 
 <template>
   <div :class="['app-loader', phase]">
     <div class="shutter left" />
     <div class="shutter right" />
-    <logo-scene :key="phase" ref="logoRef" :animation class="logo" @finished="handleFinished()" />
+    <logo-scene
+      :key="phase"
+      ref="logoRef"
+      :animation
+      :start
+      class="logo"
+      @finished="handleFinished()" />
   </div>
 </template>
 

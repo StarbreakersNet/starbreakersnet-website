@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { computed, ref, useTemplateRef, watch } from "vue";
-import { IconX } from "@tabler/icons-vue";
+import { IconCheck, IconX } from "@tabler/icons-vue";
 import { useRoute, useRouter } from "vue-router";
 import AuthPanel from "@/components/AuthPanel.vue";
 import SButton from "@/components/c/sButton.vue";
@@ -102,13 +102,15 @@ watch(
 
 <template>
   <s-modal
+    :block-scroll="!user.infos.connected"
     :mask-closable="false"
     :show="Boolean(linkedStep) && !user.infos.connected"
     transform-origin="center"
     @update:show="close()">
-    <div class="auth-gate">
+    <div :class="{ connected: user.infos.connected }" class="auth-gate">
       <auth-panel
         :backward="backward"
+        :connected="user.infos.connected"
         :greeting="greeting"
         :heading="content.heading"
         :loading="viewRef?.loading"
@@ -117,7 +119,8 @@ watch(
         :subtitle="content.subtitle"
         :successes>
         <template #ring>
-          <span v-if="newUsername" :key="newUsername.charAt(0)" class="initial">
+          <icon-check v-if="user.infos.connected" />
+          <span v-else-if="newUsername" :key="newUsername.charAt(0)" class="initial">
             {{ newUsername.charAt(0).toUpperCase() }}
           </span>
           <component :is="content.icon" v-else />
@@ -198,5 +201,29 @@ watch(
   .initial {
     font-size: 1.35em;
   }
+
+  // Connecté : la page est déjà là, et l'anneau s'efface juste après elle
+  &.connected {
+    .close {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &.fade-in-scale-up-transition-leave-active {
+        transition: opacity 0.25s ease 0.75s;
+      }
+
+      &.fade-in-scale-up-transition-leave-to {
+        transform: none;
+      }
+    }
+  }
+}
+</style>
+
+<style lang="scss">
+// La fenêtre est hors du composant : pendant qu'elle s'en va, on peut déjà cliquer sur la page
+.n-modal-container:has(.auth-gate.connected) {
+  pointer-events: none;
 }
 </style>

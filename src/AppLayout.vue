@@ -37,8 +37,21 @@ const catalog = useCatalogStore();
 const siteSettings = useSiteSettingsStore();
 
 const isOpened = ref(false);
+const isPageReady = ref(false);
 
-const isReady = computed(() => auth.isReady && catalog.isReady && siteSettings.isReady);
+const isReady = computed(
+  () => auth.isReady && catalog.isReady && siteSettings.isReady && isPageReady.value
+);
+
+async function waitForPage() {
+  try {
+    await router.isReady();
+  } catch (error) {
+    // Le site s'ouvre quand même : sinon, le chargement ne finirait jamais
+    console.warn("Première page", error);
+  }
+  isPageReady.value = true;
+}
 
 // Déconnexion (bouton, session expirée ou autre onglet) depuis une route protégée : retour à l'accueil
 watch(
@@ -64,6 +77,8 @@ watch(
     }
   }
 );
+
+waitForPage();
 </script>
 
 <template>

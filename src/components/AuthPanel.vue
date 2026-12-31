@@ -14,6 +14,7 @@ const {
   loading = false,
   successes = 0,
   refusals = 0,
+  connected = false,
   hasHeader = false,
 } = defineProps<{
   /** Étape affichée : l'anneau fait un demi-tour et le formulaire glisse quand elle change */
@@ -27,6 +28,8 @@ const {
   /** Voir AppRing.vue */
   successes?: number;
   refusals?: number;
+  /** Il ne reste que l'anneau, qui bat par-dessus la page pendant que le panneau s'en va */
+  connected?: boolean;
   /** Affiché comme une page, l'en-tête du site par-dessus : son haut lui laisse la place */
   hasHeader?: boolean;
 }>();
@@ -46,11 +49,16 @@ watch(
 </script>
 
 <template>
-  <div :class="{ backward, 'has-header': hasHeader }" class="auth-panel">
+  <div :class="{ backward, connected, 'has-header': hasHeader }" class="auth-panel">
     <s-theme-provider class="welcome" tag="section" theme="dark">
       <div class="halo" />
-      <app-ring :loading :refusals :subject="step" :successes class="ring">
-        <span :key="step" class="ring-subject">
+      <app-ring
+        :loading="loading && !connected"
+        :refusals
+        :subject="step"
+        :successes="successes + Number(connected)"
+        class="ring">
+        <span :key="`${step}-${connected}`" class="ring-subject">
           <slot name="ring" />
         </span>
       </app-ring>
@@ -266,6 +274,36 @@ watch(
         top: 0;
         padding: 12.75rem 2rem 1.75rem;
       }
+    }
+  }
+
+  &.connected {
+    background: none;
+
+    .welcome {
+      overflow: visible;
+      background: none;
+      transition: background-color 0.25s ease;
+    }
+
+    // Juste autour de l'anneau, pour qu'il se lise sur n'importe quelle page
+    .halo {
+      width: min(43vw, 70dvh);
+      background: radial-gradient(closest-side, rgb(110 9 9 / 0.94) 74%, transparent);
+
+      @media (max-width: variables.$sn-tablet) {
+        width: 13.375rem;
+      }
+    }
+
+    .message,
+    .form-side {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .ring-subject {
+      animation-delay: 0.1s;
     }
   }
 
