@@ -108,6 +108,25 @@ const router = createRouter({
           meta: { module: "admin-apps", permission: "apps" },
         },
         {
+          path: "annonces",
+          name: "admin-announcements",
+          component: () => import("@/views/admin/AdminAnnouncementsView.vue"),
+          meta: { module: "admin-announcements", permission: "announcements" },
+        },
+        {
+          path: "annonces/nouvelle",
+          name: "admin-announcement-new",
+          component: () => import("@/views/admin/AdminAnnouncementView.vue"),
+          meta: { module: "admin-announcements", permission: "announcements" },
+        },
+        {
+          path: "annonces/:announcementId",
+          name: "admin-announcement",
+          component: () => import("@/views/admin/AdminAnnouncementView.vue"),
+          props: true,
+          meta: { module: "admin-announcements", permission: "announcements" },
+        },
+        {
           path: "membres",
           name: "admin-members",
           component: () => import("@/views/admin/AdminMembersView.vue"),

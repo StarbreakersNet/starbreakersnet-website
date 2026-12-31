@@ -5,6 +5,7 @@ import {
   IconLayoutDashboard,
   IconShieldLock,
   IconSlideshow,
+  IconSpeakerphone,
   IconUsers,
   type Icon,
 } from "@tabler/icons-vue";
@@ -50,6 +51,13 @@ export const ADMIN_MODULE_GROUPS: AdminModuleGroup[] = [
         icon: IconApps,
         permission: "apps",
         creation: { routeName: "admin-app-new", label: "App" },
+      },
+      {
+        routeName: "admin-announcements",
+        label: "Annonces",
+        icon: IconSpeakerphone,
+        permission: "announcements",
+        creation: { routeName: "admin-announcement-new", label: "Annonce" },
       },
     ],
   },
