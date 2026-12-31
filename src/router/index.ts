@@ -138,6 +138,27 @@ const router = createRouter({
           meta: { module: "admin-announcements", permission: "announcements" },
         },
         {
+          path: "evenements",
+          name: "admin-events",
+          component: () => import("@/views/admin/AdminEventsView.vue"),
+          meta: { module: "admin-events", permission: "events" },
+        },
+        {
+          // Avec ?copie=<id>, le même événement une autre semaine
+          path: "evenements/nouveau",
+          name: "admin-event-new",
+          component: () => import("@/views/admin/AdminEventView.vue"),
+          props: ({ query }) => ({ copiedId: query.copie }),
+          meta: { module: "admin-events", permission: "events" },
+        },
+        {
+          path: "evenements/:eventId",
+          name: "admin-event",
+          component: () => import("@/views/admin/AdminEventView.vue"),
+          props: true,
+          meta: { module: "admin-events", permission: "events" },
+        },
+        {
           path: "membres",
           name: "admin-members",
           component: () => import("@/views/admin/AdminMembersView.vue"),

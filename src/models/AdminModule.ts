@@ -1,6 +1,7 @@
 import {
   IconAdjustments,
   IconApps,
+  IconCalendarEvent,
   IconHistory,
   IconLayoutDashboard,
   IconShieldLock,
@@ -58,6 +59,13 @@ export const ADMIN_MODULE_GROUPS: AdminModuleGroup[] = [
         icon: IconSpeakerphone,
         permission: "announcements",
         creation: { routeName: "admin-announcement-new", label: "Annonce" },
+      },
+      {
+        routeName: "admin-events",
+        label: "Événements",
+        icon: IconCalendarEvent,
+        permission: "events",
+        creation: { routeName: "admin-event-new", label: "Événement" },
       },
     ],
   },

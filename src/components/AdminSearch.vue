@@ -15,6 +15,7 @@ import SText from "@/components/c/sText.vue";
 import { useLoader } from "@/composables/useLoader";
 import { useAdminAnnouncementsStore } from "@/stores/adminAnnouncements";
 import { useAdminAppsStore } from "@/stores/adminApps";
+import { useAdminEventsStore } from "@/stores/adminEvents";
 import { useAdminSlidesStore } from "@/stores/adminSlides";
 import { useMembersStore } from "@/stores/members";
 import { useUserStore } from "@/stores/user";
@@ -43,6 +44,7 @@ const user = useUserStore();
 const adminSlides = useAdminSlidesStore();
 const adminApps = useAdminAppsStore();
 const adminAnnouncements = useAdminAnnouncementsStore();
+const adminEvents = useAdminEventsStore();
 const members = useMembersStore();
 
 const search = ref("");
@@ -92,6 +94,13 @@ const contents = computed<Result[]>(() => [
     detail: "Annonce",
     icon: findAdminModule("admin-announcements")!.module.icon,
     to: { name: "admin-announcement", params: { announcementId: id } },
+  })),
+  ...adminEvents.events.map(({ id, title }) => ({
+    key: id,
+    label: title,
+    detail: "Événement",
+    icon: findAdminModule("admin-events")!.module.icon,
+    to: { name: "admin-event", params: { eventId: id } },
   })),
 ]);
 
@@ -193,6 +202,7 @@ async function loadContents() {
     user.can("announcements") &&
       !adminAnnouncements.announcements.length &&
       adminAnnouncements.load(),
+    user.can("events") && !adminEvents.events.length && adminEvents.load(),
   ]);
 }
 
@@ -229,7 +239,7 @@ onBeforeUnmount(() => {
         v-model:value="search"
         autofocus
         class="field"
-        placeholder="Une page, une diapo, une annonce, un membre…"
+        placeholder="Une page, une diapo, un événement, un membre…"
         size="large"
         @keydown="handleKeydown($event)">
         <template #prefix>

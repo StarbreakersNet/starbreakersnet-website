@@ -12,16 +12,19 @@ import { renderIcon } from "@/utils/icons";
 interface ContentState {
   published: boolean;
   removable: boolean;
+  /** Actions propres à ce contenu */
+  extra?: DropdownOption[];
   /** Ne peut pas monter. Absent, comme `last`, si l'ordre ne se choisit pas */
   first?: boolean;
   /** Ne peut pas descendre */
   last?: boolean;
 }
 
-/** Menu d'une ligne de contenu (diapo, app, annonce) : modifier, publier, déplacer, supprimer */
+/** Menu d'une ligne de contenu (diapo, app, annonce, événement) : modifier, publier, déplacer, supprimer */
 export function getContentActions({
   published,
   removable,
+  extra = [],
   first,
   last,
 }: ContentState): DropdownOption[] {
@@ -32,6 +35,7 @@ export function getContentActions({
       label: published ? "Masquer" : "Mettre en ligne",
       icon: () => renderIcon(published ? IconEyeOff : IconEye),
     },
+    ...extra,
     ...(first === undefined
       ? []
       : [
