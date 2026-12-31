@@ -12,6 +12,9 @@ const {
   step = "",
   backward = false,
   loading = false,
+  successes = 0,
+  refusals = 0,
+  connected = false,
   hasHeader = false,
 } = defineProps<{
   /** Étape affichée : l'anneau fait un demi-tour et le formulaire glisse quand elle change */
@@ -22,6 +25,11 @@ const {
   /** Le formulaire arrive par la gauche, pour un retour en arrière */
   backward?: boolean;
   loading?: boolean;
+  /** Voir AppRing.vue */
+  successes?: number;
+  refusals?: number;
+  /** Ne garde que l'anneau, pendant que le panneau s'en va */
+  connected?: boolean;
   /** Affiché comme une page, l'en-tête du site par-dessus : son haut lui laisse la place */
   hasHeader?: boolean;
 }>();
@@ -41,11 +49,16 @@ watch(
 </script>
 
 <template>
-  <div :class="{ backward, 'has-header': hasHeader }" class="auth-panel">
+  <div :class="{ backward, connected, 'has-header': hasHeader }" class="auth-panel">
     <s-theme-provider class="welcome" tag="section" theme="dark">
       <div class="halo" />
-      <app-ring :loading="loading" :subject="step" class="ring">
-        <span :key="step" class="ring-subject">
+      <app-ring
+        :loading="loading && !connected"
+        :refusals
+        :subject="step"
+        :successes="successes + Number(connected)"
+        class="ring">
+        <span :key="`${step}-${connected}`" class="ring-subject">
           <slot name="ring" />
         </span>
       </app-ring>
@@ -114,7 +127,7 @@ watch(
     place-items: center;
     font-weight: 800;
     letter-spacing: -0.03em;
-    animation: subject-in 0.6s variables.$sn-ring-timing 0.1s backwards;
+    animation: subject-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s backwards;
   }
 
   .message {
@@ -264,6 +277,35 @@ watch(
     }
   }
 
+  &.connected {
+    background: none;
+
+    .welcome {
+      overflow: visible;
+      background: none;
+      transition: background-color 0.25s ease;
+    }
+
+    .halo {
+      width: min(43vw, 70dvh);
+      background: radial-gradient(closest-side, rgb(110 9 9 / 0.94) 74%, transparent);
+
+      @media (max-width: variables.$sn-tablet) {
+        width: 13.375rem;
+      }
+    }
+
+    .message,
+    .form-side {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .ring-subject {
+      animation-delay: 0.1s;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ring-subject,
     .message > *,
@@ -276,9 +318,12 @@ watch(
 
 @keyframes subject-in {
   from {
+    scale: 0.4;
     opacity: 0;
-    filter: blur(10px);
-    scale: 0.5;
+  }
+
+  25% {
+    opacity: 1;
   }
 }
 

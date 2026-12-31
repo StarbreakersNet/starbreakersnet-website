@@ -22,6 +22,7 @@ const { send } = defineProps<{
 
 const emit = defineEmits<{
   sent: [];
+  refused: [];
   loginAsked: [];
 }>();
 
@@ -35,6 +36,8 @@ const loading = computed(() => sending.loading);
 async function handleSubmit() {
   if (await sending.run(() => send(form.email))) {
     emit("sent");
+  } else {
+    emit("refused");
   }
 }
 

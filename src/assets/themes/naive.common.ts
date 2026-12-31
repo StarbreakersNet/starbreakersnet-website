@@ -119,6 +119,9 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
       linkFontSize: COMMON.fontSizeMedium,
       linkPadding: "0.5rem 0",
     },
+    Empty: {
+      iconSizeMedium: "5rem",
+    },
     Button: {
       borderRadiusTiny: BUTTON_RADIUS,
       borderRadiusSmall: BUTTON_RADIUS,

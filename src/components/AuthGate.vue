@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { computed, ref, useTemplateRef, watch } from "vue";
-import { IconX } from "@tabler/icons-vue";
+import { IconCheck, IconX } from "@tabler/icons-vue";
 import { useRoute, useRouter } from "vue-router";
 import AuthPanel from "@/components/AuthPanel.vue";
 import SButton from "@/components/c/sButton.vue";
@@ -34,6 +34,8 @@ const viewRef = useTemplateRef<{ loading: boolean }>("viewRef");
 
 const step = ref<AuthStep>("login");
 const backward = ref(false);
+const successes = ref(0);
+const refusals = ref(0);
 // Gardés d'une étape à l'autre
 const email = ref("");
 const username = ref("");
@@ -49,6 +51,10 @@ const greeting = computed(() =>
 function goTo(next: AuthStep) {
   backward.value = next === "login";
   step.value = next;
+
+  if (next in AUTH_NOTICES) {
+    successes.value++;
+  }
 }
 
 function getRedirect() {
@@ -96,20 +102,25 @@ watch(
 
 <template>
   <s-modal
+    :block-scroll="!user.infos.connected"
     :mask-closable="false"
     :show="Boolean(linkedStep) && !user.infos.connected"
     transform-origin="center"
     @update:show="close()">
-    <div class="auth-gate">
+    <div :class="{ connected: user.infos.connected }" class="auth-gate">
       <auth-panel
         :backward="backward"
+        :connected="user.infos.connected"
         :greeting="greeting"
         :heading="content.heading"
         :loading="viewRef?.loading"
+        :refusals
         :step="step"
-        :subtitle="content.subtitle">
+        :subtitle="content.subtitle"
+        :successes>
         <template #ring>
-          <span v-if="newUsername" :key="newUsername.charAt(0)" class="initial">
+          <icon-check v-if="user.infos.connected" />
+          <span v-else-if="newUsername" :key="newUsername.charAt(0)" class="initial">
             {{ newUsername.charAt(0).toUpperCase() }}
           </span>
           <component :is="content.icon" v-else />
@@ -120,6 +131,7 @@ watch(
           v-model:email="email"
           @confirmation-sent="goTo('confirmationSent')"
           @forgotten="goTo('forgot')"
+          @refused="refusals++"
           @register-asked="goTo('register')" />
         <register-view
           v-else-if="step === 'register'"
@@ -127,6 +139,7 @@ watch(
           v-model:email="email"
           v-model:username="username"
           @login-asked="goTo('login')"
+          @refused="refusals++"
           @registered="goTo('registered')" />
         <email-link-form
           v-else-if="step === 'forgot'"
@@ -136,6 +149,7 @@ watch(
           description="Saisissez l'adresse email de votre compte : vous recevrez un lien pour choisir un nouveau mot de passe."
           submit-label="Envoyer le lien"
           @login-asked="goTo('login')"
+          @refused="refusals++"
           @sent="goTo('resetSent')" />
         <email-link-form
           v-else-if="step === 'expired'"
@@ -145,6 +159,7 @@ watch(
           description="Il a expiré ou a déjà servi. Si votre adresse est déjà confirmée, connectez-vous. Sinon, saisissez-la pour recevoir un nouveau lien de confirmation."
           submit-label="Renvoyer le lien"
           @login-asked="goTo('login')"
+          @refused="refusals++"
           @sent="goTo('confirmationSent')" />
         <div v-else>
           <s-p>{{ notice }}</s-p>
@@ -186,5 +201,28 @@ watch(
   .initial {
     font-size: 1.35em;
   }
+
+  &.connected {
+    .close {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &.fade-in-scale-up-transition-leave-active {
+        transition: opacity 0.25s ease 0.75s;
+      }
+
+      &.fade-in-scale-up-transition-leave-to {
+        transform: none;
+      }
+    }
+  }
+}
+</style>
+
+<style lang="scss">
+// La fenêtre est affichée hors du composant
+.n-modal-container:has(.auth-gate.connected) {
+  pointer-events: none;
 }
 </style>

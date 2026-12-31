@@ -7,6 +7,7 @@ import EventRegistration from "@/components/EventRegistration.vue";
 import EventSheet from "@/components/EventSheet.vue";
 import EventSheetSkeleton from "@/components/EventSheetSkeleton.vue";
 import PageContainer from "@/components/PageContainer.vue";
+import SuccessBurst from "@/components/SuccessBurst.vue";
 import TournamentRegistration from "@/components/TournamentRegistration.vue";
 import TournamentTeams from "@/components/TournamentTeams.vue";
 import TournamentTree from "@/components/TournamentTree.vue";
@@ -39,6 +40,11 @@ const event = computed(() => agenda.events.find(({ id }) => id === eventId));
 const members = ref<EventMember[]>();
 const teams = ref<TournamentTeam[]>();
 const matches = ref<TournamentMatch[]>();
+const signups = ref(0);
+
+const isRegistered = computed(() =>
+  [...(members.value ?? []), ...(teams.value ?? [])].some(({ mine }) => mine)
+);
 
 async function load() {
   await loading.run(() => agenda.loadOne(eventId));
@@ -60,10 +66,16 @@ async function loadRegistered() {
 }
 
 async function changeRegistration(change: () => Promise<void>) {
+  const wasRegistered = isRegistered.value;
+
   await saving.run(async () => {
     await change();
     await Promise.all([agenda.loadOne(eventId), loadRegistered()]);
   });
+
+  if (isRegistered.value && !wasRegistered) {
+    signups.value++;
+  }
 }
 
 function openAgenda() {
@@ -91,25 +103,27 @@ watch(
       </s-flex>
       <event-sheet v-if="event" :event="event" :state="getEventState(event, now)">
         <template #actions>
-          <tournament-registration
-            v-if="event.tournament"
-            :event="event"
-            :now="now"
-            :saving="saving.loading"
-            :state="getEventState(event, now)"
-            :teams="teams"
-            :tournament="event.tournament"
-            @player-removed="changeRegistration(() => tournaments.removePlayer($event))"
-            @team-created="changeRegistration(() => tournaments.createTeam(eventId, $event))"
-            @team-joined="changeRegistration(() => tournaments.joinTeam(eventId, $event))" />
-          <event-registration
-            v-else
-            :event="event"
-            :members="members"
-            :saving="saving.loading"
-            :state="getEventState(event, now)"
-            @registered="changeRegistration(() => agenda.register(eventId))"
-            @unregistered="changeRegistration(() => agenda.unregister(eventId))" />
+          <success-burst :count="signups">
+            <tournament-registration
+              v-if="event.tournament"
+              :event="event"
+              :now="now"
+              :saving="saving.loading"
+              :state="getEventState(event, now)"
+              :teams="teams"
+              :tournament="event.tournament"
+              @player-removed="changeRegistration(() => tournaments.removePlayer($event))"
+              @team-created="changeRegistration(() => tournaments.createTeam(eventId, $event))"
+              @team-joined="changeRegistration(() => tournaments.joinTeam(eventId, $event))" />
+            <event-registration
+              v-else
+              :event="event"
+              :members="members"
+              :saving="saving.loading"
+              :state="getEventState(event, now)"
+              @registered="changeRegistration(() => agenda.register(eventId))"
+              @unregistered="changeRegistration(() => agenda.unregister(eventId))" />
+          </success-burst>
         </template>
         <template v-if="!event.tournament && user.infos.connected" #members>
           <event-members :members="members" />

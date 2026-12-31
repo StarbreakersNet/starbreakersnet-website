@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, reactive, useTemplateRef } from "vue";
+import { computed, reactive, ref, useTemplateRef } from "vue";
 import { IconKeyFilled } from "@tabler/icons-vue";
 import AuthPanel from "@/components/AuthPanel.vue";
 import { useLoader } from "@/composables/useLoader";
@@ -32,6 +32,7 @@ const router = useRouter();
 
 const formRef = useTemplateRef<SFormInst>("formRef");
 const saving = useLoader();
+const refusals = ref(0);
 const form = reactive({
   password: "",
   passwordConfirmation: "",
@@ -54,6 +55,8 @@ async function handleSubmit() {
   if (response) {
     message.success("Mot de passe modifié, vous êtes connecté");
     await router.replace({ name: "home" });
+  } else {
+    refusals.value++;
   }
 }
 </script>
@@ -63,6 +66,7 @@ async function handleSubmit() {
     :greeting="content.greeting"
     :heading="content.heading"
     :loading="saving.loading"
+    :refusals
     :subtitle="content.subtitle"
     has-header
     step="reset">

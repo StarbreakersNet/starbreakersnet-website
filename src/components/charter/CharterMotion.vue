@@ -52,6 +52,12 @@ const ANIMATIONS = [
     duration: "1,3 s",
     easing: "Anneau",
   },
+  {
+    name: "Ouverture du site",
+    how: "Le logo arrive, puis le trait de l'étoile ouvre l'écran en deux. Une fois par onglet, un simple chargement ensuite",
+    duration: "2,7 s",
+    easing: "Voir les animations du logo",
+  },
 ];
 
 // Courbe de Bézier dans un carré de 120, l'axe vertical du SVG étant inversé

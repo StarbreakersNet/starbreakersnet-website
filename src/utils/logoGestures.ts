@@ -294,12 +294,23 @@ export function ringLeaves(start = 0, pace = 1): RingMotion {
 }
 
 /** Ce que l'anneau entoure vient de changer */
-export function ringHalfTurns(start = 0): RingMotion {
+export function ringHalfTurns(start = 0, from = 0): RingMotion {
   return {
     ring: {
       rotate: [
-        [start, 0],
-        [start + 1.3, 180, "ring"],
+        [start, from],
+        [start + 1.3, from ? 360 : 180, "ring"],
+      ],
+    },
+  };
+}
+
+export function ringStops(from: number): RingMotion {
+  return {
+    ring: {
+      rotate: [
+        [0, from],
+        [0.5, 180, "out"],
       ],
     },
   };
@@ -455,6 +466,33 @@ export function logoLeaves(start = 0, pace = 1): LogoMotion {
     ...ringLeaves(start + 0.1 * pace, pace),
     star: starLeaves(start + 0.6 * pace, pace),
     rays: raysLeave(start, pace),
+  };
+}
+
+interface OpeningOptions {
+  from?: number;
+  /** Hauteur du trait à la fin, par rapport à celle de l'étoile */
+  reach?: number;
+}
+
+export const OPENING_START = 0.92;
+export const OPENING_DURATION = 0.58;
+
+export function logoOpens(start = 0, { from = 0, reach = 2.4 }: OpeningOptions = {}): LogoMotion {
+  return {
+    ...ringLeaves(start, 0.7),
+    ring: { rotate: [[start, from]] },
+    rays: raysLeave(start, 0.7),
+    star: {
+      scale: [
+        ...(starLeaves(start + 0.15).scale?.slice(0, 3) ?? []),
+        [start + 0.9, [0.02, reach], "inOut"],
+      ],
+      opacity: [
+        [start + 0.9, 1],
+        [start + 1, 0],
+      ],
+    },
   };
 }
 

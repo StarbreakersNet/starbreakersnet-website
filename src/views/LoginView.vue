@@ -17,6 +17,7 @@ const email = defineModel<string>("email", { required: true });
 
 const emit = defineEmits<{
   forgotten: [];
+  refused: [];
   registerAsked: [];
   confirmationSent: [];
 }>();
@@ -54,6 +55,10 @@ async function handleSubmit() {
     const result = await loggingIn.run(() => auth.login(form.email, form.password));
 
     unconfirmedEmail.value = result === "unconfirmed" ? form.email : null;
+
+    if (result !== "ok") {
+      emit("refused");
+    }
   }
 }
 

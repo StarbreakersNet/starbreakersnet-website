@@ -75,7 +75,7 @@ function animateProperty<T>(
   if (first && last) {
     element.animate(
       [{ ...first, offset: 0, easing: "linear" }, ...frames, { ...last, offset: 1 }],
-      { duration: cycle * 1000, iterations: Infinity }
+      { duration: cycle * 1000, iterations: animation.once ? 1 : Infinity, fill: "both" }
     );
   }
 }

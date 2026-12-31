@@ -54,6 +54,8 @@ const accountFormRef = useTemplateRef<SFormInst>("accountFormRef");
 const passwordFormRef = useTemplateRef<SFormInst>("passwordFormRef");
 
 const saving = useLoader();
+const successes = ref(0);
+const refusals = ref(0);
 const account = reactive({
   username: "",
   firstName: "",
@@ -150,6 +152,7 @@ async function saveAccount() {
   // Lu avant d'enregistrer le profil, qui remet le formulaire à l'état du compte
   const newEmail = isEmailChanged() ? account.email : null;
   let saved = false;
+  let emailAsked = false;
 
   if (profileChanged) {
     saved =
@@ -169,16 +172,23 @@ async function saveAccount() {
 
   if (newEmail && (await auth.updateEmail(newEmail))) {
     message.info(EMAIL_CHANGE_TEXT, { duration: EMAIL_CHANGE_DURATION });
+    emailAsked = true;
   }
 
   if (saved) {
     message.success("Modifications enregistrées");
   }
+
+  return saved || emailAsked;
 }
 
 async function handleSubmit() {
   if (!saving.loading && user.infos.me && (await areFormsValid())) {
-    await saving.run(saveAccount);
+    if (await saving.run(saveAccount)) {
+      successes.value++;
+    } else {
+      refusals.value++;
+    }
   }
 }
 
@@ -198,7 +208,7 @@ onMounted(() => {
 <template>
   <main class="account-view">
     <s-theme-provider class="identity" tag="section" theme="dark">
-      <app-ring :loading="saving.loading" class="ring">
+      <app-ring :loading="saving.loading" :refusals :successes class="ring">
         <icon-user-filled />
       </app-ring>
       <div class="who">

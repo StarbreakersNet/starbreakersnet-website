@@ -17,6 +17,11 @@ What changes on the site from one version to the next, starting with the one aft
 ### Changed
 
 - The maintenance page can now say why the site is closed and when it will be back
+- The site now opens with the Starbreakers logo: it draws itself, then its star splits the screen in two. Reloading the page skips it
+- On a slow connection, the logo shows up right away, and the site waits for the page to arrive before opening
+- The logo comes alive across the site: it breathes on the home page, its ring says no to a wrong password and beats when something is saved, and a shooting star crosses the missing address page
+- When you log in, the ring settles around a check mark while the page appears behind it
+- New loading animation in buttons, twinkling stars on empty pages, and a burst of stars when you sign up for an event or a tournament
 
 ## [5.0.0] - 2026-12-29
 

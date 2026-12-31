@@ -1,14 +1,24 @@
 <script lang="ts" setup>
 import { computed, ref } from "vue";
 import SButton from "@/components/c/sButton.vue";
+import LogoScene from "@/components/LogoScene.vue";
 import SlidePanel from "@/components/SlidePanel.vue";
 import TablerIcon from "@/components/TablerIcon.vue";
 import type { SlideItem } from "@/models/SlideItem";
+import type { LogoAnimation } from "@/types/LogoMotion";
+import { logoWaits, SLOW_TURN } from "@/utils/logoGestures";
+import { drawLogo } from "@/utils/logoScene";
 import { getSlideColors } from "@/utils/slideColors";
 
 const { slide } = defineProps<{
   slide: SlideItem;
 }>();
+
+const LOGO_WAITING: LogoAnimation = {
+  scene: drawLogo(logoWaits()),
+  duration: SLOW_TURN,
+  viewBox: "-512 -512 1024 1024",
+};
 
 // Certains sujets viennent du site de l'éditeur du jeu, qui peut les retirer
 const subjectFailed = ref(false);
@@ -34,7 +44,7 @@ const colors = computed(() =>
     <template #background>
       <template v-if="slide.brand">
         <img alt="" class="sky-map" src="/home/sky-map.svg" />
-        <img alt="Logo des Starbreakers" class="logo moving" src="/logo/logo-jaune.svg" />
+        <logo-scene :animation="LOGO_WAITING" class="logo moving" />
       </template>
       <video
         v-else-if="slide.videoSrc"

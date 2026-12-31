@@ -26,12 +26,13 @@ import {
   iconArrives,
   iconLeaves,
   logoArrives,
+  logoOpens,
   logoWaits,
-  raysLeave,
+  OPENING_DURATION,
+  OPENING_START,
   ringArrives,
   ringBeats,
   ringHalfTurns,
-  ringLeaves,
   ringMeasures,
   ringRefuses,
   ringTurns,
@@ -124,7 +125,7 @@ function drawShutter(direction: -1 | 1, opening: number) {
             [opening - 0.04, 0],
             [opening, 1],
             [opening + 0.33, 1],
-            [opening + 0.58, 0],
+            [opening + OPENING_DURATION, 0],
           ],
         },
       },
@@ -133,7 +134,7 @@ function drawShutter(direction: -1 | 1, opening: number) {
       tracks: {
         move: [
           [opening, [0, 0]],
-          [opening + 0.58, [direction * 980, 0], "inOut"],
+          [opening + OPENING_DURATION, [direction * 980, 0], "inOut"],
         ],
       },
     }
@@ -142,35 +143,27 @@ function drawShutter(direction: -1 | 1, opening: number) {
 
 function getOpeningMotion(start: number): LogoMotion {
   const arrival = logoArrives(0, 0.6);
-  const departure = ringLeaves(start, 0.7);
-  const closing = starLeaves(start + 0.15);
+  const opening = logoOpens(start);
 
   return {
-    chase: [...(arrival.chase ?? []), ...(departure.chase ?? [])],
-    firstSpark: joinTracks(arrival.firstSpark ?? {}, departure.firstSpark ?? {}),
-    secondSpark: joinTracks(arrival.secondSpark ?? {}, departure.secondSpark ?? {}),
-    rays: joinTracks(arrival.rays ?? {}, raysLeave(start, 0.7)),
-    // Le trait grandit au lieu de s'éteindre : c'est lui qui fend l'écran
-    star: joinTracks(arrival.star ?? {}, {
-      scale: [...(closing.scale?.slice(0, 3) ?? []), [start + 0.9, [0.02, 2.4], "inOut"]],
-      opacity: [
-        [start + 0.9, 1],
-        [start + 1, 0],
-      ],
-    }),
+    chase: [...(arrival.chase ?? []), ...(opening.chase ?? [])],
+    firstSpark: joinTracks(arrival.firstSpark ?? {}, opening.firstSpark ?? {}),
+    secondSpark: joinTracks(arrival.secondSpark ?? {}, opening.secondSpark ?? {}),
+    rays: joinTracks(arrival.rays ?? {}, opening.rays ?? {}),
+    star: joinTracks(arrival.star ?? {}, opening.star ?? {}),
   };
 }
 
 export function drawOpening() {
   const start = 1.15;
-  const opening = start + 0.92;
+  const opening = start + OPENING_START;
 
   return drawGroup([
     drawGroup([drawHome()], {
       tracks: {
         scale: [
           [opening, 1.1],
-          [opening + 0.58, 1, "out"],
+          [opening + OPENING_DURATION, 1, "out"],
         ],
       },
     }),
@@ -204,6 +197,17 @@ export function drawNotFound() {
     drawGroup([drawRing(ringWaits()), drawText("404", 230)], { at: [0, -90], scale: 0.8 }),
     drawText("Cette page n'existe pas ou a été déplacée.", 60, { at: [0, 390] }),
   ]);
+}
+
+/** Le coin de la page est au point 0,0 */
+export function drawCornerComet(corner: "top" | "bottom") {
+  return corner === "top"
+    ? drawComet({ at: [0, 0], radius: 330, from: 60, to: 195, start: 1.5, duration: 2, zoom: 1.3 })
+    : drawComet({ at: [0, 0], radius: 460, from: 190, to: 285, start: 9.5, duration: 2 });
+}
+
+export function drawSuccessBurst() {
+  return drawGroup(drawBurst({ count: 8, radius: 560, size: 130, angle: 0, flatten: 0.45 }));
 }
 
 export function drawTwinkle() {

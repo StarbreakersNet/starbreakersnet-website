@@ -1,0 +1,40 @@
+// Naive UI n'a pas de réglage pour la forme de son chargement
+@property --loading-turn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -30deg;
+}
+
+.n-base-loading .n-base-loading__transition-wrapper {
+  --loading-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-412 -512 824 1024' preserveAspectRatio='none'%3E%3Cpath d='M0-512 90.5-90.5 412 0 90.5 90.5 0 512-90.5 90.5-412 0-90.5-90.5Z'/%3E%3C/svg%3E");
+  --loading-stretch: calc(0.08 * cos(2 * var(--loading-turn)));
+
+  width: 1em;
+  height: 1em;
+  background: currentcolor;
+  mask-image: var(--loading-star), var(--loading-star), var(--loading-star);
+  mask-repeat: no-repeat;
+  mask-position:
+    center,
+    calc(50% + 0.42em * cos(var(--loading-turn))) calc(50% + 0.42em * sin(var(--loading-turn))),
+    calc(50% - 0.42em * cos(var(--loading-turn))) calc(50% - 0.42em * sin(var(--loading-turn)));
+  mask-size:
+    calc(0.52em * (1 + var(--loading-stretch))) calc(0.65em * (1 - var(--loading-stretch))),
+    0.21em 0.26em,
+    0.21em 0.26em;
+  animation: loading-turn 1.3s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.n-base-loading .n-base-loading__container {
+  display: none;
+}
+
+@keyframes loading-turn {
+  to {
+    --loading-turn: 330deg;
+  }
+}
