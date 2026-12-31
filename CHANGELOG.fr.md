@@ -23,6 +23,7 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - Connexion réussie : l'anneau se referme sur une coche pendant que la page s'affiche derrière
 - La charte graphique prend des exemples neutres, qui ne dépendent plus des jeux et des apps du moment
 - Nouveau chargement dans les boutons, des étoiles qui scintillent sur les pages vides, et une gerbe d'étoiles quand vous vous inscrivez à un événement ou à un tournoi
+- Le carrousel de l'accueil continue de défiler quand la souris est dessus
 
 ### Corrections
 

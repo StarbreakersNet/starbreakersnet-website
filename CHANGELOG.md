@@ -23,6 +23,7 @@ What changes on the site from one version to the next, starting with the one aft
 - When you log in, the ring settles around a check mark while the page appears behind it
 - The brand guide now uses neutral examples, which no longer depend on the games and apps of the moment
 - New loading animation in buttons, twinkling stars on empty pages, and a burst of stars when you sign up for an event or a tournament
+- The home carousel keeps moving when the mouse is over it
 
 ### Fixed
 
