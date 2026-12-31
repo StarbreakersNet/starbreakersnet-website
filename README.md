@@ -249,7 +249,7 @@ Le script génère de nouveaux secrets avec les scripts officiels, dans un dossi
 |---|---|---|
 | `.env.beta.shared` | `API_DOMAIN`, `SITE_DOMAIN`, `SUPABASE_PUBLISHABLE_KEY`, `API_GW_HTTP_PORT`, `FRONT_HTTP_PORT` (aucun secret) | [Variables de l'environnement Dokploy](https://docs.dokploy.com/docs/core/variables) (icône à droite du sélecteur d'environnement, **pas** « Project Environment », partagé avec la prod) |
 | `supabase/docker/.env.beta` | Secrets, `ENABLE_EMAIL_AUTOCONFIRM=false`, SMTP OVH (`ssl0.ovh.net:465`, expéditeur `noreply@starbreakers.net`), `DASHBOARD_USERNAME=admin`, et les valeurs communes par référence (`${{environment.API_DOMAIN}}`…) | Application « Supabase », Environment |
-| `.env.beta` | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `FRONT_HTTP_PORT` par référence, et `ROBOTS_TAG` (`noindex, nofollow` partout sauf sur `live`, pour que seule la prod soit indexée) | Application « Front », Environment |
+| `.env.beta` | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `FRONT_HTTP_PORT` par référence, `ROBOTS_TAG` (`noindex, nofollow` partout sauf sur `live`, pour que seule la prod soit indexée), et `SITE_PASSWORD`, à remplir pour [fermer la beta par un mot de passe](#mot-de-passe-de-la-beta) | Application « Front », Environment |
 
 La clé publique et les domaines ne sont écrits qu'une fois par environnement : le front et la stack ne peuvent pas diverger. Les éditeurs signalent `${{…}}` comme une erreur de syntaxe `.env` : c'est la syntaxe de Dokploy, remplacée avant l'écriture du vrai `.env` sur le serveur. Sans `--shared`, les valeurs sont écrites directement dans les deux fichiers ; `--shared project` utilise les variables du projet (`${{project.…}}`).
 
@@ -279,6 +279,12 @@ Le dossier du code étant re-cloné à chaque déploiement, les conteneurs déj�
 - **Compose Path** : `./docker-compose.front.yml` (commande par défaut)
 - **Environment** : le contenu de `.env.<env>`, généré en même temps
 - **Watch Paths** : `src/**`, `public/**`, `index.html`, `package.json`, `yarn.lock`, `.yarnrc.yml`, `vite.config.ts`, `tsconfig*.json`, `env.d.ts`, `Dockerfile.prod`, `nginx.conf`, `docker-compose.front.yml`. La même liste est dans `FRONT_PATHS` (`scripts/track-deployment.mjs`) : modifier les deux ensemble.
+
+#### Mot de passe de la beta
+
+`SITE_PASSWORD`, dans l'Environment de l'application Front de staging, fait demander un mot de passe par le navigateur à l'ouverture du site, avec l'utilisateur `beta`. Lettres et chiffres seulement : Docker Compose interprète les `$`. Pour le changer ou le retirer (valeur vide), modifier la variable puis redéployer le front. **Ne pas la définir en production** : le site entier serait fermé.
+
+C'est un simple barrage pour les curieux, pas une protection : seules les pages sont fermées. Les fichiers (`/version.json`, scripts, images, vidéos) et l'API de la beta restent accessibles.
 
 ### Suivi des déploiements sur GitHub
 

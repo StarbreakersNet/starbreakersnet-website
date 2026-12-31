@@ -275,6 +275,8 @@ VITE_SUPABASE_PUBLISHABLE_KEY=${ref("SUPABASE_PUBLISHABLE_KEY")}
 FRONT_HTTP_PORT=${ref("FRONT_HTTP_PORT")}
 # Moteurs de recherche : seule la prod (« live ») est indexée
 ROBOTS_TAG=${name === "live" ? "" : "noindex, nofollow"}
+# Mot de passe demandé à l'ouverture du site (utilisateur « beta »). Vide : site ouvert à tous
+SITE_PASSWORD=
 `
   );
 
