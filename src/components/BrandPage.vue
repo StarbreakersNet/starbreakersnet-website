@@ -1,24 +1,52 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
 import AppRing from "@/components/AppRing.vue";
+import LogoScene from "@/components/LogoScene.vue";
 import SFlex from "@/components/c/sFlex.vue";
 import SThemeProvider from "@/components/c/sThemeProvider.vue";
 import SP from "@/components/c/sP.vue";
 import SH1 from "@/components/c/sH1.vue";
+import type { LogoAnimation } from "@/types/LogoMotion";
+import { SLOW_TURN } from "@/utils/logoGestures";
+import { drawCornerComet } from "@/utils/logoScreens";
 
 // Page entière aux couleurs de Starbreakers, la même dans les deux thèmes : un grand anneau et un message
-const { loading = false } = defineProps<{
+const { title, description } = defineProps<{
   title: string;
   description: string;
-  loading?: boolean;
 }>();
 
 const themeVars = useThemeVars();
+
+/** Le quart de cercle visible depuis chaque coin de la page */
+const COMETS: { corner: "top" | "bottom"; animation: LogoAnimation }[] = [
+  {
+    corner: "top",
+    animation: {
+      scene: drawCornerComet("top"),
+      duration: SLOW_TURN,
+      viewBox: "0 0 560 560",
+    },
+  },
+  {
+    corner: "bottom",
+    animation: {
+      scene: drawCornerComet("bottom"),
+      duration: SLOW_TURN,
+      viewBox: "-560 -560 560 560",
+    },
+  },
+];
 </script>
 
 <template>
   <s-theme-provider class="brand-page" tag="main" theme="dark">
-    <app-ring :loading class="ring">
+    <logo-scene
+      v-for="{ corner, animation } in COMETS"
+      :key="corner"
+      :animation
+      :class="['comet', corner]" />
+    <app-ring ambient class="ring">
       <slot name="ring" />
     </app-ring>
     <s-flex :size="14" class="message" vertical>
@@ -40,6 +68,21 @@ const themeVars = useThemeVars();
   min-height: 35rem;
   overflow: hidden;
   background: v-bind("themeVars.brandDeepColor");
+
+  .comet {
+    position: absolute;
+    width: 56vmin;
+
+    &.top {
+      top: 0;
+      left: 0;
+    }
+
+    &.bottom {
+      right: 0;
+      bottom: 0;
+    }
+  }
 
   .ring {
     --ring-size: min(66dvh, 44vw);

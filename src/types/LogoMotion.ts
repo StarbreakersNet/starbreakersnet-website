@@ -137,6 +137,8 @@ export interface LogoAnimation {
   lead?: number;
   /** Pause à la fin, avant de rejouer */
   hold?: number;
+  /** Une seule fois, au lieu d'une boucle */
+  once?: boolean;
   /** Instant montré à qui a demandé moins d'animations */
   poster?: number;
   viewBox?: string;

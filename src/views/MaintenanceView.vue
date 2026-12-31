@@ -24,7 +24,6 @@ function openLogin() {
 <template>
   <brand-page
     :description="siteSettings.settings.maintenanceMessage || DEFAULT_MESSAGE"
-    loading
     title="Site en maintenance">
     <template #ring>
       <icon-tool />

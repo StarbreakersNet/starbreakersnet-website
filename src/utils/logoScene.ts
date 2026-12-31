@@ -64,12 +64,23 @@ function drawSpark(side: RingSide, turn?: MotionKey[], tracks?: MotionTracks) {
 }
 
 export function drawRing({ chase, ring, firstSpark, secondSpark }: RingMotion = {}) {
+  // Deux rotations à annuler, chacune sur son groupe : leurs instants ne sont pas les mêmes
+  function drawChasingSpark(side: RingSide, spark?: MotionTracks) {
+    const point = SPARK_POINTS[side];
+    const star = drawStar({
+      size: SPARK_SIZE,
+      tracks: { ...spark, rotate: reverseKeys(chase) },
+    });
+
+    return drawGroup([star], { at: point, tracks: { rotate: reverseKeys(ring?.rotate) } });
+  }
+
   return chase
     ? drawGroup(
         [
           drawTrail(1, chase),
           drawTrail(2, chase),
-          drawGroup([drawSpark(1, chase, firstSpark), drawSpark(2, chase, secondSpark)], {
+          drawGroup([drawChasingSpark(1, firstSpark), drawChasingSpark(2, secondSpark)], {
             tracks: { rotate: chase },
           }),
         ],

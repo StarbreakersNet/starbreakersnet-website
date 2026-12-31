@@ -93,6 +93,7 @@ export const LOGO_USES: LogoUseGroup[] = [
         description:
           "Le logo arrive, l'anneau s'efface, et l'étoile se ferme en un trait qui ouvre l'écran.",
         isWide: true,
+        isOnSite: true,
         animation: {
           scene: drawOpening(),
           duration: 2.65,
@@ -116,6 +117,7 @@ export const LOGO_USES: LogoUseGroup[] = [
         usage: "la page introuvable, la connexion",
         description:
           "Deux petites étoiles éclosent en plein mouvement, tracent l'anneau, puis brillent une fois.",
+        isOnSite: true,
         animation: {
           scene: drawRing(ringArrives()),
           duration: 1.7,
@@ -144,6 +146,7 @@ export const LOGO_USES: LogoUseGroup[] = [
         usage: "un grand logo qui ne bouge pas de place",
         description:
           "L'anneau tourne très lentement, l'étoile arrière s'allonge et se retire tout doucement, et les petites étoiles brillent deux fois par tour.",
+        isOnSite: true,
         animation: {
           scene: drawLogo(logoWaits()),
           duration: SLOW_TURN,
@@ -153,6 +156,7 @@ export const LOGO_USES: LogoUseGroup[] = [
         title: "Écran ou liste vide",
         usage: "une page qui n'a encore rien à montrer",
         description: "La grande étoile respire, les deux petites brillent chacune à leur tour.",
+        isOnSite: true,
         animation: {
           scene: drawTwinkle(),
           duration: 8,
@@ -165,6 +169,7 @@ export const LOGO_USES: LogoUseGroup[] = [
         description:
           "L'anneau tourne lentement, et une étoile file dans un coin de temps en temps.",
         isWide: true,
+        isOnSite: true,
         animation: {
           scene: drawNotFound(),
           duration: SLOW_TURN,
@@ -217,6 +222,7 @@ export const LOGO_USES: LogoUseGroup[] = [
         usage: "moins de 120 px, où l'anneau ne se lit plus",
         description:
           "Deux petites étoiles tournent, et celle du milieu s'étire vers elles à leur passage.",
+        isOnSite: true,
         animation: {
           scene: drawDuo(),
           duration: FAST_TURN,
@@ -227,6 +233,7 @@ export const LOGO_USES: LogoUseGroup[] = [
         usage: "un formulaire qu'on vient de valider",
         description: "Le chargement en petit, dans le bouton. Le texte ne bouge pas.",
         isWide: true,
+        isOnSite: true,
         animation: {
           scene: drawLoadingButton(),
           duration: FAST_TURN,
@@ -277,6 +284,7 @@ export const LOGO_USES: LogoUseGroup[] = [
         title: "Clic qui compte",
         usage: "une réaction, une inscription à un événement",
         description: "Six étoiles partent d'un bouton ou d'une réaction.",
+        isOnSite: true,
         animation: {
           scene: drawClickBurst(),
           duration: 1.05,
@@ -331,6 +339,7 @@ export const LOGO_USES: LogoUseGroup[] = [
         title: "Action réussie",
         usage: "un envoi terminé, une connexion",
         description: "L'anneau fait un demi-tour et bat, la coche se pose.",
+        isOnSite: true,
         animation: {
           scene: drawGroup([
             drawRing({ ring: { ...ringHalfTurns().ring, ...ringBeats(0.4).ring } }),
@@ -346,6 +355,7 @@ export const LOGO_USES: LogoUseGroup[] = [
         title: "Action refusée",
         usage: "un mauvais mot de passe, un envoi raté",
         description: "L'anneau fait non de la tête et revient à sa place.",
+        isOnSite: true,
         animation: {
           scene: drawGroup([drawRing(ringRefuses()), drawIcon(IconX, { tracks: iconArrives() })]),
           duration: 1.1,
@@ -462,6 +472,7 @@ export const LOGO_USES: LogoUseGroup[] = [
         usage: "la fin d'un chargement",
         description:
           "Les deux petites étoiles repartent et effacent leur tracé derrière elles, puis s'éteignent.",
+        isOnSite: true,
         animation: {
           scene: drawRing(ringLeaves()),
           duration: 1.05,

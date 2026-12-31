@@ -4,7 +4,7 @@ import AppLoader from "@/components/AppLoader.vue";
 import AppHeader from "@/components/AppHeader.vue";
 import AuthGate from "@/components/AuthGate.vue";
 import PageTransition from "@/components/PageTransition.vue";
-import { computed, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import MaintenanceView from "@/views/MaintenanceView.vue";
 import { useMessage, useNotification } from "naive-ui";
 import { registerMessageApi } from "@/composables/useAppMessage";
@@ -36,7 +36,9 @@ const user = useUserStore();
 const catalog = useCatalogStore();
 const siteSettings = useSiteSettingsStore();
 
-const isLoading = computed(() => !auth.isReady || !catalog.isReady || !siteSettings.isReady);
+const isOpened = ref(false);
+
+const isReady = computed(() => auth.isReady && catalog.isReady && siteSettings.isReady);
 
 // Déconnexion (bouton, session expirée ou autre onglet) depuis une route protégée : retour à l'accueil
 watch(
@@ -65,9 +67,7 @@ watch(
 </script>
 
 <template>
-  <transition>
-    <app-loader v-if="isLoading" />
-  </transition>
+  <app-loader v-if="!isOpened" :ready="isReady" @opened="isOpened = true" />
   <transition mode="out-in" name="scale">
     <maintenance-view v-if="maintenanceMode" />
     <div v-else>

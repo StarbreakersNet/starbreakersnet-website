@@ -6,9 +6,14 @@ import { useInView } from "@/composables/useInView";
 import { useMediaQuery } from "@/composables/useMediaQuery";
 import type { LogoAnimation } from "@/types/LogoMotion";
 
-// Joue une animation du logo en boucle, seulement tant qu'elle est à l'écran
+// Joue une animation du logo, seulement tant qu'elle est à l'écran. Pour en changer, changer aussi la `key`
 const { animation } = defineProps<{
   animation: LogoAnimation;
+}>();
+
+const emit = defineEmits<{
+  /** La fin d'une animation jouée une seule fois */
+  finished: [];
 }>();
 
 const themeVars = useThemeVars();
@@ -23,11 +28,16 @@ function getMotions() {
 }
 
 function showPoster() {
-  const { duration, lead = 0, hold = 0, poster = hold ? duration : 0 } = animation;
+  const { duration, lead = 0, hold = 0, once = false } = animation;
+  const { poster = hold || once ? duration : 0 } = animation;
 
   for (const motion of getMotions()) {
     motion.pause();
     motion.currentTime = (lead + poster) * 1000;
+  }
+
+  if (once) {
+    emit("finished");
   }
 }
 
@@ -36,7 +46,8 @@ function updatePlayback() {
     showPoster();
   } else {
     for (const motion of getMotions()) {
-      if (isInView.value) {
+      // Rejouer une animation finie la ferait repartir du début
+      if (isInView.value && motion.playState !== "finished") {
         motion.play();
       } else {
         motion.pause();
@@ -45,9 +56,26 @@ function updatePlayback() {
   }
 }
 
+/** Angle de toute la scène en ce moment, en degrés */
+function getAngle() {
+  const element = sceneRef.value?.querySelector(".moving");
+
+  return element ? Number.parseFloat(getComputedStyle(element).rotate) || 0 : 0;
+}
+
 watch([isInView, prefersReducedMotion], updatePlayback);
 
-onMounted(updatePlayback);
+onMounted(() => {
+  const motion = getMotions()[0];
+
+  if (motion && animation.once) {
+    motion.onfinish = () => emit("finished");
+  }
+
+  updatePlayback();
+});
+
+defineExpose({ getAngle });
 </script>
 
 <template>

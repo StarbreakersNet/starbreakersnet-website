@@ -24,6 +24,7 @@ const username = defineModel<string>("username", { required: true });
 
 const emit = defineEmits<{
   registered: [];
+  refused: [];
   loginAsked: [];
 }>();
 
@@ -47,6 +48,8 @@ const loading = computed(() => registering.loading);
 async function handleSubmit() {
   if (await registering.run(() => auth.register(form.email, form.password, form.username))) {
     emit("registered");
+  } else {
+    emit("refused");
   }
 }
 

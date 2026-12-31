@@ -17,6 +17,9 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 ### Changements
 
 - La page de maintenance peut expliquer pourquoi le site est fermé et quand il revient
+- Le site s'ouvre avec le logo des Starbreakers : il se trace, puis son étoile ouvre l'écran en deux. Recharger la page ne le rejoue pas
+- Le logo s'anime dans tout le site : il respire sur l'accueil, son anneau fait non à un mauvais mot de passe et bat quand c'est enregistré, et une étoile filante traverse la page introuvable
+- Nouveau chargement dans les boutons, des étoiles qui scintillent sur les pages vides, et une gerbe d'étoiles quand vous vous inscrivez à un événement ou à un tournoi
 
 ## [5.0.0] - 2026-12-29
 

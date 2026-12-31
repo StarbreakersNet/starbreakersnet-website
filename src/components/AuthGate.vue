@@ -34,6 +34,8 @@ const viewRef = useTemplateRef<{ loading: boolean }>("viewRef");
 
 const step = ref<AuthStep>("login");
 const backward = ref(false);
+const successes = ref(0);
+const refusals = ref(0);
 // Gardés d'une étape à l'autre
 const email = ref("");
 const username = ref("");
@@ -49,6 +51,10 @@ const greeting = computed(() =>
 function goTo(next: AuthStep) {
   backward.value = next === "login";
   step.value = next;
+
+  if (next in AUTH_NOTICES) {
+    successes.value++;
+  }
 }
 
 function getRedirect() {
@@ -106,8 +112,10 @@ watch(
         :greeting="greeting"
         :heading="content.heading"
         :loading="viewRef?.loading"
+        :refusals
         :step="step"
-        :subtitle="content.subtitle">
+        :subtitle="content.subtitle"
+        :successes>
         <template #ring>
           <span v-if="newUsername" :key="newUsername.charAt(0)" class="initial">
             {{ newUsername.charAt(0).toUpperCase() }}
@@ -120,6 +128,7 @@ watch(
           v-model:email="email"
           @confirmation-sent="goTo('confirmationSent')"
           @forgotten="goTo('forgot')"
+          @refused="refusals++"
           @register-asked="goTo('register')" />
         <register-view
           v-else-if="step === 'register'"
@@ -127,6 +136,7 @@ watch(
           v-model:email="email"
           v-model:username="username"
           @login-asked="goTo('login')"
+          @refused="refusals++"
           @registered="goTo('registered')" />
         <email-link-form
           v-else-if="step === 'forgot'"
@@ -136,6 +146,7 @@ watch(
           description="Saisissez l'adresse email de votre compte : vous recevrez un lien pour choisir un nouveau mot de passe."
           submit-label="Envoyer le lien"
           @login-asked="goTo('login')"
+          @refused="refusals++"
           @sent="goTo('resetSent')" />
         <email-link-form
           v-else-if="step === 'expired'"
@@ -145,6 +156,7 @@ watch(
           description="Il a expiré ou a déjà servi. Si votre adresse est déjà confirmée, connectez-vous. Sinon, saisissez-la pour recevoir un nouveau lien de confirmation."
           submit-label="Renvoyer le lien"
           @login-asked="goTo('login')"
+          @refused="refusals++"
           @sent="goTo('confirmationSent')" />
         <div v-else>
           <s-p>{{ notice }}</s-p>

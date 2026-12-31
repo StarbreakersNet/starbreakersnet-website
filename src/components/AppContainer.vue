@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import AppIcon from "@/components/AppIcon.vue";
 import AppRing from "@/components/AppRing.vue";
 import PageContainer from "@/components/PageContainer.vue";
@@ -15,17 +15,22 @@ const themeVars = useThemeVars();
 
 const catalog = useCatalogStore();
 
+const isRingShown = ref(!loaded);
+
 const app = computed(() => catalog.findApp(appId));
 </script>
 
 <template>
   <page-container>
     <div :style="{ '--app-color': app?.color }" class="app-container">
-      <transition>
-        <app-ring v-if="app && !loaded" class="ring" loading>
-          <app-icon :app="app" />
-        </app-ring>
-      </transition>
+      <app-ring
+        v-if="app && isRingShown"
+        :leaving="loaded"
+        class="ring"
+        loading
+        @left="isRingShown = false">
+        <app-icon :app="app" />
+      </app-ring>
       <div :class="{ loaded }" class="app-wrapper">
         <slot name="default" />
       </div>
@@ -47,6 +52,9 @@ const app = computed(() => catalog.findApp(appId));
   .ring {
     --ring-size: min(44vmin, 23.75rem);
     --ring-color: #fff;
+
+    z-index: 1;
+    pointer-events: none;
   }
 
   .app-wrapper {
