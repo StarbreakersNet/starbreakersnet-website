@@ -10,6 +10,7 @@ What changes on the site from one version to the next, starting with the one aft
 - The Starbreakers event calendar, at `/evenements`: date and time where you are, game, place and seats left. With an account, sign up in one click, join a waiting list when it is full, and add it to your calendar
 - The Starbreakers gallery, at `/galerie`: screenshots and clips, to filter by game and view full size
 - Members can send their screenshots and their YouTube or Twitch clips to the gallery, and follow their review
+- Tournaments in the calendar: create a team and invite friends with a link, or sign up for one-on-one
 
 ### Changed
 

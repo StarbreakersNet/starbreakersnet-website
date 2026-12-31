@@ -1,4 +1,12 @@
 import type { AgendaEvent } from "@/types/AgendaEvent";
+import type { Tournament } from "@/types/Tournament";
+
+interface TournamentRow {
+  team_size: number;
+  teams_max: number;
+  closes_at: string | null;
+  team_count: number;
+}
 
 /** Une ligne de la table `events`, telle que l'API la renvoie */
 export interface EventRow {
@@ -14,10 +22,20 @@ export interface EventRow {
   ends_at: string;
   seats: number | null;
   registered_count: number;
+  tournament: TournamentRow | null;
 }
 
-/** `registered_count` est calculée par la base : "*" ne la demande pas */
-export const EVENT_COLUMNS = "*, registered_count";
+/** Les deux dernières sont calculées par la base : "*" ne les demande pas */
+export const EVENT_COLUMNS = "*, registered_count, tournament";
+
+function toTournament(row: TournamentRow): Tournament {
+  return {
+    teamSize: row.team_size,
+    teamsMax: row.teams_max,
+    closesAt: row.closes_at,
+    teamCount: row.team_count,
+  };
+}
 
 export function toEvent(row: EventRow): AgendaEvent {
   return {
@@ -33,5 +51,6 @@ export function toEvent(row: EventRow): AgendaEvent {
     endsAt: row.ends_at,
     seats: row.seats,
     registeredCount: row.registered_count,
+    tournament: row.tournament && toTournament(row.tournament),
   };
 }

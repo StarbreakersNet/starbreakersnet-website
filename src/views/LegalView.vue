@@ -80,7 +80,9 @@ function handleAccountClick() {
             vos préférences d'affichage (thème clair ou sombre) et les widgets de votre page Buroh,
             avec leur contenu (notes, liens) et votre clé d'accès Unsplash si vous la renseignez ;
           </s-li>
-          <s-li>vos inscriptions aux événements, avec leur date ;</s-li>
+          <s-li>
+            vos inscriptions aux événements, avec leur date, et votre équipe pour un tournoi ;
+          </s-li>
           <s-li>
             vos envois à la galerie, avec leur titre et leur date. Une capture est réencodée par
             votre navigateur avant l'envoi, ce qui retire les informations ajoutées par votre
@@ -109,10 +111,10 @@ function handleAccountClick() {
           Les données sont stockées sur un serveur loué chez {{ HOST.name }}, que nous administrons
           nous-mêmes, sans service d'analyse ni de publicité. Seuls les administrateurs du site y
           ont accès. Deux exceptions. Si vous vous inscrivez à un événement, votre pseudo et son
-          numéro sont visibles des autres membres connectés, sur la page de cet événement. Si l'un
-          de vos envois à la galerie est validé, tout le monde peut le voir, avec votre pseudo et
-          son numéro. Les emails liés au compte sont envoyés par le service de messagerie
-          d'OVHcloud.
+          numéro sont visibles des autres membres connectés, sur la page de cet événement ; pour un
+          tournoi en 1 contre 1, tout le monde peut les voir. Si l'un de vos envois à la galerie est
+          validé, tout le monde peut le voir, avec votre pseudo et son numéro. Les emails liés au
+          compte sont envoyés par le service de messagerie d'OVHcloud.
         </s-p>
       </legal-section>
 

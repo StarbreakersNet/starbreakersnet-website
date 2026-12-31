@@ -74,6 +74,7 @@ const preview = computed(() => {
   const content = toEvent({
     id: "draft",
     registered_count: event.value?.registeredCount ?? 0,
+    tournament: null,
     ...toEventRow(draft.value, draft.value.image.src),
   });
 

@@ -3,6 +3,7 @@ import {
   IconCalendarEvent,
   IconDeviceGamepad2,
   IconMapPin,
+  IconTournament,
   IconUsers,
   type Icon,
 } from "@tabler/icons-vue";
@@ -17,9 +18,10 @@ import SH1 from "@/components/c/sH1.vue";
 import SP from "@/components/c/sP.vue";
 import SText from "@/components/c/sText.vue";
 import type { AgendaEvent, EventState } from "@/types/AgendaEvent";
-import { formatDateRange } from "@/utils/dateFormat";
+import { formatDateRange, formatDateTime } from "@/utils/dateFormat";
 import { describeSeats } from "@/utils/eventSeats";
 import { localTimezone, timezoneCity } from "@/utils/timezone";
+import { describeFormat, getClosingDate } from "@/utils/tournament";
 
 interface Fact {
   key: string;
@@ -51,8 +53,19 @@ const facts = computed<Fact[]>(() => [
     detail: `Fuseau horaire : ${timezoneCity(localTimezone())}`,
   },
   ...(event.game ? [{ key: "game", icon: IconDeviceGamepad2, text: event.game }] : []),
+  ...(event.tournament
+    ? [{ key: "format", icon: IconTournament, text: describeFormat(event.tournament) }]
+    : []),
   ...(event.place ? [{ key: "place", icon: IconMapPin, text: event.place }] : []),
-  { key: "seats", icon: IconUsers, text: describeSeats(event, state) },
+  {
+    key: "seats",
+    icon: IconUsers,
+    text: describeSeats(event, state),
+    detail:
+      event.tournament && state === "upcoming"
+        ? `Inscriptions jusqu'au ${formatDateTime(getClosingDate(event))}`
+        : undefined,
+  },
 ]);
 </script>
 
