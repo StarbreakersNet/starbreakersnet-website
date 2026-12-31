@@ -54,7 +54,9 @@ const name = ref("");
 const code = ref(String(route.query.equipe ?? ""));
 
 const myTeam = computed(() => teams?.find(({ mine }) => mine));
-const isOpen = computed(() => state === "upcoming" && new Date(getClosingDate(event)) > now);
+const isOpen = computed(
+  () => state === "upcoming" && !tournament.drawn && new Date(getClosingDate(event)) > now
+);
 const isFull = computed(() => tournament.teamCount >= tournament.teamsMax);
 
 const status = computed(() => {
@@ -133,7 +135,12 @@ async function leave() {
         </template>
         Copier le lien d'invitation
       </s-button>
-      <s-button v-if="state === 'upcoming'" :loading="saving" block secondary @click="leave()">
+      <s-button
+        v-if="state === 'upcoming' && !tournament.drawn"
+        :loading="saving"
+        block
+        secondary
+        @click="leave()">
         {{ isSolo(tournament) ? "Se désinscrire" : "Quitter l'équipe" }}
       </s-button>
     </template>

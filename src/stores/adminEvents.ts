@@ -5,9 +5,16 @@ import { useFilesStore } from "@/stores/files";
 import type { AgendaEvent } from "@/types/AgendaEvent";
 import type { EventDraft } from "@/types/EventDraft";
 import type { MediaValue } from "@/types/MediaValue";
-import { toEventRow } from "@/utils/eventDraft";
+import { toEventRow, toTournamentRow } from "@/utils/eventDraft";
 import { EVENT_COLUMNS, type EventRow, toEvent } from "@/utils/eventRow";
 import { supabase } from "@/utils/supabaseClient";
+
+/** Refus de la base, par leur "hint" */
+const TOURNAMENT_REFUSALS: Record<string, string> = {
+  has_registrations: "Cet événement a déjà des inscrits : il ne peut plus devenir un tournoi",
+  has_teams: "Des équipes sont déjà inscrites : ce réglage ne change plus",
+  too_many_teams: "Plus d'équipes sont déjà inscrites que ce maximum",
+};
 
 // Événements vus par le back office, brouillons compris
 export const useAdminEventsStore = defineStore("adminEvents", () => {
@@ -103,6 +110,25 @@ export const useAdminEventsStore = defineStore("adminEvents", () => {
     return query.select(EVENT_COLUMNS).single<EventRow>();
   }
 
+  /** Ajoute, modifie ou retire ce qui fait de l'événement un tournoi */
+  async function saveTournament(eventId: string, draft: EventDraft, event?: AgendaEvent) {
+    const table = supabase.from("tournaments");
+    const isTournament = !!event?.tournament;
+
+    if (draft.tournament) {
+      const row = toTournamentRow(draft.tournament);
+      const { error } = await (isTournament
+        ? table.update(row).eq("event_id", eventId)
+        : table.insert({ event_id: eventId, ...row }));
+
+      return error;
+    }
+
+    const { error } = isTournament ? await table.delete().eq("event_id", eventId) : { error: null };
+
+    return error;
+  }
+
   /** Enregistre un événement, nouveau si `event` est absent, et le renvoie si tout s'est bien passé */
   async function save(draft: EventDraft, event?: AgendaEvent): Promise<AgendaEvent | null> {
     const image = await uploadImage(draft.image);
@@ -120,7 +146,16 @@ export const useAdminEventsStore = defineStore("adminEvents", () => {
       return null;
     }
 
-    message.success("Événement enregistré");
+    const tournamentError = await saveTournament(data.id, draft, event);
+
+    if (tournamentError) {
+      message.error(
+        TOURNAMENT_REFUSALS[tournamentError.hint ?? ""] ??
+          "Événement enregistré, mais pas les réglages du tournoi"
+      );
+    } else {
+      message.success("Événement enregistré");
+    }
     await Promise.all([removeUnusedImage(event?.imageSrc ?? null), load()]);
     return toEvent(data);
   }

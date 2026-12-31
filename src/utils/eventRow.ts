@@ -1,11 +1,12 @@
 import type { AgendaEvent } from "@/types/AgendaEvent";
 import type { Tournament } from "@/types/Tournament";
 
-interface TournamentRow {
+export interface TournamentRow {
   team_size: number;
   teams_max: number;
   closes_at: string | null;
   team_count: number;
+  drawn: boolean;
 }
 
 /** Une ligne de la table `events`, telle que l'API la renvoie */
@@ -34,6 +35,7 @@ function toTournament(row: TournamentRow): Tournament {
     teamsMax: row.teams_max,
     closesAt: row.closes_at,
     teamCount: row.team_count,
+    drawn: row.drawn,
   };
 }
 

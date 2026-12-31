@@ -62,7 +62,7 @@ const facts = computed<Fact[]>(() => [
     icon: IconUsers,
     text: describeSeats(event, state),
     detail:
-      event.tournament && state === "upcoming"
+      event.tournament && !event.tournament.drawn && state === "upcoming"
         ? `Inscriptions jusqu'au ${formatDateTime(getClosingDate(event))}`
         : undefined,
   },
