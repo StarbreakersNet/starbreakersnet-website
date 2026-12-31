@@ -1,3 +1,4 @@
+import type { MessageReactive } from "naive-ui";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import {
@@ -8,6 +9,7 @@ import {
 } from "@supabase/supabase-js";
 import { supabase } from "@/utils/supabaseClient";
 import { getAuthErrorMessage } from "@/utils/authErrors";
+import { isUnreachable, LOAD_TIMEOUT } from "@/utils/loadTimeout";
 import { APP_LOCALE } from "@/utils/locale";
 import { useAppMessage } from "@/composables/useAppMessage";
 import { useUserStore } from "@/stores/user";
@@ -24,6 +26,9 @@ export type LoginResult = "ok" | "unconfirmed" | "error";
 
 // Code de PostgREST quand la ligne demandée n'existe pas
 const NO_ROW_CODE = "PGRST116";
+// Délai avant un nouvel essai quand le compte ne répond pas, doublé à chaque échec
+const RETRY_DELAY = 2000;
+const MAX_RETRY_DELAY = 30000;
 const LOST_SESSION_TEXT = "Votre session a pris fin, reconnectez-vous pour continuer";
 
 export const useAuthStore = defineStore("auth", () => {
@@ -49,8 +54,36 @@ export const useAuthStore = defineStore("auth", () => {
 
   let pendingLoad: { id: string; promise: Promise<void> } | null = null;
 
+  // Compte à afficher : une réponse arrivée après la déconnexion ne doit pas le ramener
+  let expectedId: string | null = null;
+  let retryTimer: ReturnType<typeof setTimeout> | undefined;
+  let retryDelay = RETRY_DELAY;
+  let unreachableMessage: MessageReactive | null = null;
+
+  function showUnreachable(text: string) {
+    unreachableMessage ??= message.error(text, { duration: 0 });
+  }
+
+  function stopRetrying() {
+    clearTimeout(retryTimer);
+    retryDelay = RETRY_DELAY;
+    unreachableMessage?.destroy();
+    unreachableMessage = null;
+  }
+
+  function retryLater(authUser: User) {
+    clearTimeout(retryTimer);
+    retryTimer = setTimeout(() => loadUser(authUser, true), retryDelay);
+    retryDelay = Math.min(retryDelay * 2, MAX_RETRY_DELAY);
+    showUnreachable(
+      "Votre compte ne répond pas. Vous restez connecté : il se chargera dès que possible"
+    );
+  }
+
   function clearUser() {
     pendingLoad = null;
+    expectedId = null;
+    stopRetrying();
     passwordRecovery.value = false;
     user.infos.connected = false;
     user.infos.me = null;
@@ -73,35 +106,47 @@ export const useAuthStore = defineStore("auth", () => {
     message.warning(LOST_SESSION_TEXT);
   }
 
-  // Droits du back office. En cas d'erreur, le membre garde un site qui marche, sans le back office
-  async function fetchPermissions() {
-    const { data, error } = await supabase.rpc("my_permissions");
+  // Droits du back office, null si la base ne répond pas. En cas d'erreur, le membre garde un site qui
+  // marche, sans le back office
+  async function fetchPermissions(signal: AbortSignal) {
+    const { data, error, status } = await supabase.rpc("my_permissions").abortSignal(signal);
 
     if (error) {
       console.warn("Droits du back office", error);
     }
 
-    return (data ?? []) as Permission[];
+    return isUnreachable(status) ? null : ((data ?? []) as Permission[]);
   }
 
   async function fetchUser(authUser: User) {
-    const [{ data: profile, error }, permissions] = await Promise.all([
-      supabase.from("profiles").select("*").eq("id", authUser.id).single(),
-      fetchPermissions(),
-      settings.load(authUser.id),
-      widgets.load(authUser.id),
-    ]);
+    const signal = AbortSignal.timeout(LOAD_TIMEOUT);
+    const [{ data: profile, error, status }, permissions, hasSettings, hasWidgets] =
+      await Promise.all([
+        supabase.from("profiles").select("*").eq("id", authUser.id).abortSignal(signal).single(),
+        fetchPermissions(signal),
+        settings.load(authUser.id, signal),
+        widgets.load(authUser.id, signal),
+      ]);
 
     if (error?.code === NO_ROW_CODE && (await isAccountGone())) {
       await endLostSession();
-    } else if (error) {
+    } else if (expectedId === authUser.id) {
       user.infos.connected = true;
-      user.infos.permissions = permissions;
-      message.error("Impossible de récupérer les informations du compte");
-    } else {
-      user.infos.connected = true;
-      user.infos.permissions = permissions;
-      user.infos.me = toUser(authUser, profile);
+      user.infos.permissions = permissions ?? user.infos.permissions;
+
+      if (!error) {
+        user.infos.me = toUser(authUser, profile);
+      }
+
+      if (isUnreachable(status) || !permissions || !hasSettings || !hasWidgets) {
+        retryLater(authUser);
+      } else {
+        stopRetrying();
+
+        if (error) {
+          message.error("Impossible de récupérer les informations du compte");
+        }
+      }
     }
   }
 
@@ -137,6 +182,8 @@ export const useAuthStore = defineStore("auth", () => {
       }
     }
 
+    expectedId = authUser.id;
+
     const promise = fetchUser(authUser).finally(() => {
       if (pendingLoad?.promise === promise) {
         pendingLoad = null;
@@ -158,16 +205,29 @@ export const useAuthStore = defineStore("auth", () => {
     );
   }
 
+  function markReady() {
+    isReady.value = true;
+    resolveReady();
+  }
+
+  // Sans session, INITIAL_SESSION arrive aussitôt. Avec un jeton expiré, il attend la réponse de GoTrue
+  const sessionTimer = setTimeout(() => {
+    showUnreachable(
+      "Votre session ne répond pas. Le site s'ouvre sans elle : vous serez reconnecté dès que possible"
+    );
+    markReady();
+  }, LOAD_TIMEOUT);
+
   async function handleAuthChange(event: AuthChangeEvent, session: Session | null) {
     switch (event) {
       case "INITIAL_SESSION":
+        clearTimeout(sessionTimer);
         if (session) {
           await loadUser(session.user);
         } else {
           clearUser();
         }
-        isReady.value = true;
-        resolveReady();
+        markReady();
         break;
       case "SIGNED_IN":
       case "TOKEN_REFRESHED":

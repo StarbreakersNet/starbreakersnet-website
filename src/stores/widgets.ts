@@ -1,6 +1,7 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import _ from "lodash";
+import { isUnreachable } from "@/utils/loadTimeout";
 import { supabase } from "@/utils/supabaseClient";
 import { useAppMessage } from "@/composables/useAppMessage";
 import { createId } from "@/utils/id";
@@ -189,7 +190,8 @@ export const useWidgetsStore = defineStore("widgets", () => {
     writeLocal(widgets.value, wallpaper.value, unsplashKey.value);
   }
 
-  async function load(userId: string) {
+  /** Renvoie false si la base ne répond pas */
+  async function load(userId: string, signal: AbortSignal) {
     if (ownerId.value && ownerId.value !== userId) {
       restoreDefaults();
     }
@@ -199,10 +201,11 @@ export const useWidgetsStore = defineStore("widgets", () => {
       accountId = null;
     }
 
-    const { data, error } = await supabase
+    const { data, error, status } = await supabase
       .from("user_settings")
       .select("widgets, updated_at")
       .eq("user_id", userId)
+      .abortSignal(signal)
       .maybeSingle();
 
     // En cas d'erreur, on garde simplement les widgets locaux, sans enregistrer sur le compte
@@ -224,6 +227,8 @@ export const useWidgetsStore = defineStore("widgets", () => {
         writeUnsaved(null);
       }
     }
+
+    return !isUnreachable(status);
   }
 
   // Appelé aussi à l'arrivée d'un visiteur, dont le Buroh est gardé

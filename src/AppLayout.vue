@@ -78,6 +78,16 @@ watch(
   }
 );
 
+// Droits arrivés après l'ouverture, d'un compte lent à répondre : la page demandée existe peut-être
+watch(
+  () => user.infos.permissions,
+  permissions => {
+    if (permissions.length && route.name === "not-found") {
+      router.replace(route.fullPath);
+    }
+  }
+);
+
 waitForPage();
 </script>
 
