@@ -7,11 +7,8 @@ import type {
 } from "@/types/LogoMotion";
 import { joinTracks, moveTracks, sampleKeys } from "@/utils/logoMotion";
 
-/** Un tour d'anneau quand on attend, et un tour quand le logo reste affiché */
 export const FAST_TURN = 1.3;
 export const SLOW_TURN = 16;
-
-// La grande étoile
 
 export function starArrives(start = 0, pace = 1) {
   return moveTracks(
@@ -34,7 +31,6 @@ export function starArrives(start = 0, pace = 1) {
   );
 }
 
-/** Elle s'étire vers les petites étoiles quand elles passent devant ses pointes */
 export function starWaits(turn = SLOW_TURN, strength = 0.03): MotionTracks {
   return {
     scale: sampleKeys<MotionPoint>(turn, 32, progress => {
@@ -94,8 +90,6 @@ export function starPivots(start = 0): MotionTracks {
   );
 }
 
-// L'étoile arrière
-
 export function raysArrive(start = 0, pace = 1) {
   return moveTracks(
     {
@@ -114,7 +108,6 @@ export function raysArrive(start = 0, pace = 1) {
   );
 }
 
-/** Quatre marées par tour lent. Elle ne tourne pas et ne disparaît jamais, au contraire de son départ */
 export function raysWait(): MotionTracks {
   return {
     scale: sampleKeys(
@@ -157,8 +150,6 @@ export function raysLeave(start = 0, pace = 1) {
   );
 }
 
-// Les petites étoiles
-
 export function sparkArrives(start = 0, pace = 1) {
   return moveTracks(
     {
@@ -191,7 +182,6 @@ export function sparkShines(start = 0, pace = 1) {
   );
 }
 
-/** Un éclat part du centre vers `target` */
 export function sparkBursts(target: MotionPoint, start = 0) {
   return moveTracks(
     {
@@ -226,8 +216,6 @@ export function sparkLeaves(start = 0, pace = 1) {
   );
 }
 
-// L'anneau, avec ses deux petites étoiles
-
 export function ringArrives(start = 0, pace = 1): RingMotion {
   return {
     chase: [
@@ -250,7 +238,6 @@ export function ringTurns(): RingMotion {
   };
 }
 
-/** Les petites étoiles brillent deux fois par tour, l'une après l'autre */
 export function ringWaits(): RingMotion {
   return {
     ring: {
@@ -293,7 +280,6 @@ export function ringLeaves(start = 0, pace = 1): RingMotion {
   };
 }
 
-/** Ce que l'anneau entoure vient de changer */
 export function ringHalfTurns(start = 0, from = 0): RingMotion {
   return {
     ring: {
@@ -316,7 +302,6 @@ export function ringStops(from: number): RingMotion {
   };
 }
 
-/** Il fait non de la tête. Au ralenti, il salue */
 export function ringRefuses(start = 0, pace = 1): RingMotion {
   return {
     ring: moveTracks(
@@ -336,7 +321,6 @@ export function ringRefuses(start = 0, pace = 1): RingMotion {
   };
 }
 
-/** Un envoi type, pour les exemples : l'avancée s'arrête deux fois en chemin */
 export const UPLOAD_STEPS: MotionKey[] = [
   [0, -180],
   [0.8, -125, "glide"],
@@ -346,12 +330,9 @@ export const UPLOAD_STEPS: MotionKey[] = [
   [3, 0, "glide"],
 ];
 
-/** L'anneau montre une avancée, dont `keys` donne les angles */
 export function ringMeasures(keys: MotionKey[]): RingMotion {
   return { chase: keys, firstSpark: sparkArrives(), secondSpark: sparkArrives() };
 }
-
-// Ce qui se pose au centre : une icône, un chiffre
 
 export function iconArrives(start = 0) {
   return moveTracks(
@@ -384,8 +365,6 @@ export function iconLeaves(start = 0) {
     start
   );
 }
-
-// Ce qui se pose autour : une carte, un bouton, un message
 
 export function cardArrives(from: MotionPoint, start = 0) {
   return moveTracks(
@@ -423,8 +402,6 @@ export function cardLeaves(to: MotionPoint, start = 0) {
   );
 }
 
-// Le nom et les titres, qui sortent de derrière l'étoile
-
 export function titleArrives(from: MotionPoint, start = 0): MotionTracks {
   return {
     move: [
@@ -442,8 +419,6 @@ export function titleLeaves(to: MotionPoint, start = 0): MotionTracks {
     ],
   };
 }
-
-// Le logo entier additionne les gestes de ses morceaux
 
 export function logoArrives(start = 0, pace = 1): LogoMotion {
   return {
@@ -496,7 +471,6 @@ export function logoOpens(start = 0, { from = 0, reach = 2.4 }: OpeningOptions =
   };
 }
 
-/** L'icône du serveur Discord : elle ralentit quand le logo est complet, sans jamais s'arrêter */
 export function logoChases(turn = 3): LogoMotion {
   function getAngle(progress: number) {
     return 360 * progress - (0.72 * 180 * Math.sin(2 * Math.PI * progress)) / Math.PI;

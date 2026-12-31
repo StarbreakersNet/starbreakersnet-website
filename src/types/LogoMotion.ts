@@ -47,7 +47,6 @@ export type SceneColor = "accent" | "primary" | "deep" | "white" | "game" | "cam
 export type RingSide = 1 | 2;
 
 export type SceneMask =
-  /** Autour de la grande étoile, pour laisser un vide entre elle et le reste */
   | { shape: "cutout"; tracks?: MotionTracks }
   | { shape: "half"; side: RingSide }
   | { shape: "circle"; size: number; tracks?: MotionTracks }

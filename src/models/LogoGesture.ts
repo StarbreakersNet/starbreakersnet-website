@@ -46,7 +46,6 @@ import {
 } from "@/utils/logoScene";
 
 export interface LogoGesture {
-  /** Quand le morceau fait ce geste */
   state: string;
   name: string;
   description: string;
@@ -60,7 +59,6 @@ export interface LogoPiece {
   gestures: LogoGesture[];
 }
 
-/** Un geste par morceau et par état. Toutes les animations du logo sont montées avec ceux-là */
 export const LOGO_PIECES: LogoPiece[] = [
   {
     id: "etoile",

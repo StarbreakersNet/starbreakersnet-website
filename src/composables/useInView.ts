@@ -1,6 +1,5 @@
 import { onBeforeUnmount, onMounted, ref, type ShallowRef } from "vue";
 
-/** Vrai tant que l'élément est à l'écran */
 export function useInView(element: Readonly<ShallowRef<Element | null>>) {
   const isInView = ref(false);
 
