@@ -4,6 +4,7 @@ export type Permission =
   | "apps"
   | "announcements"
   | "events"
+  | "gallery"
   | "members.read"
   | "members.disable"
   | "members.delete"

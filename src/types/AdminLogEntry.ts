@@ -7,7 +7,8 @@ export type AdminLogAction =
   | "deleted"
   | "disabled"
   | "enabled"
-  | "role_changed";
+  | "role_changed"
+  | "refused";
 
 /** Une action faite dans le back office */
 export interface AdminLogEntry {

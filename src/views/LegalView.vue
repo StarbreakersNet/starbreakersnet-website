@@ -128,12 +128,13 @@ function handleAccountClick() {
         <s-p depth="3">
           Les pages Discord et Le Zap affichent des contenus de services tiers, qui peuvent déposer
           leurs propres cookies. La vidéo YouTube est intégrée en mode "confidentialité renforcée".
-          Sur Buroh, les icônes du widget Liens viennent de DuckDuckGo, qui ne reçoit que le nom de
-          domaine de chaque lien, et la météo d'Open-Meteo, qui ne reçoit que les coordonnées de la
-          ville choisie, ou de votre position arrondies à environ 1 km si vous l'utilisez. Les
-          photos de fond d'écran viennent d'Unsplash, qui reçoit votre clé d'accès si vous en avez
-          renseigné une. Une image ou une vidéo donnée par son adresse est chargée depuis le site
-          qui l'héberge.
+          Dans la galerie, l'image d'un clip YouTube vient de Google, et le lecteur de YouTube ou de
+          Twitch ne se charge que si vous ouvrez le clip. Sur Buroh, les icônes du widget Liens
+          viennent de DuckDuckGo, qui ne reçoit que le nom de domaine de chaque lien, et la météo
+          d'Open-Meteo, qui ne reçoit que les coordonnées de la ville choisie, ou de votre position
+          arrondies à environ 1 km si vous l'utilisez. Les photos de fond d'écran viennent
+          d'Unsplash, qui reçoit votre clé d'accès si vous en avez renseigné une. Une image ou une
+          vidéo donnée par son adresse est chargée depuis le site qui l'héberge.
         </s-p>
       </legal-section>
 
