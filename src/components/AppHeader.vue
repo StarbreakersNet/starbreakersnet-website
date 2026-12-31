@@ -4,6 +4,7 @@ import { useThemeVars } from "naive-ui";
 import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import HeaderCapsule from "@/components/HeaderCapsule.vue";
+import MaintenanceButton from "@/components/MaintenanceButton.vue";
 import TimeClock from "@/components/TimeClock.vue";
 import UserMenu from "@/components/UserMenu.vue";
 import SButton from "@/components/c/sButton.vue";
@@ -32,6 +33,7 @@ function handleHomeClick() {
       </header-capsule>
     </transition>
     <header-capsule class="profile">
+      <maintenance-button size="small" />
       <time-clock class="time" />
       <user-menu />
     </header-capsule>
