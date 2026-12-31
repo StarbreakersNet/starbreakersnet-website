@@ -53,6 +53,7 @@ import { joinTracks, moveTracks, reverseKeys } from "@/utils/logoMotion";
 import {
   drawBurst,
   drawComet,
+  drawEmptyRing,
   drawGhostRing,
   drawGroup,
   drawIcon,
@@ -484,7 +485,7 @@ export function drawPullToRefresh() {
 
 export function drawLive() {
   return drawGroup([
-    drawGroup([{ shape: "ring" }], {
+    drawEmptyRing({
       tracks: {
         scale: [
           [0, 1],

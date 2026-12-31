@@ -6,6 +6,29 @@ import vue from "@vitejs/plugin-vue";
 import vueDevTools from "vite-plugin-vue-devtools";
 import tailwindcss from "@tailwindcss/vite";
 import tailwindcssPostcss from "@tailwindcss/postcss";
+import {
+  LOGO_STAR,
+  RING_HALVES,
+  RING_LINES,
+  SPARK_CUTOUT,
+  SPARK_POINTS,
+  SPARK_SIZE,
+  STAR_CUTOUT,
+  STAR_SIZE,
+} from "./src/models/LogoShape";
+
+const SPLASH_SHAPE = {
+  LOGO_STAR,
+  STAR_CUTOUT,
+  SPARK_CUTOUT,
+  RING_TOP_LINE: RING_LINES[1],
+  RING_BOTTOM_LINE: RING_LINES[2],
+  RING_TOP_HALF: RING_HALVES[1],
+  RING_BOTTOM_HALF: RING_HALVES[2],
+  SPARK_SCALE: SPARK_SIZE / STAR_SIZE,
+  FIRST_SPARK: `${SPARK_POINTS[1].join("px ")}px`,
+  SECOND_SPARK: `${SPARK_POINTS[2].join("px ")}px`,
+};
 
 function readRootFile(path: string) {
   const url = new URL(path, import.meta.url);
@@ -38,9 +61,23 @@ function versionFile(): Plugin {
   };
 }
 
+function splashShape(): Plugin {
+  return {
+    name: "splash-shape",
+    transformIndexHtml: {
+      order: "pre",
+      handler: html =>
+        Object.entries(SPLASH_SHAPE).reduce(
+          (page, [name, value]) => page.replaceAll(`%${name}%`, String(value)),
+          html
+        ),
+    },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [vue(), vueDevTools(), tailwindcss(), versionFile()],
+  plugins: [vue(), vueDevTools(), tailwindcss(), versionFile(), splashShape()],
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
