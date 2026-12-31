@@ -199,14 +199,13 @@ export function drawNotFound() {
   ]);
 }
 
-/** Une étoile filante au coin de la page. Le coin est au point 0,0, en haut à gauche ou en bas à droite */
+/** Le coin de la page est au point 0,0 */
 export function drawCornerComet(corner: "top" | "bottom") {
   return corner === "top"
     ? drawComet({ at: [0, 0], radius: 330, from: 60, to: 195, start: 1.5, duration: 2, zoom: 1.3 })
     : drawComet({ at: [0, 0], radius: 460, from: 190, to: 285, start: 9.5, duration: 2 });
 }
 
-/** Des éclats en ovale, autour d'un bouton ou d'un texte */
 export function drawSuccessBurst() {
   return drawGroup(drawBurst({ count: 8, radius: 560, size: 130, angle: 0, flatten: 0.45 }));
 }

@@ -22,15 +22,11 @@ import {
   removeSplash,
 } from "@/utils/siteOpening";
 
-// Le logo arrive, tourne tant que le site n'est pas prêt, puis le trait de l'étoile ouvre l'écran.
-// Quand on recharge la page, un simple chargement, pour ne pas faire attendre.
-// index.html montre le même logo avant que le script soit chargé : l'animation en reprend le cours
 const { ready = false } = defineProps<{
   ready?: boolean;
 }>();
 
 const emit = defineEmits<{
-  /** Le site est visible, plus rien ne le couvre */
   opened: [];
 }>();
 
@@ -45,6 +41,7 @@ const themeVars = useThemeVars();
 const logoRef = useTemplateRef<InstanceType<typeof LogoScene>>("logoRef");
 
 const isReload = hasOpenedSite();
+// index.html montre déjà ce logo : on reprend son animation où elle en est
 const splashTime = getSplashTime();
 const turningTime = isReload ? splashTime : splashTime - ARRIVING_DURATION;
 const isTurning = isReload || turningTime >= 0;
@@ -67,7 +64,6 @@ function play(next: Phase, nextAnimation: LogoAnimation) {
   animation.value = nextAnimation;
 }
 
-/** Le trait doit dépasser l'écran en haut et en bas, quelle que soit la taille du logo */
 function getReach() {
   const height = logoRef.value?.$el.getBoundingClientRect().height;
 

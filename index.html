@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="/src/assets/base.scss">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StarbreakersNet</title>
-    <!-- Le début d'AppLoader.vue, visible avant que le script du site soit chargé : mêmes gestes (utils/logoGestures.ts), mêmes instants -->
+    <!-- AppLoader.vue reprend cette animation en cours : garder les mêmes instants que dans utils/logoGestures.ts -->
     <style>
       #splash {
         position: fixed;
@@ -247,9 +247,7 @@
         if (sessionStorage.getItem("site-opened")) {
           document.getElementById("splash").className = "reload";
         }
-      } catch {
-        // Stockage refusé par le navigateur : l'arrivée du logo se rejoue
-      }
+      } catch {}
     </script>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>

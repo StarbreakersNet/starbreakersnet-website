@@ -202,7 +202,6 @@ watch(
     font-size: 1.35em;
   }
 
-  // Connecté : la page est déjà là, et l'anneau s'efface juste après elle
   &.connected {
     .close {
       opacity: 0;
@@ -222,7 +221,7 @@ watch(
 </style>
 
 <style lang="scss">
-// La fenêtre est hors du composant : pendant qu'elle s'en va, on peut déjà cliquer sur la page
+// La fenêtre est affichée hors du composant
 .n-modal-container:has(.auth-gate.connected) {
   pointer-events: none;
 }
