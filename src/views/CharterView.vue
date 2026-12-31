@@ -13,6 +13,7 @@ import CharterButtons from "@/components/charter/CharterButtons.vue";
 import CharterCarousel from "@/components/charter/CharterCarousel.vue";
 import CharterColors from "@/components/charter/CharterColors.vue";
 import CharterComponents from "@/components/charter/CharterComponents.vue";
+import CharterAnimations from "@/components/charter/CharterAnimations.vue";
 import CharterGestures from "@/components/charter/CharterGestures.vue";
 import CharterLogo from "@/components/charter/CharterLogo.vue";
 import CharterMotion from "@/components/charter/CharterMotion.vue";
@@ -30,6 +31,7 @@ const CHAPTERS = [
   { id: "carrousel", title: "Carrousel", component: CharterCarousel },
   { id: "mouvement", title: "Mouvement", component: CharterMotion },
   { id: "gestes", title: "Gestes du logo", component: CharterGestures },
+  { id: "animations", title: "Animations du logo", component: CharterAnimations },
   { id: "themes", title: "Thèmes", component: CharterThemes },
 ];
 

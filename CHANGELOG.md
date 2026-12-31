@@ -12,7 +12,7 @@ What changes on the site from one version to the next, starting with the one aft
 - Members can send their screenshots and their YouTube or Twitch clips to the gallery, and follow their review
 - Tournaments in the calendar: create a team and invite friends with a link, or sign up for one-on-one
 - The bracket and scores of each tournament on its page, and all tournaments with their winners at `/tournois`
-- The brand guide, at `/charte`, now shows how each part of the Starbreakers logo appears, waits, reacts and leaves
+- The brand guide, at `/charte`, now shows how each part of the Starbreakers logo appears, waits, reacts and leaves, and the 45 animations made from it for the site, Discord, videos and streams
 
 ### Changed
 

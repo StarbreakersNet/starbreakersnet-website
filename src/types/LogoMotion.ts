@@ -41,7 +41,7 @@ export interface LogoMotion extends RingMotion {
   rays?: MotionTracks;
 }
 
-export type SceneColor = "accent" | "primary" | "deep" | "white";
+export type SceneColor = "accent" | "primary" | "deep" | "white" | "game" | "camera";
 
 /** L'étoile que suit une ligne de l'anneau : 1 en haut à droite, 2 en bas à gauche */
 export type RingSide = 1 | 2;
@@ -116,6 +116,7 @@ export interface SceneIcon extends SceneItem {
   shape: "icon";
   icon: Component;
   size: number;
+  color?: SceneColor;
 }
 
 export type SceneNode =

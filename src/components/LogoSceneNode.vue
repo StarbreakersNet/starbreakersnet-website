@@ -120,7 +120,8 @@ onMounted(() => {
       <g
         v-else
         :transform="`scale(${node.size / ICON_SIZE}) translate(${-ICON_SIZE / 2} ${-ICON_SIZE / 2})`"
-        class="icon">
+        class="icon"
+        :class="node.color ?? 'white'">
         <component :is="node.icon" stroke-width="1.7" />
       </g>
     </g>
@@ -130,30 +131,35 @@ onMounted(() => {
 <style lang="scss" scoped>
 .moving {
   transform-origin: 0 0;
+  fill: currentColor;
 }
 
 .accent {
-  fill: var(--scene-accent);
+  color: var(--scene-accent);
 }
 
 .primary {
-  fill: var(--scene-primary);
+  color: var(--scene-primary);
 }
 
 .deep {
-  fill: var(--scene-deep);
+  color: var(--scene-deep);
 }
 
 .white {
-  fill: #fff;
+  color: #fff;
+}
+
+.game {
+  color: #2c3282;
+}
+
+.camera {
+  color: #0b5563;
 }
 
 .text {
   font-weight: 800;
   letter-spacing: -0.02em;
-}
-
-.icon {
-  color: #fff;
 }
 </style>

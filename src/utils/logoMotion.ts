@@ -63,7 +63,8 @@ function animateProperty<T>(
 ) {
   const cycle = getCycle(animation);
   const frames = (keys ?? []).map(([time, value], index) => ({
-    offset: Math.min(((animation.lead ?? 0) + time) / cycle, 1),
+    // Arrondi, pour que deux gestes qui se suivent ne se croisent pas d'un milliardième
+    offset: Math.min(Number((((animation.lead ?? 0) + time) / cycle).toFixed(6)), 1),
     // Le navigateur attend la courbe sur l'image de départ, pas sur celle d'arrivée
     easing: MOTION_EASINGS[keys?.[index + 1]?.[2] ?? "linear"],
     [property]: format(value),
