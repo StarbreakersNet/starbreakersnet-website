@@ -4,6 +4,8 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 
 ## [Unreleased]
 
+## [5.1.0] - 2026-12-31
+
 ### Nouveautés
 
 - Les annonces des Starbreakers en haut de l'accueil. Une annonce fermée ne revient pas
