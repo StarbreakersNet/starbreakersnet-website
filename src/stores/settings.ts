@@ -1,4 +1,5 @@
 import { defineStore } from "pinia";
+import { isUnreachable } from "@/utils/loadTimeout";
 import { supabase } from "@/utils/supabaseClient";
 import { writeLocalTheme } from "@/utils/localTheme";
 import { useAppMessage } from "@/composables/useAppMessage";
@@ -16,17 +17,20 @@ export const useSettingsStore = defineStore("settings", () => {
     writeLocalTheme(theme);
   }
 
-  async function load(userId: string) {
-    const { data, error } = await supabase
+  async function load(userId: string, signal: AbortSignal) {
+    const { data, error, status } = await supabase
       .from("user_settings")
       .select("theme")
       .eq("user_id", userId)
+      .abortSignal(signal)
       .maybeSingle();
 
     // En cas d'erreur, on garde simplement la valeur locale
     if (!error && data) {
       applyTheme(data.theme);
     }
+
+    return !isUnreachable(status);
   }
 
   async function setTheme(theme: ThemeType) {

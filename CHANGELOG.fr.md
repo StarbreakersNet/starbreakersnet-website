@@ -23,6 +23,10 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - Connexion réussie : l'anneau se referme sur une coche pendant que la page s'affiche derrière
 - Nouveau chargement dans les boutons, des étoiles qui scintillent sur les pages vides, et une gerbe d'étoiles quand vous vous inscrivez à un événement ou à un tournoi
 
+### Corrections
+
+- Le site s'ouvre même si votre compte ne répond pas : vous restez connecté, et il se charge dès que possible
+
 ## [5.0.0] - 2026-12-29
 
 ### Nouveautés

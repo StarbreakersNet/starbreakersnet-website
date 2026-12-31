@@ -2,7 +2,7 @@ import { defineStore } from "pinia";
 import { ref } from "vue";
 import { useAppMessage } from "@/composables/useAppMessage";
 import { DEFAULT_SITE_SETTINGS, type SiteSettings } from "@/models/SiteSettings";
-import { LOAD_TIMEOUT } from "@/utils/loadTimeout";
+import { waitInTime } from "@/utils/loadTimeout";
 import { toSiteSettingsRow } from "@/utils/siteSettingsDraft";
 import { type SiteSettingsRow, toSiteSettings } from "@/utils/siteSettingsRow";
 import { supabase } from "@/utils/supabaseClient";
@@ -15,11 +15,10 @@ export const useSiteSettingsStore = defineStore("siteSettings", () => {
   const failed = ref(false);
   const isReady = ref(false);
 
-  async function load() {
+  async function readSettings() {
     const { data, error } = await supabase
       .from("site_settings")
       .select("*")
-      .abortSignal(AbortSignal.timeout(LOAD_TIMEOUT))
       .single<SiteSettingsRow>();
 
     failed.value = !!error;
@@ -27,6 +26,12 @@ export const useSiteSettingsStore = defineStore("siteSettings", () => {
       console.warn("Réglages du site", error);
     } else {
       settings.value = toSiteSettings(data);
+    }
+  }
+
+  async function load() {
+    if (!(await waitInTime(readSettings()))) {
+      failed.value = true;
     }
     isReady.value = true;
   }

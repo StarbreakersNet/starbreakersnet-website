@@ -23,6 +23,10 @@ What changes on the site from one version to the next, starting with the one aft
 - When you log in, the ring settles around a check mark while the page appears behind it
 - New loading animation in buttons, twinkling stars on empty pages, and a burst of stars when you sign up for an event or a tournament
 
+### Fixed
+
+- The site opens even when your account does not respond: you stay logged in, and it loads as soon as possible
+
 ## [5.0.0] - 2026-12-29
 
 ### Added

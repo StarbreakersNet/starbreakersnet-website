@@ -4,7 +4,7 @@ import { type AppItem, BUILT_IN_APPS } from "@/models/AppItem";
 import { BRAND_SLIDE, type SlideItem } from "@/models/SlideItem";
 import { useSiteSettingsStore } from "@/stores/siteSettings";
 import { type AppRow, toApp } from "@/utils/appRow";
-import { LOAD_TIMEOUT } from "@/utils/loadTimeout";
+import { waitInTime } from "@/utils/loadTimeout";
 import { withInvite } from "@/utils/slideInvite";
 import { type SlideRow, toSlide } from "@/utils/slideRow";
 import { supabase } from "@/utils/supabaseClient";
@@ -27,7 +27,6 @@ export const useCatalogStore = defineStore("catalog", () => {
       .select("*")
       .eq("published", true)
       .order("position")
-      .abortSignal(AbortSignal.timeout(LOAD_TIMEOUT))
       .overrideTypes<SlideRow[]>();
 
     if (error) {
@@ -43,7 +42,6 @@ export const useCatalogStore = defineStore("catalog", () => {
       .select("*")
       .eq("published", true)
       .order("position")
-      .abortSignal(AbortSignal.timeout(LOAD_TIMEOUT))
       .overrideTypes<AppRow[]>();
 
     if (error) {
@@ -54,7 +52,7 @@ export const useCatalogStore = defineStore("catalog", () => {
   }
 
   async function load() {
-    await Promise.all([loadSlides(), loadApps()]);
+    await waitInTime(Promise.all([loadSlides(), loadApps()]));
     isReady.value = true;
   }
 

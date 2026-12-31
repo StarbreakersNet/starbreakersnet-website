@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import _ from "lodash";
 import type { FormRules } from "naive-ui";
-import { computed, onMounted, ref, useTemplateRef } from "vue";
+import { computed, onMounted, ref, useTemplateRef, watch } from "vue";
 import AdminPage from "@/components/AdminPage.vue";
 import CardSkeleton from "@/components/CardSkeleton.vue";
 import FormActions from "@/components/FormActions.vue";
@@ -108,6 +108,9 @@ async function handleSubmit() {
     }
   }
 }
+
+// Les réglages peuvent arriver après l'affichage du formulaire
+watch(() => siteSettings.settings, resetDraft);
 
 useUnsavedChanges(() => hasChanges.value);
 
