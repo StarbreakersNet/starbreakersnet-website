@@ -4,6 +4,10 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 
 ## [Unreleased]
 
+### Nouveautés
+
+- Les annonces des Starbreakers en haut de l'accueil. Une annonce fermée ne revient pas
+
 ### Changements
 
 - La page de maintenance peut expliquer pourquoi le site est fermé et quand il revient
