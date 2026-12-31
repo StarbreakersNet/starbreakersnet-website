@@ -14,6 +14,7 @@ import SText from "@/components/c/sText.vue";
 import { useLoader } from "@/composables/useLoader";
 import { useAdminAppsStore } from "@/stores/adminApps";
 import { useAdminDashboardStore } from "@/stores/adminDashboard";
+import { useAdminGalleryStore } from "@/stores/adminGallery";
 import { useAdminSlidesStore } from "@/stores/adminSlides";
 import { useMembersStore } from "@/stores/members";
 import { useUserStore } from "@/stores/user";
@@ -27,6 +28,7 @@ const user = useUserStore();
 const dashboard = useAdminDashboardStore();
 const adminSlides = useAdminSlidesStore();
 const adminApps = useAdminAppsStore();
+const adminGallery = useAdminGalleryStore();
 const members = useMembersStore();
 
 const recentMembers = ref<Member[]>([]);
@@ -57,6 +59,17 @@ const stats = computed(() => [
     ? [countOnline("Diapos en ligne", adminSlides.slides, "admin-slides")]
     : []),
   ...(user.can("apps") ? [countOnline("Apps en ligne", adminApps.apps, "admin-apps")] : []),
+  ...(user.can("gallery")
+    ? [
+        {
+          label: "Médias à valider",
+          value: adminGallery.counts?.pending,
+          detail: `${adminGallery.counts?.published ?? 0} dans la galerie`,
+          to: { name: "admin-gallery" },
+          loading: loadingContents.loading && !adminGallery.counts,
+        },
+      ]
+    : []),
 ]);
 
 function countOnline(label: string, items: { published: boolean }[], routeName: string) {
@@ -85,6 +98,7 @@ async function loadContents() {
   await Promise.all([
     user.can("slides") && adminSlides.load(),
     user.can("apps") && adminApps.load(),
+    user.can("gallery") && adminGallery.loadCounts(),
   ]);
 }
 

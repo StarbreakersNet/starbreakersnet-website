@@ -165,6 +165,19 @@ const router = createRouter({
           meta: { module: "admin-events", permission: "events" },
         },
         {
+          path: "galerie",
+          name: "admin-gallery",
+          component: () => import("@/views/admin/AdminGalleryView.vue"),
+          meta: { module: "admin-gallery", permission: "gallery" },
+        },
+        {
+          path: "galerie/:itemId",
+          name: "admin-gallery-item",
+          component: () => import("@/views/admin/AdminGalleryItemView.vue"),
+          props: true,
+          meta: { module: "admin-gallery", permission: "gallery" },
+        },
+        {
           path: "membres",
           name: "admin-members",
           component: () => import("@/views/admin/AdminMembersView.vue"),
