@@ -7,7 +7,7 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 ### Nouveautés
 
 - Les annonces des Starbreakers en haut de l'accueil. Une annonce fermée ne revient pas
-- L'agenda des événements des Starbreakers, sur `/evenements` : date et heure de chez vous, jeu, lieu et nombre de places
+- L'agenda des événements des Starbreakers, sur `/evenements` : date et heure de chez vous, jeu, lieu et places restantes. Avec un compte, inscription en un clic, liste d'attente quand c'est complet, et ajout à votre agenda
 
 ### Changements
 

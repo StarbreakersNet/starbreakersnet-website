@@ -26,7 +26,7 @@ const COLUMNS: AdminColumn[] = [
   { key: "title", title: "Événement", minWidth: 280, main: true },
   { key: "startsAt", title: "Début", width: 190 },
   { key: "place", title: "Lieu", width: 190 },
-  { key: "seats", title: "Places", width: 110 },
+  { key: "seats", title: "Inscrits", width: 110 },
   { key: "state", title: "État", width: 125, main: true },
 ];
 
@@ -78,6 +78,10 @@ function getLink({ id }: AgendaEvent) {
   return { name: "admin-event", params: { eventId: id } };
 }
 
+function describeRegistered({ registeredCount, seats }: AgendaEvent) {
+  return seats === null ? registeredCount : `${registeredCount} / ${seats}`;
+}
+
 function getActions({ published, cancelled }: AgendaEvent) {
   return getContentActions({
     published,
@@ -110,7 +114,7 @@ async function cancelEvent(event: AgendaEvent) {
 async function removeEvent(event: AgendaEvent) {
   const confirmed = await confirm({
     title: "Supprimer cet événement ?",
-    content: `"${event.title}" sera supprimé définitivement, avec son image.`,
+    content: `"${event.title}" sera supprimé définitivement, avec son image et ses inscriptions.`,
     action: "Supprimer",
     danger: true,
   });
@@ -200,7 +204,7 @@ onMounted(load);
         </template>
         <template #cell-startsAt="{ row }">{{ formatDateTime(row.startsAt) }}</template>
         <template #cell-place="{ row }">{{ row.place || "Non précisé" }}</template>
-        <template #cell-seats="{ row }">{{ row.seats ?? "Illimitées" }}</template>
+        <template #cell-seats="{ row }">{{ describeRegistered(row) }}</template>
         <template #cell-state="{ row }">
           <event-state-tag :state="getState(row)" />
         </template>

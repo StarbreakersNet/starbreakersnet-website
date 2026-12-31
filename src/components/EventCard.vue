@@ -8,6 +8,7 @@ import SH3 from "@/components/c/sH3.vue";
 import SText from "@/components/c/sText.vue";
 import type { AgendaEvent, EventState } from "@/types/AgendaEvent";
 import { formatDateRange } from "@/utils/dateFormat";
+import { describeSeats } from "@/utils/eventSeats";
 
 const { event, state } = defineProps<{
   event: AgendaEvent;
@@ -32,6 +33,7 @@ const detail = computed(() => [event.game, event.place].filter(Boolean).join(", 
           <s-text depth="3">{{ dates }}</s-text>
           <s-h3 class="title">{{ event.title }}</s-h3>
           <s-text v-if="detail">{{ detail }}</s-text>
+          <s-text v-if="state === 'upcoming'" depth="3">{{ describeSeats(event, state) }}</s-text>
         </s-flex>
       </template>
     </s-card>

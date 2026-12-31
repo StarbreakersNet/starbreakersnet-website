@@ -18,6 +18,7 @@ import SP from "@/components/c/sP.vue";
 import SText from "@/components/c/sText.vue";
 import type { AgendaEvent, EventState } from "@/types/AgendaEvent";
 import { formatDateRange } from "@/utils/dateFormat";
+import { describeSeats } from "@/utils/eventSeats";
 import { localTimezone, timezoneCity } from "@/utils/timezone";
 
 interface Fact {
@@ -36,6 +37,8 @@ const { event, state } = defineProps<{
 defineSlots<{
   /** Sous les dates, le lieu et les places */
   actions?(): unknown;
+  /** Sous la description */
+  members?(): unknown;
 }>();
 
 const themeVars = useThemeVars();
@@ -49,15 +52,8 @@ const facts = computed<Fact[]>(() => [
   },
   ...(event.game ? [{ key: "game", icon: IconDeviceGamepad2, text: event.game }] : []),
   ...(event.place ? [{ key: "place", icon: IconMapPin, text: event.place }] : []),
-  { key: "seats", icon: IconUsers, text: describeSeats(event.seats) },
+  { key: "seats", icon: IconUsers, text: describeSeats(event, state) },
 ]);
-
-function describeSeats(seats: number | null) {
-  if (seats === null) {
-    return "Ouvert à tous";
-  }
-  return seats === 1 ? "1 place" : `${seats} places`;
-}
 </script>
 
 <template>
@@ -86,6 +82,7 @@ function describeSeats(seats: number | null) {
         <template #default>Cet événement est annulé.</template>
       </s-alert>
       <s-p v-if="event.description" class="description">{{ event.description }}</s-p>
+      <slot name="members" />
     </s-flex>
   </article>
 </template>

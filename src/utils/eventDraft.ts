@@ -52,7 +52,10 @@ export function copyToDraft(event: AgendaEvent): EventDraft {
   };
 }
 
-export function toEventRow(draft: EventDraft, imageSrc: string | null): Omit<EventRow, "id"> {
+export function toEventRow(
+  draft: EventDraft,
+  imageSrc: string | null
+): Omit<EventRow, "id" | "registered_count"> {
   return {
     published: draft.published,
     cancelled: draft.cancelled,

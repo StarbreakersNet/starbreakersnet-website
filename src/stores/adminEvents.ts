@@ -6,7 +6,7 @@ import type { AgendaEvent } from "@/types/AgendaEvent";
 import type { EventDraft } from "@/types/EventDraft";
 import type { MediaValue } from "@/types/MediaValue";
 import { toEventRow } from "@/utils/eventDraft";
-import { type EventRow, toEvent } from "@/utils/eventRow";
+import { EVENT_COLUMNS, type EventRow, toEvent } from "@/utils/eventRow";
 import { supabase } from "@/utils/supabaseClient";
 
 // Événements vus par le back office, brouillons compris
@@ -20,7 +20,7 @@ export const useAdminEventsStore = defineStore("adminEvents", () => {
   async function load() {
     const { data, error } = await supabase
       .from("events")
-      .select("*")
+      .select(EVENT_COLUMNS)
       .order("starts_at", { ascending: false })
       .overrideTypes<EventRow[]>();
 
@@ -74,6 +74,20 @@ export const useAdminEventsStore = defineStore("adminEvents", () => {
     }
   }
 
+  async function removeMember(event: AgendaEvent, memberId: string) {
+    const { error } = await supabase.rpc("remove_event_member", {
+      from_event: event.id,
+      member_id: memberId,
+    });
+
+    if (error) {
+      message.error("Impossible de retirer cet inscrit");
+    } else {
+      message.success("Inscription retirée");
+      await load();
+    }
+  }
+
   async function uploadImage(image: MediaValue) {
     try {
       return { src: await files.upload("events", image) };
@@ -86,7 +100,7 @@ export const useAdminEventsStore = defineStore("adminEvents", () => {
     const table = supabase.from("events");
     const query = event ? table.update(values).eq("id", event.id) : table.insert(values);
 
-    return query.select().single<EventRow>();
+    return query.select(EVENT_COLUMNS).single<EventRow>();
   }
 
   /** Enregistre un événement, nouveau si `event` est absent, et le renvoie si tout s'est bien passé */
@@ -117,6 +131,7 @@ export const useAdminEventsStore = defineStore("adminEvents", () => {
     load,
     updateEvent,
     remove,
+    removeMember,
     save,
   };
 });

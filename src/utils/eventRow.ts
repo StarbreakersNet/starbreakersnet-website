@@ -13,7 +13,11 @@ export interface EventRow {
   starts_at: string;
   ends_at: string;
   seats: number | null;
+  registered_count: number;
 }
+
+/** `registered_count` est calculée par la base : "*" ne la demande pas */
+export const EVENT_COLUMNS = "*, registered_count";
 
 export function toEvent(row: EventRow): AgendaEvent {
   return {
@@ -28,5 +32,6 @@ export function toEvent(row: EventRow): AgendaEvent {
     startsAt: row.starts_at,
     endsAt: row.ends_at,
     seats: row.seats,
+    registeredCount: row.registered_count,
   };
 }

@@ -14,7 +14,7 @@ import { CONTACT_EMAIL } from "@/utils/contact";
 import { useRouter } from "vue-router";
 
 // Dernière mise à jour du texte, à changer à chaque modification
-const UPDATED_AT = "9 novembre 2026";
+const UPDATED_AT = "30 décembre 2026";
 
 // Éditeur : particulier, à titre non professionnel, sous pseudonyme (art. 6, III-2 de la LCEN).
 // Son identité est connue de l'hébergeur.
@@ -80,6 +80,7 @@ function handleAccountClick() {
             vos préférences d'affichage (thème clair ou sombre) et les widgets de votre page Buroh,
             avec leur contenu (notes, liens) et votre clé d'accès Unsplash si vous la renseignez ;
           </s-li>
+          <s-li>vos inscriptions aux événements, avec leur date ;</s-li>
           <s-li>
             des données techniques de connexion (adresse IP, date, navigateur), conservées dans les
             journaux du serveur pour la sécurité des comptes.
@@ -91,9 +92,9 @@ function handleAccountClick() {
         <s-p>
           Ces données servent uniquement à faire fonctionner votre compte : vous connecter, vous
           envoyer les emails liés au compte (confirmation d'inscription, mot de passe oublié,
-          changement d'adresse) et protéger le site contre les abus. Elles ne sont ni vendues, ni
-          utilisées à des fins publicitaires. Ce traitement repose sur l'exécution du service que
-          vous demandez en créant un compte.
+          changement d'adresse), tenir la liste des inscrits aux événements et protéger le site
+          contre les abus. Elles ne sont ni vendues, ni utilisées à des fins publicitaires. Ce
+          traitement repose sur l'exécution du service que vous demandez en créant un compte.
         </s-p>
       </legal-section>
 
@@ -101,15 +102,18 @@ function handleAccountClick() {
         <s-p>
           Les données sont stockées sur un serveur loué chez {{ HOST.name }}, que nous administrons
           nous-mêmes, sans service d'analyse ni de publicité. Seuls les administrateurs du site y
-          ont accès. Les emails liés au compte sont envoyés par le service de messagerie d'OVHcloud.
+          ont accès. Une exception : si vous vous inscrivez à un événement, votre pseudo et son
+          numéro sont visibles des autres membres connectés, sur la page de cet événement. Les
+          emails liés au compte sont envoyés par le service de messagerie d'OVHcloud.
         </s-p>
       </legal-section>
 
       <legal-section title="Durée de conservation">
         <s-p>
-          Vos données sont conservées tant que votre compte existe. Lorsque vous le supprimez, votre
-          compte, votre profil et vos préférences sont effacés immédiatement ; les copies de
-          sauvegarde du serveur disparaissent ensuite au fil de leur renouvellement.
+          Vos données sont conservées tant que votre compte existe. Une inscription à un événement
+          est effacée quand vous l'annulez, ou quand l'événement est supprimé. Lorsque vous le
+          supprimez, votre compte, votre profil et vos préférences sont effacés immédiatement ; les
+          copies de sauvegarde du serveur disparaissent ensuite au fil de leur renouvellement.
         </s-p>
       </legal-section>
 
