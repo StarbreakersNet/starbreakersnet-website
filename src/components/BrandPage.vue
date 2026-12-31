@@ -18,7 +18,6 @@ const { title, description } = defineProps<{
 
 const themeVars = useThemeVars();
 
-/** Le quart de cercle visible depuis chaque coin de la page */
 const COMETS: { corner: "top" | "bottom"; animation: LogoAnimation }[] = [
   {
     corner: "top",

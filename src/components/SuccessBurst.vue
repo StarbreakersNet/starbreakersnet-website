@@ -5,7 +5,6 @@ import LogoScene from "@/components/LogoScene.vue";
 import type { LogoAnimation } from "@/types/LogoMotion";
 import { drawSuccessBurst } from "@/utils/logoScreens";
 
-// Des éclats partent de ce qui est entouré, chaque fois que `count` augmente
 const { count } = defineProps<{
   count: number;
 }>();

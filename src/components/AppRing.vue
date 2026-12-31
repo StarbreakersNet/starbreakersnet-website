@@ -30,7 +30,6 @@ const {
   loading?: boolean;
   /** Tourne très lentement une fois arrivé, pour une page qui reste affichée */
   ambient?: boolean;
-  /** Efface son tracé, à la fin d'un chargement */
   leaving?: boolean;
   /** Ce que l'anneau entoure : il fait un demi-tour quand cette valeur change */
   subject?: string;
@@ -41,7 +40,6 @@ const {
 }>();
 
 const emit = defineEmits<{
-  /** Le tracé est effacé */
   left: [];
 }>();
 

@@ -28,7 +28,7 @@ const {
   /** Voir AppRing.vue */
   successes?: number;
   refusals?: number;
-  /** Il ne reste que l'anneau, qui bat par-dessus la page pendant que le panneau s'en va */
+  /** Ne garde que l'anneau, pendant que le panneau s'en va */
   connected?: boolean;
   /** Affiché comme une page, l'en-tête du site par-dessus : son haut lui laisse la place */
   hasHeader?: boolean;
@@ -286,7 +286,6 @@ watch(
       transition: background-color 0.25s ease;
     }
 
-    // Juste autour de l'anneau, pour qu'il se lise sur n'importe quelle page
     .halo {
       width: min(43vw, 70dvh);
       background: radial-gradient(closest-side, rgb(110 9 9 / 0.94) 74%, transparent);

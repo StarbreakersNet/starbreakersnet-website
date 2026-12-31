@@ -6,15 +6,14 @@ import { useInView } from "@/composables/useInView";
 import { useMediaQuery } from "@/composables/useMediaQuery";
 import type { LogoAnimation } from "@/types/LogoMotion";
 
-// Joue une animation du logo, seulement tant qu'elle est à l'écran. Pour en changer, changer aussi la `key`
+// Pour changer d'animation, changer aussi la `key`
 const { animation, start = 0 } = defineProps<{
   animation: LogoAnimation;
-  /** Instant d'où elle part, en secondes, pour en reprendre une déjà commencée */
+  /** En secondes */
   start?: number;
 }>();
 
 const emit = defineEmits<{
-  /** La fin d'une animation jouée une seule fois */
   finished: [];
 }>();
 
@@ -58,7 +57,6 @@ function updatePlayback() {
   }
 }
 
-/** Angle de toute la scène en ce moment, en degrés */
 function getAngle() {
   const element = sceneRef.value?.querySelector(".moving");
 

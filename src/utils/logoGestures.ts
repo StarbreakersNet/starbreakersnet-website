@@ -293,7 +293,7 @@ export function ringLeaves(start = 0, pace = 1): RingMotion {
   };
 }
 
-/** Ce que l'anneau entoure vient de changer. Il part de l'angle `from`, s'il tournait déjà */
+/** Ce que l'anneau entoure vient de changer */
 export function ringHalfTurns(start = 0, from = 0): RingMotion {
   return {
     ring: {
@@ -305,7 +305,6 @@ export function ringHalfTurns(start = 0, from = 0): RingMotion {
   };
 }
 
-/** Il tournait, et finit son demi-tour en ralentissant */
 export function ringStops(from: number): RingMotion {
   return {
     ring: {
@@ -471,17 +470,14 @@ export function logoLeaves(start = 0, pace = 1): LogoMotion {
 }
 
 interface OpeningOptions {
-  /** Angle de l'anneau au départ, s'il tournait déjà */
   from?: number;
   /** Hauteur du trait à la fin, par rapport à celle de l'étoile */
   reach?: number;
 }
 
-/** L'instant où le trait fend l'écran, et le temps que les deux moitiés mettent à s'écarter */
 export const OPENING_START = 0.92;
 export const OPENING_DURATION = 0.58;
 
-/** Le logo s'en va, mais le trait de l'étoile grandit au lieu de s'éteindre */
 export function logoOpens(start = 0, { from = 0, reach = 2.4 }: OpeningOptions = {}): LogoMotion {
   return {
     ...ringLeaves(start, 0.7),
