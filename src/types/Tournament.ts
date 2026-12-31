@@ -8,6 +8,8 @@ export interface Tournament {
   teamCount: number;
   /** L'arbre existe : les équipes ne changent plus */
   drawn: boolean;
+  /** Nom de l'équipe, ou pseudo du joueur. Null tant que la finale n'est pas jouée */
+  winner: string | null;
 }
 
 export interface TournamentPlayer {

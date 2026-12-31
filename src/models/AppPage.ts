@@ -5,6 +5,7 @@ export const APP_PAGES = [
   { value: "youtube", label: "Le Zap" },
   { value: "events", label: "Les événements" },
   { value: "gallery", label: "La galerie" },
+  { value: "tournaments", label: "Les tournois" },
   { value: "charter", label: "La charte graphique" },
 ];
 
@@ -19,4 +20,5 @@ export const APPS_WITH_FILE = [
   "miroar",
   "events",
   "gallery",
+  "tournaments",
 ];

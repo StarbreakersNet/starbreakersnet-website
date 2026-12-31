@@ -7,6 +7,7 @@ export interface TournamentRow {
   closes_at: string | null;
   team_count: number;
   drawn: boolean;
+  winner: string | null;
 }
 
 /** Une ligne de la table `events`, telle que l'API la renvoie */
@@ -36,6 +37,7 @@ function toTournament(row: TournamentRow): Tournament {
     closesAt: row.closes_at,
     teamCount: row.team_count,
     drawn: row.drawn,
+    winner: row.winner,
   };
 }
 

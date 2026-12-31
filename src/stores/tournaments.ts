@@ -1,7 +1,10 @@
 import type { PostgrestError } from "@supabase/supabase-js";
 import { defineStore } from "pinia";
+import { ref } from "vue";
 import { useAppMessage } from "@/composables/useAppMessage";
+import type { AgendaEvent } from "@/types/AgendaEvent";
 import type { MatchSide, TournamentMatch, TournamentTeam } from "@/types/Tournament";
+import { EVENT_COLUMNS, type EventRow, toEvent } from "@/utils/eventRow";
 import { supabase } from "@/utils/supabaseClient";
 
 interface MatchRow {
@@ -29,9 +32,33 @@ const REFUSALS: Record<string, string> = {
 /** Code de Postgres pour une valeur déjà prise */
 const DUPLICATE = "23505";
 
-// Équipes des tournois
+const TOURNAMENTS_MAX = 100;
+
+// Tournois vus par les visiteurs, et leurs équipes
 export const useTournamentsStore = defineStore("tournaments", () => {
   const message = useAppMessage();
+
+  const events = ref<AgendaEvent[]>([]);
+  const failed = ref(false);
+  const isLoaded = ref(false);
+
+  /** Les événements qui sont des tournois, à part de l'agenda : leurs résultats restent plus longtemps */
+  async function load() {
+    const { data, error } = await supabase
+      .from("events")
+      .select(EVENT_COLUMNS)
+      .eq("published", true)
+      .not("tournament", "is", null)
+      .order("starts_at", { ascending: false })
+      .limit(TOURNAMENTS_MAX)
+      .overrideTypes<EventRow[]>();
+
+    failed.value = !!error;
+    if (data) {
+      events.value = data.map(toEvent);
+      isLoaded.value = true;
+    }
+  }
 
   function showError({ code, hint }: PostgrestError, fallback: string) {
     message.error(
@@ -115,6 +142,10 @@ export const useTournamentsStore = defineStore("tournaments", () => {
   }
 
   return {
+    events,
+    failed,
+    isLoaded,
+    load,
     fetchTeams,
     fetchMatches,
     createTeam,

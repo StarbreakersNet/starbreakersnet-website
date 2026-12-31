@@ -9,6 +9,7 @@ import EventSheetSkeleton from "@/components/EventSheetSkeleton.vue";
 import PageContainer from "@/components/PageContainer.vue";
 import TournamentRegistration from "@/components/TournamentRegistration.vue";
 import TournamentTeams from "@/components/TournamentTeams.vue";
+import TournamentTree from "@/components/TournamentTree.vue";
 import SButton from "@/components/c/sButton.vue";
 import SEmpty from "@/components/c/sEmpty.vue";
 import SFlex from "@/components/c/sFlex.vue";
@@ -18,7 +19,7 @@ import { useEventsStore } from "@/stores/events";
 import { useTournamentsStore } from "@/stores/tournaments";
 import { useUserStore } from "@/stores/user";
 import type { EventMember } from "@/types/EventMember";
-import type { TournamentTeam } from "@/types/Tournament";
+import type { TournamentMatch, TournamentTeam } from "@/types/Tournament";
 import { getEventState } from "@/utils/eventState";
 
 const { eventId } = defineProps<{
@@ -37,6 +38,7 @@ const saving = useLoader();
 const event = computed(() => agenda.events.find(({ id }) => id === eventId));
 const members = ref<EventMember[]>();
 const teams = ref<TournamentTeam[]>();
+const matches = ref<TournamentMatch[]>();
 
 async function load() {
   await loading.run(() => agenda.loadOne(eventId));
@@ -45,7 +47,13 @@ async function load() {
 /** Les inscrits d'un événement ordinaire, ou les équipes d'un tournoi */
 async function loadRegistered() {
   if (event.value?.tournament) {
-    teams.value = (await tournaments.fetchTeams(eventId)) ?? [];
+    const [foundTeams, foundMatches] = await Promise.all([
+      tournaments.fetchTeams(eventId),
+      event.value.tournament.drawn ? tournaments.fetchMatches(eventId) : [],
+    ]);
+
+    teams.value = foundTeams ?? [];
+    matches.value = foundMatches;
   } else if (event.value && user.infos.connected) {
     members.value = (await agenda.fetchMembers(eventId)) ?? [];
   }
@@ -103,14 +111,16 @@ watch(
             @registered="changeRegistration(() => agenda.register(eventId))"
             @unregistered="changeRegistration(() => agenda.unregister(eventId))" />
         </template>
-        <template v-if="event.tournament || user.infos.connected" #members>
+        <template v-if="!event.tournament && user.infos.connected" #members>
+          <event-members :members="members" />
+        </template>
+        <template v-if="event.tournament" #wide>
+          <tournament-tree v-if="event.tournament.drawn" :matches="matches" :teams="teams" />
           <tournament-teams
-            v-if="event.tournament"
             :editable="getEventState(event, now) === 'upcoming' && !event.tournament.drawn"
             :teams="teams"
             :tournament="event.tournament"
             @player-removed="changeRegistration(() => tournaments.removePlayer($event))" />
-          <event-members v-else :members="members" />
         </template>
       </event-sheet>
       <event-sheet-skeleton v-else-if="loading.loading" />

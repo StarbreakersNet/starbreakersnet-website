@@ -53,6 +53,11 @@ const router = createRouter({
       props: true,
     },
     {
+      path: "/tournois",
+      name: "tournaments",
+      component: () => import("@/views/TournamentsView.vue"),
+    },
+    {
       // Avec ?media=<id>, un média en grand
       path: "/galerie",
       name: "gallery",

@@ -11,6 +11,7 @@ La traduction française de [`CHANGELOG.md`](CHANGELOG.md), ligne pour ligne.
 - La galerie des Starbreakers, sur `/galerie` : captures et clips, à filtrer par jeu et à voir en grand
 - Les membres envoient leurs captures et leurs clips YouTube ou Twitch à la galerie, et suivent leur validation
 - Des tournois dans l'agenda : créer une équipe et y inviter ses amis par un lien, ou s'inscrire en 1 contre 1
+- L'arbre et les scores de chaque tournoi sur sa page, et tous les tournois avec leurs vainqueurs sur `/tournois`
 
 ### Changements
 
