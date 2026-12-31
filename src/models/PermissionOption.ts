@@ -32,6 +32,11 @@ export const PERMISSION_GROUPS: PermissionGroup[] = [
         label: "Annonces",
         detail: "Écrire, programmer et supprimer les annonces de l'accueil",
       },
+      {
+        value: "events",
+        label: "Événements",
+        detail: "Créer, modifier, annuler et supprimer les événements",
+      },
     ],
   },
   {

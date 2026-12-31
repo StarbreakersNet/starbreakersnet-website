@@ -3,6 +3,7 @@ export type Permission =
   | "slides"
   | "apps"
   | "announcements"
+  | "events"
   | "members.read"
   | "members.disable"
   | "members.delete"
