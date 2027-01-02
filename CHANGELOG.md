@@ -4,6 +4,8 @@ What changes on the site from one version to the next, starting with the one aft
 
 ## [Unreleased]
 
+## [5.1.0] - 2026-12-31
+
 ### Added
 
 - Starbreakers announcements at the top of the home page. Once closed, an announcement does not come back
