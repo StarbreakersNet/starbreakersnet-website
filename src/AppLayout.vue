@@ -10,6 +10,7 @@ import { useMessage, useNotification } from "naive-ui";
 import { registerMessageApi } from "@/composables/useAppMessage";
 import { registerNotificationApi } from "@/composables/useAppNotification";
 import { useAuthStore } from "@/stores/auth";
+import { useBetaStore } from "@/stores/beta";
 import { useCatalogStore } from "@/stores/catalog";
 import { useSiteSettingsStore } from "@/stores/siteSettings";
 import { useUserStore } from "@/stores/user";
@@ -33,6 +34,7 @@ const route = useRoute();
 const router = useRouter();
 const auth = useAuthStore();
 const user = useUserStore();
+const beta = useBetaStore();
 const catalog = useCatalogStore();
 const siteSettings = useSiteSettingsStore();
 
@@ -40,7 +42,12 @@ const isOpened = ref(false);
 const isPageReady = ref(false);
 
 const isReady = computed(
-  () => auth.isReady && catalog.isReady && siteSettings.isReady && isPageReady.value
+  () =>
+    beta.access === "open" &&
+    auth.isReady &&
+    catalog.isReady &&
+    siteSettings.isReady &&
+    isPageReady.value
 );
 
 async function waitForPage() {
@@ -91,21 +98,27 @@ waitForPage();
 </script>
 
 <template>
-  <app-loader v-if="!isOpened" :ready="isReady" @opened="isOpened = true" />
-  <transition mode="out-in" name="scale">
-    <maintenance-view v-if="maintenanceMode" />
-    <div v-else>
-      <transition name="shrink">
-        <app-header v-if="route.name && layout !== 'admin'" />
-      </transition>
-      <router-view #default="{ Component, route: page }">
-        <page-transition @changed="emit('pageChanged')">
-          <div v-if="Component" :key="page.matched[0]?.path">
-            <component :is="Component" />
-          </div>
-        </page-transition>
-      </router-view>
-    </div>
-  </transition>
-  <auth-gate />
+  <app-loader
+    v-if="!isOpened"
+    :locked="beta.access === 'locked'"
+    :ready="isReady"
+    @opened="isOpened = true" />
+  <template v-if="beta.access === 'open'">
+    <transition mode="out-in" name="scale">
+      <maintenance-view v-if="maintenanceMode" />
+      <div v-else>
+        <transition name="shrink">
+          <app-header v-if="route.name && layout !== 'admin'" />
+        </transition>
+        <router-view #default="{ Component, route: page }">
+          <page-transition @changed="emit('pageChanged')">
+            <div v-if="Component" :key="page.matched[0]?.path">
+              <component :is="Component" />
+            </div>
+          </page-transition>
+        </router-view>
+      </div>
+    </transition>
+    <auth-gate />
+  </template>
 </template>

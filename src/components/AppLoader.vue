@@ -1,19 +1,25 @@
 <script lang="ts" setup>
 import { useThemeVars } from "naive-ui";
-import { onMounted, ref, shallowRef, useTemplateRef, watch } from "vue";
+import { computed, onMounted, ref, shallowRef, useTemplateRef, watch } from "vue";
+import BetaGate from "@/components/BetaGate.vue";
 import LogoScene from "@/components/LogoScene.vue";
 import type { LogoAnimation, LogoMotion } from "@/types/LogoMotion";
 import {
   FAST_TURN,
   logoArrives,
   logoOpens,
+  logoWaits,
   OPENING_DURATION,
   OPENING_START,
   raysLeave,
   ringLeaves,
+  ringRefuses,
+  ringStops,
   ringTurns,
+  SLOW_TURN,
   starLeaves,
 } from "@/utils/logoGestures";
+import { joinTracks } from "@/utils/logoMotion";
 import { drawLogo } from "@/utils/logoScene";
 import {
   getSplashTime,
@@ -22,20 +28,24 @@ import {
   removeSplash,
 } from "@/utils/siteOpening";
 
-const { ready = false } = defineProps<{
+const { ready = false, locked = false } = defineProps<{
   ready?: boolean;
+  /** Attend le mot de passe de la beta */
+  locked?: boolean;
 }>();
 
 const emit = defineEmits<{
   opened: [];
 }>();
 
-type Phase = "arriving" | "waiting" | "opening" | "leaving";
+type Phase = "arriving" | "waiting" | "stopping" | "locked" | "refusing" | "opening" | "leaving";
 
 const ARRIVING_PACE = 0.6;
 const ARRIVING_DURATION = 1.7 * ARRIVING_PACE;
 const LEAVING_PACE = 0.5;
 const RELOAD_LOGO_DELAY = 0.3;
+const STOPPING_DURATION = 0.5;
+const REFUSING_DURATION = 0.95;
 
 const themeVars = useThemeVars();
 
@@ -57,14 +67,37 @@ const animation = shallowRef(
 const isLogoSkipped = ref(false);
 const start = shallowRef(isTurning ? turningTime % FAST_TURN : splashTime);
 
+const isGateShown = computed(() => locked && phase.value !== "arriving");
+
 function animate(motion: LogoMotion, duration: number, once = true): LogoAnimation {
   return { scene: drawLogo(motion), duration, once, viewBox: "-512 -512 1024 1024" };
 }
 
-function play(next: Phase, nextAnimation: LogoAnimation) {
+function play(next: Phase, nextAnimation: LogoAnimation, from = 0) {
   phase.value = next;
-  start.value = 0;
+  start.value = from;
   animation.value = nextAnimation;
+}
+
+function getAngle() {
+  return logoRef.value?.getAngle() ?? 0;
+}
+
+function turn() {
+  play("waiting", animate(ringTurns(), FAST_TURN, false), ((getAngle() % 360) / 360) * FAST_TURN);
+}
+
+function stop() {
+  play("stopping", animate(ringStops(getAngle() % 180), STOPPING_DURATION));
+}
+
+function refuse() {
+  const ring = joinTracks(
+    ringStops(getAngle() % 180).ring ?? {},
+    ringRefuses(STOPPING_DURATION).ring ?? {}
+  );
+
+  play("refusing", animate({ ring }, STOPPING_DURATION + REFUSING_DURATION));
 }
 
 function getReach() {
@@ -74,7 +107,7 @@ function getReach() {
 }
 
 function leave() {
-  const from = (logoRef.value?.getAngle() ?? 0) % 180;
+  const from = getAngle() % 180;
 
   if (isReload) {
     isLogoSkipped.value =
@@ -95,33 +128,37 @@ function leave() {
   }
 }
 
+function proceed() {
+  if (ready) {
+    leave();
+  } else if (locked) {
+    stop();
+  }
+}
+
 function handleFinished() {
   if (phase.value === "arriving") {
     play("waiting", animate(ringTurns(), FAST_TURN, false));
-
-    if (ready) {
-      leave();
-    }
+    proceed();
+  } else if (phase.value === "stopping" || phase.value === "refusing") {
+    play("locked", animate(logoWaits(), SLOW_TURN, false));
   } else {
     rememberSiteOpened();
     emit("opened");
   }
 }
 
-watch(
-  () => ready,
-  isReady => {
-    if (isReady && phase.value === "waiting") {
-      leave();
-    }
+watch([() => ready, () => locked], () => {
+  if (phase.value === "waiting") {
+    proceed();
   }
-);
+});
 
 onMounted(removeSplash);
 </script>
 
 <template>
-  <div :class="['app-loader', phase, { reload: isReload }]">
+  <div :class="['app-loader', phase, { reload: isReload, gated: isGateShown }]">
     <div class="shutter left" />
     <div class="shutter right" />
     <div ref="stageRef" :class="{ skipped: isLogoSkipped }" class="stage">
@@ -133,6 +170,9 @@ onMounted(removeSplash);
         class="logo"
         @finished="handleFinished()" />
     </div>
+    <transition name="gate">
+      <beta-gate v-if="isGateShown" class="gate" @refused="refuse()" @submitted="turn()" />
+    </transition>
   </div>
 </template>
 
@@ -150,6 +190,9 @@ onMounted(removeSplash);
 
   .stage {
     position: relative;
+    transition:
+      translate 0.7s v-bind("themeVars.cubicBezierEaseInOut"),
+      scale 0.7s v-bind("themeVars.cubicBezierEaseInOut");
 
     &.skipped {
       visibility: hidden;
@@ -165,6 +208,29 @@ onMounted(removeSplash);
 
     width: min(47dvh, 62vw);
     overflow: visible;
+  }
+
+  &.gated .stage {
+    translate: 0 -17dvh;
+    scale: 0.75;
+  }
+
+  .gate {
+    position: absolute;
+    top: 56dvh;
+    transition:
+      translate 0.5s v-bind("themeVars.cubicBezierEaseInOut"),
+      opacity 0.3s ease;
+  }
+
+  .gate-enter-active {
+    transition-delay: 0.25s;
+  }
+
+  .gate-enter-from,
+  .gate-leave-to {
+    opacity: 0;
+    translate: 0 2rem;
   }
 
   .shutter {

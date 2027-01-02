@@ -58,9 +58,11 @@ function updatePlayback() {
 }
 
 function getAngle() {
-  const element = sceneRef.value?.querySelector(".moving");
+  const rotations = [...(sceneRef.value?.querySelectorAll(".moving") ?? [])].map(
+    element => getComputedStyle(element).rotate
+  );
 
-  return element ? Number.parseFloat(getComputedStyle(element).rotate) || 0 : 0;
+  return Number.parseFloat(rotations.find(rotation => rotation !== "none") ?? "0");
 }
 
 watch([isInView, prefersReducedMotion], updatePlayback);
