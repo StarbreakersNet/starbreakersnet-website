@@ -3,7 +3,6 @@ import { IconArrowLeft } from "@tabler/icons-vue";
 import { useThemeVars } from "naive-ui";
 import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import BetaTag from "@/components/BetaTag.vue";
 import HeaderCapsule from "@/components/HeaderCapsule.vue";
 import MaintenanceButton from "@/components/MaintenanceButton.vue";
 import TimeClock from "@/components/TimeClock.vue";
@@ -35,7 +34,6 @@ function handleHomeClick() {
     </transition>
     <header-capsule class="profile">
       <maintenance-button size="small" />
-      <beta-tag class="beta" />
       <time-clock class="time" />
       <user-menu />
     </header-capsule>
@@ -66,16 +64,8 @@ function handleHomeClick() {
     margin-left: auto;
   }
 
-  .beta {
-    margin-left: 0.5rem;
-  }
-
   .time {
     padding: 0 0.5rem 0 1.0625rem;
-  }
-
-  .beta + .time {
-    padding-left: 0.5rem;
   }
 
   // Aligné sur les colonnes de widgets

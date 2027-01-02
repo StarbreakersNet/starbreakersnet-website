@@ -10,17 +10,21 @@ import {
   IconUser,
   IconUserCircle,
 } from "@tabler/icons-vue";
-import type { DropdownOption } from "naive-ui";
+import { type DropdownOption, useThemeVars } from "naive-ui";
 import { computed, h, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { version } from "@/../package.json";
 import SText from "@/components/c/sText.vue";
 import AboutModal from "@/components/AboutModal.vue";
+import SBadge from "@/components/c/sBadge.vue";
 import SButton from "@/components/c/sButton.vue";
 import SDropdown from "@/components/c/sDropdown.vue";
+import { useMediaQuery } from "@/composables/useMediaQuery";
+import { TOUCH_QUERY } from "@/models/ScreenQuery";
 import { useAuthStore } from "@/stores/auth";
 import { useSettingsStore } from "@/stores/settings";
 import { useUserStore } from "@/stores/user";
+import { IS_BETA } from "@/utils/environment";
 import { renderIcon } from "@/utils/icons";
 import { formatUserTag } from "@/utils/userTag";
 
@@ -29,6 +33,8 @@ const user = useUserStore();
 const settings = useSettingsStore();
 const route = useRoute();
 const router = useRouter();
+const themeVars = useThemeVars();
+const isTouch = useMediaQuery(TOUCH_QUERY);
 
 const LOGIN_OPTION: DropdownOption = {
   label: "Se connecter",
@@ -118,18 +124,32 @@ function handleSelect(key: string) {
       placement="bottom-end"
       trigger="click"
       @select="handleSelect($event)">
-      <s-button circle secondary size="small">
-        <template #icon>
-          <transition mode="out-in" name="scale">
-            <icon-user-circle v-if="user.infos.connected" key="member" />
-            <icon-user v-else key="visitor" />
-          </transition>
-        </template>
-      </s-button>
+      <s-badge
+        :color="themeVars.brandAccentColor"
+        :offset="isTouch ? ['-0.375rem', 0] : ['0.125rem', '-0.25rem']"
+        :show="IS_BETA"
+        class="beta-badge"
+        value="Beta">
+        <s-button circle secondary size="small">
+          <template #icon>
+            <transition mode="out-in" name="scale">
+              <icon-user-circle v-if="user.infos.connected" key="member" />
+              <icon-user v-else key="visitor" />
+            </transition>
+          </template>
+        </s-button>
+      </s-badge>
     </s-dropdown>
     <about-modal v-model:show="showAbout" />
   </div>
 </template>
+
+<style lang="scss" scoped>
+.beta-badge :deep(.n-badge-sup) {
+  color: v-bind("themeVars.brandPrimaryColor");
+  font-weight: 700;
+}
+</style>
 
 <style lang="scss">
 // Non scoped : le menu est rendu hors du composant (téléporté dans body)
