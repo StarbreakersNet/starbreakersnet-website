@@ -122,6 +122,9 @@ export function createThemeOverrides(colors: ThemeColors): GlobalThemeOverrides 
     Empty: {
       iconSizeMedium: "5rem",
     },
+    Badge: {
+      fontSize: "0.75rem",
+    },
     Button: {
       borderRadiusTiny: BUTTON_RADIUS,
       borderRadiusSmall: BUTTON_RADIUS,
